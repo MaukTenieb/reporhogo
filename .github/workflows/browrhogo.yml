@@ -42,13 +42,17 @@ jobs:
         if: steps.orders.outputs.mind
         with: {path: ~/mind, key: mind-qwen3-4b-q4-1}
       - name: Open model
+        continue-on-error: true
         if: steps.orders.outputs.mind
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           mkdir -p ~/mind && cd ~/mind
           if [ ! -s model.gguf ]; then
             curl -fsSL --retry 3 -o model.gguf https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf &
-            gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.tar.gz' -O l.tgz && mkdir -p bin && tar xzf l.tgz -C bin && rm l.tgz
+            U=$(gh api 'repos/ggml-org/llama.cpp/releases?per_page=15' -q '[.[].assets[]|select((.name|test("ubuntu.*x64\\.(tar\\.gz|zip)$")) and (.name|test("vulkan|rocm|sycl|cuda|openvino|hip")|not))|.browser_download_url][0]')
+            echo "$U"
+            [ -n "$U" ] || gh api 'repos/ggml-org/llama.cpp/releases?per_page=3' -q '.[].assets[].name'
+            curl -fsSL -o l.pack "$U"; mkdir -p bin; tar xzf l.pack -C bin 2>/dev/null || unzip -qo l.pack -d bin; rm l.pack
             wait
           fi
           S=$(find bin -name llama-server | head -1)

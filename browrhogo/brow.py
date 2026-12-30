@@ -491,7 +491,7 @@ class Brow:
 
     async def index(self, url):
         """What two public search indexes hold of an address: their own copy, open to all."""
-        same = lambda u: re.sub(r"^https?://(www\.)?|[?#].*$|/$", "", u).lower()
+        same = lambda u: re.sub(r"^https?://(www\.|old\.)?|[?#].*$|/$|(?<=/\d{4})(\d*)-[^/]*$", r"\2", u).lower()
         name = re.sub(r"^https?://(www\.)?|[?#].*$", "", url)
         got = await asyncio.gather(*(asyncio.wait_for(self.mcp(*a), 12) for a in (
             ("https://mcp.exa.ai/mcp", "web_search_exa", {"query": url, "numResults": 10}),
@@ -506,6 +506,8 @@ class Brow:
         if best:
             best["text"] += ("\n\nSame site:\n" + "\n".join(dict.fromkeys(site))) if site else ""
             return best if len(best["text"]) > 80 else None
+        if site:
+            return {"title": "", "text": "Neighbouring pages of the same site:\n" + "\n".join(dict.fromkeys(site)), "way": "public index, neighbouring pages"}
 
     async def _page(self, url, d, chrome=False):
         html, err = "", None
