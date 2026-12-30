@@ -127,9 +127,9 @@ class T(unittest.TestCase):
 
     def test_variants(self):
         h = brow.chase
-        ids, names = h.idents("https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/")
-        self.assertEqual((h.brand("https://www.legifrance.gouv.fr/x"), ids), ("legifrance", ["LEGITEXT000006072050"]))
-        self.assertIn("https://x.org/data/LEGITEXT000006072050.json", h.variants("https://x.org/data/LEGITEXT000006070721.json", ids, names))
+        ids, names = h.idents("https://www.ouvrages.gouv.fr/codes/texte_lc/ITEMTEXT000006072050/")
+        self.assertEqual((h.brand("https://www.ouvrages.gouv.fr/x"), ids), ("ouvrages", ["ITEMTEXT000006072050"]))
+        self.assertIn("https://x.org/data/ITEMTEXT000006072050.json", h.variants("https://x.org/data/ITEMTEXT000006070721.json", ids, names))
         ids, names = h.idents("https://www.reddit.com/r/illbient/")
         self.assertIn("https://a.org/api?subreddit=illbient&limit=5", h.variants("https://a.org/api?subreddit=videos&limit=5", ids, names))
         self.assertIn("https://a.org/feed/illbient", h.variants("https://a.org/feed/{subreddit}", ids, names))

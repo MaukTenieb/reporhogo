@@ -261,7 +261,6 @@ DOORS = [
     (r"archive\.org/details/([^/?#]+)", "https://archive.org/metadata/{1}"),
     (r"musicbrainz\.org/(artist|release|release-group|recording|label|work)/([0-9a-f-]{36})", "https://musicbrainz.org/ws/2/{1}/{2}?fmt=json&inc=url-rels+tags"),
     (r"(discogs\.com/)(?:\w\w/)?((?:release|master|artist|label)/\d+)", "https://musicbrainz.org/ws/2/url?fmt=json&inc=artist-rels+release-rels+release-group-rels+label-rels&resource=https://www.{1}{2}"),
-    (r"legifrance\.gouv\.fr/.*(LEGITEXT\d+)", "https://cdn.jsdelivr.net/npm/@socialgouv/legi-data/data/{1}.json"),
     (r"reddit\.com/r/(\w+)/?$", "https://arctic-shift.photon-reddit.com/api/posts/search?limit=25&subreddit={1}"),
     (r"reddit\.com/r/\w+/comments/(\w+)", "https://arctic-shift.photon-reddit.com/api/comments/tree?limit=100&link_id={1}"),
     (r"deezer\.com/(?:\w\w/)?(artist|album|track|playlist)/(\d+)", "https://api.deezer.com/{1}/{2}"),

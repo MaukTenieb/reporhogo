@@ -8,7 +8,7 @@ OUT = re.compile(r"jina\.ai|allorigins|corsproxy|cors-anywhere|codetabs|scrapera
                  r"webcache|12ft|removepaywall|flaresolverr|captcha|localhost|127\.0|example\.(com|org)|shields\.io|badge|"
                  r"\.(png|jpe?g|gif|svg|css|woff2?|ico|mp4|zip|exe|dmg)(\?|$)", re.I)
 # A trial reads. An address that writes, sends or signs in stays out, and so do chat links stuffed with a prompt.
-ACTS = re.compile(r"/(bot[^/]*/)?(send|post|delete|create|update|upload|login|logout|signin|signup|register|vote|subscribe|unsubscribe|submit|remove|edit|webhook)\w*([/?]|$)|"
+ACTS = re.compile(r"/(bot[^/]*/)?(?:(?:send|delete|create|update|upload|submit|remove|edit)\w*|post|login|logout|signin|signup|register|vote|subscribe|unsubscribe|webhooks?)(?:[/?]|$)|"
                   r"telegram\.org|grok\.com|gemini\.google|claude\.ai|chatgpt\.com|perplexity\.ai|token=|api_?key=|/issues/|/pull/|readthedocs|/docs?/", re.I)
 GOOD = re.compile(r"\bapi\b|/api|feed|rss|atom|\.json|json|dump|export|opendata|open-data|/data/|cdn\.|raw\.|\.csv|\.xml|graphql|oembed|sitemap", re.I)
 URL = re.compile(r"https?://[^\s\"'`<>|\\)\]]+(?:<\w+>[^\s\"'`<>|\\)\]]*)*")
