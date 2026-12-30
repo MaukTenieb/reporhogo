@@ -234,7 +234,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
         # The page resists: the same fact stands elsewhere too.
         x = await osint(b, aim + " " + urlsplit(url).netloc.removeprefix("www."), rounds=2)
         if x["ok"]:
-            log.update(ok=True, answer=x["answer"], final=x["proof"][0]["source"], proof=x["proof"], way="osint, after " + log.get("error", "")[:60])
+            log.update(ok=True, answer=x["answer"], final=x["proof"][0]["source"], proof=x["proof"], state=x["state"], read=x["read"], visits=x["visits"], way="osint, after " + log.get("error", "")[:60])
     log["seconds"] = round(time.time() - t, 2)
     return log
 

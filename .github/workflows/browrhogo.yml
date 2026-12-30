@@ -85,6 +85,7 @@ jobs:
             mkdir -p dossiers && cp -r /tmp/brow/dossiers/. dossiers/ 2>/dev/null || true
             cp /tmp/brow/sites.json . 2>/dev/null || true
             ls -1r runs | tail -n +41 | while read -r d; do rm -rf "runs/$d"; done
+            ls -1r runs | jq -Rn '[inputs]' > runs.json
             git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
             git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo $DIR"
             git push -q "--force-with-lease=brow:$OLD" "$SITE" next:brow && break
