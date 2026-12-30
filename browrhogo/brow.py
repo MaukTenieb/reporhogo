@@ -326,7 +326,7 @@ class Brow:
             self.sites = json.loads((self.root / "sites.json").read_text("utf-8"))
         except (OSError, ValueError):
             self.sites = {}
-        self.tired, self.hunted = set(), set()
+        self.tired, self.hunted, self.doors = set(), set(), {}
         self.hosts, self.pw, self.chrome = {}, None, None
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
@@ -351,7 +351,7 @@ class Brow:
     def cpu(self, f, *a):
         return asyncio.get_running_loop().run_in_executor(self.pool, f, *a)
 
-    async def get(self, url, tries=2, **kw):
+    async def get(self, url, tries=2, limit=MAX_BYTES, **kw):
         """GET with four connections per host at most, one retry after a pause the site asks for."""
         sem = self.hosts.setdefault(urlsplit(url).netloc, asyncio.Semaphore(4))
         for n in range(tries):
@@ -360,7 +360,7 @@ class Brow:
                     data = bytearray()
                     async for c in r.aiter_bytes():
                         data += c
-                        if len(data) > MAX_BYTES:
+                        if len(data) > limit:
                             break
             r._content = bytes(data)
             if r.status_code in (429, 503) and n + 1 < tries:
@@ -435,8 +435,9 @@ class Brow:
         if not api:
             return None
         try:
-            r = await self.get(api, headers={"Accept": "application/json, application/xml;q=0.9, */*;q=0.5"})
+            r = await self.get(api, headers={"Accept": "application/json, application/xml;q=0.9, */*;q=0.5"}, limit=80_000_000)
             if r.status_code != 200:
+                self.doors[url] = f"{api}: HTTP {r.status_code} {r.text[:200]}"
                 return None
             if "json" in r.headers.get("content-type", ""):
                 d = r.json()
@@ -453,7 +454,8 @@ class Brow:
                 bad = isinstance(d, dict) and (d.get("error") or d.get("resultCount") == 0)
                 return None if bad or not d else {"api": api, "data": d}
             return {"api": api, "data": feed_rows(r.content)}
-        except Exception:
+        except Exception as e:
+            self.doors[url] = f"{api}: {type(e).__name__} {str(e)[:120]}"
             return None
 
     async def archive(self, url):
@@ -489,7 +491,7 @@ class Brow:
                 d["text"] += "\n\n" + flat(door["data"])
                 d["way"] += " + public API"
             if not d["ok"]:
-                d.update(ok=True, way="public API", text=flat(door["data"]))
+                d.update(ok=True, way="public API", text=flat(door["data"], budget=[2500]))
                 if not d["title"]:
                     x = door["data"] if isinstance(door["data"], dict) else {}
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
@@ -517,13 +519,15 @@ class Brow:
             self.sites[host] = known
         if not keep_html:
             d.pop("html", None)
+        if self.doors.get(url):
+            d["door_error"] = self.doors[url]
         d["seconds"] = round(time.time() - t, 2)
         return d
 
     @staticmethod
     def body(s):
         try:
-            return flat(json.loads(s), budget=[1500])
+            return flat(json.loads(s), budget=[2500])
         except ValueError:
             return s[:300000]
 

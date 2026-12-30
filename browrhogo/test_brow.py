@@ -134,6 +134,8 @@ class T(unittest.TestCase):
         self.assertIn("https://a.org/api?subreddit=illbient&limit=5", h.variants("https://a.org/api?subreddit=videos&limit=5", ids, names))
         self.assertIn("https://a.org/feed/illbient", h.variants("https://a.org/feed/{subreddit}", ids, names))
         self.assertTrue(h.OUT.search("https://r.jina.ai/https://x.org"))
+        self.assertTrue(h.ACTS.search("https://api.telegram.org/botx/sendMessage") and h.ACTS.search("https://a.org/api/delete/3") and not h.ACTS.search("https://a.org/api/posts/search?subreddit=x"))
+        self.assertEqual(h.proof("https://www.discogs.com/artist/9104440-Mauk-Tenieb"), ["mauk", "tenieb"])
 
     def test_topic(self):
         for q, a in (("In what year was the record label WordSound founded, and by whom?", "WordSound"), ("the birth date of the author Jane Austen", "Jane Austen"),
