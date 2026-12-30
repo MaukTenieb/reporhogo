@@ -85,7 +85,7 @@ def extract(html, url):
             for bad in body.xpath(".//nav|.//footer|.//form[not(.//table)]"):
                 if len(clean(bad.text_content())) < 0.5 * len(visible):
                     bad.drop_tree()
-            whole = markdownify(LH.tostring(body, encoding="unicode"), strip=["img"], heading_style="ATX")
+            whole = markdownify(LH.tostring(body, encoding="unicode"), strip=["img", "a"], heading_style="ATX")
             whole = re.sub(r"\n\s*\n\s*\n+", "\n\n", whole).strip()
         out["shell"] = len(visible) < THIN and scripts > 0
     out["text"] = whole if len(whole) > len(art) else art
@@ -258,7 +258,7 @@ DOORS = [
     (r"medium\.com/(@[^/?#]+)/?$", "https://medium.com/feed/{1}"),
     (r"youtube\.com/channel/(UC[\w-]+)", "https://www.youtube.com/feeds/videos.xml?channel_id={1}"),
     (r"(https?://[^/]+\.substack\.com)/?$", "{1}/api/v1/archive?sort=new&limit=30"),
-    (r"(https?://[^/]+)/(@[\w.]+)/?$", "{1}/api/v1/accounts/lookup?acct={2}"),
+    (r"(https?://[^/]+)/(@[\w.]+)/?$", "{1}/{2}.rss"),
 ]
 
 
@@ -305,7 +305,7 @@ class Brow:
         self.out.mkdir(parents=True, exist_ok=True)
         self.memory = Path(memory) if memory else self.out / "watch"
         self.hosts, self.pw, self.chrome = {}, None, None
-        self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(6)
+        self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
         self.pool = ProcessPoolExecutor(workers or os.cpu_count() or 2, mp_context=multiprocessing.get_context("forkserver"))
 
@@ -383,8 +383,19 @@ class Brow:
             try:
                 if not shot:
                     await p.route("**/*", lambda r: r.abort() if r.request.resource_type in ("image", "media", "font") else r.continue_())
-                r = await p.goto(url, wait_until="domcontentloaded", timeout=25000)
-                await self.settle(p)
+                r = None
+
+                def main(x):
+                    nonlocal r
+                    if x.request.is_navigation_request() and x.frame == p.main_frame:
+                        r = x
+                p.on("response", main)
+                try:
+                    await p.goto(url, wait_until="domcontentloaded", timeout=15000)
+                except Exception:
+                    if r is None:       # a slow page keeps what it already shows
+                        raise
+                await self.settle(p, 5000)
                 if shot:
                     await p.screenshot(path=str(shot), full_page=True)
                 return (r.status if r else 200), (r.headers if r else {}), await p.content(), p.url
@@ -431,6 +442,9 @@ class Brow:
             d["error"] = f"{type(page).__name__}: {page}"[:300]
         if isinstance(door, dict):
             d["door"] = door
+            if d["ok"] and len(d["text"]) < THIN:
+                d["text"] += "\n\n" + flat(door["data"])
+                d["way"] += " + public API"
             if not d["ok"]:
                 d.update(ok=True, way="public API", text=flat(door["data"]))
                 if not d["title"]:
@@ -472,7 +486,7 @@ class Brow:
         # A human check, a sign-in or a payment stops the reading here.
         if d["closed"] in ("human check", "sign-in", "payment", "too many requests (429)", "legal block (451)"):
             return
-        if err or d["status"] in (404, 410) or d["status"] >= 500:
+        if err or d["status"] in (404, 410, 500, 502, 504):
             a = await self.archive(url)
             if a:
                 x = await self.cpu(extract, a[1], url)
@@ -480,6 +494,9 @@ class Brow:
             return
         x = await self.cpu(extract, html, d.get("final", url))
         way = "http"
+        if d["status"] == 503:
+            d["closed"] = "unavailable (503)"
+            return
         if d["closed"] or x["shell"] or len(x["text"]) < THIN:
             # Chrome under its own name: some pages answer to a browser only, others draw their text by script.
             st, hd, h2, final = await self.render(url)
@@ -870,7 +887,11 @@ async def run(text, out, memory=None, workers=None):
             except Exception as e:
                 r = {"url": what, "ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
             return {"n": i, "order": verb, **r}
+        # Chrome starts at once, beside the first requests, when an order is likely to use it.
+        warm = asyncio.ensure_future(b.browser()) if any(j[0] != "search" for j in jobs) else None
         res = await asyncio.gather(*(one(i, j) for i, j in enumerate(jobs, 1)))
+        if warm:
+            await asyncio.gather(warm, return_exceptions=True)
     o = Path(out)
     md, wall = [], round(time.time() - t, 2)
     good = sum(1 for r in res if r["ok"])
