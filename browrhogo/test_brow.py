@@ -128,7 +128,7 @@ class T(unittest.TestCase):
     def test_topic(self):
         for q, a in (("In what year was the record label WordSound founded, and by whom?", "WordSound"), ("the birth date of the author Jane Austen", "Jane Austen"),
                      ("the price of the book Sharp Objects in the Mystery category", "Sharp Objects"), ("the latest version number of the package trafilatura", "trafilatura"),
-                     ("Qui a fondé l'éditeur Allia ?", "Allia"), ("Quel studio a travaillé sur l'album Crooklyn Dub Consortium Vol. 1 ?", "Crooklyn Dub Consortium Vol 1")):
+                     ("Qui a fondé l'éditeur Allia ?", "Allia"), ("What is the closing date of the club The Cooler in Manhattan?", "The Cooler"), ("How tall is the Eiffel Tower in Paris?", "Eiffel Tower"), ("Quel studio a travaillé sur l'album Crooklyn Dub Consortium Vol. 1 ?", "Crooklyn Dub Consortium Vol 1")):
             self.assertEqual(brow.mind.topic(q), a)
 
     def test_twin(self):

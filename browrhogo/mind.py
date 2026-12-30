@@ -74,12 +74,21 @@ find give tell name year date latest number version page site year trouve donne 
 def topic(q):
     """The proper name inside a question; a question without one gives its rarest-looking word."""
     q = re.sub(r"[«»\"“”]", " ", q).strip()
-    runs, cur = [], []
-    for i, w in enumerate(q.split()):
+    runs, cur, place, all_ = [], [], set(), q.split()
+    for i, w in enumerate(all_):
         bare = w.strip(",;:?!.()'’").removeprefix("l'").removeprefix("d'").removeprefix("L'").removeprefix("D'").removeprefix("l’").removeprefix("d’")
         strong = bare[:1].isupper() and bare.lower() not in STOP and (i > 0 or not bare.isalpha() or any(c.isupper() for c in bare[1:]))
         if strong or (cur and bare.isdigit()):
+            if not cur:
+                before = all_[i - 1] if i else ""
+                if before == "The" and i > 1:
+                    cur, before = ["The"], all_[i - 2]
+                if before.lower() in ("in", "at", "on", "near", "à", "en", "dans", "sur"):
+                    place.add(i)
             cur.append(bare)
+            if place and i in place:
+                place.discard(i)
+                place.add(" ".join(cur))
         elif cur and bare.lower() in ("of", "de", "du", "the", "la", "le", "des", "von", "van", "&"):
             cur.append(bare)
         else:
@@ -92,7 +101,8 @@ def topic(q):
     runs = [" ".join(x) for x in runs if x]
     runs = [re.sub(r"( (of|de|du|the|la|le|des|von|van|&))+$", "", x) for x in runs]
     if runs:
-        return max(runs, key=lambda x: (len(x.split()) > 1, len(x)))
+        # "The Cooler in Manhattan": the place comes after the thing.
+        return max(runs, key=lambda x: (not any(isinstance(o, str) and x.startswith(o) for o in place), len(x.split()) > 1, len(x)))
     w = [x for x in re.findall(r"[\w.-]{4,}", q) if x.lower() not in STOP]
     return max(w, key=len) if w else q
 
@@ -121,7 +131,7 @@ If PAGE TEXT already holds the answer, answer at once. Never repeat an action fr
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Replays the learned path; learns it with the model when it is new or broken."""
-    key = hashlib.sha1(("4\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("5\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, old = time.time(), None
     if f.exists():
@@ -378,9 +388,11 @@ async def osint(b, question, rounds=4):
     v = verdict()
     out = {"url": question, "goal": question, "ok": bool(v), "way": "osint", "rounds": log, "read": len(case["read"]), "visits": case["visits"], "seconds": round(time.time() - t, 2)}
     if v:
+        rest = {w[:5] for w in words(keywords(question)) - words(subject)}
+        direct = not rest or any(w in norm(c["quote"]) for w in rest for c in v[2])
         proof = list({site(c["source"]): c for c in v[2]}.values())
         other = {norm(c["answer"]): c for c in case["claims"] if c not in v[2]}
-        out.update(answer=v[1], proof=proof, state="established" if v[0] >= 2 else "one source so far", others=list(other.values())[:5])
+        out.update(answer=v[1], proof=proof, state="established" if v[0] >= 2 else "one source so far" if direct else "one source, indirect quote", others=list(other.values())[:5])
     else:
         out["leads"] = [u for u in case["read"] if case["read"][u] not in ("empty", "error")][-10:]
     return out
