@@ -320,6 +320,7 @@ class Brow:
             self.sites = json.loads((self.root / "sites.json").read_text("utf-8"))
         except (OSError, ValueError):
             self.sites = {}
+        self.tired = set()
         self.hosts, self.pw, self.chrome = {}, None, None
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
@@ -674,6 +675,9 @@ class Brow:
         state, found = {}, {}
 
         async def ask(field, name, url, parse):
+            if name in self.tired:
+                state[name] = "resting"
+                return
             try:
                 if isinstance(parse, tuple):
                     rows = await asyncio.wait_for(self.mcp(url, *parse), 8)
@@ -683,7 +687,9 @@ class Brow:
                     rows = parse(r) if r.status_code == 200 else []
                 state[name] = len(rows) if r is None or r.status_code == 200 else f"HTTP {r.status_code}"
             except Exception as e:
-                state[name], rows = (type(e).__name__ + " " + str(e)[:160]).strip(), []
+                if re.search(r"429|rate.?limit", str(e), re.I):
+                    self.tired.add(name)        # an engine that asks for a pause gets one
+                state[name], rows = "resting" if name in self.tired else type(e).__name__, []
             for i, (title, link, text) in enumerate(rows):
                 if not link:
                     continue

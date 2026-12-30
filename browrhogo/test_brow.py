@@ -131,6 +131,11 @@ class T(unittest.TestCase):
                      ("Qui a fondé l'éditeur Allia ?", "Allia"), ("Quel studio a travaillé sur l'album Crooklyn Dub Consortium Vol. 1 ?", "Crooklyn Dub Consortium Vol 1")):
             self.assertEqual(brow.mind.topic(q), a)
 
+    def test_twin(self):
+        self.assertTrue(brow.mind.twin("Certified Dope Vol 1", "certified-dope-vol-2"))
+        self.assertFalse(brow.mind.twin("Certified Dope Vol 1", "Certified Dope Vol. 1"))
+        self.assertFalse(brow.mind.twin("WordSound", "vol 2"))
+
     def test_look(self):
         self.assertIn("City", [r["name"] for r in self.go("look @/app")[0]["records"]])
 

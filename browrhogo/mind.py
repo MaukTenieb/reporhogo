@@ -97,6 +97,15 @@ def topic(q):
     return max(w, key=len) if w else q
 
 
+def twin(subject, page):
+    """Volume 2 answers for volume 2 only: a numbered subject refuses its neighbours."""
+    m = re.search(r"\b(vol|volume|tome|part|partie|no|episode|chapter|saison|season)\b\D{0,3}(\d+)", subject, re.I)
+    if not m:
+        return False
+    n = {int(x) for x in re.findall(r"\b" + m[1][:3] + r"[a-z]*\W{0,3}(\d+)", page, re.I)}
+    return bool(n) and int(m[2]) not in n
+
+
 def keywords(q):
     return " ".join(w for w in re.findall(r"[\w.&'-]+", q) if w.lower() not in STOP)
 
@@ -156,14 +165,14 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                 act, n, v = a["action"], a["n"], a["value"].strip()
                 if act == "answer":
                     # An answer counts when the page holds it word for word.
-                    if v and norm(v) in norm(text):
+                    if v and norm(v) in norm(text) and norm(v) not in norm(aim):
                         css = await p.evaluate(PATH, [v, sorted(words(aim))])
                         log.update(ok=True, answer=v, final=p.url)
                         if css:
                             f.parent.mkdir(parents=True, exist_ok=True)
                             f.write_text(json.dumps({"url": url, "goal": aim, "steps": steps + [f"text {css}"]}, ensure_ascii=False, indent=1), "utf-8")
                         break
-                    hist.append(f"answer '{v[:60]}' refused: absent from the page")
+                    hist.append(f"answer '{v[:60]}' refused: absent from the page, or a repeat of the goal")
                     wrong += 1
                     if wrong > 3:
                         raise RuntimeError("answers absent from the page")
@@ -274,8 +283,10 @@ async def osint(b, question, rounds=4):
     f = b.root / "dossiers" / (re.sub(r"\W+", "-", norm(question))[:50].strip("-") + "-" + hashlib.sha1(norm(question).encode()).hexdigest()[:6] + ".json")
     try:
         case = json.loads(f.read_text("utf-8"))
+        if case.get("form") != 2:
+            raise ValueError
     except (OSError, ValueError):
-        case = {"question": question, "asked": [], "read": {}, "claims": [], "visits": 0}
+        case = {"question": question, "asked": [], "read": {}, "claims": [], "visits": 0, "form": 2}
     case["visits"] += 1
     seen, tried, log, model = set(case["read"]), list(case["asked"]), [], True
     subject, key, queue = topic(question), keywords(question), []
@@ -333,7 +344,7 @@ async def osint(b, question, rounds=4):
             if not near(text, subject) and near(hint["title"] + " " + hint["text"], subject):
                 text, way = text + "\n" + hint["title"] + "\n" + hint["text"], "search extract"
             case["read"][u] = way if text.strip() else (d.get("closed") or "empty" if isinstance(d, dict) else "error")
-            if near(text, subject):
+            if near(text, subject) and not twin(subject, u + " " + hint["title"] + " " + text[:200]):
                 docs.append((u, text, way))
                 if ok:
                     leads += [h for a, h in d.get("links", [])[:400] if near(a, subject) and h not in seen][:4]
@@ -353,7 +364,7 @@ async def osint(b, question, rounds=4):
                 if 0 <= g["page"] < len(part) and g["answer"].strip():
                     u, text, way = part[g["page"]]
                     # The quote stands on the page and holds the answer, or the claim falls.
-                    if len(g["quote"]) > 8 and norm(g["quote"]) in norm(text) and norm(g["answer"]) in norm(g["quote"]):
+                    if len(g["quote"]) > 8 and norm(g["quote"]) in norm(text) and norm(g["answer"]) in norm(g["quote"]) and norm(g["answer"]) not in norm(question):
                         case["claims"].append({"answer": g["answer"].strip(), "quote": g["quote"].strip(), "source": u, "way": way})
             v = verdict()
             if v and v[0] >= 2:
