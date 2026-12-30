@@ -56,7 +56,7 @@ jobs:
             wait
           fi
           S=$(find bin -name llama-server | head -1)
-          LD_LIBRARY_PATH=$(dirname "$S") nohup "$S" -m model.gguf -c 8192 -t 4 --port 8080 --jinja > /tmp/mind.log 2>&1 &
+          LD_LIBRARY_PATH=$(dirname "$S") nohup "$S" -m model.gguf -c 8192 -t 4 --port 8080 --jinja -np 1 -fa on > /tmp/mind.log 2>&1 &
           for i in $(seq 1 90); do curl -fs localhost:8080/health >/dev/null && exit 0; sleep 1; done; tail -20 /tmp/mind.log; exit 1
       - name: Run
         run: |

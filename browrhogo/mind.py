@@ -30,7 +30,7 @@ def words(s):
     return {w for w in re.findall(r"\w{3,}", s.lower())}
 
 
-def passages(text, query, size=2400):
+def passages(text, query, size=1500):
     """The lines closest to the question, in page order."""
     q, lines = words(query), [l.strip()[:500] for l in text.split("\n") if l.strip()]
     rank = sorted(range(len(lines)), key=lambda i: (-sum(2 for w in words(lines[i]) if w in q) - bool(re.search(r"\d", lines[i])), i))
@@ -57,6 +57,15 @@ async def ask(http, system, user, schema, tokens=220):
     r.raise_for_status()
     return json.loads(r.json()["choices"][0]["message"]["content"])
 
+
+
+def near(text, subject):
+    """The page speaks of the subject: every strong word of it is there."""
+    w = [x for x in re.findall(r"\w{2,}", subject.lower()) if len(x) > 3] or re.findall(r"\w+", subject.lower())
+    return all(x in text.lower() for x in w)
+
+
+SUBJECT = {"type": "object", "additionalProperties": False, "required": ["subject"], "properties": {"subject": {"type": "string", "maxLength": 60}}}
 ACT = {"type": "object", "additionalProperties": False, "required": ["why", "action", "n", "value"], "properties": {
     "why": {"type": "string", "maxLength": 120}, "action": {"enum": ["click", "fill", "select", "scroll", "back", "answer", "give_up"]},
     "n": {"type": "integer"}, "value": {"type": "string", "maxLength": 300}}}
@@ -68,7 +77,7 @@ If PAGE TEXT already holds the answer, answer at once. Never repeat an action fr
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Replays the learned path; learns it with the model when it is new or broken."""
-    key = hashlib.sha1((url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("2\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, old = time.time(), None
     if f.exists():
@@ -76,15 +85,19 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
         r = await b.act(url, old["steps"], "r" + key)
         if r["ok"] and r["texts"] and r["texts"][-1].strip():
             return {**r, "goal": aim, "answer": r["texts"][-1].strip()[:2000], "way": "learned path, zero model", "seconds": round(time.time() - t, 2)}
-    log = {"url": url, "goal": aim, "ok": False, "steps": [], "closed": "", "way": "open model" + (", path relearned" if old else "")}
+    log = {"url": url, "goal": aim, "ok": False, "learned": False, "steps": [], "closed": "", "way": "open model" + (", path relearned" if old else "")}
     async with b.tabs:
         p = await b.tab(accept_downloads=False)
         p.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
-        steps, hist, wrong = [], [], 0
+        steps, hist, wrong, searched = [], [], 0, False
         try:
             r = await p.goto(url, wait_until="domcontentloaded", timeout=25000)
             await b.settle(p)
             await gate(p, r.status if r else 200, r.headers if r else {})
+            about = (await ask(b.http, "Name the exact thing a goal is about: its proper name, copied from the goal, one to four words. Example: 'find the height of the Eiffel Tower on this site' -> Eiffel Tower.",
+                               aim, SUBJECT, 40))["subject"].strip()
+            if not about or not near(aim, about):
+                about = max(re.findall(r"\w+", aim), key=len)
             for _ in range(limit):
                 if len(p.context.pages) > 1 and p.context.pages[-1] is not p:
                     p = p.context.pages[-1]
@@ -93,10 +106,19 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                 els = await p.evaluate(LOOK)
                 text = await p.inner_text("body")
                 q = words(aim)
-                order = sorted(range(len(els)), key=lambda i: (els[i]["kind"] not in ("field", "select"), -len(words(els[i]["name"]) & q), i))[:45]
+                here = near(text + " " + await p.title(), about)
+                box = next((i for i, e in enumerate(els) if e["kind"] == "field" and not e["secret"] and re.search(r"search|recherch|cherch|query|find|such|busc|cerca", e["name"], re.I)), None)
+                order = sorted(range(len(els)), key=lambda i: (els[i]["kind"] not in ("field", "select"), -len(words(els[i]["name"]) & q), i))[:32]
                 listing = "\n".join(f"{i} {els[i]['kind']} \"{els[i]['name']}\"" + (f" = {els[i]['value']}" if els[i]["value"] else "") +
                                     (f" options: {', '.join(els[i]['options'])}" if els[i].get("options") else "") for i in sorted(order))
-                a = await ask(b.http, SYS, f"GOAL: {aim}\n\nURL: {p.url[:200]}\nTITLE: {await p.title()}\nHISTORY: {'; '.join(hist[-8:]) or 'empty'}\n\nELEMENTS\n{listing}\n\nPAGE TEXT\n{passages(text, aim)}", ACT)
+                if not here and box is not None and not searched:
+                    # The page is silent about the subject and offers a search box: the next step is plain.
+                    searched = True
+                    a = {"why": "search box", "action": "fill", "n": box, "value": about}
+                else:
+                    kinds = {**ACT, "properties": {**ACT["properties"], "action": {"enum": ACT["properties"]["action"]["enum"] if here else ["click", "fill", "select", "scroll", "back", "give_up"]}}}
+                    hint = "" if here else f"\nThis page is silent about {about}: move to a page that speaks of it."
+                    a = await ask(b.http, SYS, f"GOAL: {aim}{hint}\n\nURL: {p.url[:200]}\nTITLE: {await p.title()}\nHISTORY: {'; '.join(hist[-8:]) or 'empty'}\n\nELEMENTS\n{listing}\n\nPAGE TEXT\n{passages(text, aim)}", kinds)
                 act, n, v = a["action"], a["n"], a["value"].strip()
                 if act == "answer":
                     # An answer counts when the page holds it word for word.

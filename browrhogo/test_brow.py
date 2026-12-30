@@ -19,10 +19,12 @@ class M(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         q = json.loads(self.rfile.read(int(self.headers["content-length"])))["messages"][1]["content"]
         MIND.append(q)
+        if "PAGE TEXT" not in q:
+            q = "Hello Korhogo"
         n = lambda w: int(__import__("re").search(r'^(\d+) \w+ "%s' % w, q, 8).group(1))
         a = {"action": "answer", "n": 0, "value": "Hello Korhogo"} if "Hello Korhogo" in q else \
             {"action": "click", "n": n("Go"), "value": ""} if "= Korhogo" in q else {"action": "fill", "n": n("City"), "value": "Korhogo"}
-        body = json.dumps({"choices": [{"message": {"content": json.dumps({"why": "x", **a})}}]}).encode()
+        body = json.dumps({"choices": [{"message": {"content": json.dumps({"why": "x", "subject": "Korhogo", **a})}}]}).encode()
         self.send_response(200)
         self.send_header("content-length", str(len(body)))
         self.end_headers()
