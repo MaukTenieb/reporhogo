@@ -176,6 +176,8 @@ async def solve(b, url, flat, closed):
             if urlsplit(v).netloc and v != url and "/github.com/" not in v and not ACTS.search(v):
                 tests.setdefault(v, (tpl, src))
     rank = sorted(tests, key=lambda v: (-sum(k.lower() in v.lower() for k in keys), -bool(GOOD.search(v)), urlsplit(v).netloc == here, len(v)))[:45]
+    same = [v for v in rank if urlsplit(v).netloc == here][6:]      # six trials at most on the closed site itself
+    rank = [v for v in rank if v not in same]
     tests.update({v: (v, src) for v, src in direct.items()})
     rank = list(direct) + [v for v in rank if v not in direct]
     words = proof(url)

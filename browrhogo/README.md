@@ -18,7 +18,9 @@ One order per line. All the orders of a file run at the same time.
 | `watch https://example.org` | the lines that differ from the previous reading |
 | `shot https://example.org` | a picture of the whole page |
 | `phone https://example.org` | the same picture on a 390 × 844 touch screen |
-| `osint a question with a proper name` | changes words, engines and sources for up to four rounds, until two independent sites agree; the dossier stays and the next call resumes it |
+| `osint https://closed.site/page` | searches GitHub, GitLab, Codeberg, npm, Stack Overflow, Hacker News and the web for another entrance to the same content, tries each address and keeps the one that works |
+| `osint a task in plain words` | the tools and methods that forges and forums propose for it |
+| `ask a question with a proper name` | changes words, engines and sources for up to four rounds, until two independent sites agree; the dossier stays and the next call resumes it |
 | `goal https://example.org \| what to find` | operates the page by itself, then replays the learned path |
 | `table 8 \| subject \| field, field` | searches, reads up to 8 pages and fills one row per page, with its source |
 | `look https://example.org` | the buttons, links and fields of a page |
@@ -64,7 +66,9 @@ BrowRhogo runs the orders of the repository owner only. A fork gives its own own
 
 5. The copy that the public search indexes Parallel and Exa hold, for a page that closes its door. BrowRhogo remembers each site: the way that works, the door that closes.
 
-`osint`, `goal` and `table` use an open model, Qwen3-4B, that llama.cpp runs on the GitHub machine itself. An answer counts when the page holds it word for word, and `osint` gives the quote and the address. A learned path replays in seconds, model asleep. Clicks that spend, send or erase stay with a person.
+6. The hunt: when a page stays closed, BrowRhogo runs `osint` by itself, once a week per site, and remembers the entrance it finds. Trials read only.
+
+`ask`, `goal` and `table` use an open model, Qwen3-4B, that llama.cpp runs on the GitHub machine itself. An answer counts when the page holds it word for word, and `ask` gives the quote and the address. A learned path replays in seconds, model asleep. Clicks that spend, send or erase stay with a person.
 
 Search asks up to twenty-one public sources at once and merges their rankings. The web field uses Parallel, Exa, Mwmbl, Bing, Marginalia and Wikipedia, through the access each opens to anonymous visitors.
 
