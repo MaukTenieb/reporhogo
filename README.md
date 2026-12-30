@@ -50,6 +50,10 @@ python3 captures.py http://example.fr/ --prefix --name "^(page|other)\.html?$" -
 
 Python 3.9 or later, standard library only. From a file: one search per line in `captures/queue.txt`; in the tab Actions, "Search the web archives", then "Run workflow". The results go to the branch `archives`: `results.md`, `results.json`, `pages/`. archive.today shows a CAPTCHA to scripts; Captures then gives its address for a browser. A new archive takes one entry in `archives.json`. Tests: `python3 -m unittest test_captures`, offline.
 
+## BrowRhogo
+
+`browrhogo/`, aka KorhoNet, HivOnet, NetRhogo and FaunaNet, reads, searches, crawls, watches and operates web pages from GitHub Actions. Online: https://mauktenieb.github.io/browrhogo/ · Orders and recipes: [browrhogo/README.md](browrhogo/README.md).
+
 ## Limits
 
 - GitHub allows 10 unauthenticated searches a minute per IP address.

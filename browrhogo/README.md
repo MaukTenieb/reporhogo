@@ -1,0 +1,83 @@
+# BrowRhogo
+
+By Mauk Tenieb & Korhogo. BrowRhogo, aka KorhoNet, HivOnet, NetRhogo and FaunaNet, reads, searches, crawls, watches and operates web pages. GitHub Actions runs it on demand in this public repository, with Chrome, free of charge.
+
+Online: https://mauktenieb.github.io/browrhogo/
+
+## Orders
+
+One order per line. All the orders of a file run at the same time.
+
+| order | result |
+|---|---|
+| `https://example.org` or `read https://…` | title, text as Markdown, links, metadata, JSON-LD; PDF and feeds too |
+| `some words` | web and news search |
+| `search[web,news,code,science,music,social] some words` | search in the chosen fields |
+| `crawl https://example.org 30 blog` | up to 30 pages of the site whose address matches `blog`; robots.txt and sitemap apply |
+| `records https://example.org/list` | tables and repeated blocks as rows, in CSV and JSON |
+| `watch https://example.org` | the lines that differ from the previous reading |
+| `shot https://example.org` | a picture of the whole page |
+| `phone https://example.org` | the same picture on a 390 × 844 touch screen |
+| `open https://example.org` | a recipe: the lines that follow, up to an empty line, operate the page |
+
+## Recipes
+
+BrowRhogo finds an element by the words a person sees: name, label, placeholder, text. `#2` after the words takes the second match; `css=…` takes a CSS selector.
+
+```
+open https://quotes.toscrape.com/js/
+next Next x20
+shot
+```
+
+| step | action |
+|---|---|
+| `click Words` · `hover Words` · `drag A = B` | mouse |
+| `fill Label = value` · `press Enter` | keyboard |
+| `select Label = option` · `check Label` · `uncheck Label` | form |
+| `scroll` · `scroll 3` | to the end, or three screens |
+| `more Load more x10` | clicks until the button disappears |
+| `next Next x10` | turns the pages and collects the rows of each |
+| `go /path` · `back` · `wait Words` · `wait 2` | movement |
+| `expect Words` | stops when the words are absent |
+| `dialogs accept` | accepts the dialogs that follow; BrowRhogo dismisses them by default |
+| `text` · `text css` · `records` · `shot` · `shot full` | collection |
+
+## Three ways to send orders
+
+- The page: write the orders, then the arrow opens a prefilled issue. The answer arrives as a comment and BrowRhogo closes the issue.
+- The Actions tab: BrowRhogo, Run workflow.
+- A computer: `pip install -r requirements.txt && python3 brow.py orders.txt --out out`. Chrome needs to be present.
+
+BrowRhogo runs the orders of the repository owner only. A fork gives its own owner the same rights. The results go to the branch `brow`, folder `runs/`; the forty latest stay. Orders and results are public.
+
+## How it works
+
+1. A plain HTTP/2 request, sixty-four at once, four per site.
+2. Chrome, for a page that draws its text by script.
+3. The official public interface of the service, asked at the same time: YouTube, Vimeo, Spotify, SoundCloud, TikTok, X, Flickr, Bluesky, Mastodon, Hacker News, GitHub, Stack Overflow, Internet Archive, MusicBrainz, Discogs, Deezer, Apple, Wikidata, Crossref, npm, PyPI, Steam, ORCID, Medium, Substack.
+4. The nearest Wayback Machine copy, with its date, for an address that answers dead.
+
+Search asks up to twenty-one public sources at once and merges their rankings. The web field uses Parallel, Exa, Mwmbl, Bing, Marginalia and Wikipedia, through the access each opens to anonymous visitors.
+
+## Limits
+
+- BrowRhogo gives its own name to every site. It stops at a human check, a sign-in, a payment or a refusal, and the result names the closed door.
+- It leaves passwords, codes and card numbers to a person.
+- A run takes about fifteen seconds to start. Sending many orders together spreads that cost.
+- GitHub reserves Actions for work tied to the repository and forbids their use as a public server; BrowRhogo runs on demand, for its owner.
+
+## Measure of 30 December 2026
+
+Forty addresses, read by BrowRhogo and by the TinyFish Fetch API on the same morning. A page counts as read from 250 characters of its own text.
+
+| | BrowRhogo | TinyFish Fetch |
+|---|---|---|
+| pages read | 26 | 30 |
+| median time per page, on the 21 that both read | 1.1 s | 2.9 s |
+| slowest page | 19.5 s | 32.8 s |
+| start of a run | about 15 s | immediate |
+
+BrowRhogo alone reads Bandcamp, YouTube, Spotify, Bluesky and LinkedIn in this list. TinyFish alone reads Substack, Reddit, Discogs, Leboncoin, Instagram, TikTok, the New York Times, Booking and SNCF Connect. The forty addresses include one dead link.
+
+Tests: `python3 -m unittest test_brow`, offline, with a local site and Chrome.

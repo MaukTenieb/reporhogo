@@ -9,6 +9,7 @@ One order per line, in a file or on standard input:
   records https://example.org/list    turn repeated blocks, tables and JSON-LD into rows
   watch https://example.org           compare with the previous reading
   shot https://example.org            picture of the page
+  phone https://example.org           the same on a 390 x 844 touch screen
   open https://example.org            start of a recipe; the steps follow, one per line,
                                       up to an empty line (see README.md)
 Code under the MIT License. By Mauk Tenieb & Korhogo.
@@ -26,7 +27,7 @@ import httpx
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
 MAX_BYTES = 15_000_000
-VERBS = ("read", "crawl", "records", "watch", "shot", "open")
+VERBS = ("read", "crawl", "records", "watch", "shot", "phone", "open")
 
 
 # ---------- text extraction (runs in worker processes) ----------
@@ -362,7 +363,7 @@ class Brow:
 
     async def tab(self, **kw):
         b = await self.browser()
-        c = await b.new_context(locale="fr-FR", viewport={"width": 1280, "height": 900}, **kw)
+        c = await b.new_context(**{"locale": "fr-FR", "viewport": {"width": 1280, "height": 900}, **kw})
         c.set_default_timeout(12000)
         return await c.new_page()
 
@@ -381,13 +382,13 @@ class Brow:
             last = n
             await asyncio.sleep(0.25)
 
-    async def render(self, url, shot=None):
+    async def render(self, url, shot=None, **kw):
         """A page heavier than 40 seconds stops there."""
-        return await asyncio.wait_for(self._render(url, shot), 40)
+        return await asyncio.wait_for(self._render(url, shot, **kw), 40)
 
-    async def _render(self, url, shot=None):
+    async def _render(self, url, shot=None, **kw):
         async with self.tabs:
-            p = await self.tab()
+            p = await self.tab(**kw)
             try:
                 if not shot:
                     await p.route("**/*", lambda r: r.abort() if r.request.resource_type in ("image", "media", "font") else r.continue_())
@@ -708,12 +709,12 @@ class Brow:
         f.write_text(d["text"], "utf-8")
         return d
 
-    async def shot(self, url, name):
+    async def shot(self, url, name, **kw):
         d = {"url": url, "ok": False}
         if not public_host(url):
             return {**d, "closed": "private address"}
         t = time.time()
-        st, hd, html, final = await self.render(url, self.out / name)
+        st, hd, html, final = await self.render(url, self.out / name, **kw)
         c = closed(st, hd, html)
         return {**d, "ok": not c, "closed": c, "final": final, "status": st, "shot": name, "way": "chrome", "seconds": round(time.time() - t, 2)}
 
@@ -938,8 +939,9 @@ async def run(text, out, memory=None, workers=None):
                     r = await b.crawl(what, *opt)
                 elif verb == "open":
                     r = await b.act(what, opt, f"{i:03d}")
-                elif verb == "shot":
-                    r = await b.shot(what, f"{i:03d}.png")
+                elif verb in ("shot", "phone"):
+                    kw = {"viewport": {"width": 390, "height": 844}, "device_scale_factor": 2, "is_mobile": True, "has_touch": True}
+                    r = await b.shot(what, f"{i:03d}.png", **(kw if verb == "phone" else {}))
                 else:
                     r = await {"read": b.read, "records": b.rows, "watch": b.watch}[verb](what)
             except Exception as e:
@@ -981,6 +983,8 @@ async def run(text, out, memory=None, workers=None):
             md += [f"- {s}" for s in r.get("steps", [])]
             md += ["\n" + x[:4000] for x in r.get("texts", [])]
             md += [f"\nPicture: {s}" for s in r.get("shots", [])]
+        elif r.get("shot"):
+            md.append(f"\nPicture: {r['shot']}")
         elif r.get("text"):
             r["file"] = f"{i:03d}.md"
             page(r["file"], r)
