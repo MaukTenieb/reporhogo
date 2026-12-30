@@ -12,6 +12,7 @@ One order per line, in a file or on standard input:
   phone https://example.org           the same on a 390 x 844 touch screen
   look https://example.org            buttons, links and fields of the page
   goal https://example.org | words    reaches a goal by itself, then remembers the path
+  osint a question                    changes words, engines and doors until two sites agree
   table 8 | subject | field, field    searches, reads, fills a table with its sources
   open https://example.org            start of a recipe; the steps follow, one per line,
                                       up to an empty line (see README.md)
@@ -197,7 +198,7 @@ def closed(status, headers, html):
     """Names the door a site closes: human check, sign-in, refusal. BrowRhogo stops there."""
     low = html[:60000].lower()
     small = len(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>|\s+", " ", low, flags=re.S)) < 3000
-    if headers.get("cf-mitigated") == "challenge" or (small and re.search(
+    if headers.get("cf-mitigated") == "challenge" or re.search(r"<title>[^<]*(captcha|robot check)", low) or (small and re.search(
             r"captcha-delivery|px-captcha|_incapsula_|awswaf|cf-turnstile|challenge-platform|g-recaptcha|h-captcha|"
             r"just a moment\.\.\.|verify you are (a )?human|are you a robot|not a bot|unusual traffic|anubis_|"
             r"un instant…|vérifi\w+ que vous êtes (un )?humain", low)):
@@ -982,6 +983,8 @@ def parse(text):
         tb = re.match(r"table\s+(\d+)\s*\|(.+?)\|(.+)", line, re.I)
         if tb:
             jobs.append(("table", tb[2].strip(), [[c.strip() for c in tb[3].split(",") if c.strip()][:8], min(int(tb[1]), 25)]))
+        elif low == "osint" and rest.strip():
+            jobs.append(("osint", rest.strip(), None))
         elif low == "goal" and urls and "|" in rest:
             jobs.append(("goal", urls[0], rest.split("|", 1)[1].strip()))
         elif low == "open" and urls:
@@ -1022,6 +1025,8 @@ async def run(text, out, memory=None, workers=None):
                     r = await b.crawl(what, *opt)
                 elif verb == "goal":
                     r = await b.goal(what, opt)
+                elif verb == "osint":
+                    r = await mind.osint(b, what)
                 elif verb == "table":
                     r = await mind.table(b, what, *opt)
                 elif verb == "look":
@@ -1068,10 +1073,21 @@ async def run(text, out, memory=None, workers=None):
                     d["file"] = f"{i:03d}-{k:03d}.md"
                     page(d["file"], d)
                 md.append(f"- {d['url']} · {d.get('title', '')} · {len(d.get('text', ''))} characters · {d.get('closed') or d.get('way')}")
-        elif r["order"] == "goal":
+        elif r["order"] in ("goal", "osint"):
             md.append(f"Goal: {r.get('goal', '')}\n")
             if r.get("answer"):
                 md.append(f"**{r['answer']}**\n\n{r.get('final', '')}\n")
+            if r.get("state"):
+                md.append(f"{r['state']}, {r['read']} addresses read, visit {r['visits']}\n")
+            md += [f"- {c['source']} · {c['way']} · « {c['quote']} »" for c in r.get("proof", [])]
+            if r.get("others"):
+                md.append("\nOther answers met:\n")
+                md += [f"- {c['answer']} · {c['source']}" for c in r["others"]]
+            if r.get("leads"):
+                md.append("\nLeads:\n")
+                md += [f"- {u}" for u in r["leads"]]
+            for k, x in enumerate(r.get("rounds", []), 1):
+                md.append(f"\nRound {k}: {' · '.join(x['queries'])} ({x['useful']} useful pages of {x['read']})")
             md += [f"- {s}" for s in r.get("steps", [])]
         elif r["order"] == "open":
             md += [f"- {s}" for s in r.get("steps", [])]

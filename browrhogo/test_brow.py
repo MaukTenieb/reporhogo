@@ -102,6 +102,29 @@ class T(unittest.TestCase):
         b = self.go("goal @/app | greet the city Korhogo")[0]
         self.assertEqual((b["ok"], b["answer"], b["way"], len(MIND)), (True, "Hello Korhogo", "learned path, zero model", n), b)
 
+    def test_osint_two_sites(self):
+        """Two sites with the same quote establish the fact; an invented quote falls."""
+        pages = {"https://a.org/1": "WordSound opened in 1994 in Brooklyn.", "https://b.org/2": "The label WordSound, born 1994.", "https://c.org/3": "WordSound sells cheese."}
+
+        class B:
+            root, http = __import__("pathlib").Path(tempfile.mkdtemp()), None
+            async def search(self, q, f):
+                return {"results": [{"url": u, "title": "WordSound", "text": ""} for u in pages]}
+            async def read(self, u):
+                return {"ok": True, "way": "http", "title": "", "text": pages[u], "links": []}
+
+        async def ask(http, system, user, schema, tokens=0):
+            if "queries" in schema["properties"]:
+                return {"subject": "WordSound", "queries": ["a", "b", "c"]}
+            out = [{"page": i, "quote": q, "answer": "1994"} for i in range(3) for q in ("WordSound opened in 1994", "The label WordSound, born 1994", "invented 1994") if q in user.split(f"[PAGE {i}]")[1].split("[PAGE")[0] or q[0] == "i"]
+            return {"found": out}
+        old, brow.mind.ask = brow.mind.ask, ask
+        try:
+            r = asyncio.run(brow.mind.osint(B(), "When did WordSound open?"))
+        finally:
+            brow.mind.ask = old
+        self.assertEqual((r["ok"], r["answer"], r["state"], len(r["proof"])), (True, "1994", "established", 2), r)
+
     def test_look(self):
         self.assertIn("City", [r["name"] for r in self.go("look @/app")[0]["records"]])
 
