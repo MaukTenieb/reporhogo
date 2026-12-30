@@ -7,6 +7,9 @@ from urllib.parse import quote, quote_plus, urlsplit
 OUT = re.compile(r"jina\.ai|allorigins|corsproxy|cors-anywhere|codetabs|scraperapi|zenrows|scrapingbee|scrapfly|brightdata|oxylabs|crawlbase|"
                  r"webcache|12ft|removepaywall|flaresolverr|captcha|localhost|127\.0|example\.(com|org)|shields\.io|badge|"
                  r"\.(png|jpe?g|gif|svg|css|woff2?|ico|mp4|zip|exe|dmg)(\?|$)", re.I)
+# A trial reads. An address that writes, sends or signs in stays out, and so do chat links stuffed with a prompt.
+ACTS = re.compile(r"/(bot[^/]*/)?(send|post|delete|create|update|upload|login|logout|signin|signup|register|vote|subscribe|unsubscribe|submit|remove|edit|webhook)\w*([/?]|$)|"
+                  r"telegram\.org|grok\.com|gemini\.google|claude\.ai|chatgpt\.com|perplexity\.ai|token=|api_?key=|/issues/|/pull/|readthedocs|/docs?/", re.I)
 GOOD = re.compile(r"\bapi\b|/api|feed|rss|atom|\.json|json|dump|export|opendata|open-data|/data/|cdn\.|raw\.|\.csv|\.xml|graphql|oembed|sitemap", re.I)
 URL = re.compile(r"https?://[^\s\"'`<>|\\)\]]+(?:<\w+>[^\s\"'`<>|\\)\]]*)*")
 SHAPES = [re.compile(p) for p in (r"[A-Z]{4,}\d{6,}", r"[0-9a-f]{8}-[0-9a-f-]{27}", r"(?<![A-Za-z\d])\d{5,}")]
@@ -25,6 +28,13 @@ def idents(url):
     out = [m for s in SHAPES for m in s.findall(path)]
     names = [w for w in re.split(r"[/?&=]+", path) if len(w) > 1 and w.lower() not in DULL and w not in out and re.search(r"[A-Za-z]{2}", w)]
     return list(dict.fromkeys(out)), list(dict.fromkeys(n.lstrip("@") for n in names))
+
+
+def proof(url):
+    """The words that an answer about the target holds: the names of its address, or else its identifier."""
+    ids, names = idents(url)
+    w = [x.lower() for n in names for x in re.findall(r"[^\W\d_]{4,}", n) if x.lower() not in DULL]
+    return w or [i.lower() for i in ids]
 
 
 def variants(tpl, ids, names):
@@ -104,11 +114,13 @@ async def solve(b, url, flat, closed):
     keys = ids + names
     here = urlsplit(url).netloc
     repos, talks = await asyncio.gather(
-        forges(b, [name, f"{name} api", f"{name} data", f"{name} dataset"]),
+        forges(b, [name, f"{name} api", f"{name} data", f"{name} archive", f"{name} json"]),
         forums(b, [f"{name} public api without key json endpoint", f"{name} open data dump rss feed", f"{name} 403 alternative api"]))
     low = name.lower()
     repos = [r for r in repos if low in (r["name"] + r["about"]).lower()]
-    repos.sort(key=lambda r: -r["stars"] - 200 * bool(re.search(r"api|data|json|archive|dump|client", r["name"] + r["about"], re.I)))
+    useful = lambda r: bool(re.search(r"\bapi|data|json|archive|dump|client|wrapper|extract|crawl|scrap|feed|rss", r["name"] + " " + r["about"], re.I))
+    repos = [r for r in repos if low in r["name"].lower() or useful(r)]
+    repos.sort(key=lambda r: (-(low in r["name"].lower()) - useful(r), -r["stars"]))
     about = [x for x in talks if low in (x["name"] + x["text"] + x["url"]).lower()]
 
     async def text(u):
@@ -118,12 +130,34 @@ async def solve(b, url, flat, closed):
         except Exception:
             return ""
 
+    async def files(r):
+        """The file list of a repository or a package: a file that bears the identifier of the target is the target."""
+        pk = "npm/" + r["name"][4:] if r["name"].startswith("npm ") else "gh/" + r["name"] if "github.com" in r["url"] else ""
+        if not pk or not ids:
+            return []
+        try:
+            v = (await b.get(f"https://data.jsdelivr.com/v1/packages/{pk}/resolved", tries=1)).json().get("version") or "main"
+            x = await asyncio.wait_for(b.get(f"https://data.jsdelivr.com/v1/packages/{pk}@{v}?structure=flat", tries=1), 12)
+            return [(f"https://cdn.jsdelivr.net/{pk}@{v}{f['name']}", r["url"]) for f in x.json().get("files", []) if any(i in f["name"] for i in ids)][:4]
+        except Exception:
+            return []
+
+    async def manual(r, t):
+        """API pages that a README links to."""
+        if "raw.githubusercontent" not in r["readme"]:
+            return ""
+        more = [m for m in re.findall(r"\]\(([^)#\s]*\.md)", t) if re.search("api|endpoint|usage", m, re.I)][:3]
+        base = r["readme"].rsplit("/", 1)[0] + "/"
+        return "\n".join(await asyncio.gather(*(text(base + m.split("/blob/")[-1].split("/", 1)[-1] if "/blob/" in m else base + m.lstrip("./")) for m in more if not m.startswith("http") or "/blob/" in m)))
+
     async def page(x):
         d = await b.read(x["url"], hunt=False)
         return d["text"] + "\n" + "\n".join(h for _, h in d.get("links", []))
     readmes, pages = await asyncio.gather(asyncio.gather(*(text(r["readme"]) for r in repos[:16])),
                                           asyncio.gather(*(page(x) for x in about[:10]), return_exceptions=True))
-    stock = [(r["url"], c) for r, c in zip(repos, readmes)] + [(x["url"], x["text"] + "\n" + (p if isinstance(p, str) else "")) for x, p in zip(about, pages)] + [(x["url"], x["text"]) for x in about[10:]]
+    extra, listed = await asyncio.gather(asyncio.gather(*(manual(r, c) for r, c in zip(repos, readmes))), asyncio.gather(*(files(r) for r in repos[:24])))
+    direct = dict(x for l in listed for x in l)
+    stock = [(r["url"], (c + "\n" + m).replace('\\"', '"')) for r, c, m in zip(repos, readmes, extra)] + [(x["url"], x["text"] + "\n" + (p if isinstance(p, str) else "")) for x, p in zip(about, pages)] + [(x["url"], x["text"]) for x in about[10:]]
     cand = {}
     for src, body in stock:
         # A package that ships data files: jsDelivr serves each of them.
@@ -131,27 +165,33 @@ async def solve(b, url, flat, closed):
             if pk.endswith(".json"):
                 cand.setdefault("https://cdn.jsdelivr.net/npm/" + pk, src)
         for u in URL.findall(body):
-            if not OUT.search(u) and (GOOD.search(u) or HOLE.search(u)):
-                cand.setdefault(u, src)
+            if len(u) < 220 and not OUT.search(u) and not ACTS.search(u) and (GOOD.search(u) or HOLE.search(u)):
+                # The site's name stands in the address, or in the lines around it.
+                i = body.find(u)
+                if low in u.lower() or low in body[max(0, i - 250):i + len(u) + 120].lower() or low in src.lower():
+                    cand.setdefault(u, src)
     tests = {}
     for tpl, src in cand.items():
         for v in variants(tpl, ids, names):
-            if urlsplit(v).netloc and v != url and "/github.com/" not in v:
+            if urlsplit(v).netloc and v != url and "/github.com/" not in v and not ACTS.search(v):
                 tests.setdefault(v, (tpl, src))
     rank = sorted(tests, key=lambda v: (-sum(k.lower() in v.lower() for k in keys), -bool(GOOD.search(v)), urlsplit(v).netloc == here, len(v)))[:45]
+    tests.update({v: (v, src) for v, src in direct.items()})
+    rank = list(direct) + [v for v in rank if v not in direct]
+    words = proof(url)
 
     async def attempt(v):
         try:
-            r = await asyncio.wait_for(b.get(v, tries=1), 15)
+            r = await asyncio.wait_for(b.get(v, tries=1, limit=80_000_000), 40)
         except Exception as e:
             return v, type(e).__name__, ""
-        body = r.text if re.search("json|xml|text|csv", r.headers.get("content-type", "")) else ""
+        body = r.text if re.search("json|xml|csv|markdown|text/plain", r.headers.get("content-type", "")) else ""
         shut = closed(r.status_code, r.headers, body[:60000])
         if r.status_code != 200 or shut:
             return v, shut or f"HTTP {r.status_code}", ""
         hay = body.lower()
         # It works when the answer speaks of the target, beyond an echo of the address.
-        hit = [k for k in keys if hay.count(k.lower()) > 1] if keys else [low]
+        hit = v in direct or all(hay.count(w) > v.lower().count(w) for w in words) if words else low in hay
         return v, "works" if len(body) > 400 and hit else "answers beside the target", body
     log = await asyncio.gather(*(attempt(v) for v in rank))
     wins = []
