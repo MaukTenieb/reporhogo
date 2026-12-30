@@ -1,0 +1,79 @@
+# BrowRhogo: the owner sends orders (form of the Actions tab, or an issue titled "BrowRhogo");
+# a runner executes them with Chrome and writes the results to the branch "brow".
+name: BrowRhogo
+on:
+  workflow_dispatch:
+    inputs:
+      orders: {description: 'One order per line; " ;; " also separates lines', required: true}
+      tag: {description: 'Name of the results folder', required: false}
+  issues:
+    types: [opened]
+  push:
+    paths: ['browrhogo/brow.py', 'browrhogo/test_brow.py', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+permissions:
+  contents: read
+jobs:
+  brow:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+      (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'BrowRhogo'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write, issues: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - uses: actions/cache@v4
+        with: {path: ~/bv, key: "brow-${{ runner.os }}-${{ hashFiles('browrhogo/requirements.txt') }}"}
+      - name: Tools
+        run: test -x ~/bv/bin/python || { python3 -m venv ~/bv && ~/bv/bin/pip install -q -r browrhogo/requirements.txt; }
+      - name: Previous readings
+        run: |
+          git clone -q --depth 1 -b brow "https://github.com/$GITHUB_REPOSITORY.git" /tmp/brow 2>/dev/null || git init -q -b brow /tmp/brow
+      - name: Orders
+        env:
+          ORDERS: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.orders }}
+        run: |
+          printf '%s\n' "$ORDERS" | sed 's/ *;; */\n/g' > /tmp/orders.txt
+          mkdir -p /tmp/out
+          env -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py /tmp/orders.txt --out /tmp/out --memory /tmp/brow/watch
+      - name: Results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.run_id }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          test -s /tmp/out/results.md || echo "The run stopped before the results: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /tmp/out/results.md
+          cat /tmp/out/results.md >> "$GITHUB_STEP_SUMMARY" || true
+          TAG=$(printf '%s' "$TAG" | tr -cd 'A-Za-z0-9_-')
+          DIR="$(date -u +%y%m%d-%H%M%S)-$TAG"
+          SITE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          # One commit on the branch keeps the repository light; the forty latest folders stay.
+          # Each try starts from the branch as it is now, so two runs at once keep both results.
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/now && { git clone -q --depth 1 -b brow "$SITE" /tmp/now 2>/dev/null || git init -q -b brow /tmp/now; }
+            cd /tmp/now
+            OLD=$(git rev-parse -q --verify HEAD || true)
+            mkdir -p "runs/$DIR" watch && cp -r /tmp/out/. "runs/$DIR/"
+            cp -r /tmp/brow/watch/. watch/ 2>/dev/null || true
+            ls -1r runs | tail -n +41 | while read -r d; do rm -rf "runs/$d"; done
+            git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
+            git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo $DIR"
+            git push -q "--force-with-lease=brow:$OLD" "$SITE" next:brow && break
+            sleep $((i * 2))
+          done
+          if [ -n "$ISSUE" ]; then
+            { head -c 55000 /tmp/out/results.md | iconv -c -f utf-8 -t utf-8; printf '\n\nFiles: %s/%s/tree/brow/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$DIR"; } > /tmp/reply.md
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -F /tmp/reply.md
+            gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY"
+          fi
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - run: python3 -m venv ~/bv && ~/bv/bin/pip install -q -r browrhogo/requirements.txt
+      - run: cd browrhogo && ~/bv/bin/python -W ignore -m unittest test_brow

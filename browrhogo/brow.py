@@ -1,0 +1,934 @@
+#!/usr/bin/env python3
+"""BrowRhogo: reads, searches, crawls, watches and operates web pages. Zero key, zero credit.
+
+One order per line, in a file or on standard input:
+  https://example.org                 read a page (several addresses on one line work too)
+  some words                          search the web
+  search[news,code,science,music,social] some words
+  crawl https://example.org 30 [regex]
+  records https://example.org/list    turn repeated blocks, tables and JSON-LD into rows
+  watch https://example.org           compare with the previous reading
+  shot https://example.org            picture of the page
+  open https://example.org            start of a recipe; the steps follow, one per line,
+                                      up to an empty line (see README.md)
+Code under the MIT License. By Mauk Tenieb & Korhogo.
+"""
+import argparse, asyncio, csv, difflib, hashlib, io, ipaddress, json, multiprocessing, os, re, sys, time
+import urllib.robotparser
+import xml.etree.ElementTree as ET
+from concurrent.futures import ProcessPoolExecutor
+from html import unescape
+from pathlib import Path
+from urllib.parse import quote, quote_plus, urljoin, urlsplit, urldefrag
+
+import httpx
+
+UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
+THIN = 400            # characters under which a page goes to Chrome
+MAX_BYTES = 15_000_000
+VERBS = ("read", "crawl", "records", "watch", "shot", "open")
+
+
+# ---------- text extraction (runs in worker processes) ----------
+def clean(s):
+    return re.sub(r"\s+", " ", unescape(s or "")).strip()
+
+
+def extract(html, url):
+    """HTML -> title, meta, markdown, links, JSON-LD. The article first, the whole page when the article is a small part of it."""
+    import trafilatura
+    from lxml import html as LH
+    from markdownify import markdownify
+    out = {"title": "", "text": "", "links": [], "jsonld": [], "meta": {}, "shell": False}
+    try:
+        tree = LH.document_fromstring(html.encode("utf-8", "replace"), parser=LH.HTMLParser(encoding="utf-8"))
+    except Exception:
+        return out
+    out["title"] = clean(tree.findtext(".//title"))
+    for m in tree.iter("meta"):
+        k, v = m.get("property") or m.get("name"), m.get("content")
+        if k and v and re.match(r"(og:|description|author|article:|date|music:)", k, re.I):
+            out["meta"][k.lower()] = clean(v)[:600]
+    for s in tree.xpath("//script[@type='application/ld+json']"):
+        try:
+            out["jsonld"].append(json.loads(s.text or ""))
+        except Exception:
+            pass
+    seen = set()
+    for a in tree.iter("a"):
+        h = (a.get("href") or "").strip()
+        if not h or h.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        try:
+            h = urldefrag(urljoin(url, h))[0]
+        except ValueError:
+            continue
+        if h.startswith("http") and h not in seen:
+            seen.add(h)
+            out["links"].append([clean(a.text_content())[:160], h])
+    scripts = len(tree.xpath("//script"))
+    try:
+        art = trafilatura.extract(html, url=url, output_format="markdown", include_links=False,
+                                  include_tables=True, include_comments=False, favor_recall=True) or ""
+    except Exception:
+        art = ""
+    for bad in tree.xpath("//script|//style|//noscript|//template|//svg|//iframe|//comment()"):
+        try:
+            bad.drop_tree()
+        except Exception:
+            pass
+    body = tree.find("body")
+    whole = ""
+    if body is not None:
+        visible = clean(body.text_content())
+        if len(art) < 0.45 * len(visible):
+            for bad in body.xpath(".//nav|.//footer|.//form[not(.//table)]"):
+                if len(clean(bad.text_content())) < 0.5 * len(visible):
+                    bad.drop_tree()
+            whole = markdownify(LH.tostring(body, encoding="unicode"), strip=["img"], heading_style="ATX")
+            whole = re.sub(r"\n\s*\n\s*\n+", "\n\n", whole).strip()
+        out["shell"] = len(visible) < THIN and scripts > 0
+    out["text"] = whole if len(whole) > len(art) else art
+    return out
+
+
+def records(html, url):
+    """Tables, then the strongest family of repeated sibling blocks, as rows."""
+    from lxml import html as LH
+    try:
+        tree = LH.document_fromstring(html.encode("utf-8", "replace"), parser=LH.HTMLParser(encoding="utf-8"))
+    except Exception:
+        return []
+    for bad in tree.xpath("//script|//style|//noscript|//template"):
+        bad.drop_tree()
+    best, score = [], 0
+    for t in tree.iter("table"):
+        rows = [[clean(c.text_content()) for c in r.xpath("./th|./td")] for r in t.iter("tr")]
+        rows = [r for r in rows if any(r)]
+        if len(rows) >= 3 and max(map(len, rows)) >= 2:
+            head = rows[0]
+            head = [h or f"c{i+1}" for i, h in enumerate(head)]
+            got = [dict(zip(head + [f"c{i+1}" for i in range(len(head), len(r))], r)) for r in rows[1:]]
+            s = sum(len(x) for r in rows for x in r)
+            if s > score:
+                best, score = got, s
+    for p in tree.iter():
+        if not isinstance(p.tag, str) or len(p) < 4 or p.tag in ("table", "tbody", "tr", "head", "select"):
+            continue
+        fam = {}
+        for c in p:
+            if isinstance(c.tag, str):
+                fam.setdefault((c.tag, (c.get("class") or "").split(" ")[0]), []).append(c)
+        for (tag, _), els in fam.items():
+            if len(els) < 4 or tag in ("br", "option", "p", "span", "link", "meta"):
+                continue
+            if any(a.tag in ("nav", "footer", "header") for a in els[0].iterancestors()):
+                continue
+            size = [min(len(clean(e.text_content())), 600) for e in els]
+            linked = sum(1 for e in els if e.xpath(".//a[@href]") or e.tag == "a") / len(els)
+            s = sum(size) * (0.3 + linked)
+            if s > score * 1.05 and sum(size) / len(els) > 12:
+                rows = []
+                for e in els:
+                    links = e.xpath(".//a[@href]") or ([e] if e.tag == "a" else [])
+                    head = e.xpath(".//h1|.//h2|.//h3|.//h4|.//h5")
+                    named = [a for a in links if clean(a.text_content())]
+                    lead = (head or named or [e])[0]
+                    main = (lead.xpath(".//a[@href]") or named or links or [None])[0]
+                    txt = clean(" ".join(e.itertext()))
+                    row = {"title": clean((main.get("title") if main is not None else None) or lead.text_content())[:200]}
+                    if main is not None:
+                        row["url"] = urljoin(url, main.get("href"))
+                    pr = re.search(r"[$€£¥]\s?N|N\s?(?:€|EUR|USD|GBP)".replace("N", r"\d{1,3}(?:[ .,\u202f\u00a0]?\d{3})*(?:[.,]\d{1,2})?(?!\d)"), txt)
+                    if pr:
+                        row["price"] = pr.group(0).strip()
+                    tm = e.xpath(".//time/@datetime") or re.findall(r"\b\d{4}-\d\d-\d\d\b", txt)
+                    if tm:
+                        row["date"] = tm[0]
+                    im = e.xpath(".//img/@src")
+                    if im and not im[0].startswith("data:"):
+                        row["image"] = urljoin(url, im[0])
+                    row["text"] = txt[:500]
+                    if row["title"] or row["text"]:
+                        rows.append(row)
+                if len(rows) >= 4:
+                    best, score = rows, s
+    return best
+
+
+def pdf_text(data):
+    from pypdf import PdfReader
+    r = PdfReader(io.BytesIO(data))
+    return clean((r.metadata or {}).get("/Title", "") or ""), "\n\n".join((p.extract_text() or "") for p in r.pages[:200])
+
+
+def feed_rows(xml):
+    """RSS and Atom -> rows."""
+    root = ET.fromstring(xml)
+    rows = []
+    for it in root.iter():
+        if it.tag.split("}")[-1] not in ("item", "entry"):
+            continue
+        r = {}
+        for c in it:
+            k = c.tag.split("}")[-1]
+            if k == "link":
+                r.setdefault("url", (c.get("href") or c.text or "").strip())
+            elif k in ("title", "description", "summary", "pubDate", "published", "updated", "source"):
+                r[k] = clean(re.sub("<[^>]+>", " ", unescape("".join(c.itertext()))))[:400]
+        rows.append({"title": r.get("title", ""), "url": r.get("url", ""),
+                     "date": r.get("pubDate") or r.get("published") or r.get("updated") or "",
+                     "text": r.get("description") or r.get("summary") or ""})
+    return rows
+
+
+# ---------- closed doors ----------
+def closed(status, headers, html):
+    """Names the door a site closes: human check, sign-in, refusal. BrowRhogo stops there."""
+    low = html[:60000].lower()
+    small = len(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>|\s+", " ", low, flags=re.S)) < 3000
+    if headers.get("cf-mitigated") == "challenge" or (small and re.search(
+            r"captcha-delivery|px-captcha|_incapsula_|awswaf|cf-turnstile|challenge-platform|g-recaptcha|h-captcha|"
+            r"just a moment\.\.\.|verify you are (a )?human|are you a robot|not a bot|unusual traffic|anubis_|"
+            r"un instant…|vérifi\w+ que vous êtes (un )?humain", low)):
+        return "human check"
+    if status == 401 or status == 407:
+        return "sign-in"
+    if status == 402:
+        return "payment"
+    if status == 403:
+        return "refused (403)"
+    if status == 429:
+        return "too many requests (429)"
+    if status == 451:
+        return "legal block (451)"
+    return ""
+
+
+def signin(url, html):
+    path = urlsplit(url).path.lower()
+    return bool(re.search(r"/(login|signin|sign-in|log-in|connexion|accounts/login|authwall)\b", path)) and "password" in html.lower()
+
+
+def public_host(url):
+    u = urlsplit(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        return False
+    if os.environ.get("BROW_LOCAL"):
+        return True
+    h = u.hostname
+    if h == "localhost" or h.endswith((".local", ".internal", ".localhost")):
+        return False
+    try:
+        return ipaddress.ip_address(h).is_global
+    except ValueError:
+        return True
+
+
+# ---------- official public doors of services ----------
+OEMBED = [
+    (r"(youtube\.com/(watch|shorts|playlist)|youtu\.be/)", "https://www.youtube.com/oembed?format=json&url={u}"),
+    (r"vimeo\.com/\d", "https://vimeo.com/api/oembed.json?url={u}"),
+    (r"open\.spotify\.com/", "https://open.spotify.com/oembed?url={u}"),
+    (r"soundcloud\.com/", "https://soundcloud.com/oembed?format=json&url={u}"),
+    (r"tiktok\.com/@[^/]+/video/", "https://www.tiktok.com/oembed?url={u}"),
+    (r"(twitter|x)\.com/[^/]+/status/", "https://publish.twitter.com/oembed?omit_script=1&url={u}"),
+    (r"flickr\.com/photos/", "https://www.flickr.com/services/oembed/?format=json&url={u}"),
+    (r"reddit\.com/r/[^/]+/comments/", "https://www.reddit.com/oembed?url={u}"),
+    (r"dailymotion\.com/video/", "https://www.dailymotion.com/services/oembed?format=json&url={u}"),
+    (r"deviantart\.com/", "https://backend.deviantart.com/oembed?url={u}"),
+]
+DOORS = [
+    (r"bsky\.app/profile/([^/?#]+)/?$", "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?limit=30&actor={1}"),
+    (r"bsky\.app/profile/([^/?#]+)/post/(\w+)", "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://{1}/app.bsky.feed.post/{2}"),
+    (r"news\.ycombinator\.com/item\?id=(\d+)", "https://hn.algolia.com/api/v1/items/{1}"),
+    (r"//github\.com/([^/?#]+)/([^/?#]+)/?$", "https://api.github.com/repos/{1}/{2}"),
+    (r"stackoverflow\.com/questions/(\d+)", "https://api.stackexchange.com/2.3/questions/{1}/answers?site=stackoverflow&order=desc&sort=votes&filter=withbody"),
+    (r"archive\.org/details/([^/?#]+)", "https://archive.org/metadata/{1}"),
+    (r"musicbrainz\.org/(artist|release|release-group|recording|label|work)/([0-9a-f-]{36})", "https://musicbrainz.org/ws/2/{1}/{2}?fmt=json&inc=url-rels+tags"),
+    (r"discogs\.com/(?:\w\w/)?(release|master|artist|label)/(\d+)", "https://api.discogs.com/{1}s/{2}"),
+    (r"deezer\.com/(?:\w\w/)?(artist|album|track|playlist)/(\d+)", "https://api.deezer.com/{1}/{2}"),
+    (r"(?:music|podcasts|apps|books)\.apple\.com/.*?/(?:id)?(\d{6,})", "https://itunes.apple.com/lookup?id={1}"),
+    (r"wikidata\.org/wiki/(Q\d+)", "https://www.wikidata.org/wiki/Special:EntityData/{1}.json"),
+    (r"doi\.org/(10\..+)", "https://api.crossref.org/works/{1}"),
+    (r"npmjs\.com/package/((?:@[^/]+/)?[^/?#]+)", "https://registry.npmjs.org/{1}/latest"),
+    (r"pypi\.org/project/([^/?#]+)", "https://pypi.org/pypi/{1}/json"),
+    (r"store\.steampowered\.com/app/(\d+)", "https://store.steampowered.com/api/appdetails?appids={1}"),
+    (r"orcid\.org/([\d-]{18}[\dX])", "https://pub.orcid.org/v3.0/{1}/record"),
+    (r"medium\.com/(@[^/?#]+)/?$", "https://medium.com/feed/{1}"),
+    (r"youtube\.com/channel/(UC[\w-]+)", "https://www.youtube.com/feeds/videos.xml?channel_id={1}"),
+    (r"(https?://[^/]+\.substack\.com)/?$", "{1}/api/v1/archive?sort=new&limit=30"),
+    (r"(https?://[^/]+)/(@[\w.]+)/?$", "{1}/api/v1/accounts/lookup?acct={2}"),
+]
+
+
+def door_for(url):
+    if re.search(r"youtube|medium|tiktok|threads|instagram", url) and re.search(r"/@[\w.]+/?$", url) and "medium" not in url:
+        return None
+    for pat, api in DOORS:
+        m = re.search(pat, url)
+        if m:
+            for i, g in enumerate(m.groups(), 1):
+                api = api.replace("{%d}" % i, g or "")
+            return api
+    for pat, api in OEMBED:
+        if re.search(pat, url):
+            return api.format(u=quote(url, safe=""))
+    return None
+
+
+def flat(o, depth=0, budget=None):
+    """JSON -> short readable lines."""
+    budget = budget if budget is not None else [220]
+    pad, out = "  " * depth, []
+    items = o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else []
+    for k, v in items:
+        if budget[0] <= 0 or depth > 6:
+            break
+        if v in (None, "", [], {}):
+            continue
+        if isinstance(v, (dict, list)):
+            sub = flat(v, depth + 1, budget)
+            if sub:
+                out.append(f"{pad}- {k}:\n{sub}")
+        else:
+            budget[0] -= 1
+            s = clean(re.sub("<[^>]+>", " ", str(v)))
+            out.append(f"{pad}- {k}: {s[:700]}")
+    return "\n".join(out)
+
+
+# ---------- engine ----------
+class Brow:
+    def __init__(self, out, memory=None, workers=None):
+        self.out = Path(out)
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.memory = Path(memory) if memory else self.out / "watch"
+        self.hosts, self.pw, self.chrome = {}, None, None
+        self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(6)
+        self.net = asyncio.Semaphore(64)
+        self.pool = ProcessPoolExecutor(workers or os.cpu_count() or 2, mp_context=multiprocessing.get_context("forkserver"))
+
+    async def __aenter__(self):
+        self.http = httpx.AsyncClient(http2=True, follow_redirects=True, timeout=httpx.Timeout(15, connect=8),
+                                      limits=httpx.Limits(max_connections=80, max_keepalive_connections=40),
+                                      headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8",
+                                               "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"})
+        return self
+
+    async def __aexit__(self, *a):
+        await self.http.aclose()
+        if self.chrome:
+            await self.chrome.close()
+        if self.pw:
+            await self.pw.stop()
+        self.pool.shutdown(cancel_futures=True)
+
+    def cpu(self, f, *a):
+        return asyncio.get_running_loop().run_in_executor(self.pool, f, *a)
+
+    async def get(self, url, tries=2, **kw):
+        """GET with four connections per host at most, one retry after a pause the site asks for."""
+        sem = self.hosts.setdefault(urlsplit(url).netloc, asyncio.Semaphore(4))
+        for n in range(tries):
+            async with self.net, sem:
+                async with self.http.stream("GET", url, **kw) as r:
+                    data = bytearray()
+                    async for c in r.aiter_bytes():
+                        data += c
+                        if len(data) > MAX_BYTES:
+                            break
+            r._content = bytes(data)
+            if r.status_code in (429, 503) and n + 1 < tries:
+                w = r.headers.get("retry-after", "2")
+                w = int(w) if w.isdigit() else 2
+                if w <= 10:
+                    await asyncio.sleep(w)
+                    continue
+            return r
+
+    async def browser(self):
+        async with self.lock:
+            if not self.chrome:
+                from playwright.async_api import async_playwright
+                self.pw = await async_playwright().start()
+                exe = os.environ.get("BROW_CHROME")
+                self.chrome = await self.pw.chromium.launch(**({"executable_path": exe} if exe else {"channel": "chrome"}))
+        return self.chrome
+
+    async def tab(self, **kw):
+        b = await self.browser()
+        c = await b.new_context(locale="fr-FR", viewport={"width": 1280, "height": 900}, **kw)
+        c.set_default_timeout(12000)
+        return await c.new_page()
+
+    @staticmethod
+    async def settle(p, ms=6000):
+        """Waits until the visible text stops growing."""
+        last, same, t = -1, 0, time.time()
+        while (time.time() - t) * 1000 < ms:
+            try:
+                n = await p.evaluate("document.body ? document.body.innerText.length : 0")
+            except Exception:
+                n = -1
+            same = same + 1 if n == last else 0
+            if same >= (2 if n > 200 else 5):
+                return
+            last = n
+            await asyncio.sleep(0.25)
+
+    async def render(self, url, shot=None):
+        async with self.tabs:
+            p = await self.tab()
+            try:
+                if not shot:
+                    await p.route("**/*", lambda r: r.abort() if r.request.resource_type in ("image", "media", "font") else r.continue_())
+                r = await p.goto(url, wait_until="domcontentloaded", timeout=25000)
+                await self.settle(p)
+                if shot:
+                    await p.screenshot(path=str(shot), full_page=True)
+                return (r.status if r else 200), (r.headers if r else {}), await p.content(), p.url
+            finally:
+                await p.context.close()
+
+    async def door(self, url):
+        api = door_for(url)
+        if not api:
+            return None
+        try:
+            r = await self.get(api, headers={"Accept": "application/json, application/xml;q=0.9, */*;q=0.5"})
+            if r.status_code != 200:
+                return None
+            if "json" in r.headers.get("content-type", ""):
+                d = r.json()
+                bad = isinstance(d, dict) and (d.get("error") or d.get("resultCount") == 0)
+                return None if bad or not d else {"api": api, "data": d}
+            return {"api": api, "data": feed_rows(r.content)}
+        except Exception:
+            return None
+
+    async def archive(self, url):
+        """Nearest public copy of a page that answers dead."""
+        try:
+            r = await self.get("https://archive.org/wayback/available?url=" + quote(url, safe=""))
+            s = r.json()["archived_snapshots"]["closest"]
+            stamp = s["timestamp"]
+            c = await self.get(f"https://web.archive.org/web/{stamp}id_/{url}")
+            if c.status_code == 200:
+                return stamp, c.text
+        except Exception:
+            pass
+        return None
+
+    async def read(self, url, keep_html=False):
+        t = time.time()
+        d = {"url": url, "ok": False, "way": "", "status": 0, "title": "", "text": "", "closed": ""}
+        if not public_host(url):
+            d["closed"] = "private address"
+            return d
+        page, door = await asyncio.gather(self._page(url, d), self.door(url), return_exceptions=True)
+        if isinstance(page, Exception):
+            d["error"] = f"{type(page).__name__}: {page}"[:300]
+        if isinstance(door, dict):
+            d["door"] = door
+            if not d["ok"]:
+                d.update(ok=True, way="public API", text=flat(door["data"]))
+                if not d["title"]:
+                    x = door["data"] if isinstance(door["data"], dict) else {}
+                    d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
+        if not keep_html:
+            d.pop("html", None)
+        d["seconds"] = round(time.time() - t, 2)
+        return d
+
+    async def _page(self, url, d):
+        html, err = "", None
+        try:
+            r = await self.get(url)
+            d["status"], d["final"] = r.status_code, str(r.url)
+            ct = r.headers.get("content-type", "").lower()
+            if r.status_code == 200 and ("pdf" in ct or r.content[:5] == b"%PDF-"):
+                d["title"], d["text"] = await self.cpu(pdf_text, r.content)
+                d.update(ok=bool(d["text"].strip()), way="http, PDF")
+                return
+            if r.status_code == 200 and "json" in ct:
+                d.update(ok=True, way="http, JSON", text=r.text[:200000])
+                return
+            if r.status_code == 200 and ("rss" in ct or "atom" in ct or r.content[:300].lstrip().startswith((b"<rss", b"<feed")) or b"<rss" in r.content[:600]):
+                d["records"] = feed_rows(r.content)
+                d.update(ok=True, way="http, feed", text="\n".join(f"- {x['date']} {x['title']} {x['url']}" for x in d["records"]))
+                return
+            if r.status_code == 200 and ct.startswith(("text/plain", "text/csv", "text/markdown")):
+                d.update(ok=True, way="http, text", text=r.text[:500000])
+                return
+            if ct and not re.search("html|xml|text", ct):
+                d.update(ok=r.status_code == 200, way="http, " + ct.split(";")[0], text=f"{len(r.content)} bytes")
+                return
+            html = r.text
+            d["closed"] = closed(r.status_code, r.headers, html)
+        except httpx.HTTPError as e:
+            err = e
+            d["error"] = f"{type(e).__name__}: {e}"[:200]
+        # A human check, a sign-in or a payment stops the reading here.
+        if d["closed"] in ("human check", "sign-in", "payment", "too many requests (429)", "legal block (451)"):
+            return
+        if err or d["status"] in (404, 410) or d["status"] >= 500:
+            a = await self.archive(url)
+            if a:
+                x = await self.cpu(extract, a[1], url)
+                d.update(x, ok=bool(x["text"]), way=f"Wayback Machine, copy of {a[0][:8]}", html=a[1])
+            return
+        x = await self.cpu(extract, html, d.get("final", url))
+        way = "http"
+        if d["closed"] or x["shell"] or len(x["text"]) < THIN:
+            # Chrome under its own name: some pages answer to a browser only, others draw their text by script.
+            st, hd, h2, final = await self.render(url)
+            c = closed(st, hd, h2)
+            if c:
+                d["closed"], d["status"] = c, st
+                return
+            x2 = await self.cpu(extract, h2, final)
+            if d["closed"] or len(x2["text"]) > len(x["text"]):
+                x, html, way, d["status"], d["final"] = x2, h2, "chrome", st, final
+            d["closed"] = ""
+        if signin(d.get("final", url), html):
+            d["closed"] = "sign-in"
+            return
+        d.update(x, ok=bool(x["text"] or x["meta"]), way=way, html=html)
+
+    # ----- search -----
+    async def search(self, q, fields=("web", "news")):
+        t, u = time.time(), quote_plus(q)
+        J = lambda r: r.json()
+        tag = lambda s: clean(re.sub("<[^>]+>", " ", s or ""))
+        wiki = lambda l: (f"https://{l}.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=8&srsearch={u}",
+                          lambda r: [(x["title"], f"https://{l}.wikipedia.org/wiki/" + quote(x["title"].replace(" ", "_")), tag(x["snippet"])) for x in J(r)["query"]["search"]])
+        rss = lambda r: [(x["title"], x["url"], x["text"]) for x in feed_rows(r.content)]
+        E = {
+            "web": {
+                "bing": (f"https://www.bing.com/search?format=rss&count=20&q={u}", rss),
+                "marginalia": (f"https://api.marginalia-search.com/public/search/{quote(q)}?count=15",
+                               lambda r: [(x["title"], x["url"], x.get("description", "")) for x in J(r)["results"]]),
+                "wikipedia fr": wiki("fr"), "wikipedia en": wiki("en")},
+            "news": {
+                "google news": (f"https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR:fr&q={u}", rss),
+                "bing news": (f"https://www.bing.com/news/search?format=rss&q={u}", rss)},
+            "code": {
+                "github": (f"https://api.github.com/search/repositories?per_page=15&q={u}",
+                           lambda r: [(x["full_name"], x["html_url"], f"{x['stargazers_count']} stars. {x['description'] or ''}") for x in J(r)["items"]]),
+                "stack overflow": (f"https://api.stackexchange.com/2.3/search/excerpts?site=stackoverflow&pagesize=10&q={u}",
+                                   lambda r: [(tag(x["title"]), f"https://stackoverflow.com/q/{x['question_id']}", tag(x["excerpt"])) for x in J(r)["items"]]),
+                "hacker news": (f"https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=12&query={u}",
+                                lambda r: [(x["title"], x.get("url") or f"https://news.ycombinator.com/item?id={x['objectID']}", f"{x['points']} points") for x in J(r)["hits"]])},
+            "science": {
+                "openalex": (f"https://api.openalex.org/works?per-page=12&search={u}",
+                             lambda r: [(x["title"], x.get("doi") or x["id"], f"{x['publication_year']}, cited {x['cited_by_count']}") for x in J(r)["results"]]),
+                "crossref": (f"https://api.crossref.org/works?rows=10&query={u}",
+                             lambda r: [((x.get("title") or [""])[0], x["URL"], (x.get("container-title") or [""])[0]) for x in J(r)["message"]["items"]]),
+                "arxiv": (f"https://export.arxiv.org/api/query?max_results=10&search_query=all:{u}", rss)},
+            "music": {
+                "musicbrainz": (f"https://musicbrainz.org/ws/2/release-group?fmt=json&limit=12&query={u}",
+                                lambda r: [(x["title"], f"https://musicbrainz.org/release-group/{x['id']}", ", ".join(a["name"] for a in x.get("artist-credit", [])) + " " + x.get("first-release-date", "")) for x in J(r)["release-groups"]]),
+                "itunes": (f"https://itunes.apple.com/search?media=music&limit=12&country=fr&term={u}",
+                           lambda r: [(x.get("trackName") or x.get("collectionName"), x.get("trackViewUrl") or x.get("collectionViewUrl"), x["artistName"]) for x in J(r)["results"]]),
+                "deezer": (f"https://api.deezer.com/search?limit=12&q={u}",
+                           lambda r: [(x["title"], x["link"], x["artist"]["name"]) for x in J(r)["data"]]),
+                "internet archive": (f"https://archive.org/advancedsearch.php?output=json&rows=12&fl[]=identifier&fl[]=title&fl[]=description&q={u}",
+                                     lambda r: [(str(x["title"]), f"https://archive.org/details/{x['identifier']}", tag(str(x.get("description", "")))) for x in J(r)["response"]["docs"]])},
+            "social": {
+                "bluesky": (f"https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?limit=15&q={u}",
+                            lambda r: [(x["author"]["handle"], "https://bsky.app/profile/" + x["author"]["handle"] + "/post/" + x["uri"].split("/")[-1], x["record"].get("text", "")) for x in J(r)["posts"]]),
+                "lemmy": (f"https://lemmy.world/api/v3/search?type_=Posts&limit=12&q={u}",
+                          lambda r: [(x["post"]["name"], x["post"]["ap_id"], x["community"]["name"]) for x in J(r)["posts"]])},
+        }
+        words = [w for w in re.findall(r"\w{3,}", q.lower())]
+        state, found = {}, {}
+
+        async def ask(field, name, url, parse):
+            try:
+                r = await asyncio.wait_for(self.get(url, tries=1), 8)
+                rows = parse(r) if r.status_code == 200 else []
+                state[name] = len(rows) if r.status_code == 200 else f"HTTP {r.status_code}"
+            except Exception as e:
+                state[name], rows = type(e).__name__, []
+            for i, (title, link, text) in enumerate(rows):
+                if not link:
+                    continue
+                key = (field, re.sub(r"^https?://(www\.)?|/$", "", link))
+                e = found.setdefault(key, {"field": field, "title": tag(title), "url": link, "text": tag(text)[:400], "by": [], "score": 0})
+                e["by"].append(name)
+                e["score"] += 1 / (20 + i)
+        await asyncio.gather(*(ask(f, n, *a) for f in fields if f in E for n, a in E[f].items()))
+        for e in found.values():
+            hay = (e["title"] + " " + e["text"] + " " + e["url"]).lower()
+            e["score"] = round(e["score"] * (0.25 + (sum(w in hay for w in words) / len(words) if words else 1)), 5)
+        res = sorted(found.values(), key=lambda e: (fields.index(e["field"]), -e["score"]))
+        return {"query": q, "ok": bool(res), "engines": state, "results": res, "seconds": round(time.time() - t, 2)}
+
+    # ----- crawl -----
+    async def crawl(self, start, limit=20, pattern=None):
+        t, host = time.time(), urlsplit(start).netloc
+        root = f"{urlsplit(start).scheme}://{host}"
+        rp, maps = urllib.robotparser.RobotFileParser(), []
+        try:
+            r = await self.get(root + "/robots.txt")
+            rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+            maps = rp.site_maps() or []
+        except Exception:
+            rp.parse([])
+        keep = lambda u: urlsplit(u).netloc == host and public_host(u) and rp.can_fetch("BrowRhogo", u) and \
+            (not pattern or re.search(pattern, u)) and not re.search(r"\.(jpe?g|png|gif|webp|svg|css|js|zip|mp[34]|woff2?)(\?|$)", u, re.I)
+        todo, seen, done = [start], {start.rstrip("/")}, []
+
+        def add(us):
+            for u in us:
+                k = u.rstrip("/")
+                if k not in seen and keep(u):
+                    seen.add(k)
+                    todo.append(u)
+        for m in (maps or [root + "/sitemap.xml"])[:3]:
+            try:
+                r = await self.get(m)
+                locs = [clean(x) for x in re.findall(r"<loc>(.*?)</loc>", r.text, re.S)] if r.status_code == 200 else []
+                if "<sitemapindex" in r.text[:2000]:
+                    subs = await asyncio.gather(*(self.get(x) for x in locs[:5]), return_exceptions=True)
+                    locs = [clean(x) for s in subs if not isinstance(s, Exception) for x in re.findall(r"<loc>(.*?)</loc>", s.text, re.S)]
+                add(locs)
+            except Exception:
+                pass
+        while todo and len(done) < limit:
+            batch, todo[:] = todo[:min(8, limit - len(done))], todo[min(8, limit - len(done)):]
+            for d in await asyncio.gather(*(self.read(u) for u in batch)):
+                done.append(d)
+                add(u for _, u in d.get("links", []))
+        return {"url": start, "ok": any(d["ok"] for d in done), "known": len(seen), "pages": done, "seconds": round(time.time() - t, 2)}
+
+    # ----- records, watch, shot -----
+    async def rows(self, url):
+        d = await self.read(url, keep_html=True)
+        html = d.pop("html", "")
+        if not d.get("records") and html:
+            d["records"] = await self.cpu(records, html, d.get("final", url))
+            if len(d["records"]) < 4 and d["way"] == "http":
+                _, _, h2, final = await self.render(url)
+                more = await self.cpu(records, h2, final)
+                if len(more) > len(d["records"]):
+                    d["records"], d["way"] = more, "chrome"
+        return d
+
+    async def watch(self, url):
+        d = await self.read(url)
+        self.memory.mkdir(parents=True, exist_ok=True)
+        f = self.memory / (re.sub(r"\W+", "-", url.split("//")[-1])[:60] + "-" + hashlib.sha1(url.encode()).hexdigest()[:8] + ".txt")
+        if not d["ok"]:
+            d["change"] = "unread: the previous copy stays"
+            return d
+        old = f.read_text("utf-8") if f.exists() else None
+        if old is None:
+            d["change"] = "first reading"
+        else:
+            diff = [l for l in difflib.unified_diff(old.splitlines(), d["text"].splitlines(), lineterm="", n=0) if not l.startswith(("---", "+++", "@@"))]
+            d["change"] = "same text" if not diff else f"{len(diff)} lines differ"
+            d["diff"] = diff[:200]
+        f.write_text(d["text"], "utf-8")
+        return d
+
+    async def shot(self, url, name):
+        d = {"url": url, "ok": False}
+        if not public_host(url):
+            return {**d, "closed": "private address"}
+        t = time.time()
+        st, hd, html, final = await self.render(url, self.out / name)
+        c = closed(st, hd, html)
+        return {**d, "ok": not c, "closed": c, "final": final, "status": st, "shot": name, "way": "chrome", "seconds": round(time.time() - t, 2)}
+
+    # ----- recipes -----
+    async def find(self, p, target, kind="click", wait=10):
+        """One element from the words a person sees: role and name, label, placeholder, title, text. css=... goes straight."""
+        if target.startswith("css="):
+            return p.locator(target[4:]).first
+        nth = 0
+        m = re.match(r"(.*?)\s+#(\d+)$", target)
+        if m:
+            target, nth = m.group(1), int(m.group(2)) - 1
+        roles = {"click": ("button", "link", "tab", "menuitem", "checkbox", "radio", "option", "switch", "columnheader"),
+                 "fill": ("textbox", "searchbox", "combobox", "spinbutton", "slider"),
+                 "select": ("combobox", "listbox"), "check": ("checkbox", "radio", "switch")}.get(kind, ())
+        end = time.time() + wait
+        while True:
+            for frame in p.frames:
+                for exact in (True, False):
+                    cands = [frame.get_by_role(r, name=target, exact=exact) for r in roles]
+                    if kind != "click":
+                        cands += [frame.get_by_label(target, exact=exact), frame.get_by_placeholder(target, exact=exact)]
+                    if kind in ("click", "hover"):
+                        cands += [frame.get_by_text(target, exact=exact), frame.get_by_title(target, exact=exact), frame.get_by_alt_text(target, exact=exact)]
+                    for c in cands:
+                        try:
+                            k = 0
+                            for i in range(min(await c.count(), 40)):
+                                if await c.nth(i).is_visible():
+                                    if k == nth:
+                                        return c.nth(i)
+                                    k += 1
+                        except Exception:
+                            pass
+            if time.time() > end:
+                raise LookupError(f"{target!r} is absent from the page")
+            await asyncio.sleep(0.3)
+
+    async def act(self, start, steps, tag):
+        t = time.time()
+        log = {"url": start, "ok": False, "steps": [], "records": [], "texts": [], "shots": [], "way": "chrome", "closed": ""}
+        if not public_host(start):
+            return {**log, "closed": "private address"}
+        async with self.tabs:
+            p = await self.tab(accept_downloads=False)
+            dialogs = {"accept": False}
+
+            async def dialog(x):
+                log["steps"].append(f"dialog: {x.message[:200]}")
+                await (x.accept() if dialogs["accept"] else x.dismiss())
+            p.on("dialog", lambda x: asyncio.ensure_future(dialog(x)))
+            ctx = p.context
+            try:
+                r = await p.goto(start, wait_until="domcontentloaded", timeout=25000)
+                await self.settle(p)
+
+                async def gate(status=200, headers=None):
+                    c = closed(status, headers or {}, await p.content())
+                    if c:
+                        log["closed"] = c
+                        raise PermissionError(c)
+                await gate(r.status if r else 200, r.headers if r else {})
+                for step in steps:
+                    s0 = time.time()
+                    verb, _, arg = step.strip().partition(" ")
+                    verb, arg = verb.lower(), arg.strip()
+                    left, eq, right = arg.partition(" = ")
+                    if len(ctx.pages) > 1 and ctx.pages[-1] is not p:
+                        p = ctx.pages[-1]
+                        await p.wait_for_load_state("domcontentloaded")
+                    if verb == "click":
+                        await (await self.find(p, arg)).click()
+                    elif verb == "hover":
+                        await (await self.find(p, arg, "hover")).hover()
+                    elif verb == "fill":
+                        e = await self.find(p, left, "fill")
+                        kind = await e.evaluate("e => (e.type||'') + ' ' + (e.autocomplete||'') + ' ' + (e.name||'')")
+                        if re.search(r"password|cc-|one-time-code|card.?number|cvc|cvv", kind, re.I):
+                            log["closed"] = "secret field"
+                            raise PermissionError("secret field: this box belongs to a person")
+                        await e.fill(right)
+                    elif verb == "select":
+                        await (await self.find(p, left, "select")).select_option(label=right)
+                    elif verb in ("check", "uncheck"):
+                        await (await self.find(p, arg, "check")).set_checked(verb == "check")
+                    elif verb == "press":
+                        await p.keyboard.press(arg)
+                    elif verb == "drag":
+                        await (await self.find(p, left, "hover")).drag_to(await self.find(p, right, "hover"))
+                    elif verb == "dialogs":
+                        dialogs["accept"] = arg == "accept"
+                    elif verb == "scroll":
+                        for _ in range(int(arg) if arg.isdigit() else 25):
+                            h = await p.evaluate("document.documentElement.scrollHeight")
+                            await p.mouse.wheel(0, 4000)
+                            await asyncio.sleep(0.5)
+                            if not arg.isdigit() and h == await p.evaluate("document.documentElement.scrollHeight") and \
+                                    await p.evaluate("innerHeight+scrollY >= document.documentElement.scrollHeight-4"):
+                                break
+                    elif verb == "wait":
+                        if re.fullmatch(r"[\d.]+", arg):
+                            await asyncio.sleep(min(float(arg), 30))
+                        else:
+                            await p.get_by_text(arg).first.wait_for(timeout=20000)
+                    elif verb == "expect":
+                        if arg.lower() not in (await p.inner_text("body")).lower():
+                            raise AssertionError(f"{arg!r} is absent from the page")
+                    elif verb in ("more", "next"):
+                        m = re.match(r"(.*?)(?:\s+x(\d+))?$", arg)
+                        n = 0
+                        if verb == "next":
+                            log["records"] += await self.cpu(records, await p.content(), p.url)
+                        while n < min(int(m.group(2) or 10), 100):
+                            try:
+                                e = await self.find(p, m.group(1), wait=1.5 if n else 6)
+                                if not await e.is_enabled():
+                                    break
+                                await e.click()
+                            except LookupError:
+                                break
+                            n += 1
+                            await self.settle(p, 3000)
+                            await gate()
+                            if verb == "next":
+                                log["records"] += await self.cpu(records, await p.content(), p.url)
+                        step += f"  ({n} times)"
+                    elif verb == "records":
+                        log["records"] += await self.cpu(records, await p.content(), p.url)
+                    elif verb == "text":
+                        log["texts"].append("\n".join(await p.locator(arg).all_inner_texts()) if arg else (await self.cpu(extract, await p.content(), p.url))["text"])
+                    elif verb == "shot":
+                        n = f"{tag}-{len(log['shots'])+1}.png"
+                        await p.screenshot(path=str(self.out / n), full_page=arg == "full")
+                        log["shots"].append(n)
+                    elif verb == "back":
+                        await p.go_back()
+                    elif verb == "go":
+                        if not public_host(urljoin(p.url, arg)):
+                            raise PermissionError("private address")
+                        await p.goto(urljoin(p.url, arg), wait_until="domcontentloaded")
+                    else:
+                        raise ValueError(f"unknown step {verb!r}")
+                    if verb in ("click", "press", "select", "check", "uncheck", "go", "back", "drag"):
+                        await asyncio.sleep(0.15)
+                        await self.settle(p, 2500)
+                        await gate()
+                    log["steps"].append(f"{step}  [{time.time()-s0:.1f} s]")
+                log["ok"] = True
+            except Exception as e:
+                log["error"] = f"{type(e).__name__}: {str(e).splitlines()[0][:300]}"
+                n = f"{tag}-stop.png"
+                try:
+                    await p.screenshot(path=str(self.out / n))
+                    log["shots"].append(n)
+                except Exception:
+                    pass
+            log["final"] = p.url
+            log["title"] = await p.title()
+            await ctx.close()
+        seen, rows = set(), []
+        for x in log["records"]:
+            k = json.dumps(x, sort_keys=True)
+            if k not in seen:
+                seen.add(k)
+                rows.append(x)
+        log["records"] = rows
+        log["seconds"] = round(time.time() - t, 2)
+        return log
+
+
+# ---------- orders ----------
+def parse(text):
+    jobs, recipe = [], None
+    for raw in text.replace("\r", "").split("\n") + [""]:
+        line = raw.strip()
+        if recipe is not None and line and not re.match(r"open\s+http", line, re.I):
+            if not line.startswith("//"):
+                recipe.append(line)
+            continue
+        recipe = None
+        if not line or line.startswith(("//", "```", "### ")):
+            continue
+        verb, _, rest = line.partition(" ")
+        low = verb.lower()
+        urls = re.findall(r"https?://\S+", line)
+        m = re.match(r"search(?:\[([\w, ]+)\])?\s+(.+)", line, re.I)
+        if low == "open" and urls:
+            recipe = []
+            jobs.append(("open", urls[0], recipe))
+        elif m:
+            jobs.append(("search", m.group(2), [x.strip() for x in m.group(1).split(",")] if m.group(1) else ["web", "news"]))
+        elif low == "crawl" and urls:
+            a = rest.split()[1:]
+            jobs.append(("crawl", urls[0], [int(a[0]) if a and a[0].isdigit() else 20, a[1] if len(a) > 1 else None]))
+        elif low in VERBS and urls:
+            jobs += [(low, u, None) for u in urls]
+        elif urls and line.startswith("http"):
+            jobs += [("read", u, None) for u in urls]
+        else:
+            jobs.append(("search", line, ["web", "news"]))
+    return jobs
+
+
+def write_csv(path, rows):
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, keys)
+        w.writeheader()
+        # A leading = + - @ turns into a formula in a spreadsheet: a quote mark keeps it as text.
+        w.writerows({k: ("'" + v if isinstance(v, str) and v[:1] in "=+-@" else v) for k, v in r.items()} for r in rows)
+
+
+async def run(text, out, memory=None, workers=None):
+    t, jobs = time.time(), parse(text)
+    async with Brow(out, memory, workers) as b:
+        async def one(i, job):
+            verb, what, opt = job
+            try:
+                if verb == "search":
+                    r = await b.search(what, opt)
+                elif verb == "crawl":
+                    r = await b.crawl(what, *opt)
+                elif verb == "open":
+                    r = await b.act(what, opt, f"{i:03d}")
+                elif verb == "shot":
+                    r = await b.shot(what, f"{i:03d}.png")
+                else:
+                    r = await {"read": b.read, "records": b.rows, "watch": b.watch}[verb](what)
+            except Exception as e:
+                r = {"url": what, "ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
+            return {"n": i, "order": verb, **r}
+        res = await asyncio.gather(*(one(i, j) for i, j in enumerate(jobs, 1)))
+    o = Path(out)
+    md, wall = [], round(time.time() - t, 2)
+    good = sum(1 for r in res if r["ok"])
+    md.append(f"**{good} of {len(res)} orders answered, {wall} s**\n")
+
+    def page(name, r):
+        (o / name).write_text(f"# {r.get('title') or r['url']}\n\n{r['url']}\n\n{r['text']}\n", "utf-8")
+    for r in res:
+        i, head = r["n"], r.get("query") or r["url"]
+        md.append(f"## {i}. {r['order']} {head}\n")
+        note = [x for x in (r.get("title"), r.get("way"), f"{r.get('seconds', '?')} s", r.get("change"),
+                            f"closed: {r['closed']}" if r.get("closed") else "", r.get("error") if not r["ok"] else "") if x]
+        md.append(" · ".join(note) + "\n")
+        if r["order"] == "search":
+            md.append("Engines: " + ", ".join(f"{k} {v}" for k, v in r["engines"].items()) + "\n")
+            f = None
+            for e in r["results"][:60]:
+                if e["field"] != f:
+                    f = e["field"]
+                    md.append(f"### {f}\n")
+                md.append(f"- [{e['title'] or e['url']}]({e['url']}) ({', '.join(e['by'])}) {e['text'][:200]}")
+        elif r["order"] == "crawl":
+            for k, d in enumerate(r["pages"], 1):
+                if d.get("text"):
+                    d["file"] = f"{i:03d}-{k:03d}.md"
+                    page(d["file"], d)
+                md.append(f"- {d['url']} · {d.get('title', '')} · {len(d.get('text', ''))} characters · {d.get('closed') or d.get('way')}")
+        elif r["order"] == "open":
+            md += [f"- {s}" for s in r.get("steps", [])]
+            md += ["\n" + x[:4000] for x in r.get("texts", [])]
+            md += [f"\nPicture: {s}" for s in r.get("shots", [])]
+        elif r.get("text"):
+            r["file"] = f"{i:03d}.md"
+            page(r["file"], r)
+            if r["order"] != "records":
+                md.append("\n" + (r["text"][:3000] if len(res) < 6 else r["text"][:400]))
+        if r.get("diff"):
+            md.append("\n```diff\n" + "\n".join(r["diff"][:80]).replace("```", "'''") + "\n```")
+        if r.get("records"):
+            r["csv"] = f"{i:03d}.csv"
+            write_csv(o / r["csv"], r["records"])
+            keys = [k for k in dict.fromkeys(k for x in r["records"] for k in x) if k not in ("image", "text")][:6]
+            esc = lambda v: str(v if v is not None else "").replace("|", "/").replace("\n", " ")[:120]
+            md.append(f"\n{len(r['records'])} rows, {r['csv']}\n\n|" + "|".join(map(esc, keys)) + "|\n|" + "---|" * len(keys))
+            md += ["|" + "|".join(esc(x.get(k)) for k in keys) + "|" for x in r["records"][:25]]
+        md.append("")
+    (o / "results.md").write_text("\n".join(md), "utf-8")
+    (o / "results.json").write_text(json.dumps({"seconds": wall, "orders": res}, ensure_ascii=False, indent=1), "utf-8")
+    return res, wall
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("orders", nargs="?", help="file of orders; standard input when absent")
+    a.add_argument("--out", default="out")
+    a.add_argument("--memory", help="folder of the previous readings of watch")
+    x = a.parse_args()
+    res, wall = asyncio.run(run(open(x.orders, encoding="utf-8").read() if x.orders else sys.stdin.read(), x.out, x.memory))
+    for r in res:
+        print("ok " if r["ok"] else "-- ", r["order"], r.get("query") or r["url"], r.get("way", ""), r.get("seconds", ""), r.get("closed", ""), r.get("error", "") if not r["ok"] else "")
+    print(f"{sum(r['ok'] for r in res)}/{len(res)} in {wall} s")
