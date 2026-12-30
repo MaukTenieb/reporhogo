@@ -561,7 +561,7 @@ class Brow:
                 for b in re.split(r"(?m)^(?=Title: )", c.get("text", "")):
                     m = re.search(r"Title: (.*)\s+URL: (\S+)([\s\S]*)", b)
                     if m:
-                        rows.append((m.group(1), m.group(2), m.group(3)))
+                        rows.append((m.group(1), m.group(2), re.sub(r"\s*(Published|Author): .*|\s*Highlights:\s*", " ", m.group(3))))
         return rows
 
     async def search(self, q, fields=("web", "news")):
@@ -618,10 +618,10 @@ class Brow:
         async def ask(field, name, url, parse):
             try:
                 if isinstance(parse, tuple):
-                    rows = await asyncio.wait_for(self.mcp(url, *parse), 12)
+                    rows = await asyncio.wait_for(self.mcp(url, *parse), 8)
                     r = None
                 else:
-                    r = await asyncio.wait_for(self.get(url, tries=1), 8)
+                    r = await asyncio.wait_for(self.get(url, tries=1), 5)
                     rows = parse(r) if r.status_code == 200 else []
                 state[name] = len(rows) if r is None or r.status_code == 200 else f"HTTP {r.status_code}"
             except Exception as e:
