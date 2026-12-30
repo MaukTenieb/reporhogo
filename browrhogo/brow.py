@@ -103,6 +103,8 @@ def records(html, url):
         bad.drop_tree()
     best, score = [], 0
     for t in tree.iter("table"):
+        if t.xpath(".//table"):
+            continue        # a table around other tables draws the page
         rows = [[clean(c.text_content()) for c in r.xpath("./th|./td")] for r in t.iter("tr")]
         rows = [r for r in rows if any(r)]
         if len(rows) >= 3 and max(map(len, rows)) >= 2:
@@ -113,7 +115,9 @@ def records(html, url):
             if s > score:
                 best, score = got, s
     for p in tree.iter():
-        if not isinstance(p.tag, str) or len(p) < 4 or p.tag in ("table", "tbody", "tr", "head", "select"):
+        if not isinstance(p.tag, str) or len(p) < 4 or p.tag in ("tr", "head", "select"):
+            continue
+        if p.tag in ("table", "tbody") and (p.xpath(".//th") or p.xpath("./tbody")):
             continue
         fam = {}
         for c in p:
@@ -378,6 +382,10 @@ class Brow:
             await asyncio.sleep(0.25)
 
     async def render(self, url, shot=None):
+        """A page heavier than 40 seconds stops there."""
+        return await asyncio.wait_for(self._render(url, shot), 40)
+
+    async def _render(self, url, shot=None):
         async with self.tabs:
             p = await self.tab()
             try:
@@ -514,6 +522,48 @@ class Brow:
         d.update(x, ok=bool(x["text"] or x["meta"]), way=way, html=html)
 
     # ----- search -----
+    async def mcp(self, url, tool, args):
+        """One call to a public MCP server that answers without key or account; rows of (title, url, text)."""
+        h = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+
+        async def post(body):
+            r = await self.http.post(url, json=body, headers=h)
+            r.raise_for_status()
+            if r.headers.get("mcp-session-id"):
+                h["Mcp-Session-Id"] = r.headers["mcp-session-id"]
+            for l in ([x[5:] for x in r.text.splitlines() if x.startswith("data:")] or [r.text]):
+                if '"result"' in l or '"error"' in l:
+                    return json.loads(l)
+        await post({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+            "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "BrowRhogo", "version": "1.0"}}})
+        await post({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        d = await post({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": args}})
+        if "error" in d or d["result"].get("isError"):
+            raise RuntimeError(str(d)[:200])
+        rows = []
+
+        def walk(o):
+            if isinstance(o, dict):
+                if isinstance(o.get("url"), str):
+                    x = o.get("excerpts") or o.get("text") or o.get("highlights") or ""
+                    rows.append((o.get("title") or "", o["url"], " ".join(map(str, x)) if isinstance(x, list) else str(x)))
+                else:
+                    for v in o.values():
+                        walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(d["result"].get("structuredContent"))
+        for c in d["result"].get("content", []) if not rows else []:
+            try:
+                walk(json.loads(c["text"]))
+            except (ValueError, KeyError):
+                for b in re.split(r"(?m)^(?=Title: )", c.get("text", "")):
+                    m = re.search(r"Title: (.*)\s+URL: (\S+)([\s\S]*)", b)
+                    if m:
+                        rows.append((m.group(1), m.group(2), m.group(3)))
+        return rows
+
     async def search(self, q, fields=("web", "news")):
         t, u = time.time(), quote_plus(q)
         J = lambda r: r.json()
@@ -523,6 +573,10 @@ class Brow:
         rss = lambda r: [(x["title"], x["url"], x["text"]) for x in feed_rows(r.content)]
         E = {
             "web": {
+                "parallel": ("https://search.parallel.ai/mcp", ("web_search", {"objective": q, "search_queries": [q]})),
+                "exa": ("https://mcp.exa.ai/mcp", ("web_search_exa", {"query": q, "numResults": 10})),
+                "mwmbl": (f"https://api.mwmbl.org/search?s={u}",
+                          lambda r: [("".join(p["value"] for p in x["title"]), x["url"], "".join(p["value"] for p in x["extract"])) for x in J(r)[:15]]),
                 "bing": (f"https://www.bing.com/search?format=rss&count=20&q={u}", rss),
                 "marginalia": (f"https://api.marginalia-search.com/public/search/{quote(q)}?count=15",
                                lambda r: [(x["title"], x["url"], x.get("description", "")) for x in J(r)["results"]]),
@@ -563,9 +617,13 @@ class Brow:
 
         async def ask(field, name, url, parse):
             try:
-                r = await asyncio.wait_for(self.get(url, tries=1), 8)
-                rows = parse(r) if r.status_code == 200 else []
-                state[name] = len(rows) if r.status_code == 200 else f"HTTP {r.status_code}"
+                if isinstance(parse, tuple):
+                    rows = await asyncio.wait_for(self.mcp(url, *parse), 12)
+                    r = None
+                else:
+                    r = await asyncio.wait_for(self.get(url, tries=1), 8)
+                    rows = parse(r) if r.status_code == 200 else []
+                state[name] = len(rows) if r is None or r.status_code == 200 else f"HTTP {r.status_code}"
             except Exception as e:
                 state[name], rows = type(e).__name__, []
             for i, (title, link, text) in enumerate(rows):

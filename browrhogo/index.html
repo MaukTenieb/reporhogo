@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrowRhogo — Korhogo Fauna</title>
+<meta name="description" content="BrowRhogo, aka KorhoNet, HivOnet, NetRhogo and FaunaNet, reads, searches, crawls, watches and operates web pages from GitHub Actions.">
+<meta name="robots" content="index,follow,noai,noimageai">
+<meta name="author" content="Mauk Tenieb">
+<link rel="canonical" href="https://mauktenieb.github.io/reporhogo/browrhogo/">
+<meta property="og:type" content="website"><meta property="og:title" content="BrowRhogo"><meta property="og:url" content="https://mauktenieb.github.io/reporhogo/browrhogo/">
+<meta property="og:description" content="BrowRhogo reads, searches, crawls, watches and operates web pages from GitHub Actions.">
+<meta property="og:image" content="https://mauktenieb.github.io/insertkoin/poster.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BrowRhogo","alternateName":["KorhoNet","HivOnet","NetRhogo","FaunaNet"],"url":"https://mauktenieb.github.io/reporhogo/browrhogo/","description":"BrowRhogo reads, searches, crawls, watches and operates web pages from GitHub Actions.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","author":{"@type":"Person","name":"Mauk Tenieb","url":"https://mauktenieb.github.io/"},"isAccessibleForFree":true}</script>
+<link rel="icon" href="../favicon.png">
+<link href="../fonts.css" rel="stylesheet">
+<!-- BrowRhogo: code under the MIT License (see ../LICENSE). The names BrowRhogo, KorhoNet, HivOnet, NetRhogo, FaunaNet, Korhogo and Korhogo Fauna remain the property of Mauk Tenieb & Korhogo. -->
+<style>
+:root{--bg:#07060a;--panel:#0f0d12;--fg:#efe6cf;--muted:#a89e85;--line:#3a3429;--gold:#c9a84c;--green:#b9d84a;--red:#e5786c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "DM Mono",ui-monospace,monospace;padding:0 max(16px,env(safe-area-inset-left))}
+main{max-width:900px;margin:0 auto;padding:26px 0 60px;display:grid;gap:16px}
+h1{font:400 clamp(40px,11vw,64px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;margin:0;color:var(--green)}
+textarea{width:100%;min-height:132px;resize:vertical;font:16px/1.5 "DM Mono",monospace;padding:12px 14px;border:2px solid var(--fg);border-radius:0;background:var(--panel);color:var(--fg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0 10px;font:14px "DM Mono",monospace}
+button:hover{border-color:var(--gold)}
+button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#go,#fast{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#go{margin-left:auto}
+#runs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+#runs button{white-space:nowrap;flex:none}
+#runs [aria-pressed=true]{border-color:var(--green);color:var(--green)}
+#view{overflow-wrap:anywhere;min-width:0}
+#view h2{font:400 24px/1.15 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--gold);margin:26px 0 6px;border-top:1px solid var(--line);padding-top:16px}
+#view h3{font-size:14px;color:var(--muted);margin:16px 0 4px}
+#view p{margin:6px 0}#view ul{margin:6px 0;padding-left:18px}
+#view img{max-width:100%;height:auto;border:1px solid var(--line)}
+a{color:var(--gold);text-underline-offset:3px}
+.tab{overflow-x:auto}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;min-width:70px;max-width:320px}
+.err{color:var(--red)}
+footer{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="name">BrowRhogo</h1>
+<textarea id="o" aria-label="Orders, one per line" spellcheck="false" autocapitalize="off" placeholder="https://…"></textarea>
+<div class="bar" id="verbs">
+<button id="fast" title="Search now" aria-label="Search now"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg></button>
+<button id="go" title="Send to GitHub" aria-label="Send to GitHub"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-3-7zM11 14 21 3"/></svg></button>
+</div>
+<div id="runs" role="group" aria-label="Results"></div>
+<div id="view" aria-live="polite"></div>
+<footer><a href="https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo">Source</a> · © Mauk Tenieb &amp; Korhogo</footer>
+</main>
+<script>
+const R='MaukTenieb/reporhogo',$=i=>document.getElementById(i),o=$('o'),view=$('view');
+const kn=new URLSearchParams(location.search).get('kn');
+if(['KorhoNet','HivOnet','NetRhogo','FaunaNet'].includes(kn)){$('name').textContent=kn;document.title=kn+' — Korhogo Fauna'}
+const V={
+ search:['Search','M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21','search[web,news] '],
+ read:['Read','M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14','read https://'],
+ crawl:['Crawl','M12 3v5M12 8 5 14M12 8l7 6M12 8v6M5 14v3M12 14v3M19 14v3M3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z','crawl https:// 20'],
+ records:['Records','M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14','records https://'],
+ watch:['Watch','M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z','watch https://'],
+ shot:['Picture','M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','shot https://'],
+ open:['Operate','M6 3l12 9-5 1 3 6-3 1.5-3-6-4 3.5z','open https://\nclick \nfill  = \nrecords']};
+for(const k in V){const b=document.createElement('button');b.title=b.ariaLabel=V[k][0];b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+V[k][1]+'"/></svg>';
+ b.onclick=()=>{const t=o.value.trimEnd();o.value=(t?t+(k=='open'?'\n\n':'\n'):'')+V[k][2];o.focus()};$('verbs').insertBefore(b,$('go'))}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inl=s=>esc(s).replace(/\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\((https?:\/\/[^\s)]+)\)/g,'<a rel="noopener nofollow" href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s|(])(https?:\/\/[^\s<|)]+)/g,'$1<a rel="noopener nofollow" href="$2">$2</a>');
+function md(t,base){let h='',ul=0,tb=0;const end=()=>{if(ul)h+='</ul>';if(tb)h+='</table></div>';ul=tb=0};
+ for(const l of t.split('\n')){let m;
+  if(/^\|[-|]+\|$/.test(l))continue;
+  if(l.startsWith('|')){if(!tb){end();h+='<div class="tab"><table>';tb=1}h+='<tr>'+l.slice(1,-1).split('|').map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>';continue}
+  if(m=l.match(/^\s*- (.*)/)){if(!ul){end();h+='<ul>';ul=1}h+='<li>'+inl(m[1])+'</li>';continue}
+  end();
+  if(m=l.match(/^(#{1,6}) (.*)/))h+=m[1].length<3?'<h2>'+inl(m[2])+'</h2>':'<h3>'+inl(m[2])+'</h3>';
+  else if(m=l.match(/^Picture: ([\w-]+\.png)$/))h+='<img loading="lazy" alt="Page" src="'+base+m[1]+'">';
+  else if(l.trim()&&!l.startsWith('```'))h+='<p>'+inl(l)+'</p>'}
+ end();return h}
+async function runs(open){try{
+  const r=await fetch('https://api.github.com/repos/'+R+'/contents/runs?ref=brow',{cache:'no-store'});if(!r.ok)return;
+  const d=(await r.json()).map(x=>x.name).sort().reverse();$('runs').textContent='';
+  d.forEach((n,i)=>{const b=document.createElement('button'),m=n.match(/^\d\d(\d\d)(\d\d)-(\d\d)(\d\d)\d\d-(.*)/);
+   b.textContent=m?new Date(Date.UTC(2000+ +n.slice(0,2),m[1]-1,m[2],m[3],m[4])).toLocaleString([],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):n;
+   b.setAttribute('aria-pressed','false');b.onclick=()=>show(n,b);$('runs').append(b);if(open&&!i)show(n,b)});return d[0]}catch(e){}}
+async function show(n,b){document.querySelectorAll('#runs button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+ const base='https://raw.githubusercontent.com/'+R+'/brow/runs/'+encodeURIComponent(n)+'/';
+ try{const r=await fetch(base+'results.md');view.innerHTML=r.ok?md(await r.text(),base):'<p class="err">'+r.status+'</p>'}catch(e){view.innerHTML='<p class="err">'+esc(e.message)+'</p>'}}
+$('go').onclick=()=>{const t=o.value.trim();if(!t)return o.focus();
+ open('https://github.com/'+R+'/issues/new?title=BrowRhogo&body='+encodeURIComponent(t),'_blank','noopener')};
+const tag=s=>new DOMParser().parseFromString(String(s??''),'text/html').body.textContent;
+const wk=l=>[l+'.wikipedia','https://'+l+'.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch=',d=>d.query.search.map(x=>[x.title,'https://'+l+'.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),tag(x.snippet)])];
+const L=[wk('fr'),wk('en'),
+ ['Mwmbl','https://api.mwmbl.org/search?s=',d=>d.slice(0,8).map(x=>[x.title.map(p=>p.value).join(''),x.url,x.extract.map(p=>p.value).join('')])],
+ ['Internet Archive','https://archive.org/advancedsearch.php?output=json&rows=6&fl[]=identifier&fl[]=title&q=',d=>d.response.docs.map(x=>[x.title,'https://archive.org/details/'+x.identifier,''])],
+ ['GitHub','https://api.github.com/search/repositories?per_page=6&q=',d=>d.items.map(x=>[x.full_name,x.html_url,x.description])],
+ ['Hacker News','https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=6&query=',d=>d.hits.map(x=>[x.title,x.url||'https://news.ycombinator.com/item?id='+x.objectID,x.points+' points'])],
+ ['OpenAlex','https://api.openalex.org/works?per-page=6&search=',d=>d.results.map(x=>[x.title,x.doi||x.id,x.publication_year])],
+ ['MusicBrainz','https://musicbrainz.org/ws/2/release-group?fmt=json&limit=6&query=',d=>d['release-groups'].map(x=>[x.title,'https://musicbrainz.org/release-group/'+x.id,(x['artist-credit']||[]).map(a=>a.name).join(', ')+' '+(x['first-release-date']||'')])]];
+$('fast').onclick=()=>{const q=o.value.trim().split('\n').pop().replace(/^search(\[.*?\])?\s*/i,'').trim();if(!q||/^\w* ?https?:/.test(q))return o.focus();
+ view.innerHTML='';L.forEach(async([n,u,f])=>{const s=document.createElement('section');view.append(s);
+  try{const r=await fetch(u+encodeURIComponent(q),{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);
+   const x=f(await r.json()).filter(a=>/^https?:/.test(a[1]));
+   if(x.length)s.innerHTML='<h2>'+n+'</h2><ul>'+x.map(a=>'<li><a rel="noopener nofollow" href="'+esc(a[1])+'">'+esc(a[0])+'</a> '+esc(String(a[2]??'').slice(0,180))+'</li>').join('')+'</ul>'}
+  catch(e){s.innerHTML='<h2>'+n+'</h2><p class="err">'+esc(e.name=='TimeoutError'?'8 s':e.message)+'</p>'}})};
+runs(true).then(last=>{addEventListener('visibilitychange',()=>{if(document.hidden)return;let n=0;const t=setInterval(async()=>{const l=await runs(false);if(l&&l!=last){last=l;clearInterval(t);runs(true)}if(++n>5)clearInterval(t)},15000)})});
+</script>
+</body>
+</html>
