@@ -12,7 +12,9 @@ One order per line, in a file or on standard input:
   phone https://example.org           the same on a 390 x 844 touch screen
   look https://example.org            buttons, links and fields of the page
   goal https://example.org | words    reaches a goal by itself, then remembers the path
-  osint a question                    changes words, engines and doors until two sites agree
+  osint https://closed.site/page      searches forges and forums for a way in, tries each, keeps the one that works
+  osint a task in plain words         the tools and methods that others use for it
+  ask a question                      changes words, engines and doors until two sites agree
   table 8 | subject | field, field    searches, reads, fills a table with its sources
   open https://example.org            start of a recipe; the steps follow, one per line,
                                       up to an empty line (see README.md)
@@ -28,6 +30,7 @@ from urllib.parse import quote, quote_plus, urljoin, urlsplit, urldefrag
 
 import httpx
 
+import hunt as chase
 import mind
 
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
@@ -257,7 +260,10 @@ DOORS = [
     (r"stackoverflow\.com/questions/(\d+)", "https://api.stackexchange.com/2.3/questions/{1}/answers?site=stackoverflow&order=desc&sort=votes&filter=withbody"),
     (r"archive\.org/details/([^/?#]+)", "https://archive.org/metadata/{1}"),
     (r"musicbrainz\.org/(artist|release|release-group|recording|label|work)/([0-9a-f-]{36})", "https://musicbrainz.org/ws/2/{1}/{2}?fmt=json&inc=url-rels+tags"),
-    (r"discogs\.com/(?:\w\w/)?(release|master|artist|label)/(\d+)", "https://api.discogs.com/{1}s/{2}"),
+    (r"(discogs\.com/)(?:\w\w/)?((?:release|master|artist|label)/\d+)", "https://musicbrainz.org/ws/2/url?fmt=json&inc=artist-rels+release-rels+release-group-rels+label-rels&resource=https://www.{1}{2}"),
+    (r"legifrance\.gouv\.fr/.*(LEGITEXT\d+)", "https://cdn.jsdelivr.net/npm/@socialgouv/legi-data/data/{1}.json"),
+    (r"reddit\.com/r/(\w+)/?$", "https://arctic-shift.photon-reddit.com/api/posts/search?limit=25&subreddit={1}"),
+    (r"reddit\.com/r/\w+/comments/(\w+)", "https://arctic-shift.photon-reddit.com/api/comments/tree?limit=100&link_id={1}"),
     (r"deezer\.com/(?:\w\w/)?(artist|album|track|playlist)/(\d+)", "https://api.deezer.com/{1}/{2}"),
     (r"(?:music|podcasts|apps|books)\.apple\.com/.*?/(?:id)?(\d{6,})", "https://itunes.apple.com/lookup?id={1}"),
     (r"wikidata\.org/wiki/(Q\d+)", "https://www.wikidata.org/wiki/Special:EntityData/{1}.json"),
@@ -320,7 +326,7 @@ class Brow:
             self.sites = json.loads((self.root / "sites.json").read_text("utf-8"))
         except (OSError, ValueError):
             self.sites = {}
-        self.tired = set()
+        self.tired, self.hunted = set(), set()
         self.hosts, self.pw, self.chrome = {}, None, None
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
@@ -434,6 +440,16 @@ class Brow:
                 return None
             if "json" in r.headers.get("content-type", ""):
                 d = r.json()
+                if "musicbrainz.org/ws/2/url" in api:
+                    # The Discogs address is a key of MusicBrainz: the matching record opens there.
+                    for rel in d.get("relations", []):
+                        kind = rel["target-type"].replace("_", "-")
+                        inc = {"artist": "release-groups+url-rels+tags", "label": "releases+url-rels", "release": "recordings+labels+artist-credits", "release-group": "releases+artist-credits"}.get(kind)
+                        if inc:
+                            x = await self.get(f"https://musicbrainz.org/ws/2/{kind}/{rel[kind.replace('-', '_')]['id']}?fmt=json&inc={inc}")
+                            if x.status_code == 200:
+                                return {"api": str(x.url), "data": x.json()}
+                    return None
                 bad = isinstance(d, dict) and (d.get("error") or d.get("resultCount") == 0)
                 return None if bad or not d else {"api": api, "data": d}
             return {"api": api, "data": feed_rows(r.content)}
@@ -453,7 +469,7 @@ class Brow:
             pass
         return None
 
-    async def read(self, url, keep_html=False):
+    async def read(self, url, keep_html=False, hunt=True):
         t = time.time()
         d = {"url": url, "ok": False, "way": "", "status": 0, "title": "", "text": "", "closed": ""}
         if not public_host(url):
@@ -481,12 +497,45 @@ class Brow:
             x = await self.index(url)
             if x:
                 d.update(x, ok=True)
+        for route in known.get("routes", []) if not d["ok"] else []:
+            await self.follow(url, d, route)
+            if d["ok"]:
+                break
+        if hunt and not d["ok"] and d["closed"] != "private address" and host not in self.hunted and time.time() - known.get("hunted", 0) > 7 * 86400:
+            # The way is shut: search for those who found another one.
+            self.hunted.add(host)
+            known["hunted"] = int(time.time())
+            h = await chase.solve(self, url, flat, closed)
+            d["hunt"] = {**h, "wins": [{k: v for k, v in w.items() if k != "body"} for w in h["wins"]]}
+            known["routes"] = [{k: w[k] for k in ("route", "source")} for w in h["wins"] if "{" in w["route"]][:3]
+            if h["ok"]:
+                w = h["wins"][0]
+                d.update(ok=True, way="found by osint: " + w["address"][:120], text=self.body(w["body"]))
         if not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {"way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted") if known.get(k)}, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+        if rest and known.get("hunted"):
+            self.sites[host] = known
         if not keep_html:
             d.pop("html", None)
         d["seconds"] = round(time.time() - t, 2)
         return d
+
+    @staticmethod
+    def body(s):
+        try:
+            return flat(json.loads(s), budget=[1500])
+        except ValueError:
+            return s[:300000]
+
+    async def follow(self, url, d, route):
+        keys = sum(chase.idents(url), [])
+        try:
+            u = re.sub(r"\{(\d)\}", lambda m: quote(keys[int(m[1])], safe=""), route["route"])
+            r = await self.get(u, tries=1)
+            if r.status_code == 200 and len(r.text) > 400:
+                d.update(ok=True, way="known route: " + u[:120], text=self.body(r.text))
+        except (IndexError, httpx.HTTPError):
+            pass
 
     async def _shut(self, d, known):
         d["closed"] = known["closed"]
@@ -989,8 +1038,8 @@ def parse(text):
         tb = re.match(r"table\s+(\d+)\s*\|(.+?)\|(.+)", line, re.I)
         if tb:
             jobs.append(("table", tb[2].strip(), [[c.strip() for c in tb[3].split(",") if c.strip()][:8], min(int(tb[1]), 25)]))
-        elif low == "osint" and rest.strip():
-            jobs.append(("osint", rest.strip(), None))
+        elif low in ("osint", "ask") and rest.strip():
+            jobs.append((low, rest.strip(), None))
         elif low == "goal" and urls and "|" in rest:
             jobs.append(("goal", urls[0], rest.split("|", 1)[1].strip()))
         elif low == "open" and urls:
@@ -1031,8 +1080,20 @@ async def run(text, out, memory=None, workers=None):
                     r = await b.crawl(what, *opt)
                 elif verb == "goal":
                     r = await b.goal(what, opt)
-                elif verb == "osint":
+                elif verb == "ask":
                     r = await mind.osint(b, what)
+                elif verb == "osint" and what.startswith("http"):
+                    r = {"url": what, **await chase.solve(b, what, flat, closed)}
+                    if r["ok"]:
+                        w = r["wins"][0]
+                        r.update(way="found by osint: " + w["address"][:120], text=b.body(w["body"]))
+                        h = urlsplit(what).netloc
+                        b.sites[h] = {**b.sites.get(h, {}), "routes": [{k: w[k] for k in ("route", "source")} for w in r["wins"] if "{" in w["route"]][:3], "hunted": int(time.time())}
+                    r["hunt"] = {k: r[k] for k in ("wins", "tried", "repos", "talks", "seen")}
+                    for w in r["wins"]:
+                        w.pop("body", None)
+                elif verb == "osint":
+                    r = await chase.task(b, what, mind.ask)
                 elif verb == "table":
                     r = await mind.table(b, what, *opt)
                 elif verb == "look":
@@ -1079,7 +1140,7 @@ async def run(text, out, memory=None, workers=None):
                     d["file"] = f"{i:03d}-{k:03d}.md"
                     page(d["file"], d)
                 md.append(f"- {d['url']} · {d.get('title', '')} · {len(d.get('text', ''))} characters · {d.get('closed') or d.get('way')}")
-        elif r["order"] in ("goal", "osint"):
+        elif r["order"] in ("goal", "ask"):
             md.append(f"Goal: {r.get('goal', '')}\n")
             if r.get("answer"):
                 md.append(f"**{r['answer']}**\n\n{r.get('final', '')}\n")
@@ -1106,6 +1167,21 @@ async def run(text, out, memory=None, workers=None):
             page(r["file"], r)
             if r["order"] != "records":
                 md.append("\n" + (r["text"][:3000] if len(res) < 6 else r["text"][:400]))
+        if r.get("plan"):
+            md.append("\n### Ways\n")
+            md += [f"- {p['how']} {p['source']}" for p in r["plan"]]
+        h = r.get("hunt") or (r if r.get("repos") is not None else None)
+        if h:
+            if h.get("seen"):
+                md.append(f"\n### Osint: {h['seen']['repositories']} repositories, {h['seen']['threads']} threads, {h['seen']['addresses']} addresses met, {len(h['tried'])} tried\n")
+                md += [f"- works: {w['address']} · from {w['source']}" for w in h["wins"]]
+                md += [f"- {x['state']}: {x['address'][:140]}" for x in h["tried"] if x["state"] != "works"][:8]
+            if h["repos"]:
+                md.append("\n### Repositories\n")
+                md += [f"- [{x['name']}]({x['url']}) {x['stars']} stars. {x['about'][:160]}" for x in h["repos"]]
+            if h["talks"]:
+                md.append("\n### Threads\n")
+                md += [f"- [{x['name'][:120].replace('[', '(').replace(']', ')')}]({x['url']})" for x in h["talks"]]
         if r.get("diff"):
             md.append("\n```diff\n" + "\n".join(r["diff"][:80]).replace("```", "'''") + "\n```")
         if r.get("records"):

@@ -249,7 +249,7 @@ async def table(b, subject, cols, count):
         if hosts.get(h, 0) < 2:
             hosts[h] = hosts.get(h, 0) + 1
             urls.append(r["url"])
-    pages = [d for d in await asyncio.gather(*(b.read(u) for u in urls[:count + 6])) if d["ok"] and len(d["text"]) > 200][:count]
+    pages = [d for d in await asyncio.gather(*(b.read(u, hunt=False) for u in urls[:count + 6])) if d["ok"] and len(d["text"]) > 200][:count]
     schema = {"type": "object", "additionalProperties": False, "required": cols, "properties": {c: {"type": "string", "maxLength": 200} for c in cols}}
     rows = []
     for d in pages:
@@ -345,7 +345,7 @@ async def osint(b, question, rounds=4):
             if len(fresh) >= 14:
                 break
         docs = []
-        for u, d in zip(fresh, await asyncio.gather(*(b.read(u) for u in fresh), return_exceptions=True)):
+        for u, d in zip(fresh, await asyncio.gather(*(b.read(u, hunt=False) for u in fresh), return_exceptions=True)):
             seen.add(u)
             hint = rank.get(u, [0, {"text": "", "title": ""}])[1]
             ok = isinstance(d, dict) and d["ok"]

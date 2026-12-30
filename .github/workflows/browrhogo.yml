@@ -9,7 +9,7 @@ on:
   issues:
     types: [opened]
   push:
-    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/test_brow.py', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/test_brow.py', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
 permissions:
   contents: read
 jobs:
@@ -37,7 +37,7 @@ jobs:
         run: |
           printf '%s\n' "$ORDERS" | sed 's/ *;; */\n/g' > /tmp/orders.txt
           mkdir -p /tmp/out
-          grep -qiE '^ *(goal|table|osint) ' /tmp/orders.txt && echo "mind=1" >> "$GITHUB_OUTPUT" || true
+          grep -qiP '^ *((goal|table|ask) |osint +(?!http))' /tmp/orders.txt && echo "mind=1" >> "$GITHUB_OUTPUT" || true
       - uses: actions/cache@v4
         if: steps.orders.outputs.mind
         with: {path: ~/mind, key: mind-qwen3-4b-q4-1}

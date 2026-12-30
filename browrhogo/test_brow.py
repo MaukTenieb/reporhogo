@@ -110,7 +110,7 @@ class T(unittest.TestCase):
             root, http = __import__("pathlib").Path(tempfile.mkdtemp()), None
             async def search(self, q, f):
                 return {"results": [{"url": u, "title": "WordSound", "text": ""} for u in pages], "engines": {}}
-            async def read(self, u):
+            async def read(self, u, hunt=True):
                 return {"ok": True, "way": "http", "title": "", "text": pages[u], "links": []}
 
         async def ask(http, system, user, schema, tokens=0):
@@ -124,6 +124,16 @@ class T(unittest.TestCase):
         finally:
             brow.mind.ask = old
         self.assertEqual((r["ok"], r["answer"], r["state"], len(r["proof"])), (True, "1994", "established", 2), r)
+
+    def test_variants(self):
+        h = brow.chase
+        ids, names = h.idents("https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/")
+        self.assertEqual((h.brand("https://www.legifrance.gouv.fr/x"), ids), ("legifrance", ["LEGITEXT000006072050"]))
+        self.assertIn("https://x.org/data/LEGITEXT000006072050.json", h.variants("https://x.org/data/LEGITEXT000006070721.json", ids, names))
+        ids, names = h.idents("https://www.reddit.com/r/illbient/")
+        self.assertIn("https://a.org/api?subreddit=illbient&limit=5", h.variants("https://a.org/api?subreddit=videos&limit=5", ids, names))
+        self.assertIn("https://a.org/feed/illbient", h.variants("https://a.org/feed/{subreddit}", ids, names))
+        self.assertTrue(h.OUT.search("https://r.jina.ai/https://x.org"))
 
     def test_topic(self):
         for q, a in (("In what year was the record label WordSound founded, and by whom?", "WordSound"), ("the birth date of the author Jane Austen", "Jane Austen"),
