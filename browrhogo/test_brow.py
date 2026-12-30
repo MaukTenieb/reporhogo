@@ -109,7 +109,7 @@ class T(unittest.TestCase):
         class B:
             root, http = __import__("pathlib").Path(tempfile.mkdtemp()), None
             async def search(self, q, f):
-                return {"results": [{"url": u, "title": "WordSound", "text": ""} for u in pages]}
+                return {"results": [{"url": u, "title": "WordSound", "text": ""} for u in pages], "engines": {}}
             async def read(self, u):
                 return {"ok": True, "way": "http", "title": "", "text": pages[u], "links": []}
 
@@ -124,6 +124,12 @@ class T(unittest.TestCase):
         finally:
             brow.mind.ask = old
         self.assertEqual((r["ok"], r["answer"], r["state"], len(r["proof"])), (True, "1994", "established", 2), r)
+
+    def test_topic(self):
+        for q, a in (("In what year was the record label WordSound founded, and by whom?", "WordSound"), ("the birth date of the author Jane Austen", "Jane Austen"),
+                     ("the price of the book Sharp Objects in the Mystery category", "Sharp Objects"), ("the latest version number of the package trafilatura", "trafilatura"),
+                     ("Qui a fondé l'éditeur Allia ?", "Allia"), ("Quel studio a travaillé sur l'album Crooklyn Dub Consortium Vol. 1 ?", "Crooklyn Dub Consortium Vol 1")):
+            self.assertEqual(brow.mind.topic(q), a)
 
     def test_look(self):
         self.assertIn("City", [r["name"] for r in self.go("look @/app")[0]["records"]])

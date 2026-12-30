@@ -683,7 +683,7 @@ class Brow:
                     rows = parse(r) if r.status_code == 200 else []
                 state[name] = len(rows) if r is None or r.status_code == 200 else f"HTTP {r.status_code}"
             except Exception as e:
-                state[name], rows = type(e).__name__, []
+                state[name], rows = (type(e).__name__ + " " + str(e)[:160]).strip(), []
             for i, (title, link, text) in enumerate(rows):
                 if not link:
                     continue
@@ -1087,7 +1087,7 @@ async def run(text, out, memory=None, workers=None):
                 md.append("\nLeads:\n")
                 md += [f"- {u}" for u in r["leads"]]
             for k, x in enumerate(r.get("rounds", []), 1):
-                md.append(f"\nRound {k}: {' · '.join(x['queries'])} ({x['useful']} useful pages of {x['read']})")
+                md.append(f"\nRound {k}: {' · '.join(x['queries'])} ({x['useful']} useful pages of {x['read']}; {', '.join(f'{a} {n}' for a, n in x['engines'].items() if n)})")
             md += [f"- {s}" for s in r.get("steps", [])]
         elif r["order"] == "open":
             md += [f"- {s}" for s in r.get("steps", [])]
