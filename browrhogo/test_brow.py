@@ -11,6 +11,27 @@ APP = """<html><title>App</title><body><label>City <input id=c></label><label>Se
 <label>Size <select><option>small</option><option>large</option></select></label><button onclick="o.textContent='Hello '+c.value">Go</button><p id=o></p>
 <button id=m onclick="n=(window.n||0)+1;l.innerHTML+='<li><a href=/r/'+n+'>Row number '+n+' of the list</a></li>';if(n>=5)m.remove()">Load more</button><ol id=l></ol>
 <script>var o=document.getElementById('o'),l=document.getElementById('l'),m=document.getElementById('m'),c=document.getElementById('c')</script></body></html>"""
+MIND = []
+
+
+class M(http.server.BaseHTTPRequestHandler):
+    """Stands for the model: finds the City field, fills it, answers with the greeting."""
+    def do_POST(self):
+        q = json.loads(self.rfile.read(int(self.headers["content-length"])))["messages"][1]["content"]
+        MIND.append(q)
+        n = lambda w: int(__import__("re").search(r'^(\d+) \w+ "%s' % w, q, 8).group(1))
+        a = {"action": "answer", "n": 0, "value": "Hello Korhogo"} if "Hello Korhogo" in q else \
+            {"action": "click", "n": n("Go"), "value": ""} if "= Korhogo" in q else {"action": "fill", "n": n("City"), "value": "Korhogo"}
+        body = json.dumps({"choices": [{"message": {"content": json.dumps({"why": "x", **a})}}]}).encode()
+        self.send_response(200)
+        self.send_header("content-length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
+
+
 state = {"watch": "one line of text about lizards. " * 30}
 
 
@@ -37,6 +58,9 @@ class T(unittest.TestCase):
         threading.Thread(target=cls.s.serve_forever, daemon=True).start()
         cls.u = f"http://127.0.0.1:{cls.s.server_port}"
         cls.d = tempfile.mkdtemp()
+        m = http.server.ThreadingHTTPServer(("127.0.0.1", 0), M)
+        threading.Thread(target=m.serve_forever, daemon=True).start()
+        brow.mind.MODEL = f"http://127.0.0.1:{m.server_port}"
 
     def go(self, text):
         return asyncio.run(brow.run(text.replace("@", self.u), self.d, self.d + "/mem", 2))[0]
@@ -68,6 +92,16 @@ class T(unittest.TestCase):
         self.assertTrue(a["ok"], a)
         self.assertEqual(len(a["records"]), 5)
         self.assertEqual((b["ok"], b["closed"]), (False, "secret field"))
+
+    def test_goal_learns_then_replays(self):
+        a = self.go("goal @/app | greet the city Korhogo")[0]
+        self.assertTrue(a["ok"] and a["way"] == "open model", a)
+        n = len(MIND)
+        b = self.go("goal @/app | greet the city Korhogo")[0]
+        self.assertEqual((b["ok"], b["answer"], b["way"], len(MIND)), (True, "Hello Korhogo", "learned path, zero model", n), b)
+
+    def test_look(self):
+        self.assertIn("City", [r["name"] for r in self.go("look @/app")[0]["records"]])
 
     def test_parse(self):
         j = brow.parse("two words\nsearch[code] x y\ncrawl https://a.b 5 blog\nopen https://a.b\nclick X\n\nhttps://c.d https://e.f")

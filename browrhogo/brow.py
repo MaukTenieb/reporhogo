@@ -10,6 +10,9 @@ One order per line, in a file or on standard input:
   watch https://example.org           compare with the previous reading
   shot https://example.org            picture of the page
   phone https://example.org           the same on a 390 x 844 touch screen
+  look https://example.org            buttons, links and fields of the page
+  goal https://example.org | words    reaches a goal by itself, then remembers the path
+  table 8 | subject | field, field    searches, reads, fills a table with its sources
   open https://example.org            start of a recipe; the steps follow, one per line,
                                       up to an empty line (see README.md)
 Code under the MIT License. By Mauk Tenieb & Korhogo.
@@ -24,10 +27,12 @@ from urllib.parse import quote, quote_plus, urljoin, urlsplit, urldefrag
 
 import httpx
 
+import mind
+
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
 MAX_BYTES = 15_000_000
-VERBS = ("read", "crawl", "records", "watch", "shot", "phone", "open")
+VERBS = ("read", "crawl", "records", "watch", "shot", "phone", "look", "goal", "open")
 
 
 # ---------- text extraction (runs in worker processes) ----------
@@ -309,6 +314,11 @@ class Brow:
         self.out = Path(out)
         self.out.mkdir(parents=True, exist_ok=True)
         self.memory = Path(memory) if memory else self.out / "watch"
+        self.root = self.memory.parent
+        try:
+            self.sites = json.loads((self.root / "sites.json").read_text("utf-8"))
+        except (OSError, ValueError):
+            self.sites = {}
         self.hosts, self.pw, self.chrome = {}, None, None
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
@@ -322,6 +332,7 @@ class Brow:
         return self
 
     async def __aexit__(self, *a):
+        (self.root / "sites.json").write_text(json.dumps(self.sites, ensure_ascii=False, indent=0, sort_keys=True), "utf-8")
         await self.http.aclose()
         if self.chrome:
             await self.chrome.close()
@@ -446,7 +457,12 @@ class Brow:
         if not public_host(url):
             d["closed"] = "private address"
             return d
-        page, door = await asyncio.gather(self._page(url, d), self.door(url), return_exceptions=True)
+        host = urlsplit(url).netloc
+        known = self.sites.get(host, {})
+        # A site known for its closed door: its public index comes straight away, the door stays in peace for a week.
+        rest = known.get("closed") and time.time() - known.get("at", 0) < 7 * 86400
+        page, door = await asyncio.gather(self._shut(d, known) if rest else self._page(url, d, known.get("way") == "chrome"),
+                                          self.door(url), return_exceptions=True)
         if isinstance(page, Exception):
             d["error"] = f"{type(page).__name__}: {page}"[:300]
         if isinstance(door, dict):
@@ -459,13 +475,51 @@ class Brow:
                 if not d["title"]:
                     x = door["data"] if isinstance(door["data"], dict) else {}
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
+        if not d["ok"] and d["closed"]:
+            x = await self.index(url)
+            if x:
+                d.update(x, ok=True)
+        if not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
+            self.sites[host] = {"way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if not keep_html:
             d.pop("html", None)
         d["seconds"] = round(time.time() - t, 2)
         return d
 
-    async def _page(self, url, d):
+    async def _shut(self, d, known):
+        d["closed"] = known["closed"]
+
+    async def index(self, url):
+        """What two public search indexes hold of an address: their own copy, open to all."""
+        same = lambda u: re.sub(r"^https?://(www\.)?|[?#].*$|/$", "", u).lower()
+        name = re.sub(r"^https?://(www\.)?|[?#].*$", "", url)
+        got = await asyncio.gather(*(asyncio.wait_for(self.mcp(*a), 12) for a in (
+            ("https://mcp.exa.ai/mcp", "web_search_exa", {"query": url, "numResults": 10}),
+            ("https://search.parallel.ai/mcp", "web_search", {"objective": f"The page {url}: its content", "search_queries": [name]}))), return_exceptions=True)
+        best, site = None, []
+        for name_, rows in zip(("Exa", "Parallel"), got):
+            for title, u, text in rows if isinstance(rows, list) else []:
+                if same(u) == same(url) and len(text) > len(best["text"] if best else ""):
+                    best = {"title": title, "text": text.strip(), "way": f"public index, {name_}"}
+                elif urlsplit(u).netloc.removeprefix("www.") == urlsplit(url).netloc.removeprefix("www."):
+                    site.append(f"- [{title}]({u}) {clean(text)[:300]}")
+        if best:
+            best["text"] += ("\n\nSame site:\n" + "\n".join(dict.fromkeys(site))) if site else ""
+            return best if len(best["text"]) > 80 else None
+
+    async def _page(self, url, d, chrome=False):
         html, err = "", None
+        if chrome:
+            st, hd, html, final = await self.render(url)
+            d["status"], d["final"], d["closed"] = st, final, closed(st, hd, html)
+            if not d["closed"]:
+                x = await self.cpu(extract, html, final)
+                if signin(final, html):
+                    d["closed"] = "sign-in"
+                elif x["text"]:
+                    d.update(x, ok=True, way="chrome", html=html)
+            if d["ok"] or d["closed"]:
+                return
         try:
             r = await self.get(url)
             d["status"], d["final"] = r.status_code, str(r.url)
@@ -718,13 +772,35 @@ class Brow:
         c = closed(st, hd, html)
         return {**d, "ok": not c, "closed": c, "final": final, "status": st, "shot": name, "way": "chrome", "seconds": round(time.time() - t, 2)}
 
+    async def look(self, url):
+        async with self.tabs:
+            t, p = time.time(), await self.tab()
+            try:
+                r = await p.goto(url, wait_until="domcontentloaded", timeout=25000)
+                await self.settle(p)
+                c = closed(r.status if r else 200, r.headers if r else {}, await p.content())
+                els = [] if c else await p.evaluate(mind.LOOK)
+                return {"url": url, "ok": bool(els), "closed": c, "title": await p.title(), "way": "chrome", "seconds": round(time.time() - t, 2),
+                        "records": [{"kind": e["kind"], "name": e["name"], "value": e["value"], "options": ", ".join(e.get("options") or [])} for e in els]}
+            finally:
+                await p.context.close()
+
+    async def goal(self, url, aim):
+        async def gate(p, status=200, headers=None):
+            c = closed(status, headers or {}, await p.content())
+            if c:
+                raise PermissionError(c)
+        if not public_host(url):
+            return {"url": url, "ok": False, "closed": "private address"}
+        return await mind.goal(self, url, aim, gate, extract)
+
     # ----- recipes -----
     async def find(self, p, target, kind="click", wait=10):
         """One element from the words a person sees: role and name, label, placeholder, title, text. css=... goes straight."""
         if target.startswith("css="):
             return p.locator(target[4:]).first
         nth = 0
-        m = re.match(r"(.*?)\s+#(\d+)$", target)
+        m = re.match(r"(.*?)\s+#(\d+)$", target, re.S)
         if m:
             target, nth = m.group(1), int(m.group(2)) - 1
         roles = {"click": ("button", "link", "tab", "menuitem", "checkbox", "radio", "option", "switch", "columnheader"),
@@ -901,7 +977,12 @@ def parse(text):
         low = verb.lower()
         urls = re.findall(r"https?://\S+", line)
         m = re.match(r"search(?:\[([\w, ]+)\])?\s+(.+)", line, re.I)
-        if low == "open" and urls:
+        tb = re.match(r"table\s+(\d+)\s*\|(.+?)\|(.+)", line, re.I)
+        if tb:
+            jobs.append(("table", tb[2].strip(), [[c.strip() for c in tb[3].split(",") if c.strip()][:8], min(int(tb[1]), 25)]))
+        elif low == "goal" and urls and "|" in rest:
+            jobs.append(("goal", urls[0], rest.split("|", 1)[1].strip()))
+        elif low == "open" and urls:
             recipe = []
             jobs.append(("open", urls[0], recipe))
         elif m:
@@ -937,6 +1018,12 @@ async def run(text, out, memory=None, workers=None):
                     r = await b.search(what, opt)
                 elif verb == "crawl":
                     r = await b.crawl(what, *opt)
+                elif verb == "goal":
+                    r = await b.goal(what, opt)
+                elif verb == "table":
+                    r = await mind.table(b, what, *opt)
+                elif verb == "look":
+                    r = await b.look(what)
                 elif verb == "open":
                     r = await b.act(what, opt, f"{i:03d}")
                 elif verb in ("shot", "phone"):
@@ -979,6 +1066,11 @@ async def run(text, out, memory=None, workers=None):
                     d["file"] = f"{i:03d}-{k:03d}.md"
                     page(d["file"], d)
                 md.append(f"- {d['url']} · {d.get('title', '')} · {len(d.get('text', ''))} characters · {d.get('closed') or d.get('way')}")
+        elif r["order"] == "goal":
+            md.append(f"Goal: {r.get('goal', '')}\n")
+            if r.get("answer"):
+                md.append(f"**{r['answer']}**\n\n{r.get('final', '')}\n")
+            md += [f"- {s}" for s in r.get("steps", [])]
         elif r["order"] == "open":
             md += [f"- {s}" for s in r.get("steps", [])]
             md += ["\n" + x[:4000] for x in r.get("texts", [])]

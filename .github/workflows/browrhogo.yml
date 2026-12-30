@@ -9,7 +9,7 @@ on:
   issues:
     types: [opened]
   push:
-    paths: ['browrhogo/brow.py', 'browrhogo/test_brow.py', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/test_brow.py', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
 permissions:
   contents: read
 jobs:
@@ -31,11 +31,31 @@ jobs:
         run: |
           git clone -q --depth 1 -b brow "https://github.com/$GITHUB_REPOSITORY.git" /tmp/brow 2>/dev/null || git init -q -b brow /tmp/brow
       - name: Orders
+        id: orders
         env:
           ORDERS: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.orders }}
         run: |
           printf '%s\n' "$ORDERS" | sed 's/ *;; */\n/g' > /tmp/orders.txt
           mkdir -p /tmp/out
+          grep -qiE '^ *(goal|table) ' /tmp/orders.txt && echo "mind=1" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/cache@v4
+        if: steps.orders.outputs.mind
+        with: {path: ~/mind, key: mind-qwen3-4b-q4-1}
+      - name: Open model
+        if: steps.orders.outputs.mind
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p ~/mind && cd ~/mind
+          if [ ! -s model.gguf ]; then
+            curl -fsSL --retry 3 -o model.gguf https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf &
+            gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.tar.gz' -O l.tgz && mkdir -p bin && tar xzf l.tgz -C bin && rm l.tgz
+            wait
+          fi
+          S=$(find bin -name llama-server | head -1)
+          LD_LIBRARY_PATH=$(dirname "$S") nohup "$S" -m model.gguf -c 8192 -t 4 --port 8080 --jinja > /tmp/mind.log 2>&1 &
+          for i in $(seq 1 90); do curl -fs localhost:8080/health >/dev/null && exit 0; sleep 1; done; tail -20 /tmp/mind.log; exit 1
+      - name: Run
+        run: |
           env -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py /tmp/orders.txt --out /tmp/out --memory /tmp/brow/watch
       - name: Results
         if: always()
@@ -57,6 +77,8 @@ jobs:
             OLD=$(git rev-parse -q --verify HEAD || true)
             mkdir -p "runs/$DIR" watch && cp -r /tmp/out/. "runs/$DIR/"
             cp -r /tmp/brow/watch/. watch/ 2>/dev/null || true
+            mkdir -p recipes && cp -r /tmp/brow/recipes/. recipes/ 2>/dev/null || true
+            cp /tmp/brow/sites.json . 2>/dev/null || true
             ls -1r runs | tail -n +41 | while read -r d; do rm -rf "runs/$d"; done
             git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
             git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo $DIR"
