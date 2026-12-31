@@ -1,6 +1,6 @@
 """The mind of BrowRhogo: an open model on the runner itself. It learns a path once; the path then replays without it."""
 import asyncio, hashlib, json, os, re, time
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 MODEL = os.environ.get("BROW_MODEL", "http://127.0.0.1:8080")
 # Clicks that spend, send or erase stay with a person.
@@ -229,7 +229,7 @@ def cards(blocks, subject):
     def lines(o, key=""):
         if isinstance(o, dict):
             for k, v in o.items():
-                if not k.startswith("@") and k not in ("description", "review", "url", "image", "actor", "itemReviewed"):
+                if not k.startswith("@") and k not in ("description", "review", "url", "image", "actor", "itemReviewed", "video", "trailer", "subjectOf", "associatedMedia"):
                     lines(v, re.sub(r"(?<=[a-z])(?=[A-Z])", " ", k).lower())
         elif isinstance(o, list):
             for v in o[:20]:
@@ -266,9 +266,13 @@ def flat_lines(o, key="", depth=0):
     return f"{key}: {str(o)[:200]}" if o not in (None, "") else ""
 
 
-def exact(title, subject):
+def exact(title, subject, url=""):
     """The page is about the subject itself, and not about a sequel or a neighbour."""
     bare = lambda x: re.sub(r"[\W_]+", " ", x.lower()).strip()
+    segs = [unquote(x) for x in urlsplit(url).path.split("/") if re.search(r"[^\W\d_]", x)]
+    seg = re.sub(r"\.\w{2,5}$|[-_]\d+$", "", segs[-1]) if segs else ""
+    if covers(seg, subject):        # the address names the thing: it decides
+        return bare(subject) == " ".join(w for w in bare(seg).split() if w not in CLASS or w in bare(subject).split())
     head = title.partition("\n")[2]
     if covers(head, subject):       # the heading of the page decides, when it names the thing
         return any(bare(subject) == bare(re.sub(r"\((?:[^)]*)\)|\s(?:by|par|de)\s.*$", "", x)) for x in head.split("\n"))
@@ -301,7 +305,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("13\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("14\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -351,20 +355,26 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     head = " ".join(await p.locator("h1").all_inner_texts())[:300]
                     here = covers(text + " " + title, about)
                     detail = covers(title + " " + head + " " + p.url.rsplit("/", 1)[-1], about) or covers(p.url, about)
+                    detail = detail and not re.search(r"/search|/recherche|[?&](q|query|s|term|search)=", p.url)
                     v = ""
                     if pat:
                         sheet = cards(await p.evaluate(LD), about)
                         got = harvest(sheet, about, pat, labels, True) if sheet else []
                         v = got[0][1] if got else ""
+                        if not v and kind == "version" and covers(head, about):
+                            m = re.search(pat, head, re.I)
+                            v = m[0] if m else ""
                     if here and pat and not v:
                         got = harvest(title + "\n" + text, about, pat, labels, detail)
                         v = got[0][1] if got else ""
-                        if not v and kind in ("duration", "price", "version") and exact(title + "\n" + head, about):
+                        if not v and kind in ("duration", "price", "version") and exact(title + "\n" + head, about, p.url):
                             # On the page of the thing itself, a lone running time or price speaks without a label.
                             plain = "\n".join(l for l in text[:4000].split("\n") if not re.search(r"trailer|teaser|clip|bande.annonce|extrait|video|vidéo", l, re.I))
+                            if kind == "duration":
+                                plain = "\n".join(l for l in text.split("\n") if not re.fullmatch(r"\W*\d{1,2}:\d\d\W*", l) and not re.search(r"trailer|teaser|clip|bande.annonce", l, re.I))
                             m = (re.search(r"\b\d\s?h\s?\d*\s?(?:m|min)?\b", plain, re.I) if kind == "duration" else None) or re.search(pat, plain, re.I)
                             v = m[0].strip() if m else ""
-                    if here and not v and exact(title + "\n" + head, about):
+                    if here and not v and exact(title + "\n" + head, about, p.url):
                         silent = True
                     if here and not v and model < 5 and (detail or not pat) and (not labels or any(l in text.lower() for l in labels)):
                         model += 1
@@ -383,10 +393,10 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         now = dict(answer=v, quote=re.sub(r"\s+", " ", line)[:300], final=p.url)
                         path = [f"go {p.url}", f"text {css or 'body'}"]
                         # A sequel or a namesake waits: four more pages may be the thing itself.
-                        if not exact(title + "\n" + head, about) and len(spare) < 4 and any(x[0] >= 8 for x in front):
+                        if not exact(title + "\n" + head, about, p.url) and len(spare) < 4 and any(x[0] >= 8 for x in front):
                             spare.append((now, path))
                             break
-                        named = covers(head, about) and not exact(title + "\n" + head, about)
+                        named = covers(head, about) and not exact(title + "\n" + head, about, p.url)
                         log.update(ok=True, **now, way="open model" if model else "walk, zero model", **({"state": "neighbouring page: " + re.sub(r"\s+", " ", head)[:80], "read": len(seen), "visits": 1} if named else {}))
                         f.parent.mkdir(parents=True, exist_ok=True)
                         f.write_text(json.dumps({"url": url, "goal": aim, "answer": v, "steps": path}, ensure_ascii=False, indent=1), "utf-8")
@@ -460,9 +470,12 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     front += [(3.0 - i / 10, i, urljoin(url, g + quote(about)), "usual search address", 1) for i, g in enumerate(("/search?q=", "/recherche?q=", "/rechercher/?q=", "/search?query=", "/?s="))]
             if not log["ok"] and spare and not silent:
                 now, path = spare[0]
-                log.update(ok=True, **now, way="walk", state="neighbouring page", read=len(seen), visits=1)
-                f.parent.mkdir(parents=True, exist_ok=True)
-                f.write_text(json.dumps({"url": url, "goal": aim, "answer": now["answer"], "steps": path}, ensure_ascii=False, indent=1), "utf-8")
+                b_side = await osint(b, aim, rounds=1)
+                if b_side["ok"] and b_side["state"] == "established":
+                    now = {"answer": b_side["answer"], "final": b_side["proof"][0]["source"]}
+                    log.update(ok=True, **now, proof=b_side["proof"], state="established", read=b_side["read"], visits=1, way="ask, the site shows neighbours only")
+                else:
+                    log.update(ok=True, **now, way="walk", state="neighbouring page", read=len(seen), visits=1)
             if not log["ok"]:
                 raise RuntimeError(f"{len(seen)} pages read, silent about the answer")
         except Exception as e:

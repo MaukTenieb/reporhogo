@@ -128,6 +128,9 @@ class T(unittest.TestCase):
         self.assertEqual(m.harvest(m.flat_lines({"info": {"name": "httpx", "version": "0.29.0", "requires": [1]}}), "httpx", k[1], k[2], True)[0][1], "0.29.0")
         self.assertFalse(m.exact("Disco Elysium - Soundtrack on Steam\nDisco Elysium - Soundtrack", "Disco Elysium"))
         self.assertTrue(m.exact("Disco Elysium on Steam\nDisco Elysium", "Disco Elysium"))
+        for u, s, w in (("https://github.com/adbar/trafilatura", "trafilatura", True), ("https://github.com/nchapman/trafilatura-rs", "trafilatura", False), ("https://x.org/app/75/Hades_Star/", "Hades", False),
+                        ("https://m.bandcamp.com/album/stable-of-korhogo-album", "Stable of Korhogo", True), ("https://books.toscrape.com/catalogue/sharp-objects_997/index.html", "Sharp Objects", True)):
+            self.assertEqual(m.exact("trafilatura\n" + s, s, u), w, u)
         self.assertFalse(m.near("13 principles for a welcoming movement", "MOVEMENT 4"))
         born = "Born: March 14, 1879 in Ulm, Germany\nHe moved to Bern in 1900."
         q = "the birth place of the author Albert Einstein"
