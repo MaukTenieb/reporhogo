@@ -197,7 +197,7 @@ def harvest(text, subject, pat, labels, detail):
         for l in labels:
             for i in (x.start() for x in re.finditer(rf"\b{re.escape(l)}", before)):
                 gap = before[i + len(l):]
-                best = max(best, 3 - gap.count("\n") * (0.35 if pat is PLACE else 0.8) - len(gap) / 60)
+                best = max(best, 3 - gap.count("\n") * (0.35 if pat is PLACE or len(gap) < 60 else 0.8) - len(gap) / 60)
             i = after.find(l)
             if i >= 0:
                 best = max(best, 2 - after[:i].count("\n") * 0.8 - i / 30)
@@ -213,6 +213,8 @@ def harvest(text, subject, pat, labels, detail):
         if pat is PLACE and "," in v:
             best += 0.6
         best += 0.7 * any(l in line for l in labels) + 0.8 * bool(re.search(DATE, v, re.I) and not re.fullmatch(r"\d{4}-\d\d", v))
+        if detail and a < 2500:
+            best += 0.7     # the thing itself comes first on its page, its relatives further down
         if kind_of_year(v) and (best < 1.6 or int(v) > time.gmtime().tm_year + 2):
             continue        # a bare year far from its label belongs to another sentence
         out.append((best, v, a))
@@ -306,7 +308,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("17\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("18\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -571,10 +573,10 @@ async def osint(b, question, rounds=4):
     f = b.root / "dossiers" / (re.sub(r"\W+", "-", norm(question))[:50].strip("-") + "-" + hashlib.sha1(norm(question).encode()).hexdigest()[:6] + ".json")
     try:
         case = json.loads(f.read_text("utf-8"))
-        if case.get("form") != 4:
+        if case.get("form") != 5:
             raise ValueError
     except (OSError, ValueError):
-        case = {"question": question, "asked": [], "read": {}, "claims": [], "visits": 0, "form": 4}
+        case = {"question": question, "asked": [], "read": {}, "claims": [], "visits": 0, "form": 5}
     case["visits"] += 1
     seen, tried, log, model = set(case["read"]), list(case["asked"]), [], True
     subject, key, queue = topic(question), keywords(question), []
@@ -644,7 +646,7 @@ async def osint(b, question, rounds=4):
         # Values of the right nature beside their label: found without the model.
         for u, body, way in docs if pat else []:
             got = harvest(body, subject, pat, labels, covers(body.split("\n")[0], subject))
-            if got and got[0][0] >= 1:
+            if got and got[0][0] >= (2.4 if kind == "number" else 1):
                 x = got[0]
                 case["claims"].append({"answer": x[1], "quote": re.sub(r"\s+", " ", body[max(0, x[2] - 90):x[2] + 70]).strip(), "source": u, "way": way})
         v = verdict()

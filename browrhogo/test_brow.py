@@ -131,6 +131,9 @@ class T(unittest.TestCase):
         for u, s, w in (("https://github.com/adbar/trafilatura", "trafilatura", True), ("https://github.com/nchapman/trafilatura-rs", "trafilatura", False), ("https://x.org/app/75/Hades_Star/", "Hades", False),
                         ("https://m.bandcamp.com/album/stable-of-korhogo-album", "Stable of Korhogo", True), ("https://books.toscrape.com/catalogue/sharp-objects_997/index.html", "Sharp Objects", True)):
             self.assertEqual(m.exact("trafilatura\n" + s, s, u), w, u)
+        k = m.shape("the birth date of William S. Burroughs", "William S. Burroughs")
+        page = "Born\nWilliam Seward Burroughs II\nFebruary 5, 1914\nSt. Louis, Missouri\n" + "He wrote novels. " * 200 + "\nHis father Mortimer, born June 16, 1885, sold plate glass."
+        self.assertEqual(m.harvest(page, "William S. Burroughs", k[1], k[2], True)[0][1], "February 5, 1914")
         self.assertFalse(m.near("13 principles for a welcoming movement", "MOVEMENT 4"))
         born = "Born: March 14, 1879 in Ulm, Germany\nHe moved to Bern in 1900."
         q = "the birth place of the author Albert Einstein"
