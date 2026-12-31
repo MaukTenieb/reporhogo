@@ -14,6 +14,7 @@ TOOLS = ("web", "news", "music", "science", "social")
 # Robots of the answer engines, then those that gather training data.
 ANSWER = ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Claude-User", "Googlebot", "bingbot", "Applebot")
 TRAIN = ("GPTBot", "ClaudeBot", "Google-Extended", "CCBot", "Applebot-Extended", "Bytespider", "meta-externalagent")
+PLATFORMS = r"archive\.org|discogs|musicbrainz|wikidata|apple\.com|deezer|spotify|tidal|qobuz|amazon|youtube|youtu\.be|vimeo|dailymotion|soundcloud|bandcamp|bandlab|bsky|facebook|instagram|threads|tiktok|flickr|linktr|x\.com|twitter"
 SAME = lambda u: re.sub(r"^https?://(www\.|m\.)?|[?#].*$|/$", "", u).lower()
 HOST = lambda u: urlsplit(u).netloc.removeprefix("www.")
 
@@ -193,8 +194,18 @@ async def audit(b, start, limit=25):
     seen = await b.crawl(start, limit, keep_html=True)
     rows, faults, titles = [], Counter(), Counter()
     for d in seen["pages"]:
+        if not d.get("html") and not d.get("closed"):
+            # A heavy page can exhaust the browser: its source still says what an engine receives.
+            try:
+                r = await b.get(d["url"], tries=3)
+                d["status"] = r.status_code
+                if r.status_code == 200 and "html" in r.headers.get("content-type", ""):
+                    x = await b.cpu(b.extract, r.text, d["url"])
+                    d.update(x, html=r.text, way="http")
+            except Exception as e:
+                d["error"] = f"{type(e).__name__}: {e}"[:160]
         if not d.get("html"):
-            rows.append({"url": d["url"], "title": d["title"], "faults": d.get("closed") or f"HTTP {d.get('status')}"})
+            rows.append({"url": d["url"], "title": d["title"], "faults": d.get("closed") or d.get("error") or f"HTTP {d.get('status')}"})
             continue
         title, desc, f = page_faults(d)
         titles[title] += 1
@@ -254,8 +265,14 @@ async def presence(b, name, own, angles=(), count=60):
             md.append(f"- {lab}: " + ("; ".join(got) or "zero"))
         except Exception as e:
             md.append(f"- {lab}: unread ({type(e).__name__})")
-    # An address that holds the name is an account or a release under that name, never a third party.
-    tag = lambda p: "his" if is_mine(p["url"]) else "account" if exact_name(p["url"], name) or re.search(r"discogs\.com/artist|musicbrainz\.org/artist|wikidata\.org", p["url"]) and exact_name(p["title"], name) else "other"
+    # The name in the host, at the head of the path or on a platform of releases: an account. Elsewhere, a third party speaks.
+    def tag(p):
+        u = urlsplit(p["url"])
+        if is_mine(p["url"]):
+            return "his"
+        if exact_name(u.netloc.replace(".", " "), name) or exact_name((u.path.strip("/").split("/") or [""])[0].lstrip("@"), name):
+            return "account"
+        return "account" if re.search(PLATFORMS, u.netloc) and (exact_name(u.path, name) or exact_name(p["title"], name)) else "other"
     for p in pages:
         p["whose"] = tag(p)
     his, accounts, others = ([p for p in pages if p["whose"] == k] for k in ("his", "account", "other"))

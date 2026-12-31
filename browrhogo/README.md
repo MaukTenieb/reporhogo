@@ -20,6 +20,9 @@ One order per line. All the orders of a file run at the same time.
 | `phone https://example.org` | the same picture on a 390 × 844 touch screen |
 | `osint https://closed.site/page` | searches GitHub, GitLab, Codeberg, npm, Stack Overflow, Hacker News and the web for another entrance to the same content, tries each address and keeps the one that works |
 | `osint a task in plain words` | the tools and methods that forges and forums propose for it |
+| `study a subject \| question, question` | asks every engine, reads up to 60 pages, keeps those that name the subject: passages per question, sources with their quotes, one file per page, a CSV |
+| `presence A Name \| own-site.org, other.org \| angle, angle` | the ranks of the name per engine, its records in Wikidata, MusicBrainz, Wikipedia, Internet Archive and OpenAlex, its accounts, what third parties say |
+| `seo https://example.org 25` | robots.txt, sitemap, llms.txt, admitted robots, then the faults of each page: title, description, h1, canonical, JSON-LD, picture, alt |
 | `ask a question with a proper name` | changes words, engines and sources for up to four rounds, until two independent sites agree; the dossier stays and the next call resumes it |
 | `goal https://example.org \| the release date of the album X` | walks the site to the page of X, reads the value beside its label, then replays the learned path |
 | `table 8 \| subject \| field, field` | searches, reads up to 8 pages and fills one row per page, with its source |
@@ -79,6 +82,7 @@ Search asks up to twenty-one public sources at once and merges their rankings. T
 
 - BrowRhogo gives its own name to every site. It stops at a human check, a sign-in, a payment or a refusal, and the result names the closed door.
 - It leaves passwords, codes and card numbers to a person.
+- `presence` measures the engines that answer anonymous visitors. Google ranks, traffic figures and the answers of ChatGPT or Gemini stay outside its reach.
 - A run takes about fifteen seconds to start, and the open model needs one to five minutes per question. Several questions go faster as several runs.
 - GitHub reserves Actions for work tied to the repository and forbids their use as a public server; BrowRhogo runs on demand, for its owner.
 
