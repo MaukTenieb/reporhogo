@@ -84,7 +84,7 @@ Search asks up to twenty-one public sources at once and merges their rankings. T
 
 ## Measure of 31 December 2026
 
-BrowRhogo reads fifty addresses, most of them behind a human check or a sign-in, on one GitHub machine, in 53 seconds: 8 pages read directly, 29 public copies or records, 10 answers from neighbouring pages of the same site, 3 answers from other sites. Two of those 3 answers miss the subject; a correction follows the same day.
+BrowRhogo reads fifty addresses, most of them behind a human check or a sign-in, on one GitHub machine, in 186 seconds. Forty-eight give an answer: 6 pages read directly, 24 public copies, 7 records, 11 answers from neighbouring pages of the same site. Two give nothing: a Quora question and a Substack address without owner.
 
 ## Measure of 30 December 2026
 
