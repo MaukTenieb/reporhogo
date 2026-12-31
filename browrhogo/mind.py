@@ -77,6 +77,12 @@ find give tell name year date latest number version page site year trouve donne 
 def topic(q):
     """The proper name inside a question; a question without one gives its rarest-looking word."""
     q = re.sub(r"[«»\"“”]", " ", q).strip()
+    # "the film Night of the Living Dead", "du livre La Maison des feuilles", "the user pg": the name follows its class.
+    m = re.search(r"\b(?:" + "|".join(sorted(CLASS, key=len, reverse=True)) + r")\s+((?:[A-ZÉÈÀ0-9][^,;?!]*|[\w.-]+))[\s?!.]*$", q)
+    if m:
+        name = re.split(r"\s+(?:in|on|by|par|from|at|dans|sur|written|directed)\s+", m[1])[0].strip(" .?!")
+        if name and not re.search(r"\s(?:founded|fondé|released|sorti|born|né|closed|fermé|and|et)\b", name):
+            return name
     runs, cur, place, all_ = [], [], set(), q.split()
     for i, w in enumerate(all_):
         bare = w.strip(",;:?!.()'’").removeprefix("l'").removeprefix("d'").removeprefix("L'").removeprefix("D'").removeprefix("l’").removeprefix("d’")
@@ -132,16 +138,16 @@ DATE = rf"\b(?:{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}|\d{{1,2}}(?:er)?\
 PLACE = r"(?:\b(?:in|at|à|au|en|near)\s+|:\s*)((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’-]+)*)"
 KINDS = [  # what the goal asks for, the words that ask it, the shape of an answer
     ("price", r"\b(price|cost|prix|coût|tarif)\b", r"[$€£¥]\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|GBP)"),
-    ("duration", r"\b(runtime|run time|duration|length|durée|running time)\b", r"\b\d{1,3}:\d\d(?::\d\d)?\b|\b\d+\s?h(?:ours?)?\s?\d*\s?(?:m|min)?\b|\b\d+(?:\.\d+)?\s?min(?:ute)?s?\b"),
+    ("duration", r"\b(runtime|run time|duration|length|durée|running time)\b", r"\b\d{1,3}:\d\d(?::\d\d)?\b|\b\d+\s?h(?:ours?)?\s?\d*\s?(?:m|min)?\b|\b\d+(?:\.\d+)?\s?min(?:ute)?s?\b|\bPT(?:\d+H)?(?:\d+M)?(?:\d+S)?\b"),
     ("date", r"\b(date|when|quand|year|année|founded in|born on)\b", DATE + r"|\b(?:1[5-9]|20)\d\d\b"),
     ("place", r"\b(birth ?place|place|where|city|town|lieu|ville|où|location)\b", PLACE),
     ("version", r"\bversions?\b", r"\bv?\d+(?:\.\d+)+\w*\b"),
-    ("number", r"\b(number|how many|combien|nombre|karma|score|count|copies|population|total)\b", r"(?<![\w.])\d[\d.,\s]*\d|(?<![\w.])\d+(?![\w])")]
+    ("number", r"\b(number|how many|combien|nombre|karma|score|count|copies|population|total)\b", r"(?<![\w.,])\d[\d.,\u202f\u00a0]*[kKM]?(?![\w])")]
 SAME = [{"birth", "born", "naissance", "né", "née"}, {"death", "died", "mort", "décès"}, {"release", "released", "publication", "published", "sortie", "paru", "parution"},
         {"founding", "founded", "foundation", "established", "began", "begin", "since", "fondation", "fondé", "création"}, {"stock", "copies", "available", "disponible", "exemplaires", "availability"},
         {"runtime", "duration", "length", "durée", "running"}, {"price", "prix", "cost", "tarif"}, {"closing", "closed", "shut", "fermeture", "fermé"},
         {"place", "lieu", "location", "city", "ville", "where"}, {"author", "auteur", "writer", "by"}, {"license", "licence"}]
-CLASS = {"book", "author", "album", "film", "movie", "user", "label", "ebook", "artist", "package", "game", "song", "track", "company", "category", "livre", "auteur", "artiste", "jeu", "utilisateur", "item", "product", "produit", "article", "page", "site"}
+CLASS = {"book", "author", "album", "film", "movie", "user", "label", "ebook", "artist", "package", "game", "song", "track", "company", "category", "livre", "auteur", "artiste", "jeu", "utilisateur", "item", "product", "produit", "article", "page", "site", "repository", "repo", "dépôt", "band", "groupe", "disque", "series", "série"}
 
 
 def shape(aim, subject):
@@ -196,6 +202,49 @@ def harvest(text, subject, pat, labels, detail):
     return sorted(out, key=lambda x: (-x[0], x[2]))
 
 
+LD = r"""() => [...document.querySelectorAll('script[type="application/ld+json"]')].map(e => e.textContent)"""
+
+
+def cards(blocks, subject):
+    """The data sheet that a page keeps for machines (JSON-LD), as lines 'date published: 1977'."""
+    out = []
+
+    def lines(o, key=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if not k.startswith("@") and k not in ("description", "review", "url", "image", "actor", "itemReviewed"):
+                    lines(v, re.sub(r"(?<=[a-z])(?=[A-Z])", " ", k).lower())
+        elif isinstance(o, list):
+            for v in o[:20]:
+                lines(v, key)
+        elif o not in (None, ""):
+            out.append(f"{key}: {str(o)[:200]}")
+
+    def seek(o):
+        if isinstance(o, dict):
+            if covers(str(o.get("name") or o.get("headline") or ""), subject):
+                lines(o)
+            else:
+                for v in o.values():
+                    seek(v)
+        elif isinstance(o, list):
+            for v in o:
+                seek(v)
+    for x in blocks:
+        try:
+            seek(json.loads(x))
+        except ValueError:
+            pass
+    return "\n".join(out)
+
+
+def exact(title, subject):
+    """The page is about the subject itself, and not about a sequel or a neighbour."""
+    bare = lambda x: re.sub(r"[\W_]+", " ", x.lower()).strip()
+    parts = re.split(r"\s*[|–—·•,()\[\]\n]\s*|\s-\s|\s(?:by|par|de|sur|on)\s", title)
+    return bare(subject) in {bare(re.sub(r"\b(film|album|livre|movie|book)\b|\b(19|20)\d\d\b", "", x)) for x in parts}
+
+
 DEEP = r"""() => { const out = []; const walk = r => { for (const n of r.childNodes) { if (n.nodeType == 3) { const t = n.textContent.replace(/\s+/g, ' ').trim(); if (t) out.push(t) }
  else if (n.nodeType == 1 && !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.tagName)) { if (n.shadowRoot) walk(n.shadowRoot); walk(n); if (/^(P|DIV|LI|TR|H\d|DT|DD|BR|SECTION|TD)$/.test(n.tagName)) out.push('\n') } } }; walk(document.body);
  return document.querySelector('*') && [...document.querySelectorAll('*')].some(e => e.shadowRoot) ? out.join(' ') : '' }"""
@@ -207,10 +256,13 @@ TELL = {"type": "object", "additionalProperties": False, "required": ["found", "
 async def calm(b, p):
     """The page is still; the parts drawn in shadow roots, which innerText ignores, are still too."""
     await b.settle(p)
-    last = -1
-    for _ in range(16):
+    last, same = -1, 0
+    for _ in range(20):
         n = len(await p.evaluate(DEEP))
-        if not n or n == last and n > 600:
+        if not n:
+            return
+        same = same + 1 if n == last else 0
+        if same >= 4 and n > 600:
             return
         last = n
         await asyncio.sleep(0.6)
@@ -218,7 +270,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("8\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("9\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -235,7 +287,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
     async with b.tabs:
         p = await b.tab(accept_downloads=False)
         p.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
-        front, seen, searched, model, met, boxes = [(100.0, 0, url, "start", 0)], set(), 0, 0, {}, set()
+        front, seen, searched, model, met, boxes, spare = [(100.0, 0, url, "start", 0)], set(), 0, 0, {}, set(), []
         try:
             for turn in range(limit):
                 if not front:
@@ -245,7 +297,12 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                 if u.rstrip("/") in seen:
                     continue
                 seen.add(u.rstrip("/"))
-                r = await p.goto(u, wait_until="domcontentloaded", timeout=25000)
+                try:
+                    r = await p.goto(u, wait_until="domcontentloaded", timeout=25000)
+                except Exception:
+                    if turn == 0:
+                        raise
+                    continue
                 await calm(b, p)
                 try:
                     await gate(p, r.status if r else 200, r.headers if r else {})
@@ -261,7 +318,11 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     here = covers(text + " " + title, about)
                     detail = covers(title + " " + head + " " + p.url.rsplit("/", 1)[-1], about) or covers(p.url, about)
                     v = ""
-                    if here and pat:
+                    if pat:
+                        sheet = cards(await p.evaluate(LD), about)
+                        got = harvest(sheet, about, pat, labels, True) if sheet else []
+                        v = got[0][1] if got else ""
+                    if here and pat and not v:
                         got = harvest(title + "\n" + text, about, pat, labels, detail)
                         v = got[0][1] if got else ""
                     if here and not v and model < 5 and (detail or not pat) and (not labels or any(l in text.lower() for l in labels)):
@@ -276,9 +337,17 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     if v:
                         css = await p.evaluate(PATH, [v, sorted(labels | words(about))])
                         line = next((l.strip() for l in text.split("\n") if v in l), v)
-                        log.update(ok=True, answer=v, quote=re.sub(r"\s+", " ", line)[:300], final=p.url, way="open model" if model else "walk, zero model")
+                        if v.startswith("PT"):
+                            v = re.sub(r"^PT|(?<=\d)[HMS]", lambda m: {"PT": "", "H": " h ", "M": " min ", "S": " s"}[m[0]], v).strip()
+                        now = dict(answer=v, quote=re.sub(r"\s+", " ", line)[:300], final=p.url)
+                        path = [f"go {p.url}", f"text {css or 'body'}"]
+                        # A sequel or a namesake waits: four more pages may be the thing itself.
+                        if not exact(title + "\n" + head, about) and len(spare) < 4 and any(x[0] >= 8 for x in front):
+                            spare.append((now, path))
+                            break
+                        log.update(ok=True, **now, way="open model" if model else "walk, zero model")
                         f.parent.mkdir(parents=True, exist_ok=True)
-                        f.write_text(json.dumps({"url": url, "goal": aim, "answer": v, "steps": [f"go {p.url}", f"text {css or 'body'}"]}, ensure_ascii=False, indent=1), "utf-8")
+                        f.write_text(json.dumps({"url": url, "goal": aim, "answer": v, "steps": path}, ensure_ascii=False, indent=1), "utf-8")
                         break
                     els = await p.evaluate(LOOK)
                     if any(re.search(r"captcha|not a robot|pas un robot|human verification", e["name"], re.I) for e in els):
@@ -321,8 +390,9 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     boxes.add((els[box]["name"], els[box].get("hint")))
                     x = p.locator(f'[data-brow="{box}"]').first
                     old = p.url
-                    await x.fill(about)
-                    await x.press("Enter")
+                    await x.click(timeout=5000)
+                    await p.keyboard.type(about, delay=15)      # the field may redraw itself: the keyboard follows
+                    await p.keyboard.press("Enter")
                     await asyncio.sleep(1)
                     try:
                         await p.wait_for_url(lambda z: z != old, timeout=6000)
@@ -334,9 +404,16 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     log["steps"].append(f"{p.url[:120]}  (search box: {about})")
                 if log["ok"]:
                     break
+                if len(spare) >= 4 or spare and not any(x[0] >= 8 for x in front):
+                    break
                 if turn == 0 and max((x[0] for x in front), default=0) < 4:
                     # The usual search addresses, for a site whose box stays out of reach.
                     front += [(3.0 - i / 10, i, urljoin(url, g + quote(about)), "usual search address", 1) for i, g in enumerate(("/search?query=", "/search?q=", "/?s="))]
+            if not log["ok"] and spare:
+                now, path = spare[0]
+                log.update(ok=True, **now, way="walk, nearest page")
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(json.dumps({"url": url, "goal": aim, "answer": now["answer"], "steps": path}, ensure_ascii=False, indent=1), "utf-8")
             if not log["ok"]:
                 raise RuntimeError(f"{len(seen)} pages read, silent about the answer")
         except Exception as e:
@@ -425,7 +502,8 @@ async def osint(b, question, rounds=4):
             same = [o for o in case["claims"] if norm(o["answer"]) in norm(c["answer"]) or norm(c["answer"]) in norm(o["answer"])]
             n = len({site(o["source"]) for o in same})
             if not best or n > best[0]:
-                best = (n, c["answer"], same)
+                full = max((o["answer"] for o in same), key=lambda x: (bool(re.fullmatch(DATE, x, re.I)), -len(x)))
+                best = (n, full if kind == "date" else c["answer"], same)
         return best
     for turn in range(rounds):
         v = verdict()

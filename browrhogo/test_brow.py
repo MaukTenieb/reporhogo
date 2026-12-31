@@ -114,6 +114,12 @@ class T(unittest.TestCase):
         m = brow.mind
         for q, s, k in (("the karma of the user pg", "pg", "number"), ("the release date of the ebook Frankenstein by Mary Shelley", "Frankenstein", "date"), ("the runtime of the film Night of the Living Dead", "Night of the Living Dead", "duration"), ("the birth place of the author Albert Einstein", "Albert Einstein", "place")):
             self.assertEqual((m.topic(q), m.shape(q, s)[0]), (s, k))
+        for q, w in (("la durée du film La Jetée", "La Jetée"), ("l'année de parution du livre La Maison des feuilles", "La Maison des feuilles"), ("the number of stars of the repository httpx", "httpx"), ("la date de naissance de Moebius", "Moebius")):
+            self.assertEqual(m.topic(q), w)
+        k = m.shape("la durée du film La Jetée", "La Jetée")
+        c = m.cards(['{"@type":"Movie","name":"La Jetée","duration":"PT0H29M","actor":[{"name":"X"}]}'], "La Jetée")
+        self.assertEqual(m.harvest(c, "La Jetée", k[1], k[2], True)[0][1], "PT0H29M")
+        self.assertTrue(m.exact("Night of the Living Dead (1968) - IMDb", "Night of the Living Dead") and not m.exact("Night of the Living Dead: Reanimated", "Night of the Living Dead"))
         born = "Born: March 14, 1879 in Ulm, Germany\nHe moved to Bern in 1900."
         q = "the birth place of the author Albert Einstein"
         k = m.shape(q, "Albert Einstein")
