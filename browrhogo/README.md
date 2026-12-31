@@ -53,6 +53,7 @@ shot
 
 - The page: write the orders, then the arrow opens a prefilled issue. The answer arrives as a comment and BrowRhogo closes the issue.
 - The Actions tab: BrowRhogo, Run workflow.
+- Your own Windows computer, for the sites that ask for a human: save [brow.cmd](https://raw.githubusercontent.com/MaukTenieb/reporhogo/main/browrhogo/brow.cmd) and double-click it. It opens Brave, Chrome or Edge in a visible window with a profile of its own. At a human check or a sign-in, BrowRhogo waits up to five minutes for you, then goes on; the profile keeps your sessions. Orders, results and sessions stay on the computer.
 - A computer: `pip install -r requirements.txt && python3 brow.py orders.txt --out out`. Chrome needs to be present.
 
 BrowRhogo runs the orders of the repository owner only. A fork gives its own owner the same rights. The results go to the branch `brow`, folder `runs/`; the forty latest stay. Orders and results are public.

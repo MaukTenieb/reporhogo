@@ -9,7 +9,7 @@ on:
   issues:
     types: [opened]
   push:
-    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/test_brow.py', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
 permissions:
   contents: read
 jobs:
@@ -59,6 +59,7 @@ jobs:
           LD_LIBRARY_PATH=$(dirname "$S") nohup "$S" -m model.gguf -c 8192 -t 4 --port 8080 --jinja -np 1 -fa on > /tmp/mind.log 2>&1 &
           for i in $(seq 1 90); do curl -fs localhost:8080/health >/dev/null && exit 0; sleep 1; done; tail -20 /tmp/mind.log; exit 1
       - name: Run
+        env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}'}
         run: |
           env -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py /tmp/orders.txt --out /tmp/out --memory /tmp/brow/watch
       - name: Results
@@ -105,3 +106,13 @@ jobs:
         with: {persist-credentials: false, sparse-checkout: browrhogo}
       - run: python3 -m venv ~/bv && ~/bv/bin/pip install -q -r browrhogo/requirements.txt
       - run: cd browrhogo && ~/bv/bin/python -W ignore -m unittest test_brow
+  windows:
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - name: The double click, with a page to read
+        shell: cmd
+        run: echo https://books.toscrape.com/| browrhogo\brow.cmd

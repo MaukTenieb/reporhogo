@@ -34,13 +34,15 @@ class M(http.server.BaseHTTPRequestHandler):
         pass
 
 
+GATE = """<html><title>Just a moment...</title><body>Verify you are human<div class='cf-turnstile'></div>
+<script>setTimeout(()=>{document.title='Inside';document.body.innerHTML='<article><p>'+'behind the door the page speaks. '.repeat(40)+'</p></article>'},2500)</script></body></html>"""
 state = {"watch": "one line of text about lizards. " * 30}
 
 
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path
-        body, code = {"/art": (ART, 200), "/list": (LIST, 200), "/js": (JS, 200), "/check": (CHECK, 403), "/app": (APP, 200),
+        body, code = {"/art": (ART, 200), "/list": (LIST, 200), "/js": (JS, 200), "/check": (CHECK, 403), "/gate": (GATE, 403), "/app": (APP, 200),
                       "/robots.txt": ("User-agent: *\nDisallow: /secret", 200),
                       "/watch": (f"<html><body><article><p>{state['watch']}</p></article></body></html>", 200),
                       "/site": ("<html><body><a href=/art>a</a><a href=/list>b</a><a href=/secret>c</a>" + "<p>home page text</p>" * 40 + "</body></html>", 200)}.get(p, ("gone", 404))
@@ -72,6 +74,16 @@ class T(unittest.TestCase):
         self.assertTrue(a["ok"] and a["way"] == "http" and "lizard" in a["text"] and "menu" not in a["text"])
         self.assertTrue(j["ok"] and j["way"] == "chrome" and "drawn by script" in j["text"])
         self.assertEqual((c["ok"], c["closed"], c["way"]), (False, "human check", ""))
+
+    def test_mine_waits_for_the_person(self):
+        """The script of /gate stands for the person who passes the check."""
+        os.environ.update(BROW_HEADLESS="1", BROW_WAIT="8")
+        text = f"{self.u}/gate\nopen {self.u}/gate\nexpect behind the door\ntext\n\n{self.u}/check"
+        d = tempfile.mkdtemp()
+        r = asyncio.run(brow.run(text, d, d + "/mem", 2, mine=self.d + "/profile"))[0]
+        self.assertTrue(r[0]["ok"] and "behind the door" in r[0]["text"], r[0])
+        self.assertTrue(r[1]["ok"] and "behind the door" in r[1]["texts"][0], r[1])
+        self.assertEqual((r[2]["ok"], r[2]["closed"]), (False, "human check"))
 
     def test_records(self):
         r = self.go("records @/list")[0]["records"]

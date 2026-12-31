@@ -143,6 +143,8 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
     async with b.tabs:
         p = await b.tab(accept_downloads=False)
         p.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
+        tabs = []
+        p.on("popup", tabs.append)
         steps, hist, wrong, searched, used = [], [], 0, False, set()
         try:
             r = await p.goto(url, wait_until="domcontentloaded", timeout=25000)
@@ -150,8 +152,9 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
             await gate(p, r.status if r else 200, r.headers if r else {})
             about = topic(aim)
             for _ in range(limit):
-                if len(p.context.pages) > 1 and p.context.pages[-1] is not p:
-                    p = p.context.pages[-1]
+                if tabs:
+                    p = tabs.pop()
+                    p.on("popup", tabs.append)
                     await p.wait_for_load_state("domcontentloaded")
                     await b.settle(p)
                 els = await p.evaluate(LOOK)
@@ -229,7 +232,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                 raise RuntimeError(f"{limit} steps without an answer")
         except Exception as e:
             log["error"] = f"{type(e).__name__}: {str(e).splitlines()[0][:250] if str(e) else ''}"
-        await p.context.close()
+        await b.drop(p)
     if not log["ok"] and not log["closed"].startswith("a person"):
         # The page resists: the same fact stands elsewhere too.
         x = await osint(b, aim + " " + urlsplit(url).netloc.removeprefix("www."), rounds=2)
