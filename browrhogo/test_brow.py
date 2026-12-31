@@ -206,5 +206,17 @@ class T(unittest.TestCase):
             os.environ["BROW_LOCAL"] = "1"
 
 
+class Elsewhere(unittest.TestCase):
+    def test_words(self):
+        import elsewhere as e
+        self.assertEqual(e.words("https://www.isfdb.org/cgi-bin/ea.cgi?William_S._Burroughs"), "William S Burroughs")
+        self.assertEqual(e.words("https://letterboxd.com/director/david-lynch/"), "david lynch")
+        self.assertEqual(e.words("https://www.imdb.com/title/tt0074486/"), "")
+        self.assertEqual(e.asked("https://bandcamp.com/search?q=Mauk%20Tenieb"), "Mauk Tenieb")
+
+    def test_door_page_without_script(self):
+        self.assertEqual(brow.closed(200, {}, "<p>JavaScript is disabled in your browser. Please enable JavaScript to proceed.</p>"), "human check")
+
+
 if __name__ == "__main__":
     unittest.main()

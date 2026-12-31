@@ -30,6 +30,7 @@ from urllib.parse import quote, quote_plus, urljoin, urlsplit, urldefrag
 
 import httpx
 
+import elsewhere
 import hunt as chase
 import mind
 
@@ -203,7 +204,7 @@ def closed(status, headers, html):
     small = len(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>|\s+", " ", low, flags=re.S)) < 3000
     if headers.get("cf-mitigated") == "challenge" or re.search(r"<title>[^<]*(captcha|robot check)", low) or (small and re.search(
             r"captcha-delivery|px-captcha|_incapsula_|awswaf|cf-turnstile|challenge-platform|g-recaptcha|h-captcha|"
-            r"just a moment\.\.\.|verify you are (a )?human|are you a robot|not a bot|unusual traffic|anubis_|"
+            r"just a moment\.\.\.|javascript is disabled in your browser|a required part of this site couldn|verify you are (a )?human|are you a robot|not a bot|unusual traffic|anubis_|"
             r"un instant…|vérifi\w+ que vous êtes (un )?humain", low)):
         return "human check"
     if status == 401 or status == 407:
@@ -528,7 +529,7 @@ class Brow:
             pass
         return None
 
-    async def read(self, url, keep_html=False, hunt=True):
+    async def read(self, url, keep_html=False, hunt=True, last=True):
         t = time.time()
         d = {"url": url, "ok": False, "way": "", "status": 0, "title": "", "text": "", "closed": ""}
         if not public_host(url):
@@ -552,10 +553,16 @@ class Brow:
                 if not d["title"]:
                     x = door["data"] if isinstance(door["data"], dict) else {}
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
+        near = None
         if not d["ok"] and d["closed"]:
-            x = await self.index(url)
+            x, a = await asyncio.gather(self.index(url), elsewhere.copy(self, url, closed, extract))
+            if x and "neighbouring" in x["way"]:
+                near, x = x, None
+            # Of two copies, the fuller one.
+            x = max([y for y in (x, a) if y], key=lambda y: len(y["text"]), default=None)
             if x:
                 d.update(x, ok=True)
+                d.setdefault("kind", "copy")
         for route in known.get("routes", []) if not d["ok"] else []:
             await self.follow(url, d, route)
             if d["ok"]:
@@ -570,6 +577,22 @@ class Brow:
             if h["ok"]:
                 w = h["wins"][0]
                 d.update(ok=True, way="found by osint: " + w["address"][:120], text=self.body(w["body"]))
+        if last and not d["ok"] and d["closed"] != "private address":
+            # The page itself stays shut: its record, its site's answers, then its subject on open pages.
+            got = await asyncio.gather(elsewhere.record(self, url), elsewhere.inside(self, url), return_exceptions=True)
+            got = [x for x in got if isinstance(x, dict)] or ([near] if near and len(near["text"]) > 700 else [])
+            if not got:
+                try:
+                    hint = re.sub(r"[-|–·].*$", "", (re.findall(r"\[([^\]]+)\]", near["text"]) or [""])[0]) if near else ""
+                    x = await elsewhere.subject(self, url, hint)
+                except Exception as e:
+                    x, d["error"] = None, f"{type(e).__name__}: {e}"[:200]
+                got = [x or near] if x or near else []
+            if got:
+                d.update(got[0], ok=True)
+                if len(got) > 1:
+                    d["text"] += "\n\n" + got[1]["text"]
+                d.setdefault("kind", "neighbours")
         # One closed page leaves the site itself readable: a way that worked stays.
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
@@ -581,6 +604,8 @@ class Brow:
             d.pop("html", None)
         if self.doors.get(url):
             d["door_error"] = self.doors[url]
+        if d["ok"]:
+            d.setdefault("kind", "page")
         d["seconds"] = round(time.time() - t, 2)
         return d
 
@@ -1189,7 +1214,7 @@ async def run(text, out, memory=None, workers=None, mine=None):
     for r in res:
         i, head = r["n"], r.get("query") or r["url"]
         md.append(f"## {i}. {r['order']} {head}\n")
-        note = [x for x in (r.get("title"), r.get("way"), f"{r.get('seconds', '?')} s", r.get("change"),
+        note = [x for x in (r.get("title"), {"copy": "public copy", "record": "record, the page itself is shut", "subject": "same subject elsewhere, the page itself is shut", "neighbours": "neighbouring pages, the page itself is shut"}.get(r.get("kind")), r.get("way"), f"{r.get('seconds', '?')} s", r.get("change"),
                             f"closed: {r['closed']}" if r.get("closed") else "", r.get("error") if not r["ok"] else "") if x]
         md.append(" · ".join(note) + "\n")
         if r["order"] == "search":
