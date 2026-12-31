@@ -120,6 +120,12 @@ class T(unittest.TestCase):
         c = m.cards(['{"@type":"Movie","name":"La Jetée","duration":"PT0H29M","actor":[{"name":"X"}]}'], "La Jetée")
         self.assertEqual(m.harvest(c, "La Jetée", k[1], k[2], True)[0][1], "PT0H29M")
         self.assertTrue(m.exact("Night of the Living Dead (1968) - IMDb", "Night of the Living Dead") and not m.exact("Night of the Living Dead: Reanimated", "Night of the Living Dead"))
+        k = m.shape("la date de naissance de Moebius", "Moebius")
+        self.assertEqual(m.harvest("Moebius, pseudonyme de Jean Giraud (1938-2012), dessinateur né en France", "Moebius", k[1], k[2], True)[0][1], "1938")
+        k = m.shape("the birth place of Bill Laswell", "Bill Laswell")
+        self.assertEqual(m.harvest("Born\nWilliam Otis Laswell\nFebruary 12, 1955 (age 71)\nSalem, Illinois, U.S.\nGenres\nDub, funk", "Bill Laswell", k[1], k[2], True)[0][1], "Salem, Illinois")
+        k = m.shape("the latest version of the package httpx", "httpx")
+        self.assertEqual(m.harvest(m.flat_lines({"info": {"name": "httpx", "version": "0.29.0", "requires": [1]}}), "httpx", k[1], k[2], True)[0][1], "0.29.0")
         born = "Born: March 14, 1879 in Ulm, Germany\nHe moved to Bern in 1900."
         q = "the birth place of the author Albert Einstein"
         k = m.shape(q, "Albert Einstein")
@@ -166,7 +172,7 @@ class T(unittest.TestCase):
     def test_topic(self):
         for q, a in (("In what year was the record label WordSound founded, and by whom?", "WordSound"), ("the birth date of the author Jane Austen", "Jane Austen"),
                      ("the price of the book Sharp Objects in the Mystery category", "Sharp Objects"), ("the latest version number of the package trafilatura", "trafilatura"),
-                     ("Qui a fondé l'éditeur Allia ?", "Allia"), ("What is the closing date of the club The Cooler in Manhattan?", "The Cooler"), ("How tall is the Eiffel Tower in Paris?", "Eiffel Tower"), ("Quel studio a travaillé sur l'album Crooklyn Dub Consortium Vol. 1 ?", "Crooklyn Dub Consortium Vol 1")):
+                     ("Qui a fondé l'éditeur Allia ?", "Allia"), ("What is the closing date of the club The Cooler in Manhattan?", "The Cooler"), ("How tall is the Eiffel Tower in Paris?", "Eiffel Tower"), ("Quel studio a travaillé sur l'album Crooklyn Dub Consortium Vol. 1 ?", "Crooklyn Dub Consortium Vol. 1")):
             self.assertEqual(brow.mind.topic(q), a)
 
     def test_twin(self):

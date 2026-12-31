@@ -135,7 +135,7 @@ def keywords(q):
 # ---------- a goal on a site: best-first walk, answers judged on their nature and their label ----------
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|janv|févr|mars|avr|mai|juin|juil|août|sept|déc)[a-zûé]*\.?"
 DATE = rf"\b(?:{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}|\d{{1,2}}(?:er)?\s+{MONTH}\s+\d{{4}}|\d{{4}}-\d\d(?:-\d\d)?|\d{{1,2}}/\d{{1,2}}/\d{{4}}|{MONTH}\s+\d{{4}})\b"
-PLACE = r"(?:\b(?:in|at|à|au|en|near)\s+|:\s*)((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’-]+)*)"
+PLACE = r"(?m)(?:\b(?:in|at|à|au|en|near)\s+|(?:place|lieu|origin|origine)\s*:?\s+|^\s*(?=[^,\n]{2,40}, [^\n]{2,50}$))((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’-]+)*)"
 KINDS = [  # what the goal asks for, the words that ask it, the shape of an answer
     ("price", r"\b(price|cost|prix|coût|tarif)\b", r"[$€£¥]\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|GBP)"),
     ("duration", r"\b(runtime|run time|duration|length|durée|running time)\b", r"\b\d{1,3}:\d\d(?::\d\d)?\b|\b\d+\s?h(?:ours?)?\s?\d*\s?(?:m|min)?\b|\b\d+(?:\.\d+)?\s?min(?:ute)?s?\b|\bPT(?:\d+H)?(?:\d+M)?(?:\d+S)?\b"),
@@ -145,7 +145,7 @@ KINDS = [  # what the goal asks for, the words that ask it, the shape of an answ
     ("number", r"\b(number|how many|combien|nombre|karma|score|count|copies|population|total)\b", r"(?<![\w.,])\d[\d.,\u202f\u00a0]*[kKM]?(?![\w])")]
 SAME = [{"birth", "born", "naissance", "né", "née"}, {"death", "died", "mort", "décès"}, {"release", "released", "publication", "published", "sortie", "paru", "parution"},
         {"founding", "founded", "foundation", "established", "began", "begin", "since", "fondation", "fondé", "création"}, {"stock", "copies", "available", "disponible", "exemplaires", "availability"},
-        {"runtime", "duration", "length", "durée", "running"}, {"price", "prix", "cost", "tarif"}, {"closing", "closed", "shut", "fermeture", "fermé"},
+        {"runtime", "run time", "duration", "length", "durée", "running"}, {"price", "prix", "cost", "tarif"}, {"closing", "closed", "shut", "fermeture", "fermé"},
         {"place", "lieu", "location", "city", "ville", "where"}, {"author", "auteur", "writer", "by"}, {"license", "licence"}]
 CLASS = {"book", "author", "album", "film", "movie", "user", "label", "ebook", "artist", "package", "game", "song", "track", "company", "category", "livre", "auteur", "artiste", "jeu", "utilisateur", "item", "product", "produit", "article", "page", "site", "repository", "repo", "dépôt", "band", "groupe", "disque", "series", "série"}
 
@@ -179,12 +179,18 @@ def harvest(text, subject, pat, labels, detail):
     out, low = [], text.lower()
     for m in re.finditer(pat, text, 0 if pat is PLACE else re.I):
         a, z = m.span(m.lastindex or 0)
+        # "(1938-2012)": the first year for a birth, the second for a death.
+        span = re.search(r"\((\d{4})\s*[-–]\s*(\d{4})?\)", text[max(0, a - 8):z + 8])
+        if span and labels & (SAME[0] | SAME[1]):
+            if text[a:z] == span[1 if labels & SAME[0] else 2]:
+                out.append((1.2, text[a:z], a))
+            continue
         before, after = low[max(0, a - 90):a], low[z:z + 60]
         best = 0
         for l in labels:
             for i in (x.start() for x in re.finditer(rf"\b{re.escape(l)}", before)):
                 gap = before[i + len(l):]
-                best = max(best, 3 - gap.count("\n") * 0.8 - len(gap) / 60)
+                best = max(best, 3 - gap.count("\n") * (0.35 if pat is PLACE else 0.8) - len(gap) / 60)
             i = after.find(l)
             if i >= 0:
                 best = max(best, 2 - after[:i].count("\n") * 0.8 - i / 30)
@@ -197,6 +203,8 @@ def harvest(text, subject, pat, labels, detail):
             continue
         line = low[low.rfind("\n", 0, a) + 1:a]
         # The label on the same line, and a full date rather than a bare year.
+        if pat is PLACE and "," in v:
+            best += 0.6
         best += 0.7 * any(l in line for l in labels) + 0.8 * bool(re.search(DATE, v, re.I))
         out.append((best, v, a))
     return sorted(out, key=lambda x: (-x[0], x[2]))
@@ -238,10 +246,21 @@ def cards(blocks, subject):
     return "\n".join(out)
 
 
+def flat_lines(o, key="", depth=0):
+    """The top of a JSON answer as 'key: value' lines."""
+    if depth > 2:
+        return ""
+    if isinstance(o, dict):
+        return "\n".join(x for k, v in o.items() if (x := flat_lines(v, str(k).replace("_", " "), depth + 1)))
+    if isinstance(o, list):
+        return ""
+    return f"{key}: {str(o)[:200]}" if o not in (None, "") else ""
+
+
 def exact(title, subject):
     """The page is about the subject itself, and not about a sequel or a neighbour."""
     bare = lambda x: re.sub(r"[\W_]+", " ", x.lower()).strip()
-    parts = re.split(r"\s*[|–—·•,()\[\]\n]\s*|\s-\s|\s(?:by|par|de|sur|on)\s", title)
+    parts = re.split(r"\s*[|–—·•,()\[\]\n]\s*|\s[-:/]\s|\s(?:by|par|de|sur|on)\s", title)
     return bare(subject) in {bare(re.sub(r"\b(film|album|livre|movie|book)\b|\b(19|20)\d\d\b", "", x)) for x in parts}
 
 
@@ -270,7 +289,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("9\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("10\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -421,6 +440,21 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
             if isinstance(e, PermissionError):
                 log["closed"] = str(e)
         await b.drop(p)
+    if not log["ok"]:
+        # The walk stops at a closed door: the page of the thing itself often opens by its plain address.
+        slug, root = about.replace(" ", "-"), "https://" + urlsplit(url).netloc
+        kin = [c for c in re.findall(r"\w+", aim.lower()) if c in CLASS] or ["wiki"]
+        try_ = [f"{root}/{x}/{quote(slug)}" for c in kin for x in dict.fromkeys((c, c + "s", {"package": "project"}.get(c, "wiki")))] + [f"{root}/{quote(slug)}"]
+        for d in await asyncio.gather(*(b.read(u, hunt=False) for u in try_[:5]), return_exceptions=True):
+            if isinstance(d, dict) and d["ok"] and "index" not in d["way"] and pat and covers(d["title"] + " " + d["url"], about):
+                sheet = cards([json.dumps(x) for x in d.get("jsonld", [])], about)
+                data = flat_lines(d["door"]["data"]) if d.get("door") else ""
+                got = harvest(sheet, about, pat, labels, True) or harvest(data, about, pat, labels, True) or harvest(d["title"] + "\n" + d["text"], about, pat, labels, True)
+                if got:
+                    v = got[0][1]
+                    line = next((l for l in (sheet + "\n" + data + "\n" + d["text"]).split("\n") if v in l), v)
+                    log.update(ok=True, answer=v, quote=line.strip()[:300], final=d.get("final") or d["url"], way="plain address, " + d["way"], closed="")
+                    break
     if not log["ok"]:
         # The site stays silent: the same fact stands elsewhere too.
         x = await osint(b, aim + " " + urlsplit(url).netloc.removeprefix("www."), rounds=2)
