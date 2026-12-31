@@ -21,7 +21,7 @@ One order per line. All the orders of a file run at the same time.
 | `osint https://closed.site/page` | searches GitHub, GitLab, Codeberg, npm, Stack Overflow, Hacker News and the web for another entrance to the same content, tries each address and keeps the one that works |
 | `osint a task in plain words` | the tools and methods that forges and forums propose for it |
 | `ask a question with a proper name` | changes words, engines and sources for up to four rounds, until two independent sites agree; the dossier stays and the next call resumes it |
-| `goal https://example.org \| what to find` | operates the page by itself, then replays the learned path |
+| `goal https://example.org \| the release date of the album X` | walks the site to the page of X, reads the value beside its label, then replays the learned path |
 | `table 8 \| subject \| field, field` | searches, reads up to 8 pages and fills one row per page, with its source |
 | `look https://example.org` | the buttons, links and fields of a page |
 | `open https://example.org` | a recipe: the lines that follow, up to an empty line, operate the page |

@@ -213,6 +213,8 @@ def harvest(text, subject, pat, labels, detail):
         if pat is PLACE and "," in v:
             best += 0.6
         best += 0.7 * any(l in line for l in labels) + 0.8 * bool(re.search(DATE, v, re.I) and not re.fullmatch(r"\d{4}-\d\d", v))
+        if any(re.search(rf"(?:^|\n)\s*{re.escape(l)}\s*:?\s*(?:\n|\t)[^\n]*(?:\n[^\n]*)?$", before) for l in labels):
+            best += 1.6     # the label alone on its line: the data sheet of the page
         if detail and a < 2500:
             best += 0.7     # the thing itself comes first on its page, its relatives further down
         if kind_of_year(v) and (best < 1.6 or int(v) > time.gmtime().tm_year + 2):
@@ -308,7 +310,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("18\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("19\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
