@@ -271,7 +271,7 @@ def exact(title, subject, url=""):
     """The page is about the subject itself, and not about a sequel or a neighbour."""
     bare = lambda x: re.sub(r"[\W_]+", " ", x.lower()).strip()
     segs = [unquote(x) for x in urlsplit(url).path.split("/") if re.search(r"[^\W\d_]", x)]
-    seg = re.sub(r"\.\w{2,5}$|[-_]\d+$", "", segs[-1]) if segs else ""
+    seg = re.sub(r"\.[a-z]{2,5}$|[-_](?!(?:19|20)\d\d$)\d+$", "", segs[-1]) if segs else ""
     if covers(seg, subject):        # the address names the thing: it decides
         return bare(subject) == " ".join(w for w in bare(seg).split() if w not in CLASS or w in bare(subject).split())
     head = title.partition("\n")[2]
@@ -306,7 +306,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("16\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("17\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -370,7 +370,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     if here and pat and not v:
                         got = harvest(title + "\n" + text, about, pat, labels, detail)
                         v = got[0][1] if got else ""
-                        if not v and kind in ("duration", "price", "version") and exact(title + "\n" + head, about, p.url):
+                        if not v and kind in ("duration", "price", "version") and detail and exact(title + "\n" + head, about, p.url):
                             # On the page of the thing itself, a lone running time or price speaks without a label.
                             plain = "\n".join(l for l in text[:4000].split("\n") if not re.search(r"trailer|teaser|clip|bande.annonce|extrait|video|vidéo", l, re.I))
                             if kind == "duration":
@@ -425,6 +425,9 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                             s = 4 + (2 if re.search(r"about|detail|info|more|view|read|plus|voir|bio", low) else 0)
                         if s and any(re.sub(r"[\W_]+", " ", x).strip().lower() == re.sub(r"[\W_]+", " ", about).strip().lower() for x in urlsplit(h).path.split("/")):
                             s += 3      # the address ends on the exact name
+                        asked, kept = CLASS & set(re.findall(r"\w+", aim.lower())), CLASS & set(re.findall(r"[a-z]+", urlsplit(h).path.lower().replace("artists", "artist")))
+                        if s and asked and kept and not asked & kept:
+                            s -= 7      # an artist of the same name, where the goal asks for a label
                         if s:
                             s += min(2, sum(l in low for l in labels)) + (1 if any(c in urlsplit(h).path.lower() for c in CLASS & set(re.findall(r"\w+", aim.lower()))) else 0)
                         else:
