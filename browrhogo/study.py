@@ -26,7 +26,9 @@ def exact_name(text, name):
 def quotes(text, name, extra=(), size=900):
     """The lines that name the subject, or the lines closest to the question."""
     lines = [re.sub(r"\s+", " ", l).strip() for l in text.split("\n")]
+    prose = lambda l: len(re.findall(r"[^\W\d_]{2,}", re.sub(r"https?://\S+|\S*[-_]\S*[-_]\S*", " ", l))) >= 5
     hit = [l for l in dict.fromkeys(lines) if len(l) > 25 and exact_name(l, name)]
+    hit = [l for l in hit if prose(l)] or hit[:2]
     if extra:
         hit.sort(key=lambda l: -sum(w in l.lower() for w in extra))
     out, n = [], 0
@@ -108,6 +110,14 @@ async def study(b, subject, questions, count=60):
                 if len(l) > 40 and w and n >= max(1, len(w) / 2) and (exact_name(l, subject) or exact_name(p["title"], subject)):
                     found.append((n + bool(exact_name(l, subject)), l[:420], p["url"]))
         found.sort(key=lambda x: -x[0])
+        # Mirrors repeat the same lines: one is enough.
+        once, heads = [], set()
+        for x in found:
+            k = "".join(re.findall(r"[^\W\d_]+", re.sub(r"<[^>]+>|\[\d+\]", "", x[1]).lower()))[:60]
+            if k not in heads:
+                heads.add(k)
+                once.append(x)
+        found = once
         md.append(f"## {q}\n")
         md += [f"- {l} ({u})" for _, l, u in found[:12]] or ["Zero passage met."]
         md.append("")
@@ -188,7 +198,7 @@ async def audit(b, start, limit=25):
             continue
         title, desc, f = page_faults(d)
         titles[title] += 1
-        faults.update(re.sub(r"\d+", "n", x) for x in f)
+        faults.update(re.sub(r"\d+(?! ?h1$)", "n", x) if not x.endswith("h1") else "h1 absent or multiple" for x in f)
         rows.append({"url": d["url"], "title": title[:100], "faults": ", ".join(f), "description": desc[:200], "json_ld": ", ".join(dict.fromkeys(kinds(d.get("jsonld")))), "links": len(d.get("links", [])), "length": len(d["text"])})
     yes = lambda names: ", ".join(n for n in names if rp.can_fetch(n, start)) or "zero"
     md = [f"{len(rows)} pages read, {seen['known']} addresses known.\n",
@@ -217,7 +227,8 @@ async def presence(b, name, own, angles=(), count=60):
     for eng, n in alone["engines"].items():
         got = sorted((x["ranks"][eng], x["url"]) for x in alone["results"] if eng in x["ranks"])
         own_ = [r for r, u in got if is_mine(u)]
-        md.append(f"- {eng}: " + (f"{len(own_)} of {len(got)} addresses are his, first at rank {own_[0]}" if own_ else f"zero of {len(got)}" if got else f"silent ({n})"))
+        named = [x for x in alone["results"] if eng in x["ranks"] and exact_name(" ".join((x["title"], x["text"], x["url"])), name)]
+        md.append(f"- {eng}: " + (f"{len(own_)} of {len(got)} are own addresses, first at rank {own_[0]}" if own_ else f"zero of {len(got)}, {len(named)} bear the name" if got else f"silent ({n})"))
     md.append("\n## Records in the bases\n")
     wd = None
     try:
@@ -243,14 +254,19 @@ async def presence(b, name, own, angles=(), count=60):
             md.append(f"- {lab}: " + ("; ".join(got) or "zero"))
         except Exception as e:
             md.append(f"- {lab}: unread ({type(e).__name__})")
-    others, his = [p for p in pages if not is_mine(p["url"])], [p for p in pages if is_mine(p["url"])]
+    # An address that holds the name is an account or a release under that name, never a third party.
+    tag = lambda p: "his" if is_mine(p["url"]) else "account" if exact_name(p["url"], name) or re.search(r"discogs\.com/artist|musicbrainz\.org/artist|wikidata\.org", p["url"]) and exact_name(p["title"], name) else "other"
+    for p in pages:
+        p["whose"] = tag(p)
+    his, accounts, others = ([p for p in pages if p["whose"] == k] for k in ("his", "account", "other"))
     md.append(f"\n## What others say: {len(others)} pages, {len({p['site'] for p in others})} sites\n")
     for p in others:
         md += [f"### {p['title'] or p['url']}\n\n{p['url']} · {p['date']} · {p['way']}\n"] + [f"> {s}" for s in p["said"][:4]] + [""]
-    md.append(f"## His own pages: {len(his)}\n")
-    md += [f"- {p['title']} · {p['url']}" for p in his]
+    for head, ps in (("Accounts and releases under this name elsewhere", accounts), ("Own pages", his)):
+        md.append(f"## {head}: {len(ps)}\n")
+        md += [f"- {p['title']} · {p['url']}" for p in ps] + [""]
     strange = [x for x in alone["results"][:40] if not exact_name(x["title"] + " " + x["text"] + " " + x["url"], name)]
     md.append(f"\n## Answers of the engines that speak of something else: {len(strange)}\n")
     md += [f"- {x['title']} · {x['url']}" for x in strange[:12]]
     return {"url": name, "title": f"Presence of {name}", "ok": bool(pages), "way": "presence", "text": "\n".join(md), "full": pages, "engines_seen": engines,
-            "records": [{"whose": "his" if is_mine(p["url"]) else "other", **{k: p[k] for k in ("site", "title", "url", "date", "way", "length", "engines")}} for p in pages], "seconds": round(time.time() - t, 2)}
+            "records": [{"whose": p["whose"], **{k: p[k] for k in ("site", "title", "url", "date", "way", "length", "engines")}} for p in pages], "seconds": round(time.time() - t, 2)}
