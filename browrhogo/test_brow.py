@@ -126,6 +126,9 @@ class T(unittest.TestCase):
         self.assertEqual(m.harvest("Born\nWilliam Otis Laswell\nFebruary 12, 1955 (age 71)\nSalem, Illinois, U.S.\nGenres\nDub, funk", "Bill Laswell", k[1], k[2], True)[0][1], "Salem, Illinois")
         k = m.shape("the latest version of the package httpx", "httpx")
         self.assertEqual(m.harvest(m.flat_lines({"info": {"name": "httpx", "version": "0.29.0", "requires": [1]}}), "httpx", k[1], k[2], True)[0][1], "0.29.0")
+        self.assertFalse(m.exact("Disco Elysium - Soundtrack on Steam\nDisco Elysium - Soundtrack", "Disco Elysium"))
+        self.assertTrue(m.exact("Disco Elysium on Steam\nDisco Elysium", "Disco Elysium"))
+        self.assertFalse(m.near("13 principles for a welcoming movement", "MOVEMENT 4"))
         born = "Born: March 14, 1879 in Ulm, Germany\nHe moved to Bern in 1900."
         q = "the birth place of the author Albert Einstein"
         k = m.shape(q, "Albert Einstein")

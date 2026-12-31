@@ -66,7 +66,10 @@ def near(text, subject):
     """The page speaks of the subject: every strong word of it is there."""
     w = [x for x in re.findall(r"\w{2,}", subject.lower()) if len(x) > 3] or re.findall(r"\w+", subject.lower())
     low = text.lower()
-    return sum(x in low for x in w) >= (len(w) if len(w) < 3 else 0.6 * len(w))
+    # "MOVEMENT 4" and "MOVEMENT 5" are two things: a number counts like a word.
+    if any(not re.search(rf"(?<!\d)0*{n}(?!\d)", low) for n in re.findall(r"\b\d+\b", subject)):
+        return False
+    return sum(x in low for x in w) >= (len(w) if len(w) < 5 else 0.75 * len(w))
 
 
 STOP = set("""the a an of in on at for and or by to from with is was were are did does do how who whom what when where which why that this whose
@@ -260,6 +263,9 @@ def flat_lines(o, key="", depth=0):
 def exact(title, subject):
     """The page is about the subject itself, and not about a sequel or a neighbour."""
     bare = lambda x: re.sub(r"[\W_]+", " ", x.lower()).strip()
+    head = title.partition("\n")[2]
+    if covers(head, subject):       # the heading of the page decides, when it names the thing
+        return any(bare(subject) == bare(re.sub(r"\((?:[^)]*)\)|\s(?:by|par|de)\s.*$", "", x)) for x in head.split("\n"))
     parts = re.split(r"\s*[|–—·•,()\[\]\n]\s*|\s[-:/]\s|\s(?:by|par|de|sur|on)\s", title)
     return bare(subject) in {bare(re.sub(r"\b(film|album|livre|movie|book)\b|\b(19|20)\d\d\b", "", x)) for x in parts}
 
@@ -289,7 +295,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("10\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("11\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -322,11 +328,13 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     if turn == 0:
                         raise
                     continue
+                if re.search(r"verify.?human|captcha|challenge", urlsplit(p.url).path, re.I):
+                    raise PermissionError("human check")
                 await calm(b, p)
                 try:
                     await gate(p, r.status if r else 200, r.headers if r else {})
-                except PermissionError:
-                    if turn == 0:
+                except PermissionError as e:
+                    if turn == 0 or "human" in str(e):
                         raise
                     continue
                 log["steps"].append(f"{p.url[:120]}  ({why}, {score:.1f})")
@@ -393,15 +401,15 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                             s = min(2.4, 0.8 * len((words(aim) - STOP) & words(n))) or (0.4 if re.fullmatch(r"(next|suivant|more|»|›|→).{0,12}", n, re.I) else 0)
                         if s:
                             front.append((s - 0.3 * depth, len(front) + turn * 1000, h, n[:60] or "link", depth + 1))
-                    for (a, z), names in met.items():
+                    for (a, z), names in [x for x in met.items() if x[0] != "usual"]:
                         slug = about.replace(" ", "-" if any("-" in x for x in names) else "_" if any("_" in x for x in names) else "+")
                         h = a + slug + z
-                        if len(names) > 3 and not any(re.fullmatch(r"\d+", x) for x in names) and h not in seen and h not in boxes:
+                        if len(names) > 3 and not any(re.search(r"\d{3,}", x) for x in names) and h not in seen and h not in boxes:
                             boxes.add(h)
                             front.append((5.0, len(front) + turn * 1000, h, "the site's own mould", depth + 1))
                     # The search box of the site, once from the first page that has one, once more with the class of the thing.
                     box = max((i for i, e in enumerate(els) if e["kind"] == "field" and not e["secret"] and re.search(SEARCH, e["name"] + " " + (e.get("hint") or ""), re.I) and (e["name"], e.get("hint")) not in boxes),
-                              key=lambda i: -3 * bool(re.search(r"url|wayback|mail|newsletter|date|year", els[i]["name"] + " " + (els[i].get("hint") or ""), re.I)) + bool(re.search(SEARCH, els[i]["name"], re.I)) - i / 1000, default=None)
+                              key=lambda i: -3 * bool(re.search(r"url|wayback|mail|newsletter|date|year|/salle|cinema|store|magasin|location", els[i]["name"] + " " + (els[i].get("hint") or ""), re.I)) + bool(re.search(SEARCH, els[i]["name"], re.I)) - i / 1000, default=None)
                     best = max((x[0] for x in front), default=0)
                     if again or box is None or searched > 1 or best >= 9.4:
                         break
@@ -425,9 +433,10 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     break
                 if len(spare) >= 4 or spare and not any(x[0] >= 8 for x in front):
                     break
-                if turn == 0 and max((x[0] for x in front), default=0) < 4:
+                if "usual" not in met and max((x[0] for x in front), default=0) < 5.5:
+                    met["usual"] = set()
                     # The usual search addresses, for a site whose box stays out of reach.
-                    front += [(3.0 - i / 10, i, urljoin(url, g + quote(about)), "usual search address", 1) for i, g in enumerate(("/search?query=", "/search?q=", "/?s="))]
+                    front += [(3.0 - i / 10, i, urljoin(url, g + quote(about)), "usual search address", 1) for i, g in enumerate(("/search?q=", "/recherche?q=", "/rechercher/?q=", "/search?query=", "/?s="))]
             if not log["ok"] and spare:
                 now, path = spare[0]
                 log.update(ok=True, **now, way="walk, nearest page")
@@ -445,7 +454,11 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
         slug, root = about.replace(" ", "-"), "https://" + urlsplit(url).netloc
         kin = [c for c in re.findall(r"\w+", aim.lower()) if c in CLASS] or ["wiki"]
         try_ = [f"{root}/{x}/{quote(slug)}" for c in kin for x in dict.fromkeys((c, c + "s", {"package": "project"}.get(c, "wiki")))] + [f"{root}/{quote(slug)}"]
-        for d in await asyncio.gather(*(b.read(u, hunt=False) for u in try_[:5]), return_exceptions=True):
+        # After a human check, the official interface alone is asked; the pages of the site stay in peace.
+        async def official(u):
+            x = await b.door(u)
+            return {"ok": bool(x), "title": about, "url": u, "text": "", "way": "public API", "door": x}
+        for d in await asyncio.gather(*((official(u) if log["closed"] else b.read(u, hunt=False)) for u in try_[:5]), return_exceptions=True):
             if isinstance(d, dict) and d["ok"] and "index" not in d["way"] and pat and covers(d["title"] + " " + d["url"], about):
                 sheet = cards([json.dumps(x) for x in d.get("jsonld", [])], about)
                 data = flat_lines(d["door"]["data"]) if d.get("door") else ""
@@ -588,7 +601,14 @@ async def osint(b, question, rounds=4):
         q = words(question)
         docs.sort(key=lambda d: -len(q & words(d[1])))
         log.append({"queries": now, "engines": engines, "read": len(fresh), "useful": len(docs)})
-        for k in range(0, min(len(docs), 9), 3):
+        # Values of the right nature beside their label: found without the model.
+        for u, body, way in docs if pat else []:
+            got = harvest(body, subject, pat, labels, covers(body.split("\n")[0], subject))
+            if got and got[0][0] >= 1:
+                x = got[0]
+                case["claims"].append({"answer": x[1], "quote": re.sub(r"\s+", " ", body[max(0, x[2] - 90):x[2] + 70]).strip(), "source": u, "way": way})
+        v = verdict()
+        for k in range(0, 0 if v and v[0] >= 2 else min(len(docs), 9), 3):
             part = docs[k:k + 3]
             body = "\n\n".join(f"[PAGE {i}]\n{passages(x[1], question + ' ' + subject, 700)[:900]}" for i, x in enumerate(part))
             try:
