@@ -328,7 +328,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
         p = await b.tab(accept_downloads=False)
         p.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
         front, seen, searched, model, met, boxes, spare = [(100.0, 0, url, "start", 0)], set(), 0, 0, {}, set(), []
-        silent = False
+        silent, mark = False, None
         try:
             for turn in range(limit):
                 if not front:
@@ -354,7 +354,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         raise
                     continue
                 log["steps"].append(f"{p.url[:120]}  ({why}, {score:.1f})")
-                for again in range(2):
+                for again in range(4):
                     text = (await p.evaluate(DEEP)) or await p.inner_text("body")
                     title = await p.title()
                     head = " ".join(await p.locator("h1").all_inner_texts())[:300]
@@ -409,6 +409,13 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         f.write_text(json.dumps({"url": url, "goal": aim, "answer": v, "steps": path}, ensure_ascii=False, indent=1), "utf-8")
                         break
                     els = await p.evaluate(LOOK)
+                    for wait in (4, 8) if turn == 0 and not again else ():
+                        if len(els) > 4:
+                            break
+                        await asyncio.sleep(wait)       # a first page almost empty: the site asks for a pause
+                        await p.reload(wait_until="domcontentloaded")
+                        await calm(b, p)
+                        els = await p.evaluate(LOOK)
                     if any(re.search(r"captcha|not a robot|pas un robot|human verification", e["name"], re.I) for e in els):
                         raise PermissionError("human check")
                     for e in els:
@@ -441,23 +448,28 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     for (a, z), names in [x for x in met.items() if x[0] != "usual"]:
                         slug = about.replace(" ", "-" if any("-" in x for x in names) else "_" if any("_" in x for x in names) else "+")
                         h = a + slug + z
-                        if len(names) > 3 and sum(bool(re.search(r"\d{3,}", x)) for x in names) < len(names) / 2 and h not in seen and h not in boxes:
+                        if len(names) > 3 and sum(bool(re.fullmatch(r"\d+|.*\d{5,}.*", x)) for x in names) < len(names) / 2 and h not in seen and h not in boxes:
                             boxes.add(h)
                             front.append((5.0, len(front) + turn * 1000, h, "the site's own mould", depth + 1))
                     # The search box of the site, once from the first page that has one, once more with the class of the thing.
                     box = max((i for i, e in enumerate(els) if e["kind"] == "field" and not e["secret"] and re.search(SEARCH, e["name"] + " " + (e.get("hint") or ""), re.I) and (e["name"], e.get("hint")) not in boxes),
                               key=lambda i: -3 * bool(re.search(r"url|wayback|mail|newsletter|date|year|/salle|cinema|store|magasin|location", els[i]["name"] + " " + (els[i].get("hint") or ""), re.I)) + bool(re.search(SEARCH, els[i]["name"], re.I)) - i / 1000, default=None)
                     best = max((x[0] for x in front), default=0)
-                    if again or box is None or searched > 1 or best >= 9.4:
+                    if again and searched and p.url != u and best >= 0 and again > 0 and mark in boxes or box is None or searched > 1 or best >= 9.4:
                         break
                     searched += 1
-                    boxes.add((els[box]["name"], els[box].get("hint")))
+                    mark = (els[box]["name"], els[box].get("hint"))
+                    if ("tried", mark) in boxes:
+                        boxes.add(mark)
+                    boxes.add(("tried", mark))      # a field that redraws itself gets a second chance
                     x = p.locator(f'[data-brow="{box}"]').first
                     old = p.url
                     try:
                         await x.focus(timeout=4000)
                         await x.fill("", timeout=3000)
+                        boxes.add(mark)
                     except Exception:
+                        searched -= 1
                         continue
                     await p.keyboard.type(about, delay=15)      # the field may redraw itself: the keyboard follows
                     await p.keyboard.press("Enter")
@@ -575,10 +587,10 @@ async def osint(b, question, rounds=4):
     f = b.root / "dossiers" / (re.sub(r"\W+", "-", norm(question))[:50].strip("-") + "-" + hashlib.sha1(norm(question).encode()).hexdigest()[:6] + ".json")
     try:
         case = json.loads(f.read_text("utf-8"))
-        if case.get("form") != 5:
+        if case.get("form") != 6:
             raise ValueError
     except (OSError, ValueError):
-        case = {"question": question, "asked": [], "read": {}, "claims": [], "visits": 0, "form": 5}
+        case = {"question": question, "asked": [], "read": {}, "claims": [], "visits": 0, "form": 6}
     case["visits"] += 1
     seen, tried, log, model = set(case["read"]), list(case["asked"]), [], True
     subject, key, queue = topic(question), keywords(question), []
@@ -665,7 +677,7 @@ async def osint(b, question, rounds=4):
                 if 0 <= g["page"] < len(part) and g["answer"].strip():
                     u, text, way = part[g["page"]]
                     # The quote stands on the page and holds the answer, or the claim falls.
-                    if len(g["quote"]) > 8 and norm(g["quote"]) in norm(text) and norm(g["answer"]) in norm(g["quote"]) and norm(g["answer"]) not in norm(question) and (not pat or pat is PLACE or re.search(pat, g["answer"], re.I)):
+                    if len(g["quote"]) > 8 and norm(g["quote"]) in norm(text) and norm(g["answer"]) in norm(g["quote"]) and norm(g["answer"]) not in norm(question) and (not pat or pat is PLACE or (z := re.search(pat, g["answer"], re.I)) and len(g["answer"]) < len(z[0]) + 14):
                         case["claims"].append({"answer": g["answer"].strip(), "quote": g["quote"].strip(), "source": u, "way": way})
             v = verdict()
             if v and v[0] >= 2:
