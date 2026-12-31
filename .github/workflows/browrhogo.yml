@@ -77,7 +77,7 @@ jobs:
           # One commit on the branch keeps the repository light; the forty latest folders stay.
           # Each try starts from the branch as it is now, so two runs at once keep both results.
           for i in $(seq 1 15); do
-            rm -rf /tmp/now && { git clone -q --depth 1 -b brow "$SITE" /tmp/now 2>/dev/null || git init -q -b brow /tmp/now; }
+            cd /tmp && rm -rf /tmp/now && { git clone -q --depth 1 -b brow "$SITE" /tmp/now 2>/dev/null || git init -q -b brow /tmp/now; }
             cd /tmp/now
             OLD=$(git rev-parse -q --verify HEAD || true)
             mkdir -p "runs/$DIR" watch && cp -r /tmp/out/. "runs/$DIR/"
