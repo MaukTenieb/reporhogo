@@ -69,6 +69,8 @@ BrowRhogo runs the orders of the repository owner only. A fork gives its own own
 
 6. The hunt: when a page stays closed, BrowRhogo runs `osint` by itself, once a week per site, and remembers the entrance it finds. Trials read only.
 
+7. When a page stays shut: its archived copy, the Wikidata record of its identifier, the pages of the same site that open engines hold, then the same subject on open pages. The result names which of these it gives, with the address and the date of the copy.
+
 `ask`, `goal` and `table` use an open model, Qwen3-4B, that llama.cpp runs on the GitHub machine itself. An answer counts when the page holds it word for word, and `ask` gives the quote and the address. A learned path replays in seconds, model asleep. Clicks that spend, send or erase stay with a person.
 
 Search asks up to twenty-one public sources at once and merges their rankings. The web field uses Parallel, Exa, Mwmbl, Bing, Marginalia and Wikipedia, through the access each opens to anonymous visitors.
@@ -79,6 +81,10 @@ Search asks up to twenty-one public sources at once and merges their rankings. T
 - It leaves passwords, codes and card numbers to a person.
 - A run takes about fifteen seconds to start, and the open model needs one to five minutes per question. Several questions go faster as several runs.
 - GitHub reserves Actions for work tied to the repository and forbids their use as a public server; BrowRhogo runs on demand, for its owner.
+
+## Measure of 31 December 2026
+
+BrowRhogo reads fifty addresses, most of them behind a human check or a sign-in, on one GitHub machine, in 53 seconds: 8 pages read directly, 29 public copies or records, 10 answers from neighbouring pages of the same site, 3 answers from other sites. Two of those 3 answers miss the subject; a correction follows the same day.
 
 ## Measure of 30 December 2026
 

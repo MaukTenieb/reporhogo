@@ -29,7 +29,7 @@ KEYS = [
     (r"quora\.com/topic/([^/?#]+)", "P3417"),
 ]
 ASKS = {"q", "query", "text", "search", "s", "k", "keyword", "keywords", "search_query", "searchterm", "term", "ss"}
-PLACES = {"cgi", "bin", "ea", "www", "title", "name", "book", "film", "movie", "album", "song", "master", "auteur", "author", "director", "actor", "city", "hotel", "product", "publication", "project", "artists", "topic"}
+PLACES = {"cgi", "bin", "ea", "www", "title", "name", "book", "film", "movie", "album", "song", "master", "auteur", "author", "director", "actor", "city", "hotel", "product", "publication", "project", "artists", "topic", "archive", "archives", "stable", "about", "home", "abs", "detail", "details"}
 WD = "https://www.wikidata.org/w/api.php?format=json&"
 
 
@@ -49,7 +49,8 @@ def words(url):
         w = [x for x in w if not re.fullmatch(r"\d{5,}|[a-z]{2}\d{6,}", x)]
         if w and any(re.search(r"[^\W\d_]{3,}", x) for x in w):
             good.append(" ".join(w))
-    return max(good, key=lambda s: (len(s.split()), len(s)), default="")
+    sub = u.netloc.removeprefix("www.").split(".")
+    return max(good, key=lambda s: (len(s.split()), len(s)), default=sub[0].replace("-", " ") if len(sub) > 2 and len(sub[0]) > 3 else "")
 
 
 def asked(url):

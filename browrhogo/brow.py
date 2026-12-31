@@ -267,6 +267,7 @@ DOORS = [
     (r"deezer\.com/(?:\w\w/)?(artist|album|track|playlist)/(\d+)", "https://api.deezer.com/{1}/{2}"),
     (r"(?:music|podcasts|apps|books)\.apple\.com/.*?/(?:id)?(\d{6,})", "https://itunes.apple.com/lookup?id={1}"),
     (r"wikidata\.org/wiki/(Q\d+)", "https://www.wikidata.org/wiki/Special:EntityData/{1}.json"),
+    (r"jstor\.org/stable/(\d+)", "https://api.crossref.org/works/10.2307/{1}"),
     (r"doi\.org/(10\..+)", "https://api.crossref.org/works/{1}"),
     (r"npmjs\.com/package/((?:@[^/]+/)?[^/?#]+)", "https://registry.npmjs.org/{1}/latest"),
     (r"pypi\.org/project/([^/?#]+)", "https://pypi.org/pypi/{1}/json"),
