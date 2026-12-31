@@ -1201,7 +1201,7 @@ async def run(text, out, memory=None, workers=None, mine=None):
         elif r["order"] in ("goal", "ask"):
             md.append(f"Goal: {r.get('goal', '')}\n")
             if r.get("answer"):
-                md.append(f"**{r['answer']}**\n\n{r.get('final', '')}\n")
+                md.append(f"**{r['answer']}**\n\n" + (f"« {r['quote']} »\n\n" if r.get("quote") else "") + f"{r.get('final', '')}\n")
             if r.get("state"):
                 md.append(f"{r['state']}, {r['read']} addresses read, visit {r['visits']}\n")
             md += [f"- {c['source']} · {c['way']} · « {c['quote']} »" for c in r.get("proof", [])]

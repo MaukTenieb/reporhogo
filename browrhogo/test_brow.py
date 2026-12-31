@@ -15,16 +15,10 @@ MIND = []
 
 
 class M(http.server.BaseHTTPRequestHandler):
-    """Stands for the model: finds the City field, fills it, answers with the greeting."""
+    """Stands for the model: silent, so the walk alone finds the answers."""
     def do_POST(self):
-        q = json.loads(self.rfile.read(int(self.headers["content-length"])))["messages"][1]["content"]
-        MIND.append(q)
-        if "PAGE TEXT" not in q:
-            q = "Hello Korhogo"
-        n = lambda w: int(__import__("re").search(r'^(\d+) \w+ "%s' % w, q, 8).group(1))
-        a = {"action": "answer", "n": 0, "value": "Hello Korhogo"} if "Hello Korhogo" in q else \
-            {"action": "click", "n": n("Go"), "value": ""} if "= Korhogo" in q else {"action": "fill", "n": n("City"), "value": "Korhogo"}
-        body = json.dumps({"choices": [{"message": {"content": json.dumps({"why": "x", "subject": "Korhogo", **a})}}]}).encode()
+        MIND.append(json.loads(self.rfile.read(int(self.headers["content-length"]))))
+        body = json.dumps({"choices": [{"message": {"content": json.dumps({"found": False, "value": ""})}}]}).encode()
         self.send_response(200)
         self.send_header("content-length", str(len(body)))
         self.end_headers()
@@ -34,6 +28,8 @@ class M(http.server.BaseHTTPRequestHandler):
         pass
 
 
+QUOTES = "<html><title>Quotes</title><body>" + "".join(f"<div><p>A saying number {i} by {n}</p><a href=/who/{i}>(about)</a></div>" for i, n in enumerate(("Ada Byron", "Jane Doe", "Max Born"))) + "</body></html>"
+WHO = "<html><title>Quotes</title><body><h3>%s</h3><p>Born: December %d, 1775 in Ulm</p><p>Site built on May 3, 2020</p></body></html>"
 GATE = """<html><title>Just a moment...</title><body>Verify you are human<div class='cf-turnstile'></div>
 <script>setTimeout(()=>{document.title='Inside';document.body.innerHTML='<article><p>'+'behind the door the page speaks. '.repeat(40)+'</p></article>'},2500)</script></body></html>"""
 state = {"watch": "one line of text about lizards. " * 30}
@@ -42,7 +38,7 @@ state = {"watch": "one line of text about lizards. " * 30}
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path
-        body, code = {"/art": (ART, 200), "/list": (LIST, 200), "/js": (JS, 200), "/check": (CHECK, 403), "/gate": (GATE, 403), "/app": (APP, 200),
+        body, code = {"/art": (ART, 200), "/list": (LIST, 200), "/js": (JS, 200), "/check": (CHECK, 403), "/quotes": (QUOTES, 200), "/who/0": (WHO % ("Ada Byron", 10), 200), "/who/1": (WHO % ("Jane Doe", 11), 200), "/who/2": (WHO % ("Max Born", 12), 200), "/gate": (GATE, 403), "/app": (APP, 200),
                       "/robots.txt": ("User-agent: *\nDisallow: /secret", 200),
                       "/watch": (f"<html><body><article><p>{state['watch']}</p></article></body></html>", 200),
                       "/site": ("<html><body><a href=/art>a</a><a href=/list>b</a><a href=/secret>c</a>" + "<p>home page text</p>" * 40 + "</body></html>", 200)}.get(p, ("gone", 404))
@@ -107,12 +103,18 @@ class T(unittest.TestCase):
         self.assertEqual(len(a["records"]), 5)
         self.assertEqual((b["ok"], b["closed"]), (False, "secret field"))
 
-    def test_goal_learns_then_replays(self):
-        a = self.go("goal @/app | greet the city Korhogo")[0]
-        self.assertTrue(a["ok"] and a["way"] == "open model", a)
-        n = len(MIND)
-        b = self.go("goal @/app | greet the city Korhogo")[0]
-        self.assertEqual((b["ok"], b["answer"], b["way"], len(MIND)), (True, "Hello Korhogo", "learned path, zero model", n), b)
+    def test_goal_walks_then_replays(self):
+        q = "goal @/quotes | the birth date of the author Jane Doe"
+        a = self.go(q)[0]
+        self.assertEqual((a["ok"], a["answer"], a["way"]), (True, "December 11, 1775", "walk, zero model"), a)
+        b = self.go(q)[0]
+        self.assertEqual((b["answer"], b["way"]), ("December 11, 1775", "learned path, zero model"), b)
+
+    def test_shape(self):
+        m = brow.mind
+        for q, s, k in (("the karma of the user pg", "pg", "number"), ("the release date of the ebook Frankenstein by Mary Shelley", "Frankenstein", "date"), ("the runtime of the film Night of the Living Dead", "Night of the Living Dead", "duration"), ("the birth place of the author Albert Einstein", "Albert Einstein", "text")):
+            self.assertEqual((m.topic(q), m.shape(q, s)[0]), (s, k))
+        self.assertEqual(m.harvest("Price £47.82\nAvailability\nIn stock (20 available)\nNumber of reviews 0", "x", m.shape("the number of copies in stock of the book X", "X")[1], m.shape("the number of copies in stock of the book X", "X")[2], True)[0][1], "20")
 
     def test_osint_two_sites(self):
         """Two sites with the same quote establish the fact; an invented quote falls."""
