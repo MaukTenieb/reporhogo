@@ -484,7 +484,15 @@ class Brow:
             # The owner's free Discogs key opens the official interface.
             api, head["Authorization"] = f"https://api.discogs.com/{m[1]}s/{m[2]}", "Discogs token=" + os.environ["DISCOGS_TOKEN"]
         try:
-            r = await self.get(api, headers=head, limit=80_000_000)
+            for turn in range(4):
+                try:
+                    r = await self.get(api, headers=head, limit=80_000_000)
+                    if r.status_code not in (429, 502, 503, 504):
+                        break
+                except httpx.HTTPError:
+                    if turn == 3:
+                        raise
+                await asyncio.sleep(1.5 * (turn + 1))       # a public service under load asks for patience
             if r.status_code != 200:
                 self.doors[url] = f"{api}: HTTP {r.status_code} {r.text[:200]}"
                 return None
@@ -1227,7 +1235,7 @@ async def run(text, out, memory=None, workers=None, mine=None):
                 md.append("\n" + (r["text"][:3000] if len(res) < 6 else r["text"][:400]))
         if r.get("plan"):
             md.append("\n### Ways\n")
-            md += [f"- {p['how']} {p['source']}" for p in r["plan"]]
+            md += [f"- {p['how']} · {p['source']}" for p in r["plan"]]
         h = r.get("hunt") or (r if r.get("repos") is not None else None)
         if h:
             if h.get("seen"):

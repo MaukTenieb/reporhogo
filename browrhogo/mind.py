@@ -212,8 +212,8 @@ def harvest(text, subject, pat, labels, detail):
         # The label on the same line, and a full date rather than a bare year.
         if pat is PLACE and "," in v:
             best += 0.6
-        best += 0.7 * any(l in line for l in labels) + 0.8 * bool(re.search(DATE, v, re.I))
-        if kind_of_year(v) and best < 1.6:
+        best += 0.7 * any(l in line for l in labels) + 0.8 * bool(re.search(DATE, v, re.I) and not re.fullmatch(r"\d{4}-\d\d", v))
+        if kind_of_year(v) and (best < 1.6 or int(v) > time.gmtime().tm_year + 2):
             continue        # a bare year far from its label belongs to another sentence
         out.append((best, v, a))
     return sorted(out, key=lambda x: (-x[0], x[2]))
@@ -305,7 +305,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("14\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("15\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -357,6 +357,8 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     detail = covers(title + " " + head + " " + p.url.rsplit("/", 1)[-1], about) or covers(p.url, about)
                     detail = detail and not re.search(r"/search|/recherche|[?&](q|query|s|term|search)=", p.url)
                     v = ""
+                    if re.search(r"may (also )?refer to|peut désigner|page d.homonymie|disambiguation page", text[:6000]):
+                        here = detail = False       # a list of namesakes answers for nobody
                     if pat:
                         sheet = cards(await p.evaluate(LD), about)
                         got = harvest(sheet, about, pat, labels, True) if sheet else []
