@@ -129,7 +129,7 @@ def keywords(q):
 # ---------- a goal on a site: best-first walk, answers judged on their nature and their label ----------
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|janv|févr|mars|avr|mai|juin|juil|août|sept|déc)[a-zûé]*\.?"
 DATE = rf"\b(?:{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}|\d{{1,2}}(?:er)?\s+{MONTH}\s+\d{{4}}|\d{{4}}-\d\d(?:-\d\d)?|\d{{1,2}}/\d{{1,2}}/\d{{4}}|{MONTH}\s+\d{{4}})\b"
-PLACE = r"(?:\b(?:in|at|à|au|en|near)\s+|:\s*)((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’.-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’.-]+)*)"
+PLACE = r"(?:\b(?:in|at|à|au|en|near)\s+|:\s*)((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’-]+)*)"
 KINDS = [  # what the goal asks for, the words that ask it, the shape of an answer
     ("price", r"\b(price|cost|prix|coût|tarif)\b", r"[$€£¥]\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|GBP)"),
     ("duration", r"\b(runtime|run time|duration|length|durée|running time)\b", r"\b\d{1,3}:\d\d(?::\d\d)?\b|\b\d+\s?h(?:ours?)?\s?\d*\s?(?:m|min)?\b|\b\d+(?:\.\d+)?\s?min(?:ute)?s?\b"),
@@ -204,6 +204,18 @@ AWAY = re.compile(r"login|log-in|signin|sign-in|signup|register|cart|basket|shar
 TELL = {"type": "object", "additionalProperties": False, "required": ["found", "value"], "properties": {"found": {"type": "boolean"}, "value": {"type": "string", "maxLength": 160}}}
 
 
+async def calm(b, p):
+    """The page is still; the parts drawn in shadow roots, which innerText ignores, are still too."""
+    await b.settle(p)
+    last = -1
+    for _ in range(16):
+        n = len(await p.evaluate(DEEP))
+        if not n or n == last and n > 600:
+            return
+        last = n
+        await asyncio.sleep(0.6)
+
+
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
     key = hashlib.sha1(("8\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
@@ -234,7 +246,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     continue
                 seen.add(u.rstrip("/"))
                 r = await p.goto(u, wait_until="domcontentloaded", timeout=25000)
-                await b.settle(p)
+                await calm(b, p)
                 try:
                     await gate(p, r.status if r else 200, r.headers if r else {})
                 except PermissionError:
@@ -316,7 +328,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         await p.wait_for_url(lambda z: z != old, timeout=6000)
                     except Exception:
                         pass
-                    await b.settle(p, 6000)
+                    await calm(b, p)
                     await gate(p)
                     seen.add(p.url.rstrip("/"))
                     log["steps"].append(f"{p.url[:120]}  (search box: {about})")
