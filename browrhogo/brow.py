@@ -558,6 +558,8 @@ class Brow:
             x, a = await asyncio.gather(self.index(url), elsewhere.copy(self, url, closed, extract))
             if x and "neighbouring" in x["way"]:
                 near, x = x, None
+            if a and elsewhere.asked(url) and time.time() - time.mktime(time.strptime(a["way"][-8:], "%Y%m%d")) > 90 * 86400:
+                a = None        # an old list of answers misleads
             # Of two copies, the fuller one.
             x = max([y for y in (x, a) if y], key=lambda y: len(y["text"]), default=None)
             if x:
@@ -584,7 +586,7 @@ class Brow:
             if not got:
                 try:
                     hint = re.sub(r"[-|–·].*$", "", (re.findall(r"\[([^\]]+)\]", near["text"]) or [""])[0]) if near else ""
-                    x = await elsewhere.subject(self, url, hint)
+                    x = elsewhere.neighbour(url, near) or await elsewhere.subject(self, url, hint)
                 except Exception as e:
                     x, d["error"] = None, f"{type(e).__name__}: {e}"[:200]
                 got = [x or near] if x or near else []
@@ -633,7 +635,7 @@ class Brow:
         """What two public search indexes hold of an address: their own copy, open to all."""
         same = lambda u: re.sub(r"^https?://(www\.|old\.)?|[?#].*$|/$|(?<=/\d{4})(\d*)-[^/]*$", r"\2", u).lower()
         name = re.sub(r"^https?://(www\.)?|[?#].*$", "", url)
-        got = await asyncio.gather(*(asyncio.wait_for(self.mcp(*a), 12) for a in (
+        got = await asyncio.gather(*(asyncio.wait_for(self.mcp(*a), 60) for a in (
             ("https://mcp.exa.ai/mcp", "web_search_exa", {"query": url, "numResults": 10}),
             ("https://search.parallel.ai/mcp", "web_search", {"objective": f"The page {url}: its content", "search_queries": [name]}))), return_exceptions=True)
         best, site = None, []
@@ -720,6 +722,17 @@ class Brow:
 
     # ----- search -----
     async def mcp(self, url, tool, args):
+        """An index under load asks for patience: three calls at once, then a pause and another try."""
+        async with self.hosts.setdefault("mcp " + url, asyncio.Semaphore(3)):
+            for turn in range(4):
+                try:
+                    return await asyncio.wait_for(self._mcp(url, tool, args), 12)
+                except Exception as e:
+                    if turn == 3 or not re.search(r"429|rate.?limit|too many", str(e), re.I):
+                        raise
+                    await asyncio.sleep(3 * (turn + 1))
+
+    async def _mcp(self, url, tool, args):
         """One call to a public MCP server that answers without key or account; rows of (title, url, text)."""
         h = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
 
@@ -761,7 +774,7 @@ class Brow:
                         rows.append((m.group(1), m.group(2), re.sub(r"\s*(Published|Author): .*|\s*Highlights:\s*", " ", m.group(3))))
         return rows
 
-    async def search(self, q, fields=("web", "news")):
+    async def search(self, q, fields=("web", "news"), patient=False):
         t, u = time.time(), quote_plus(q)
         J = lambda r: r.json()
         tag = lambda s: clean(re.sub("<[^>]+>", " ", s or ""))
@@ -813,12 +826,12 @@ class Brow:
         state, found = {}, {}
 
         async def ask(field, name, url, parse):
-            if name in self.tired:
+            if name in self.tired and not patient:
                 state[name] = "resting"
                 return
             try:
                 if isinstance(parse, tuple):
-                    rows = await asyncio.wait_for(self.mcp(url, *parse), 8)
+                    rows = await asyncio.wait_for(self.mcp(url, *parse), 45 if patient else 14)
                     r = None
                 else:
                     r = await asyncio.wait_for(self.get(url, tries=1), 5)

@@ -45,6 +45,7 @@ def words(url):
     for p in parts:
         p = re.sub(r"\.(html?|php|cgi|aspx?|fr|en)\b", " ", p)
         w = [x for x in re.findall(r"[^\W_]+", p) if x.lower() not in chase.DULL and x.lower() not in PLACES]
+        w = w[1:] if len(w) > 2 and re.match(r"\d{2,}[-._]", p.strip()) else w
         w = [x for x in w if not re.fullmatch(r"\d{5,}|[a-z]{2}\d{6,}", x)]
         if w and any(re.search(r"[^\W\d_]{3,}", x) for x in w):
             good.append(" ".join(w))
@@ -140,12 +141,25 @@ async def inside(b, url):
     if not q:
         return None
     host = base(urlsplit(url).netloc)
-    rows = [x for s in await asyncio.gather(b.search(f"{q} {host}", ("web",)), b.search(f"{q} {host.split('.')[0]}", ("web",))) for x in s["results"]]
+    rows = [x for s in await asyncio.gather(b.search(f"{q} {host}", ("web",), True), b.search(f"{q} {host.split('.')[0]}", ("web",), True)) for x in s["results"]]
     rows = list({x["url"]: x for x in rows if base(urlsplit(x["url"]).netloc) == host}.values())
     if not rows:
         return None
     return {"title": f"{q}, {host}", "kind": "copy", "way": f"the pages of {host} on this question, open engines", "records": [{k: x[k] for k in ("title", "url", "text")} for x in rows],
             "text": "\n".join(f"- [{x['title']}]({x['url']}) {x['text']}" for x in rows)}
+
+
+def about(need, *texts):
+    """Every word of a short name, four fifths of a long one."""
+    hay = unquote(" ".join(texts)).lower()
+    return bool(need) and sum(w in hay for w in need) >= (len(need) if len(need) < 4 else round(len(need) * .8))
+
+
+def neighbour(url, near):
+    """Among the pages that an index holds of the same site, those whose title or address names the subject."""
+    need = {w.lower() for w in re.findall(r"[^\W\d_]{3,}", words(url))}
+    rows = [l for l in near["text"].splitlines()[1:] if about(need, l.split(") ")[0])] if near and len(need) > 1 else []
+    return {"title": "", "text": "\n".join(rows), "way": "public index, the same subject on the same site", "kind": "neighbours"} if len("".join(rows)) > 250 else None
 
 
 async def subject(b, url, hint=""):
@@ -154,16 +168,15 @@ async def subject(b, url, hint=""):
     if not q:
         return None
     host, need = base(urlsplit(url).netloc), {w.lower() for w in re.findall(r"[^\W\d_]{4,}", q)}
-    found = (await b.search(q, ("web",)))["results"]
+    found = (await b.search(q, ("web",), True))["results"]
     picks, seen = [], {host}
     for x in found:
         h = base(urlsplit(x["url"]).netloc)
-        hay = (x["title"] + " " + x["text"] + " " + unquote(x["url"])).lower()
-        if h not in seen and sum(w in hay for w in need) >= max(1, round(len(need) * .6)):
+        if h not in seen and about(need, x["title"], x["url"]):
             seen.add(h)
             picks.append(x)
     got = await asyncio.gather(*(asyncio.wait_for(b.read(x["url"], hunt=False, last=False), 40) for x in picks[:6]), return_exceptions=True)
-    good = [g for g in got if isinstance(g, dict) and g["ok"] and len(g["text"]) > 400 and sum(w in g["text"].lower() for w in need) >= max(1, round(len(need) * .6))][:3]
+    good = [g for g in got if isinstance(g, dict) and g["ok"] and len(g["text"]) > 400 and about(need, g["text"])][:3]
     if not good:
         return None
     return {"title": q, "kind": "subject", "way": "same subject, " + ", ".join(urlsplit(g["url"]).netloc for g in good),
