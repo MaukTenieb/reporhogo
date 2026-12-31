@@ -171,6 +171,8 @@ async def subject(b, url, hint=""):
     host, need = base(urlsplit(url).netloc), {w.lower() for w in re.findall(r"[^\W\d_]{4,}", q)}
     found = (await b.search(q, ("web",), True))["results"]
     picks, seen = [], {host}
+    if len(need) < 2:       # one word brings the dictionaries, which know nothing of the page
+        found = [x for x in found if not re.search(r"dictionar|dictionnaire|wiktionary|larousse|merriam|thesaurus", x["url"])]
     for x in found:
         h = base(urlsplit(x["url"]).netloc)
         if h not in seen and about(need, x["title"], x["url"]):

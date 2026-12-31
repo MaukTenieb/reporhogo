@@ -550,7 +550,7 @@ class Brow:
                 d["text"] += "\n\n" + flat(door["data"])
                 d["way"] += " + public API"
             if not d["ok"]:
-                d.update(ok=True, way="public API", text=flat(door["data"], budget=[2500]))
+                d.update(ok=True, way="public API", kind="record" if d["closed"] else "page", text=flat(door["data"], budget=[2500]))
                 if not d["title"]:
                     x = door["data"] if isinstance(door["data"], dict) else {}
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
@@ -580,7 +580,7 @@ class Brow:
             if h["ok"]:
                 w = h["wins"][0]
                 d.update(ok=True, way="found by osint: " + w["address"][:120], text=self.body(w["body"]))
-        if last and not d["ok"] and d["closed"] != "private address":
+        if last and not d["ok"] and d["closed"] != "private address" and not re.match(r"localhost|[\d.]+(:\d+)?$", host):
             # The page itself stays shut: its record, its site's answers, then its subject on open pages.
             got = await asyncio.gather(elsewhere.record(self, url), elsewhere.inside(self, url), return_exceptions=True)
             got = [x for x in got if isinstance(x, dict)] or ([near] if near and len(near["text"]) > 700 else [])
