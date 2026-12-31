@@ -137,7 +137,7 @@ def keywords(q):
 
 # ---------- a goal on a site: best-first walk, answers judged on their nature and their label ----------
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|janv|févr|mars|avr|mai|juin|juil|août|sept|déc)[a-zûé]*\.?"
-DATE = rf"\b(?:{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}|\d{{1,2}}(?:er)?\s+{MONTH}\s+\d{{4}}|\d{{4}}-\d\d(?:-\d\d)?|\d{{1,2}}/\d{{1,2}}/\d{{4}}|{MONTH}\s+\d{{4}})\b"
+DATE = rf"\b(?:{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}|\d{{1,2}}(?:er)?\s+{MONTH}\s+\d{{4}}|\d{{4}}-\d\d(?:-\d\d)?|\d{{1,2}}/\d{{1,2}}/\d{{4}}|{MONTH}\s+\d{{4}})(?=\b|T\d)"
 PLACE = r"(?m)(?:\b(?:in|at|à|au|en|near)\s+|(?:place|lieu|origin|origine)\s*:?\s+|^\s*(?=[^,\n]{2,40}, [^\n]{2,50}$))((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’-]+)*)"
 KINDS = [  # what the goal asks for, the words that ask it, the shape of an answer
     ("price", r"\b(price|cost|prix|coût|tarif)\b", r"[$€£¥]\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|GBP)"),
@@ -239,7 +239,8 @@ def cards(blocks, subject):
 
     def seek(o):
         if isinstance(o, dict):
-            if covers(str(o.get("name") or o.get("headline") or ""), subject):
+            # The sheet of an article dates the web page, and says nothing of its subject.
+            if covers(str(o.get("name") or o.get("headline") or ""), subject) and not re.search(r"Article|WebPage|WebSite|Breadcrumb|Collection|ProfilePage", str(o.get("@type"))):
                 lines(o)
             else:
                 for v in o.values():
@@ -305,7 +306,7 @@ async def calm(b, p):
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("15\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("16\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -433,7 +434,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     for (a, z), names in [x for x in met.items() if x[0] != "usual"]:
                         slug = about.replace(" ", "-" if any("-" in x for x in names) else "_" if any("_" in x for x in names) else "+")
                         h = a + slug + z
-                        if len(names) > 3 and not any(re.search(r"\d{3,}", x) for x in names) and h not in seen and h not in boxes:
+                        if len(names) > 3 and sum(bool(re.search(r"\d{3,}", x)) for x in names) < len(names) / 2 and h not in seen and h not in boxes:
                             boxes.add(h)
                             front.append((5.0, len(front) + turn * 1000, h, "the site's own mould", depth + 1))
                     # The search box of the site, once from the first page that has one, once more with the class of the thing.
