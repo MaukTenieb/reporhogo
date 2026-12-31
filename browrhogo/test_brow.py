@@ -112,8 +112,14 @@ class T(unittest.TestCase):
 
     def test_shape(self):
         m = brow.mind
-        for q, s, k in (("the karma of the user pg", "pg", "number"), ("the release date of the ebook Frankenstein by Mary Shelley", "Frankenstein", "date"), ("the runtime of the film Night of the Living Dead", "Night of the Living Dead", "duration"), ("the birth place of the author Albert Einstein", "Albert Einstein", "text")):
+        for q, s, k in (("the karma of the user pg", "pg", "number"), ("the release date of the ebook Frankenstein by Mary Shelley", "Frankenstein", "date"), ("the runtime of the film Night of the Living Dead", "Night of the Living Dead", "duration"), ("the birth place of the author Albert Einstein", "Albert Einstein", "place")):
             self.assertEqual((m.topic(q), m.shape(q, s)[0]), (s, k))
+        born = "Born: March 14, 1879 in Ulm, Germany\nHe moved to Bern in 1900."
+        q = "the birth place of the author Albert Einstein"
+        k = m.shape(q, "Albert Einstein")
+        self.assertEqual((k[0], m.harvest(born, "Albert Einstein", k[1], k[2], True)[0][1]), ("place", "Ulm, Germany"))
+        k = m.shape("the release date of the ebook Frankenstein", "Frankenstein")
+        self.assertEqual(m.harvest("A novel published in 1818.\nRelease Date Oct 1, 1993", "x", k[1], k[2], True)[0][1], "Oct 1, 1993")
         self.assertEqual(m.harvest("Price £47.82\nAvailability\nIn stock (20 available)\nNumber of reviews 0", "x", m.shape("the number of copies in stock of the book X", "X")[1], m.shape("the number of copies in stock of the book X", "X")[2], True)[0][1], "20")
 
     def test_osint_two_sites(self):

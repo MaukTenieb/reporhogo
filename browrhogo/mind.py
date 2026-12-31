@@ -1,6 +1,6 @@
 """The mind of BrowRhogo: an open model on the runner itself. It learns a path once; the path then replays without it."""
 import asyncio, hashlib, json, os, re, time
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 MODEL = os.environ.get("BROW_MODEL", "http://127.0.0.1:8080")
 # Clicks that spend, send or erase stay with a person.
@@ -129,10 +129,12 @@ def keywords(q):
 # ---------- a goal on a site: best-first walk, answers judged on their nature and their label ----------
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|janv|févr|mars|avr|mai|juin|juil|août|sept|déc)[a-zûé]*\.?"
 DATE = rf"\b(?:{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}|\d{{1,2}}(?:er)?\s+{MONTH}\s+\d{{4}}|\d{{4}}-\d\d(?:-\d\d)?|\d{{1,2}}/\d{{1,2}}/\d{{4}}|{MONTH}\s+\d{{4}})\b"
+PLACE = r"(?:\b(?:in|at|à|au|en|near)\s+|:\s*)((?:[Tt]he |La |Le |L')?[A-ZÉÈÀ][\w'’.-]+(?:,? (?:the |The |of |de |sur |la )?[A-ZÉÈÀ][\w'’.-]+)*)"
 KINDS = [  # what the goal asks for, the words that ask it, the shape of an answer
     ("price", r"\b(price|cost|prix|coût|tarif)\b", r"[$€£¥]\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|GBP)"),
     ("duration", r"\b(runtime|run time|duration|length|durée|running time)\b", r"\b\d{1,3}:\d\d(?::\d\d)?\b|\b\d+\s?h(?:ours?)?\s?\d*\s?(?:m|min)?\b|\b\d+(?:\.\d+)?\s?min(?:ute)?s?\b"),
     ("date", r"\b(date|when|quand|year|année|founded in|born on)\b", DATE + r"|\b(?:1[5-9]|20)\d\d\b"),
+    ("place", r"\b(birth ?place|place|where|city|town|lieu|ville|où|location)\b", PLACE),
     ("version", r"\bversions?\b", r"\bv?\d+(?:\.\d+)+\w*\b"),
     ("number", r"\b(number|how many|combien|nombre|karma|score|count|copies|population|total)\b", r"(?<![\w.])\d[\d.,\s]*\d|(?<![\w.])\d+(?![\w])")]
 SAME = [{"birth", "born", "naissance", "né", "née"}, {"death", "died", "mort", "décès"}, {"release", "released", "publication", "published", "sortie", "paru", "parution"},
@@ -169,8 +171,8 @@ def covers(s, subject):
 def harvest(text, subject, pat, labels, detail):
     """Values of the right nature that stand next to their label; on a list page, next to the subject as well."""
     out, low = [], text.lower()
-    for m in re.finditer(pat, text, re.I):
-        a, z = m.span()
+    for m in re.finditer(pat, text, 0 if pat is PLACE else re.I):
+        a, z = m.span(m.lastindex or 0)
         before, after = low[max(0, a - 90):a], low[z:z + 60]
         best = 0
         for l in labels:
@@ -184,7 +186,13 @@ def harvest(text, subject, pat, labels, detail):
             continue
         if not detail and not covers(text[max(0, a - 260):z + 120], subject):
             continue
-        out.append((best, m.group(0).strip(" .,\n"), a))
+        v = m.group(m.lastindex or 0).strip(" .,\n")
+        if covers(v, subject) or pat is PLACE and re.match(MONTH, v, re.I):
+            continue
+        line = low[low.rfind("\n", 0, a) + 1:a]
+        # The label on the same line, and a full date rather than a bare year.
+        best += 0.7 * any(l in line for l in labels) + 0.8 * bool(re.search(DATE, v, re.I))
+        out.append((best, v, a))
     return sorted(out, key=lambda x: (-x[0], x[2]))
 
 
@@ -198,7 +206,7 @@ TELL = {"type": "object", "additionalProperties": False, "required": ["found", "
 
 async def goal(b, url, aim, gate, clean_extract, limit=14):
     """Walks the site from page to page, the most promising link first, until a page states the answer. The path is kept."""
-    key = hashlib.sha1(("7\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(("8\n" + url + "\n" + norm(aim)).encode()).hexdigest()[:12]
     f = b.root / "recipes" / f"{key}.json"
     t, about = time.time(), topic(aim)
     kind, pat, labels = shape(aim, about)
@@ -215,13 +223,13 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
     async with b.tabs:
         p = await b.tab(accept_downloads=False)
         p.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
-        front, seen, searched, model = [(100.0, 0, url, "start", [])], set(), 0, 0
+        front, seen, searched, model, met, boxes = [(100.0, 0, url, "start", 0)], set(), 0, 0, {}, set()
         try:
             for turn in range(limit):
                 if not front:
                     break
                 front.sort(key=lambda x: (-x[0], x[1]))
-                score, depth, u, why, path = front.pop(0)
+                score, _, u, why, depth = front.pop(0)
                 if u.rstrip("/") in seen:
                     continue
                 seen.add(u.rstrip("/"))
@@ -251,7 +259,7 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         x = a["value"].strip()
                         i = norm(text).find(norm(x)) if x else -1
                         around = norm(text)[max(0, i - 160):i + len(x) + 100]
-                        if a["found"] and i >= 0 and norm(x) not in norm(aim) and not covers(x, about) and (not pat or re.search(pat, x, re.I)) and (not labels or any(l in around for l in labels)):
+                        if a["found"] and i >= 0 and norm(x) not in norm(aim) and not covers(x, about) and (not pat or pat is PLACE or re.search(pat, x, re.I)) and (not labels or any(l in around for l in labels)):
                             v = x
                     if v:
                         css = await p.evaluate(PATH, [v, sorted(labels | words(about))])
@@ -267,6 +275,10 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         h = (e.get("href") or "").split("#")[0]
                         if e["kind"] != "link" or not h.startswith("http") or site(h) != home or h.rstrip("/") in seen or AWAY.search(h + " " + e["name"]):
                             continue
+                        # Addresses that differ by one word only: the site's own mould for a person, a book, a label.
+                        m = re.fullmatch(r"(.*[/=])([\w.%+-]+)(/?)", h)
+                        if m and CLASS & set(re.findall(r"[a-z]+", m[1].lower())) and CLASS & set(re.findall(r"\w+", aim.lower())) & set(re.findall(r"[a-z]+", m[1].lower())):
+                            met.setdefault((m[1], m[3]), set()).add(m[2])
                         n, low = e["name"], (e["name"] + " " + h).lower()
                         s = 0.0
                         if covers(n, about):
@@ -280,13 +292,21 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                         else:
                             s = min(2.4, 0.8 * len((words(aim) - STOP) & words(n))) or (0.4 if re.fullmatch(r"(next|suivant|more|»|›|→).{0,12}", n, re.I) else 0)
                         if s:
-                            front.append((s - 0.3 * depth, len(front) + turn * 1000, h, n[:60] or "link", path))
+                            front.append((s - 0.3 * depth, len(front) + turn * 1000, h, n[:60] or "link", depth + 1))
+                    for (a, z), names in met.items():
+                        slug = about.replace(" ", "-" if any("-" in x for x in names) else "_" if any("_" in x for x in names) else "+")
+                        h = a + slug + z
+                        if len(names) > 3 and not any(re.fullmatch(r"\d+", x) for x in names) and h not in seen and h not in boxes:
+                            boxes.add(h)
+                            front.append((5.0, len(front) + turn * 1000, h, "the site's own mould", depth + 1))
                     # The search box of the site, once from the first page that has one, once more with the class of the thing.
-                    box = next((i for i, e in enumerate(els) if e["kind"] == "field" and not e["secret"] and re.search(SEARCH, e["name"] + " " + (e.get("hint") or ""), re.I)), None)
+                    box = max((i for i, e in enumerate(els) if e["kind"] == "field" and not e["secret"] and re.search(SEARCH, e["name"] + " " + (e.get("hint") or ""), re.I) and (e["name"], e.get("hint")) not in boxes),
+                              key=lambda i: -3 * bool(re.search(r"url|wayback|mail|newsletter|date|year", els[i]["name"] + " " + (els[i].get("hint") or ""), re.I)) + bool(re.search(SEARCH, els[i]["name"], re.I)) - i / 1000, default=None)
                     best = max((x[0] for x in front), default=0)
                     if again or box is None or searched > 1 or best >= 9.4:
                         break
                     searched += 1
+                    boxes.add((els[box]["name"], els[box].get("hint")))
                     x = p.locator(f'[data-brow="{box}"]').first
                     old = p.url
                     await x.fill(about)
@@ -302,6 +322,9 @@ async def goal(b, url, aim, gate, clean_extract, limit=14):
                     log["steps"].append(f"{p.url[:120]}  (search box: {about})")
                 if log["ok"]:
                     break
+                if turn == 0 and max((x[0] for x in front), default=0) < 4:
+                    # The usual search addresses, for a site whose box stays out of reach.
+                    front += [(3.0 - i / 10, i, urljoin(url, g + quote(about)), "usual search address", 1) for i, g in enumerate(("/search?query=", "/search?q=", "/?s="))]
             if not log["ok"]:
                 raise RuntimeError(f"{len(seen)} pages read, silent about the answer")
         except Exception as e:
@@ -454,7 +477,7 @@ async def osint(b, question, rounds=4):
                 if 0 <= g["page"] < len(part) and g["answer"].strip():
                     u, text, way = part[g["page"]]
                     # The quote stands on the page and holds the answer, or the claim falls.
-                    if len(g["quote"]) > 8 and norm(g["quote"]) in norm(text) and norm(g["answer"]) in norm(g["quote"]) and norm(g["answer"]) not in norm(question) and (not pat or re.search(pat, g["answer"], re.I)):
+                    if len(g["quote"]) > 8 and norm(g["quote"]) in norm(text) and norm(g["answer"]) in norm(g["quote"]) and norm(g["answer"]) not in norm(question) and (not pat or pat is PLACE or re.search(pat, g["answer"], re.I)):
                         case["claims"].append({"answer": g["answer"].strip(), "quote": g["quote"].strip(), "source": u, "way": way})
             v = verdict()
             if v and v[0] >= 2:
