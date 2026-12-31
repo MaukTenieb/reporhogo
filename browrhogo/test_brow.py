@@ -214,6 +214,16 @@ class Elsewhere(unittest.TestCase):
         self.assertEqual(e.words("https://www.imdb.com/title/tt0074486/"), "")
         self.assertEqual(e.asked("https://bandcamp.com/search?q=Mauk%20Tenieb"), "Mauk Tenieb")
 
+    def test_study_orders(self):
+        import study
+        self.assertEqual(brow.parse("study dub | origin, studios\npresence Ann Lee | https://ann.org | music\nseo https://ann.org 9"),
+                         [("study", "dub", [["origin", "studios"]]), ("presence", "Ann Lee", [["https://ann.org"], ["music"]]), ("seo", "https://ann.org", 9)])
+        self.assertTrue(study.exact_name("by ann-lee, 2020", "Ann Lee"))
+        self.assertFalse(study.exact_name("Ann Smith and Bob Lee", "Ann Lee"))
+        _, _, f = study.page_faults({"html": "<html><title>A</title><h1>x</h1><img src=a></html>", "meta": {}, "way": "chrome"})
+        self.assertIn("description absent", f)
+        self.assertIn("1 of 1 images without alt", f)
+
     def test_door_page_without_script(self):
         self.assertEqual(brow.closed(200, {}, "<p>JavaScript is disabled in your browser. Please enable JavaScript to proceed.</p>"), "human check")
 

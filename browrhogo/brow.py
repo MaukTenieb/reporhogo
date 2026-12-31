@@ -33,6 +33,7 @@ import httpx
 import elsewhere
 import hunt as chase
 import mind
+import study
 
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
@@ -846,8 +847,9 @@ class Brow:
                 if not link:
                     continue
                 key = (field, re.sub(r"^https?://(www\.)?|/$", "", link))
-                e = found.setdefault(key, {"field": field, "title": tag(title), "url": link, "text": tag(text)[:400], "by": [], "score": 0})
-                e["by"].append(name)
+                e = found.setdefault(key, {"field": field, "title": tag(title), "url": link, "text": tag(text)[:400], "by": [], "ranks": {}, "score": 0})
+                e["by"] += [name] if name not in e["by"] else []
+                e["ranks"].setdefault(name, i + 1)
                 e["score"] += 1 / (20 + i)
         await asyncio.gather(*(ask(f, n, *a) for f in fields if f in E for n, a in E[f].items()))
         for e in found.values():
@@ -857,7 +859,7 @@ class Brow:
         return {"query": q, "ok": bool(res), "engines": state, "results": res, "seconds": round(time.time() - t, 2)}
 
     # ----- crawl -----
-    async def crawl(self, start, limit=20, pattern=None):
+    async def crawl(self, start, limit=20, pattern=None, keep_html=False):
         t, host = time.time(), urlsplit(start).netloc
         root = f"{urlsplit(start).scheme}://{host}"
         rp, maps = urllib.robotparser.RobotFileParser(), []
@@ -889,7 +891,7 @@ class Brow:
                 pass
         while todo and len(done) < limit:
             batch, todo[:] = todo[:min(8, limit - len(done))], todo[min(8, limit - len(done)):]
-            for d in await asyncio.gather(*(self.read(u) for u in batch)):
+            for d in await asyncio.gather(*(self.read(u, keep_html) for u in batch)):
                 done.append(d)
                 add(u for _, u in d.get("links", []))
         return {"url": start, "ok": any(d["ok"] for d in done), "known": len(seen), "pages": done, "seconds": round(time.time() - t, 2)}
@@ -1145,6 +1147,12 @@ def parse(text):
             jobs.append(("table", tb[2].strip(), [[c.strip() for c in tb[3].split(",") if c.strip()][:8], min(int(tb[1]), 25)]))
         elif low in ("osint", "ask") and rest.strip():
             jobs.append((low, rest.strip(), None))
+        elif low in ("study", "presence") and rest.strip():
+            a = [x.strip() for x in rest.split("|")]
+            jobs.append((low, a[0], [[y.strip() for y in x.split(",") if y.strip()] for x in a[1:3]]))
+        elif low == "seo" and urls:
+            a = rest.split()[1:]
+            jobs.append(("seo", urls[0], min(int(a[0]), 200) if a and a[0].isdigit() else 25))
         elif low == "goal" and urls and "|" in rest:
             jobs.append(("goal", urls[0], rest.split("|", 1)[1].strip()))
         elif low == "open" and urls:
@@ -1199,6 +1207,12 @@ async def run(text, out, memory=None, workers=None, mine=None):
                         w.pop("body", None)
                 elif verb == "osint":
                     r = await chase.task(b, what, mind.ask)
+                elif verb == "study":
+                    r = await study.study(b, what, opt[0] if opt else [])
+                elif verb == "presence":
+                    r = await study.presence(b, what, *(opt or [[]]))
+                elif verb == "seo":
+                    r = await study.audit(b, what, opt)
                 elif verb == "table":
                     r = await mind.table(b, what, *opt)
                 elif verb == "look":
@@ -1270,8 +1284,13 @@ async def run(text, out, memory=None, workers=None, mine=None):
         elif r.get("text"):
             r["file"] = f"{i:03d}.md"
             page(r["file"], r)
-            if r["order"] != "records":
+            if r["order"] in ("study", "presence", "seo"):
+                md.append("\n" + r["text"][:20000])
+            elif r["order"] != "records":
                 md.append("\n" + (r["text"][:3000] if len(res) < 6 else r["text"][:400]))
+        for k, p in enumerate(r.pop("full", []), 1):
+            if p["length"] > 200:
+                page(f"{i:03d}-{k:03d}.md", p)
         if r.get("plan"):
             md.append("\n### Ways\n")
             md += [f"- {p['how']} · {p['source']}" for p in r["plan"]]
