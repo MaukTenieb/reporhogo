@@ -169,6 +169,8 @@ async def subject(b, url, hint=""):
     if not q:
         return None
     host, need = base(urlsplit(url).netloc), {w.lower() for w in re.findall(r"[^\W\d_]{4,}", q)}
+    if len(need) < 2 and not asked(url):
+        return None         # one word designates too many things
     found = (await b.search(q, ("web",), True))["results"]
     picks, seen = [], {host}
     if len(need) < 2:       # one word brings the dictionaries, which know nothing of the page
