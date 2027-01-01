@@ -15,7 +15,7 @@ PLACES = {"imdb": "imdb.com", "letterboxd": "letterboxd.com", "discogs": "discog
           "allmusic": "allmusic.com", "genius": "genius.com", "youtube": "youtube.com", "github": "github.com", "substack": "substack.com", "medium": "medium.com", "etsy": "etsy.com", "leboncoin": "leboncoin.fr", "sens critique": "senscritique.com",
           "senscritique": "senscritique.com", "musicbrainz": "musicbrainz.org", "soundcloud": "soundcloud.com", "quora": "quora.com", "stack overflow": "stackoverflow.com", "rate your music": "rateyourmusic.com", "internet archive": "archive.org"}
 LINK = r"(?:de|du|des|d|of|the|la|le|les|von|van|and|&|et|in|to|a|for|on|at|l)"
-KINDS = ("fact", "list", "study", "audit", "presence", "file", "howto", "operate")
+KINDS = ("fact", "list", "study", "audit", "presence", "file", "howto", "operate", "situation")
 BRIEF = {"type": "object", "additionalProperties": False, "required": ["kind", "subject", "site", "columns", "count", "questions", "queries"], "properties": {
     "kind": {"type": "string", "enum": list(KINDS)}, "subject": {"type": "string", "maxLength": 90}, "site": {"type": "string", "maxLength": 80},
     "columns": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 24}}, "count": {"type": "integer", "minimum": 0, "maximum": 300},
@@ -50,7 +50,7 @@ def sort_of(col):
 def names(aim):
     """The proper names of a job, in order: « Ghosts » then « Techno Animal ». Places to look in and first words of a sentence stay out."""
     s = re.sub(r"https?://\S+", " ", aim)
-    s = re.sub(r"^\s*(?:compare[rz]?|liste[rz]?|list|trouve[rz]?|find|cherche[rz]?|search|donne[rz]?|give|fais|faire|make|étudie[rz]?|study|analyse[rz]?|télécharge[rz]?|download|résume[rz]?|montre[rz]?|show)\b\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*(?:compare[rz]?|liste[rz]?|list|trouve[rz]?|find|cherche[rz]?|search|donne[rz]?|give|fais|faire|make|étudie[rz]?|study|analyse[rz]?|télécharge[rz]?|download|résume[rz]?|montre[rz]?|show|dresse[rz]?|établi[rts]?|cartographie[rz]?|map)\b\s*", "", s, flags=re.I)
     quoted = re.findall(r"[«\"“]\s*([^»\"”]{2,90}?)\s*[»\"”]", s)
     s = re.sub(r"[«\"“][^»\"”]*[»\"”]", " , ", s)
     for p in PLACES:
@@ -65,6 +65,8 @@ def names(aim):
         up = bare[:1].isupper() or bare[:1].isdigit() and cur
         if up and i == 0 and s[:1] == aim.strip()[:1] and not (len(toks) > 1 and toks[1][:1].isupper() and toks[1].lower() not in mind.STOP):
             up = False          # « Liste », « Trouve », « Find »
+        if up and (bare.lower() in ("internet", "web") or re.fullmatch(r"(?:seo|geo)(?:\W*(?:seo|geo))*", bare.lower())):
+            up = False
         if up and bare.lower() in ("pdf", "seo", "geo", "epub", "csv", "url", "html"):
             up = False
         if up:
@@ -97,6 +99,8 @@ def guess(aim):
     kind = ""
     if re.search(r"\b(audit|seo|geo|référencement)\b", low) and site:
         kind = "audit"
+    elif names(aim) and re.search(r"\b(seo|geo|référencement|visibilité|visibility)\b|présences? (?:sur )?(?:internet|web|en ligne|num[eé]rique)|online presence|carte des présences|cartograph|situation (?:sur )?internet", low):
+        kind = "situation"
     elif re.match(r"\s*(comment|how (to|do|can)|avec quel (outil|logiciel)|which tool)\b", low):
         kind = "howto"
     elif re.search(r"\b(présence|presence|où (parle|trouve|apparaît)|where .* appear|qui parle|mentions? d)", low):
@@ -136,7 +140,7 @@ async def brief(b, aim):
         m = re.search(r"\b(?:pdf|epub|fichier|file|csv|mp3|document)\b\s+(?:original\s+)?(?:du|de la|de l['’]|des|de|d['’]|of the|of)\s*(?:(?:l['’])?(?:article|livre|texte|book|paper|essai|rapport)\s+)?(.{4,90}?)\s*[.?!]*$", aim, re.I)
         if m:
             plan["subject"], plan["with"] = m[1], []
-    if kind and (who or kind == "file") and (cols or kind in ("audit", "presence", "file", "fact", "operate")) or kind in ("audit", "howto"):
+    if kind and (who or kind == "file") and (cols or kind in ("audit", "situation", "presence", "file", "fact", "operate")) or kind in ("audit", "howto"):
         plan["model"] = "zero need"     # the sentence says everything: twenty seconds saved
         return plan
     try:
@@ -767,6 +771,83 @@ async def method(b, aim, w, say):
     return [{"tool": r, "url": f"https://github.com/{r}", "cited by": ", ".join(sorted(s))[:200], "sites": n} for n, r, s in top if n > 1], [{"tool": m, "url": "", "cited by": ", ".join(sorted(s))[:200], "sites": n} for n, m, s in plan_names], steps, list({l: u for l, u in lines}.items())[:8]
 
 
+PROFILES = {"YouTube": "https://www.youtube.com/@{h}", "Bandcamp": "https://{h}.bandcamp.com/music", "SoundCloud": "https://soundcloud.com/{h}", "Substack": "https://{h}.substack.com/archive", "Medium": "https://medium.com/@{h}",
+            "GitHub": "https://github.com/{h}", "Bluesky": "https://bsky.app/profile/{h}.bsky.social", "Instagram": "https://www.instagram.com/{h}/", "TikTok": "https://www.tiktok.com/@{h}", "X": "https://x.com/{h}", "Facebook": "https://www.facebook.com/{h}",
+            "Vimeo": "https://vimeo.com/{h}", "Last.fm": "https://www.last.fm/music/{p}", "Rate Your Music": "https://rateyourmusic.com/artist/{u}", "Genius": "https://genius.com/artists/{g}", "Linktree": "https://linktr.ee/{h}"}
+
+
+async def situation(b, aim, plan, say):
+    """The whole state of a name: engines, bases, platforms, third parties, own sites; then what to do, by weight."""
+    name = plan["subject"]
+    h = re.sub(r"[^a-z0-9]", "", mind.norm(name))
+    say("asks the engines and the bases, reads what speaks of the name")
+    pres = asyncio.ensure_future(study.presence(b, name, [], [x for x in ("official site", "interview", "review", "YouTube", "Bandcamp") if x]))
+
+    async def profile(k, pat):
+        u = pat.format(h=h, p=quote(name.replace(" ", "+"), safe="+"), u=quote(mind.norm(name).replace(" ", "-")), g=quote(name.capitalize().replace(" ", "-")))
+        d = await chase.brief(b.read(u, hunt=False, last=False), 45, {})
+        seen = (d.get("title") or "") + " " + (d.get("text") or "")[:20000]
+        ok = bool(d.get("ok")) and bool(study.exact_name(seen, name))
+        last = ""
+        if ok and k == "YouTube":
+            m = re.search(r"(UC[\w-]{22})", json.dumps([d.get("links"), d.get("meta"), d.get("jsonld")], ensure_ascii=False) + (d.get("text") or ""))
+            m = m or re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', (await b.get(u)).text)
+            if m:
+                f = await chase.brief(b.read(f"https://www.youtube.com/feeds/videos.xml?channel_id={m[1]}", hunt=False, last=False), 20, {})
+                last = ", ".join(f"{x['date'][:10]} {x['title']}" for x in (f.get("records") or [])[:3])
+        return {"platform": k, "address": u, "state": "read, bears the name" if ok else f"shut ({d['closed']})" if d.get("closed") else "nothing under this address", "way": d.get("way", ""), "last": last}
+    say(f"knocks at {len(PROFILES)} platforms")
+    r, *plat = await asyncio.gather(pres, *(profile(*x) for x in PROFILES.items()))
+    pages = r.get("full") or []
+    # The sites of the name: official site of Wikidata, hosts and folders that bear the name.
+    sites = []
+    try:
+        q = re.search(r"Wikidata (Q\d+)", r["text"])
+        c = (await b.get(f"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&entity={q[1]}&property=P856")).json()["claims"].get("P856", []) if q else []
+        sites += [x["mainsnak"]["datavalue"]["value"] for x in c]
+    except Exception:
+        pass
+    for p in pages:
+        u = urlsplit(p["url"])
+        if h in u.netloc.replace("-", "").replace(".", "") and not re.search(study.PLATFORMS + "|substack|medium|tumblr", u.netloc):
+            sites.append(f"{u.scheme}://{u.netloc}/")
+    sites = list({study.SAME(s): s for s in sites if h in study.SAME(s).replace("-", "").replace(".", "") or len(sites) == 1}.values())[:2]
+    audits = []
+    for s in sites:
+        say(f"audits {s}")
+        audits.append(await chase.brief(study.audit(b, s, 25), 130, {"ok": False, "url": s, "text": "unread in the time given", "records": []}))
+    others = [p for p in pages if p.get("whose") == "other"]
+    ranks = re.findall(r"(?m)^- ([\w .]+): (\d+) of (\d+) are own addresses, first at rank (\d+)|^- ([\w .]+): zero of (\d+), (\d+) bear", r["text"])
+    todo = []
+    if "Wikidata: zero" in r["text"]:
+        todo.append((9, "zero Wikidata entry: the answer engines lack the record that links the accounts"))
+    if re.search(r"encyclopedia articles", r["text"]) and re.search(r", 0 encyclopedia", r["text"]):
+        todo.append((4, "a Wikidata entry, and zero Wikipedia article"))
+    if len(others) < 15:
+        todo.append((8, f"{len(others)} pages by third parties on {len({p['site'] for p in others})} sites: the authority of the name rests on its own pages"))
+    for a in audits:
+        rows = a.get("records") or []
+        low = a.get("text", "")
+        for pat, w, say_ in ((r"robots.txt: absent", 5, "zero robots.txt"), (r"sitemap declared: zero", 6, "zero sitemap declared"), (r"llms.txt: absent", 3, "zero llms.txt"), (r"answer engines admitted: zero", 9, "the answer engines stay outside")):
+            if re.search(pat, low):
+                todo.append((w, f"{study.HOST(a['url'])}: {say_}"))
+        for k, n in re.findall(r"(?m)^- ([a-zA-Z][^:\n]+): (\d+)$", low):
+            if int(n) >= max(3, .2 * len(rows)):
+                todo.append((min(7, 2 + 5 * int(n) / max(1, len(rows))), f"{study.HOST(a['url'])}: {k}, {n} pages of {len(rows)}"))
+    none = [x["platform"] for x in plat if x["state"].startswith("nothing")]
+    if none:
+        todo.append((2, "zero page under the expected address on " + ", ".join(none) + " (the account may bear another address)"))
+    todo.sort(key=lambda x: -x[0])
+    text = ["## To do, by weight\n\n" + "\n".join(f"{i}. {x}" for i, (_, x) in enumerate(todo, 1)),
+            "## Platforms\n\n" + "\n".join(f"- {x['platform']}: {x['state']} · {x['address']}" + (f" · {x['way']}" if x["way"] and "http" != x["way"] else "") + (f" · last: {x['last']}" if x["last"] else "") for x in plat),
+            r["text"]] + [f"## Site {a['url']}\n\n{a['text']}" for a in audits]
+    miss = ["the ranks of Google, the traffic, the answers of ChatGPT and Gemini: outside the reach of an anonymous visitor"]
+    miss += [f"{x['platform']}: {x['state']}" for x in plat if x["state"].startswith("shut")]
+    if not sites:
+        miss.append("the own site of the name: none met")
+    return {**r, "ok": bool(pages), "platforms": plat, "records": r.get("records") or []}, text, miss
+
+
 # ---------- the job ----------
 async def files(b, aim, plan, say):
     ext = (re.search(r"\b(pdf|epub|mobi|csv|xlsx?|docx?|zip|mp3|json)\b", aim, re.I) or ["pdf"])[0].lower()
@@ -806,9 +887,9 @@ async def files(b, aim, plan, say):
 
 async def do(b, aim):
     try:
-        return await asyncio.wait_for(job(b, aim), 480)
+        return await asyncio.wait_for(job(b, aim), 540)
     except asyncio.TimeoutError:
-        return {"url": aim, "ok": False, "way": "do", "text": "", "error": "eight minutes passed without an end"}
+        return {"url": aim, "ok": False, "way": "do", "text": "", "error": "nine minutes passed without an end"}
 
 
 async def job(b, aim):
@@ -826,6 +907,9 @@ async def job(b, aim):
         n = len(r.get("records") or [])
         missing += [] if n else ["the site gives no page"]
         text.append(r["text"])
+    elif kind == "situation":
+        r, more, missing = await situation(b, aim, plan, say)
+        text += more
     elif kind == "presence":
         r = await study.presence(b, sub, [study.HOST(url)] if url else [], [q.replace(sub, "").strip() for q in plan["queries"] if q.replace(sub, "").strip()][:4] or ["interview", "review", "album"])
         text.append(r["text"])
