@@ -63,11 +63,16 @@ GITLAB = ("gitlab.com", "foss.heptapod.net", "gitgud.io", "framagit.org")
 row = lambda name, url, about, stars, readme: {"name": name or "", "url": url, "about": about or "", "stars": stars or 0, "readme": readme}
 
 
+FORGE = re.compile(r"https?://((?:www\.)?(?:github\.com|gitlab\.com|codeberg\.org|bitbucket\.org|gitee\.com|gitcode\.com|framagit\.org|git\.sr\.ht|sourceforge\.net/projects|notabug\.org|gitea\.com|salsa\.debian\.org|gitlab\.[\w.]+|git\.[\w.]+))/([\w.~-]+(?:/[\w.-]+)?)")
+
+
 def sources(q):
     """The forges of Reporhogo that answer without a key, and Software Heritage for all the others."""
     u, p = quote_plus(q), quote(q, safe="")
-    yield "GitHub", f"https://api.github.com/search/repositories?q={u}&sort=stars&per_page=10", lambda d: [
+    yield "GitHub", f"https://api.github.com/search/repositories?q={u}&sort=stars&per_page=40", lambda d: [
         row(x["full_name"], x["html_url"], x["description"], x["stargazers_count"], f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md") for x in d["items"]]
+    yield "ecosyste.ms", f"https://repos.ecosyste.ms/api/v1/topics/{quote(q.split()[0].lower(), safe='')}?per_page=60", lambda d: [
+        row(x["full_name"], x["html_url"], x["description"], x.get("stargazers_count"), f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md" if "//github.com/" in x["html_url"] else x["html_url"]) for x in d.get("repositories", [])]
     yield "npm", f"https://registry.npmjs.org/-/v1/search?text={u}&size=8", lambda d: [
         row("npm " + x["package"]["name"], x["package"]["links"]["npm"], x["package"].get("description"), 0, "https://registry.npmjs.org/" + x["package"]["name"]) for x in d["objects"]]
     for h in GITLAB:
@@ -93,6 +98,8 @@ async def forges(b, queries, log=None):
     """The repositories that treat the same matter, in every forge at once. The large ones get every question, the small ones the name."""
     async def one(name, u, f):
         try:
+            if name == "GitHub":
+                await b.turn("github search", 9)
             r = await asyncio.wait_for(b.get(u, tries=1), 9)
             got = f(r.json()) if r.status_code == 200 else []
             if log is not None:
@@ -102,9 +109,21 @@ async def forges(b, queries, log=None):
             if log is not None:
                 log.setdefault(name, type(e).__name__)
             return []
-    asks = {(n, u): f for i, q in enumerate(queries) for n, u, f in sources(q) if i == 0 or n in ("GitHub", "npm", "gitlab.com", "codeberg.org", "Gitee")}
+    # An anonymous visitor has ten searches a minute at GitHub: one wide question serves better than seven narrow ones.
+    asks = {(n, u): f for i, q in enumerate(queries) for n, u, f in sources(q) if i == 0 or (n in ("npm", "gitlab.com") and i < 3)}
+    async def engines():
+        """The forges without an open search, or with a door of their own, read through the open engines."""
+        got = await asyncio.gather(*(b.search(q, ("web", "code"), True) for q in (f"{queries[0]} api client repository source code", f"{queries[0]} scraper git codeberg sourceforge gitee framagit sourcehut")), return_exceptions=True)
+        rows = []
+        for x in (x for g in got if isinstance(g, dict) for x in g["results"]):
+            m = FORGE.match(x["url"])
+            if m:
+                rows.append(row(m[2].strip("/"), m[0], x["text"][:300], 0, f"https://raw.githubusercontent.com/{m[2]}/HEAD/README.md" if "github.com" in m[1] else m[0]))
+        if log is not None:
+            log["open engines"] = len(rows)
+        return rows
     seen, out = set(), []
-    for rows in await asyncio.gather(*(one(n, u, f) for (n, u), f in asks.items())):
+    for rows in await asyncio.gather(engines(), *(one(n, u, f) for (n, u), f in asks.items())):
         for x in rows:
             if x["url"] not in seen:
                 seen.add(x["url"])
@@ -127,13 +146,14 @@ async def forums(b, queries):
             out.extend({"name": html.unescape(i["title"]), "url": i["link"], "text": "\n".join(by.get(i["question_id"], [])[:3])} for i in items)
 
     async def issues(q):
+        await b.turn("github search", 9)
         r = await b.get(f"https://api.github.com/search/issues?q={quote_plus(q + ' comments:>1')}&per_page=6", tries=1)
         out.extend({"name": i["title"], "url": i["html_url"], "text": i.get("body") or ""} for i in r.json().get("items", []))
 
     async def web(q):
         s = await b.search(q, ("web", "code", "social"))
         out.extend({"name": e["title"], "url": e["url"], "text": e["text"]} for e in s["results"][:10])
-    await asyncio.gather(*(f(q) for q in queries for f in (stack, issues)), *(web(q) for q in queries), return_exceptions=True)
+    await asyncio.gather(*(stack(q) for q in queries), issues(queries[0]), *(web(q) for q in queries), return_exceptions=True)
     return list({x["url"]: x for x in out}.values())
 
 

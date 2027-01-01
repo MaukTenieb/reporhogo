@@ -289,6 +289,12 @@ DOORS = [
     (r"deezer\.com/(?:\w\w/)?(artist|album|track|playlist)/(\d+)", "https://api.deezer.com/{1}/{2}"),
     (r"(?:music|podcasts|apps|books)\.apple\.com/.*?/(?:id)?(\d{6,})", "https://itunes.apple.com/lookup?id={1}"),
     (r"wikidata\.org/wiki/(Q\d+)", "https://www.wikidata.org/wiki/Special:EntityData/{1}.json"),
+    (r"metmuseum\.org/art/collection/search/(\d+)", "https://collectionapi.metmuseum.org/public/collection/v1/objects/{1}"),
+    (r"openlibrary\.org/(works|books|authors)/(OL\w+)", "https://openlibrary.org/{1}/{2}.json"),
+    (r"(superuser|serverfault|askubuntu|mathoverflow)\.(?:com|net)/questions/(\d+)", "https://api.stackexchange.com/2.3/questions/{2}/answers?site={1}&order=desc&sort=votes&filter=withbody"),
+    (r"(superuser|serverfault|askubuntu|stackoverflow)\.com/questions/tagged/([^/?#]+)", "https://api.stackexchange.com/2.3/questions?site={1}&tagged={2}&order=desc&sort=activity&filter=withbody"),
+    (r"([\w-]+)\.stackexchange\.com/questions/(\d+)", "https://api.stackexchange.com/2.3/questions/{2}/answers?site={1}&order=desc&sort=votes&filter=withbody"),
+    (r"gitlab\.com/([\w.-]+)/([\w.-]+)/?$", "https://gitlab.com/api/v4/projects/{1}%2F{2}"),
     (r"jstor\.org/stable/(\d+)", "https://api.crossref.org/works/10.2307/{1}"),
     (r"doi\.org/(10\..+)", "https://api.crossref.org/works/{1}"),
     (r"npmjs\.com/package/((?:@[^/]+/)?[^/?#]+)", "https://registry.npmjs.org/{1}/latest"),
@@ -356,7 +362,7 @@ class Brow:
             self.sites = {}
         self.tired, self.hunted, self.doors = set(), set(), {}
         self.hosts, self.pw, self.chrome = {}, None, None
-        self.slim, self.wanted = False, {}
+        self.slim, self.wanted, self.turns = False, {}, {}
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.quick, self.lights = os.environ.get("BROW_OBSCURA"), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
@@ -412,6 +418,16 @@ class Brow:
                     await asyncio.sleep(w)
                     continue
             return r
+
+    async def turn(self, name, per_minute):
+        """Waits for a place, for services that count the questions of each visitor."""
+        q = self.turns.setdefault(name, [])
+        while True:
+            q[:] = [x for x in q if time.time() - x < 61]
+            if len(q) < per_minute:
+                q.append(time.time())
+                return
+            await asyncio.sleep(61 - time.time() + q[0])
 
     async def browser(self):
         async with self.lock:
@@ -631,8 +647,19 @@ class Brow:
                     x = door["data"] if isinstance(door["data"], dict) else {}
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
         near = None
+        if not d["ok"] and d["closed"] in ("human check", "refused (403)") and not self.mine and re.fullmatch(r"/?|/archive/?|/news/?|/blog/?", urlsplit(url).path) and not urlsplit(url).query:
+            await self.feed(url, d)
+            if d["ok"] and aside:
+                aside.cancel()
+                aside = None
+        short = None
         for route in known.get("routes", []) if not d["ok"] and d["closed"] != "private address" else []:
             await self.follow(url, d, route)
+            if d["ok"] and len(d["text"]) < 1500:
+                # A few lines from the service itself complete a copy, and replace none.
+                short = short or (d["way"], d["text"])
+                d.update(ok=False, text="", way="")
+                d.pop("kind", None)
             if d["ok"]:
                 if aside:
                     aside.cancel()
@@ -652,7 +679,7 @@ class Brow:
                 d.setdefault("kind", "copy")
         if aside:
             aside.cancel()
-        if hunt and not self.mine and not d["ok"] and d["closed"] != "private address" and host not in self.hunted and time.time() - known.get("hunted", 0) > 7 * 86400:
+        if hunt and not self.mine and not d["ok"] and d["closed"] and d["closed"] != "private address" and host not in self.hunted and time.time() - known.get("hunted", 0) > 7 * 86400:
             # The way is shut: search for those who found another one.
             self.hunted.add(host)
             known["hunted"] = int(time.time())
@@ -682,10 +709,15 @@ class Brow:
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
         elif not self.mine and not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if rest and known.get("hunted"):
             self.sites[host] = known
-        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and time.time() - known.get("learned", 0) > 7 * 86400:
+        if short:
+            d["text"] = short[1] + "\n\n" + d["text"] if d["ok"] else short[1]
+            d["way"] = (d["way"] + " + " if d["ok"] else "") + short[0]
+            d["ok"] = True
+            d.setdefault("kind", "record")
+        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 2 or time.time() - known.get("learned", 0) > 7 * 86400):
             self.wanted.setdefault(host, url)       # the answer leaves now; the search for a better way follows it
         if not keep_html:
             d.pop("html", None)
@@ -713,6 +745,21 @@ class Brow:
                 d.update(ok=True, kind="page", way="learned way: " + u[:120], text=self.body(r.text), source=route.get("source", ""))
         except (IndexError, httpx.HTTPError):
             pass
+
+    async def feed(self, url, d):
+        """The feed that a site publishes for robots, when its home page receives people only."""
+        root = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+        for p in ("/feed", "/rss.xml", "/rss"):
+            try:
+                r = await asyncio.wait_for(self.get(root + p, tries=1), 8)
+                rows = feed_rows(r.content) if r.status_code == 200 and re.search(rb"<(rss|feed|rdf:RDF)\b", r.content[:1500], re.I) else []
+            except Exception:
+                continue
+            if r.status_code == 403:
+                return          # the same door: no need to knock again
+            if len(rows) > 2:
+                d.update(ok=True, kind="page", way="feed of the site, " + p, records=rows, text="\n".join(f"- {x['date']} [{x['title']}]({x['url']}) {x.get('text', '')[:600]}" for x in rows))
+                return
 
     async def copies(self, url):
         got = await asyncio.gather(self.index(url), elsewhere.copy(self, url, closed, extract), return_exceptions=True)
@@ -1489,11 +1536,11 @@ async def learn(memory, limit=8):
     async with Brow(root / "learn", memory) as b:
         async def one(host, url):
             try:
-                h = await asyncio.wait_for(chase.solve(b, url, flat, closed), 150)
+                h = await asyncio.wait_for(chase.solve(b, url, flat, closed), 240)
             except Exception as e:
                 h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
             routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
-            got[host] = {"learned": int(time.time()), **({"routes": routes} if routes else {})}
+            got[host] = {"lv": 2, "learned": int(time.time()), **({"routes": routes} if routes else {})}
             notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error")})
         await asyncio.gather(*(one(*x) for x in list(want.items())[:limit]))
         b.wanted = {}
