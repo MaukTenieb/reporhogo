@@ -3,6 +3,8 @@ import asyncio
 import json
 import re
 import time
+from contextvars import ContextVar
+from html import unescape
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
 import hunt as chase
@@ -57,6 +59,9 @@ def names(aim):
     toks = re.findall(r"[\w&'’.+-]+|[,;:?!()]", s)
     for i, w in enumerate(toks + [","]):
         bare = re.sub(r"^(?:[ldLD]|[Qq]u)['’]", "", w).strip(".'’")
+        if cur and bare != w.strip(".'’") and bare[:1].isupper():       # « 85-92 d'Aphex Twin »: two names
+            out.append(" ".join(cur))
+            cur = []
         up = bare[:1].isupper() or bare[:1].isdigit() and cur
         if up and i == 0 and s[:1] == aim.strip()[:1] and not (len(toks) > 1 and toks[1][:1].isupper() and toks[1].lower() not in mind.STOP):
             up = False          # « Liste », « Trouve », « Find »
@@ -131,7 +136,7 @@ async def brief(b, aim):
         m = re.search(r"\b(?:pdf|epub|fichier|file|csv|mp3|document)\b\s+(?:original\s+)?(?:du|de la|de l['’]|des|de|d['’]|of the|of)\s*(?:(?:l['’])?(?:article|livre|texte|book|paper|essai|rapport)\s+)?(.{4,90}?)\s*[.?!]*$", aim, re.I)
         if m:
             plan["subject"], plan["with"] = m[1], []
-    if kind and (who or kind == "file") and (cols or kind in ("audit", "presence", "file", "fact", "operate")) or kind == "audit":
+    if kind and (who or kind == "file") and (cols or kind in ("audit", "presence", "file", "fact", "operate")) or kind in ("audit", "howto"):
         plan["model"] = "zero need"     # the sentence says everything: twenty seconds saved
         return plan
     try:
@@ -199,6 +204,13 @@ def fit(rows, cols, source):
     rows = [{k: v for k, v in r.items() if k != "section"} for r in rows]
     if re.search(NOISE, part, re.I):
         return []
+    # « Director: Yes »: a filmography tells what the person did on each film.
+    did = next((v for k, v in {r"r[eé]alis|direct": r"^(director|directed|r[eé]alisat\w+)", r"[eé]cri|writ": r"^(writer|written|sc[eé]nar\w+|screenplay)", r"jou[eé]|act": r"^(actor|acteur)", r"produi|produc": r"^(producer|produc\w+)"}.items() if re.search(k, WISH.get(), re.I)), None)
+    col = next((k for k in rows[0] if did and re.search(did, k, re.I)), None)
+    if col and sum(bool(re.fullmatch(r"yes|no|oui|non|x|✓|✔|", str(r.get(col, "")).strip(), re.I)) for r in rows) > .7 * len(rows):
+        rows = [r for r in rows if re.fullmatch(r"yes|oui|x|✓|✔", str(r.get(col, "")).strip(), re.I)]
+        if not rows:
+            return []
     source += "#" + part.replace(" ", "_") if part else ""
     keys = list(dict.fromkeys(k for r in rows for k in r))
     use, left = {}, [k for k in keys if k not in ("image", "url")]
@@ -227,7 +239,7 @@ def fit(rows, cols, source):
         for c in cols[1:]:
             if not x[c] and sort_of(c) == "date":
                 x[c] = tidy("date", " ".join(str(v) for k, v in r.items() if k not in ("url", "image", use[cols[0]])))
-        if re.search(r"\w{2,}", x[cols[0]]) and len(x[cols[0]]) < 110:
+        if re.search(r"\w{2,}", x[cols[0]]) and len(x[cols[0]]) < 110 and mind.norm(x[cols[0]]) not in map(mind.norm, keys):
             out.append({**x, "url": r.get("url", ""), "source": source})
     return out
 
@@ -237,7 +249,7 @@ async def discs(b, subject, cols, label):
     api = "https://musicbrainz.org/ws/2/"
     what = "label" if label else "artist"
     try:
-        hits = (await b.get(f"{api}{what}?fmt=json&limit=5&query=" + quote(f'{what}:"{subject}"'))).json()[what + "s"]
+        hits = (await b.get(f"{api}{what}?fmt=json&limit=5&query=" + quote(f'{what}:"{subject}"'), tries=5)).json()[what + "s"]
         hit = next((x for x in hits if mind.norm(x["name"]) == mind.norm(subject)), None) or next((x for x in hits if mind.norm(subject) in mind.norm(x["name"])), None)
         if not hit:
             return []
@@ -245,7 +257,7 @@ async def discs(b, subject, cols, label):
         for off in range(0, 400, 100):
             await b.turn("musicbrainz", 50)
             u = f"{api}release?label={hit['id']}&inc=artist-credits+labels+media&fmt=json&limit=100&offset={off}" if label else f"{api}release?artist={hit['id']}&inc=artist-credits+labels+media&fmt=json&limit=100&offset={off}"
-            d = (await b.get(u)).json()
+            d = (await b.get(u, tries=5)).json()
             for x in d.get("releases", []):
                 rows.append({"title": x["title"], "artist": "".join(a["name"] + a.get("joinphrase", "") for a in x.get("artist-credit", [])), "date": x.get("date", ""), "tracks": str(sum(m.get("track-count", 0) for m in x.get("media", [])) or ""),
                              "label": ", ".join(dict.fromkeys(l["label"]["name"] for l in x.get("label-info", []) if l.get("label"))), "url": "https://musicbrainz.org/release/" + x["id"]})
@@ -257,6 +269,29 @@ async def discs(b, subject, cols, label):
         return fit(list(first.values()), cols, f"https://musicbrainz.org/{what}/{hit['id']}")
     except Exception:
         return []
+
+
+WISH = ContextVar("wish", default="")        # the words of the job in hand, for the reading of its tables
+
+
+def grid(html, url):
+    """The music page of Bandcamp: title, artist when the label names one, address."""
+    from lxml import html as LH
+    tx, rows = lambda e: re.sub(r"\s+", " ", e.text_content()).strip(), []
+    for li in LH.document_fromstring(html.encode("utf-8", "replace"), parser=LH.HTMLParser(encoding="utf-8")).xpath("//li[contains(@class,'music-grid-item')]"):
+        t = li.xpath(".//p[contains(@class,'title')]")
+        if t:
+            who = t[0].xpath(".//span")
+            by = tx(who[0]) if who else ""
+            name = tx(t[0])
+            rows.append({"title": name[:-len(by)].strip() if by and name.endswith(by) else name, "artist": by, "url": urljoin(url, (li.xpath(".//a/@href") or [""])[0])})
+    for raw in re.findall(r'data-client-items="([^"]+)"', html):
+        try:
+            for x in json.loads(unescape(raw)):
+                rows.append({"title": x.get("title", ""), "artist": x.get("artist") or "", "url": urljoin(url, x.get("page_url", ""))})
+        except ValueError:
+            pass
+    return rows
 
 
 def tables(html, url):
@@ -414,9 +449,12 @@ async def listing(b, aim, plan, say):
     say(f"reads {len(tries)} pages that may hold the list" + (", and MusicBrainz" if music else ""))
 
     async def page(u):
-        d = await b.rows(u) if u.endswith("bandcamp.com/music") else await b.read(u, keep_html=True)
+        d = await b.read(u, keep_html=True)
         html = d.pop("html", "")
         if html:
+            if u.endswith("bandcamp.com/music"):
+                d["lots"] = [await b.cpu(grid, html, u)]
+                return u, d
             d["lots"] = await b.cpu(tables, html, d.get("final") or u)
             best = await b.cpu(b.family, html, d.get("final") or u)
             d["lots"] += [best] if best else []
@@ -459,8 +497,23 @@ async def listing(b, aim, plan, say):
         yes = [l for l in lots if safe(l) or re.search(ABOUT[thing], part(l) or mark(l).split("/")[-1], re.I)]
         if sum(len(l) for l in yes) >= 4:
             lots = yes
+        if thing in ("livre", "film", "album"):
+            lots = [l for l in lots if sum(r[cols[0]][:1] in "\"“«" for r in l) < .5 * len(l)]      # quotes mark the pieces inside a book
     lots = await judged(b, aim, lots[:14], plan, say)
-    rows = merge(lots[:4], cols)
+    key = lambda r: re.sub(r"\W+", "", mind.norm(r[cols[0]]))[:60]
+    if lots:
+        # The first list leads. Another joins it when it shares titles with it, or comes from the same page: a translation stays out.
+        page_ = lambda l: l[0]["source"].split("#")[0]
+        if french(aim):
+            lots.sort(key=lambda l: -(filled(l, cols) * min(len(l), 80) * (1.3 if "//fr." in l[0]["source"] else 1)))
+        has, team = {key(r) for r in lots[0]}, [lots[0]]
+        for l in lots[1:]:
+            k = {key(r) for r in l}
+            if len(k & has) >= .2 * len(k) or page_(l) in {page_(x) for x in team} or "musicbrainz" in page_(l) or page_(l).endswith("bandcamp.com/music"):
+                team.append(l)
+                has |= k
+        lots = team
+    rows = merge(lots[:5], cols)
     if len(rows) < max(3, min(plan["count"] or 3, 10)) or filled(rows, cols[1:] or cols) < .3:
         # The list stands in prose or in cards without order: the model copies it, and each value has to be in the page.
         say("no clean list: the open model copies the items from the text of the best pages")
@@ -642,7 +695,7 @@ async def method(b, aim, w, say):
             if d and d["ok"] and re.search(rf"(?<![\w/-]){re.escape(s)}(?![\w-])", d["text"], re.I):
                 cites[r].add(mind.site(d["url"]))
     # The names of programs: capitals that come back on several sites, and that the question leaves unsaid.
-    said, low = {}, " ".join(d["text"].lower()[:30000] for d in got if d and d["ok"])
+    said = {}
     for d in got:
         if not d or not d["ok"]:
             continue
@@ -652,7 +705,10 @@ async def method(b, aim, w, say):
         for m, n in count.items():
             if n > 1 and m.lower() not in aim.lower() and not re.search(r"^(Windows|Mac|Linux|YouTube|Google|Android|The|This|You|Your|Step|File|Click|Save|Export|Edit|Audio|USB|MP3|WAV|PC|Les|Pour|Une?|Vous|Microsoft|Amazon|Reddit|GitHub|Facebook|Twitter|CD|RCA|January|February|March|April|May|June|July|August|September|October|November|December)", m):
                 said.setdefault(m, set()).add(mind.site(d["url"]))
-    plan_names = sorted(((len(s), m, s) for m, s in said.items() if len(s) > 2 and low.count(" " + m.lower() + " ") > 2), reverse=True)[:6]
+    every = " ".join(d["text"][:30000] for d in got if d and d["ok"])
+    # A program is written with its capital everywhere; « Reduction » is a word of a title.
+    proper = lambda m: every.count(m) > 2 and len(re.findall(rf"(?<!\w){re.escape(m.lower())}(?!\w)", every)) < .15 * every.count(m)
+    plan_names = sorted(((len(s), m, s) for m, s in said.items() if len(s) > 2 and proper(m)), reverse=True)[:6]
     guide = sorted((d for d in got if d and d["ok"] and len(d["text"]) > 1200 and "github.com" not in d["url"]), key=lambda d: -(sum(k in ((d.get("title") or "") + " " + d["url"]).lower() for k in want) * 3 + sum(m.lower() in d["text"].lower() for _, m, _ in plan_names[:3]) * 2 + len(re.findall(r"(?m)^\s*(?:\d+[.)]|[-*]|#+ )", d["text"][:20000])) / 25))[:2]
     steps = [(d.get("title") or d["url"], d["url"], mind.passages(d["text"], " ".join([m for _, m, _ in plan_names[:3]] + sorted(want)), 2600)) for d in guide]
     top = sorted(((len(s - {"github.com"}), r, s) for r, s in cites.items()), reverse=True)[:6]
@@ -709,6 +765,7 @@ async def job(b, aim):
     say = lambda s: steps.append(f"{time.time() - t:5.1f} s  {s}")
     plan = await brief(b, aim)
     plan["start"] = t
+    WISH.set(aim)
     kind, sub = plan["kind"], plan["subject"]
     say(f"understands: {kind}, subject « {sub} »" + (f", site {plan['site']}" if plan["site"] else "") + (f", columns {', '.join(plan['columns'])}" if kind == "list" else ""))
     r, missing, shut, text = {"ok": False}, [], [], []
