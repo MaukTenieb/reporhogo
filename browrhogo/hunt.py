@@ -14,9 +14,9 @@ ACTS = re.compile(r"/(bot[^/]*/)?(?:(?:send|delete|create|update|upload|submit|r
 KEYED = re.compile(r"(key|token|secret|auth|appid|app_id|client_id|sig|signature|session|password)=(?![{$<%])[\w%.-]{6,}|//[^/@\s]+:[^/@\s]+@", re.I)
 GOOD = re.compile(r"\bapi\b|/api|feed|rss|atom|\.json|json|dump|export|opendata|open-data|/data/|cdn\.|raw\.|\.csv|\.xml|graphql|oembed|sitemap", re.I)
 URL = re.compile(r"https?://[^\s\"'`<>|\\)\]]+(?:<\w+>[^\s\"'`<>|\\)\]]*)*")
-SHAPES = [re.compile(p) for p in (r"[A-Z]{4,}\d{6,}", r"[0-9a-f]{8}-[0-9a-f-]{27}", r"(?<![A-Za-z\d])\d{5,}")]
+SHAPES = [re.compile(p) for p in (r"[A-Z]{4,}\d{6,}", r"(?<![A-Za-z\d])[a-zA-Z]{2}\d{6,}", r"(?<![A-Za-z\d])OL\d+[A-Z]", r"[0-9a-f]{8}-[0-9a-f-]{27}", r"(?<![A-Za-z\d])\d{5,}")]
 HOLE = re.compile(r"\{\{?\s*[\w.\-]+\s*\}?\}|\$\{?\w+\}?|<[\w-]+>|(?<=/):[a-zA-Z_]\w*|%s|\bYOUR_\w+")
-DULL = {"www", "com", "org", "net", "html", "htm", "php", "aspx", "artist", "article", "articles", "page", "pages", "item", "items", "user", "users", "codes", "texte", "texte_lc", "index", "search", "en", "fr", "r", "wiki", "id", "posts", "post", "release", "label", "view", "show"}
+DULL = {"www", "com", "org", "net", "html", "htm", "php", "aspx", "artist", "article", "articles", "page", "pages", "item", "items", "user", "users", "codes", "texte", "texte_lc", "index", "search", "en", "fr", "r", "wiki", "id", "posts", "post", "release", "label", "view", "show", "cgi-bin", "ea.cgi", "title.cgi", "title", "name", "book", "film", "movie", "album", "song", "master", "auteur", "author", "director", "actor", "city", "hotel", "product", "publication", "project", "artists", "topic", "archive", "stable", "art", "collection", "object", "objects", "band", "bands", "boardgame", "game", "questions", "tagged", "works", "music", "what", "livres", "videos", "video", "watch"}
 
 
 def brand(url):

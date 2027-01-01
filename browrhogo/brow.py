@@ -392,7 +392,7 @@ class Brow:
 
     async def get(self, url, tries=2, limit=MAX_BYTES, **kw):
         """GET with four connections per host at most, one retry after a pause the site asks for."""
-        sem = self.hosts.setdefault(urlsplit(url).netloc, asyncio.Semaphore(4))
+        sem = self.hosts.setdefault(urlsplit(url).netloc, asyncio.Semaphore(24 if re.search(r"(^|//)(cdn|data)\.jsdelivr\.net|raw\.githubusercontent\.com", url) else 4))
         http, n = self.http, 0
         while n < tries:
             n += 1
@@ -717,7 +717,7 @@ class Brow:
             d["way"] = (d["way"] + " + " if d["ok"] else "") + short[0]
             d["ok"] = True
             d.setdefault("kind", "record")
-        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 3 or time.time() - known.get("learned", 0) > 7 * 86400):
+        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 4 or time.time() - known.get("learned", 0) > 7 * 86400):
             self.wanted.setdefault(host, url)       # the answer leaves now; the search for a better way follows it
         if not keep_html:
             d.pop("html", None)
@@ -1552,7 +1552,7 @@ async def learn(memory, limit=8):
             except Exception as e:
                 h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
             routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
-            got[host] = {"lv": 3, "learned": int(time.time()), **({"routes": routes} if routes else {})}
+            got[host] = {"lv": 4, "learned": int(time.time()), **({"routes": routes} if routes else {})}
             notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error")})
         await asyncio.gather(*(one(*x) for x in list(want.items())[:limit]))
         b.wanted = {}
