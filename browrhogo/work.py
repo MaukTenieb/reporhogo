@@ -115,7 +115,7 @@ def guess(aim):
         kind = "compare"
     elif re.search(r"\b(liste|list|catalogue|catalog|discograph\w+|distribution|cast|tableau|tous les|toutes les|all the|every)\b", low):
         kind = "list"
-    elif re.search(r"\b(pdf|epub|fichier|file|télécharge[rz]?|download|document original)\b", low):
+    elif re.search(r"\b(pdf|epub|csv|xlsx|geojson|jeux? de données|dataset|fichier|file|télécharge[rz]?|download|document original)\b", low):
         kind = "file"
     elif re.search(r"\b(étudie|étude|study|analyse|synthèse|résume|qui a écrit|que dit|what .* say|histoire d|dossier)\b", low):
         kind = "study"
@@ -395,6 +395,11 @@ async def judged(b, aim, lots, plan, say):
         if re.search(r"musicbrainz\.org/|bandcamp\.com/music$|wikidata\.org/", lot[0]["source"]):
             good.append(lot)
             continue
+        page = mind.norm(unquote(lot[0]["source"].split("#")[0].rstrip("/").split("/")[-1]).replace("_", " ").replace("-", " "))
+        if mind.norm(plan["subject"]) in page and len(lot) >= 10 and filled(lot, plan["columns"]) > .9 and len(plan["columns"]) > 2:
+            say(f"keeps {len(lot)} rows of {lot[0]['source'][:90]}: the page bears the name, every field is full")
+            good.append(lot)
+            continue
         if tried > 9 or time.time() - plan["start"] > 200:
             continue
         tried += 1
@@ -584,6 +589,10 @@ async def listing(b, aim, plan, say):
                 team.append(l)
                 has |= k
         lots = team
+    since = re.search(r"\b(?:depuis|since|après|after|à partir de|from)\s+(?:l['’]an\s+)?((?:1[5-9]|20)\d\d)\b", aim, re.I)
+    when = next((c for c in cols if sort_of(c) == "date"), None)
+    if since and when:
+        lots = [y for y in ([r for r in l if (re.search(r"(1[5-9]|20)\d\d", r.get(when) or "") or ["0"])[0] >= since[1]] for l in lots) if y]
     both = [l for l in lots if ctx and mind.norm(ctx).replace(" ", "") in mind.norm(unquote(l[0]["source"])).replace(" ", "")]
     if both:
         lots = both
@@ -1042,6 +1051,21 @@ async def job(b, aim):
         r = {"ok": any(x[c] for x in rows for c in cols), "records": rows}
         missing += [f"{x['item']}: {', '.join(c for c in cols if not x[c])}" for x in rows if not all(x[c] for c in cols)]
         text.append("\n".join(f"- {x['item']}: " + " · ".join(f"{c} {x[c] or '?'}" for c in cols) + f"\n  {x['sources']}" for x in rows))
+    elif kind == "file" and re.search(r"jeux? de donn|donn[ée]es ouvertes|open data|datasets?\b|\b(?:csv|geojson|json|xlsx)\b", aim, re.I):
+        shape = (re.search(r"\b(csv|geojson|json|xlsx)\b", aim, re.I) or ["", ""])[1].lower()
+        words = re.sub(r"\b(?:trouve[rz]?|cherche[rz]?|donne[rz]?|find|get|un|une|le|la|les|des?|du|the|a|of|jeux?|donn[ée]es|ouvertes|open|data|datasets?|fichiers?|files?|csv|geojson|json|xlsx|avec|en|sur)\b|\b[ld]['’]", " ", aim, flags=re.I)
+        words = re.sub(r"[\s.?!]+", " ", words).strip()
+        say(f"asks the catalogues of open data: {words}")
+        found = await chase.brief(facts.datasets(b, words, shape), 40, [])
+
+        async def alive(x):
+            r = await b.http.get(x["url"], headers={"Range": "bytes=0-2000"}, timeout=12)
+            return x if r.status_code in (200, 206) and len(r.content) > 50 and not r.content.lstrip()[:15].lower().startswith((b"<!doctype", b"<html")) else None
+        found = [x for x in await asyncio.gather(*(chase.brief(alive(x), 15, None) for x in found)) if x]
+        say(f"{len(found)} files answer")
+        r = {"ok": bool(found), "records": [{k: v for k, v in x.items() if k != "weight"} for x in found]}
+        text.append("\n".join(f"- {x['title']} ({x['format']}, {x['holder']}, {x['date']})\n  {x['url']}\n  {x['page']}" for x in found))
+        missing += [] if found else ["a file that answers"]
     elif kind == "file":
         got = await files(b, aim, plan, say)
         r = {"ok": any(x["subject inside"] == "yes" for x in got), "records": got}
@@ -1066,7 +1090,8 @@ async def job(b, aim):
                 g = None
                 say(f"Wikidata stays silent: {type(e).__name__}")
             if g:
-                say("Wikidata answers, Wikipedia confirms")
+                say("Wikidata answers, Wikipedia confirms" if len(g["proof"]) > 1 else "the summary table of Wikipedia answers")
+                missing += [] if len(g["proof"]) > 1 else ["a second independent source"]
             g = g or await quick(b, aim, plan, say)
             if g:
                 r = g

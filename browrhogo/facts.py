@@ -142,7 +142,7 @@ async def answer(b, aim, who):
     exact = [e for e in ents if any(bare_(x["value"]) in called for x in list(e.get("labels", {}).values()) + [y for l in e.get("aliases", {}).values() for y in l])]
     exact.sort(key=lambda e: -len(e.get("sitelinks", {})))
     # The best known bearer of the name, and nobody else: a neighbour's director would be a false answer.
-    for e in exact[:12 if rest else 1]:
+    for e in exact[:12]:
         p, vs = values(e, props)
         if not vs:
             continue
@@ -163,7 +163,7 @@ async def answer(b, aim, who):
             best = (", ".join(show), e, p, link, title, hit)
             break
     if not best:
-        return None
+        return await box(b, aim, exact[0] if exact and not rest else None)
     v, e, p, link, title, hit = best
     if re.search(r"ann[ée]e|year", aim, re.I):
         v = v[:4]
@@ -171,6 +171,45 @@ async def answer(b, aim, who):
     return {"ok": True, "answer": v, "state": "established", "others": [], "proof": [
         {"answer": v, "source": f"https://www.wikidata.org/wiki/{e['id']}#{p}", "quote": f"{label(e)}, {next((d['value'] for d in e.get('descriptions', {}).values()), '')}: {v}", "way": "record"},
         {"answer": v, "source": f"https://{link}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}", "quote": re.sub(r"[\[\]{}|']+", " ", hit[max(0, at - 120):at + 140]).strip(), "way": "http"}]}
+
+
+FIELDS = [(r"qui (?:dirige|pr[ée]side)|who (?:runs|leads|heads)|directeur|director|pr[ée]sident", r"dirigeants?|pr[ée]sident\w*|directeur\w*|direction|director|president|leader_name|chairman|ceo|head"),
+          (r"version", r"derni[èe]re version|latest[ _]release[ _]version|version stable"), (r"maire|mayor", r"maire|mayor|leader_name")]
+
+
+async def box(b, aim, e):
+    """The summary table of the encyclopedia article, when the base itself stays empty: one source, and the answer says so."""
+    want = next((f for w, f in FIELDS if re.search(w, aim, re.I)), "")
+    for l in ("fr", "en") if e and want else ():
+        s = e.get("sitelinks", {}).get(l + "wiki")
+        if not s:
+            continue
+        r = await b.get(f"https://{l}.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles={quote(s['title'])}")
+        text = next(iter(r.json()["query"]["pages"].values())).get("revisions", [{}])[0].get("slots", {}).get("main", {}).get("*", "")
+        for m in re.finditer(rf"^\s*\|\s*({want})\s*=\s*(.+)$", text[:30000], re.M | re.I):
+            v = re.sub(r"<ref.*?(?:</ref>|/>)|<!--.*?-->", "", m[2])
+            v = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", v)
+            v = re.sub(r"\{\{[^{}]*\}\}|<[^>]+>|'{2,}|[{}\[\]]", " ", v)
+            v = re.sub(r"\s+", " ", v).strip(" ,;|")
+            if 2 < len(v) < 120 and re.search(r"[A-ZÀ-Ý]|\d", v):
+                return {"ok": True, "answer": v, "state": "one source", "others": [], "proof": [{"answer": v, "source": f"https://{l}.wikipedia.org/wiki/{quote(s['title'].replace(' ', '_'))}", "quote": f"{m[1].strip()} : {v}", "way": "http"}]}
+    return None
+
+
+async def datasets(b, words, shape):
+    """Open data: the catalogue of the French State, Zenodo and the European portal, each file with its format and its holder."""
+    async def france():
+        r = await b.get(f"https://www.data.gouv.fr/api/1/datasets/?page_size=12&q={quote(words)}")
+        return [{"title": d["title"] + " / " + (f.get("title") or ""), "url": f["url"], "format": (f.get("format") or "").lower(), "holder": (d.get("organization") or {}).get("name", ""), "date": (f.get("last_modified") or "")[:10], "page": d["page"], "weight": (d.get("metrics") or {}).get("followers", 0) or 0} for d in r.json().get("data", []) for f in d.get("resources", [])[:12]]
+
+    async def zenodo():
+        r = await b.get(f"https://zenodo.org/api/records?size=8&type=dataset&q={quote(words)}")
+        return [{"title": d["metadata"]["title"] + " / " + f["key"], "url": f["links"]["self"], "format": f["key"].rsplit(".", 1)[-1].lower(), "holder": "Zenodo", "date": d["metadata"].get("publication_date", ""), "page": d["links"].get("self_html", ""), "weight": 0} for d in r.json()["hits"]["hits"] for f in d.get("files", [])[:6]]
+    got = [x for g in await asyncio.gather(france(), zenodo(), return_exceptions=True) if isinstance(g, list) for x in g]
+    need = [w[:5].lower() for w in re.findall(r"[^\W\d_]{4,}", words)]
+    got = [x for x in got if (not shape or shape in x["format"] or x["url"].lower().split("?")[0].endswith("." + shape)) and sum(w in x["title"].lower() for w in need) >= max(1, len(need) // 2)]
+    got.sort(key=lambda x: (-sum(w in x["title"].lower() for w in need), -x["weight"]))
+    return got[:15]
 
 
 async def works(b, who, aim):

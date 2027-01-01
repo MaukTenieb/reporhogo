@@ -86,16 +86,28 @@ BrowRhogo runs the orders of the repository owner only. A fork gives its own own
 
 ## How it works
 
-1. A plain HTTP/2 request, sixty-four at once, four per site.
-2. Chrome, for a page that draws its text by script.
+1. A plain request, sixty-four at once, four per site. Ten pages advance side by side.
+2. The data that a page carries for its own script (`state.py`): YouTube, Next.js, Nuxt, Apollo and lists hidden in an attribute give their text in under a second, browser asleep. Obscura, then Chrome, draw the others.
 3. The official public interface of the service, asked at the same time: YouTube, Vimeo, Spotify, SoundCloud, TikTok, X, Flickr, Bluesky, Mastodon, Hacker News, GitHub, Stack Overflow, Internet Archive, MusicBrainz, Discogs, Deezer, Apple, Wikidata, Crossref, npm, PyPI, Steam, ORCID, Medium, Substack.
 4. The nearest Wayback Machine copy, with its date, for an address that answers dead.
+
+   When the site itself has lost the page (domain on sale, « not found », address sent elsewhere), BrowRhogo takes one copy a year and gives the most recent that still holds it.
 
 5. The copy that the public search indexes Parallel and Exa hold, for a page that closes its door. BrowRhogo remembers each site: the way that works, the door that closes.
 
 6. The hunt: when a page stays closed, BrowRhogo runs `osint` by itself, once a week per site, and remembers the entrance it finds. Trials read only.
 
 7. When a page stays shut: its archived copy, the Wikidata record of its identifier, the pages of the same site that open engines hold, then the same subject on open pages. The result names which of these it gives, with the address and the date of the copy.
+
+The page, the official interface, Chrome and the public copies start side by side. The first full answer leaves the others three seconds, then stops them.
+
+`holders.py` names who else publishes the same data: Discord invitations, Google News and Trends by feed, Scholar through OpenAlex, Semantic Scholar, Google Books, HAL, OpenStreetMap, Shazam through Apple, IMDb's own suggestions, Spotify's player. For a scientific article it reads the DOI and gives the whole text of an open version, from OpenAlex and Europe PMC, or says that zero open version exists. For Google, DuckDuckGo and other engines that receive people only, it puts the same question to the open engines and names the engine of each rank.
+
+`kits.py` runs yt-dlp and gallery-dl in a container thrown away after use: zero secret, zero folder of the machine, 384 MB, one processor, 45 seconds, fixed versions. Subtitles come with the videos.
+
+`facts.py` asks Wikidata for comparisons, the works of a person and plain facts, then looks for the same value in the Wikipedia article. Both addresses stand beside the value.
+
+A search for a way in resumes where it stopped: `hunts.json`, on the branch `brow`, holds the addresses already tried and the round of words reached, from « api, scraper » to the Chinese, Russian, Japanese, Spanish and Korean words for it.
 
 `ask`, `goal` and `table` use an open model, Qwen3-4B, that llama.cpp runs on the GitHub machine itself. An answer counts when the page holds it word for word, and `ask` gives the quote and the address. A learned path replays in seconds, model asleep. Clicks that spend, send or erase stay with a person.
 
@@ -131,9 +143,19 @@ On 1 January 2027, over sixteen shut sites, the search finds two ways by itself:
 
 ## Engines
 
-One page drawn without script takes about 60 MB of memory; Chrome, close to 350 MB, starts for the pages that need it. Plain HTTP comes first, then [Obscura](https://github.com/h4ckf0r0day/obscura) 0.3.0 (Apache-2.0, standard build, disguise left aside) for pages that scripts draw, then Chrome. In front of a human check, Chrome waits eight seconds and touches nothing; public copies load meanwhile. Set `BROW_OBSCURA` to the path of the binary to use it on your own computer.
+One plain page takes about 35 MB of memory, an article about 65 MB; Chrome, close to 350 MB, starts for the pages that need it. Plain HTTP comes first, then [Obscura](https://github.com/h4ckf0r0day/obscura) 0.3.0 (Apache-2.0, standard build, disguise left aside) for pages that scripts draw, then Chrome. In front of a human check, Chrome waits eight seconds and touches nothing; public copies load meanwhile. Set `BROW_OBSCURA` to the path of the binary to use it on your own computer.
 
-## Measure of 1 January 2027
+@@NEW@@
+## Free keys, as an option
+
+BrowRhogo works without a key. Two free keys widen it, in https://github.com/MaukTenieb/reporhogo/settings/secrets/actions/new:
+
+| secret | what it opens | where the owner gets it |
+|---|---|---|
+| `REDDIT_ID`, `REDDIT_SECRET` | the official interface of Reddit | https://www.reddit.com/prefs/apps |
+| `DISCOGS_TOKEN` | the official interface of Discogs | https://www.discogs.com/settings/developers |
+
+## Measure of the night of 1 January 2027
 
 BrowRhogo, Obscura 0.3.0 and TinyFish Fetch read the same addresses the same night. One rule applies to all: the expected passage is in the text (`versus/score.py`). BrowRhogo's engines get corrections between the lists; each list is new to it.
 

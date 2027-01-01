@@ -47,6 +47,8 @@ def jobs(path, files):
         r = got.get(flat(what), {})
         text = (r.get("text") or "") + json.dumps(r.get("records") or [], ensure_ascii=False)
         miss = [w for w in want.split(";") if not re.search(w, text)]
+        if re.match(r"Rien d.obtenu|Nothing obtained|Réponse exacte introuvable|Zero exact answer", text):
+            miss = ["the job itself: " + text[:40]]       # the words may stand in a page beside the subject
         res.append({"job": what, "ok": len(text) > 4 and not miss, "missing": miss, "seconds": r.get("seconds"), "length": len(text)})
     return {"ok": sum(x["ok"] for x in res), "of": len(res), "median": st.median([x["seconds"] or 0 for x in res]), "rows": res}
 

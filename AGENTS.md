@@ -27,6 +27,8 @@ With a browser only: https://mauktenieb.github.io/browrhogo/
 
 - SEO/GEO or presence: `do Dresse la situation SEO/GEO de <name>`. With a site: `do Audit SEO de https://…`.
 - Study: `do Étude de <subject> : angle, angle, angle`. Each angle gets its own answers and sources.
+- Comparison: `do Compare X, Y et Z : field, field`. Facts come from Wikidata, confirmed in Wikipedia when the article holds them.
+- Words of a talk or a video: `do Trouve la transcription de …`.
 - Everything else: `do <the sentence of the person>`. The other orders are in [browrhogo/README.md](browrhogo/README.md).
 
 Orders and results are public. Keep private names, addresses, keys and documents out of them.
