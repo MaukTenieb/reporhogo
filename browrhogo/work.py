@@ -848,6 +848,23 @@ async def situation(b, aim, plan, say):
     return {**r, "ok": bool(pages), "platforms": plat, "records": r.get("records") or []}, text, miss
 
 
+# A request in French gets its headings in French.
+WORDS_FR = [(r"## To do, by weight", "## À faire, par importance"), (r"## Platforms", "## Plateformes"), (r"read, bears the name", "lue, au nom cherché"), (r"nothing under this address", "zéro page à cette adresse"), (r"shut \(human check\)", "fermée (contrôle humain)"), (r"shut \(sign-in\)", "fermée (connexion exigée)"), (r"shut \(", "fermée ("), (r"· last: ", "· derniers : "),
+            (r"## Ranks on the bare name", "## Rangs sur le nom seul"), (r"(\d+) of (\d+) are own addresses, first at rank (\d+)", r"\1 adresses propres sur \2, la première au rang \3"), (r"zero of (\d+), (\d+) bear the name", r"zéro adresse propre sur \1, \2 citent le nom"), (r": silent \(", ": muet ("),
+            (r"## Records in the bases", "## Fiches dans les bases"), (r"(\d+) properties, (\d+) encyclopedia articles, descriptions in", r"\1 propriétés, \2 article d'encyclopédie, descriptions en"), (r"## What others say: (\d+) pages, (\d+) sites", r"## Ce qu'en disent les tiers : \1 pages, \2 sites"), (r"## Accounts and releases under this name elsewhere", "## Comptes et parutions à ce nom ailleurs"), (r"## Own pages", "## Pages propres"),
+            (r"## Answers of the engines that speak of something else", "## Réponses des moteurs hors sujet"), (r"zero page under the expected address on (.+?) \(the account may bear another address\)", r"zéro page à l'adresse attendue sur \1 (le compte existe peut-être à une autre adresse)"), (r"a Wikidata entry, and zero Wikipedia article", "une fiche Wikidata, zéro article Wikipédia"),
+            (r"zero Wikidata entry: the answer engines lack the record that links the accounts", "zéro fiche Wikidata : il manque aux moteurs de réponse la fiche qui relie les comptes"), (r"(\d+) pages by third parties on (\d+) sites: the authority of the name rests on its own pages", r"\1 pages de tiers sur \2 sites : l'autorité du nom repose sur ses propres pages"),
+            (r"description of n characters", "description trop longue ou trop courte"), (r"title of n characters", "titre trop long ou trop court"), (r"h1 absent or multiple", "h1 absent ou multiple"), (r"([\w.-]+) absent, (\d+) pages of (\d+)", r"\1 absent, \2 pages sur \3"), (r"(\d+) pages of (\d+)", r"\1 pages sur \2"), (r"zero sitemap declared", "zéro plan de site déclaré"), (r"n of n images without alt", "images sans texte de remplacement"), (r"under n characters without script", "page presque vide sans script"), (r"the answer engines stay outside", "les moteurs de réponse restent dehors"),
+            (r"the ranks of Google, the traffic, the answers of ChatGPT and Gemini: outside the reach of an anonymous visitor", "les rangs de Google, la fréquentation, les réponses de ChatGPT et de Gemini : hors de portée d'un visiteur anonyme"), (r"the own site of the name: none met", "le site propre du nom : zéro trouvé"),
+            (r"(\d+) addresses met, (\d+) read, (\d+) speak of the subject, on (\d+) sites", r"\1 adresses rencontrées, \2 lues, \3 parlent du sujet, sur \4 sites"), (r"Zero passage met\.", "Zéro passage trouvé.")]
+
+
+def in_french(t):
+    for a, b_ in WORDS_FR:
+        t = re.sub(a, b_, t)
+    return t
+
+
 # ---------- the job ----------
 async def files(b, aim, plan, say):
     ext = (re.search(r"\b(pdf|epub|mobi|csv|xlsx?|docx?|zip|mp3|json)\b", aim, re.I) or ["pdf"])[0].lower()
@@ -981,6 +998,11 @@ async def job(b, aim):
         if kind != "study":
             say("changes means: a study of the subject")
             missing.append("the exact result asked; the pages below speak of the subject")
+        # « subject: a, b, c » : the angles are those of the person.
+        said = re.search(r"\s?:\s+(.+)$", aim)
+        mine = [x.strip(" .?") for x in re.split(r",|;| et | and ", said[1]) if 2 < len(x.strip()) < 60] if said else []
+        if len(mine) > 1:
+            plan["questions"] = mine[:8]
         s = await study.study(b, sub, [f"{q} {' '.join(plan.get('with', []))}".strip() for q in plan["questions"] or [mind.keywords(re.sub(re.escape(sub), "", aim, flags=re.I))]], 50)
         if s["ok"]:
             text.append(s["text"])
@@ -995,6 +1017,8 @@ async def job(b, aim):
             missing.append(f"{study.HOST(u)} receives people only: its data come from copies and other bases")
             break
     fr = french(aim)
+    if fr and kind in ("situation", "study", "presence"):
+        text, missing = [in_french(x) for x in text], [in_french(x) for x in missing]
     head = ("Obtenu" if r["ok"] else "Rien d'obtenu") if fr else ("Obtained" if r["ok"] else "Nothing obtained")
     say("done" if not missing else "done, with gaps")
     return {"url": aim, "title": aim, **{k: v for k, v in r.items() if k not in ("url", "title", "text", "seconds", "way", "goal")}, "way": f"do, {kind}", "understood": {k: plan[k] for k in ("kind", "subject", "site", "columns", "count", "questions", "model")},

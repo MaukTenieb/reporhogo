@@ -95,6 +95,28 @@ async def harvest(b, rows, name, count, extra=(), per_site=6):
     return keep, [g for g in got if not g["said"]]
 
 
+# One angle, its words in both languages: a question in French reads a page in English, and the reverse.
+ANGLES = [x.split() for x in """origin origine origines coined roots born began début naissance invent
+label labels records imprint éditeur publisher | artist artists artiste artistes musician musiciens producer producteur act acts band groupe
+scene scène club clubs venue collective collectif party soirée | social réseaux instagram bluesky facebook youtube tiktok soundcloud bandcamp
+history histoire historique chronology | date dates year année released sortie published publication | price prix cost tarif coût
+critic critique critics review reviews reception accueil | place lieu lieux city ville | influence influences influenced inspired inspiré
+member members membre membres | method méthode technique techniques process procédé | law loi droit legal légal | use usage usages application
+risk risque risques danger | today current actuel actuels actuelle contemporary revival now aujourd'hui | money budget revenue revenu chiffre
+definition définition defined genre style means signifie | book livre livres books | film films movie | concert live festival tour tournée""".replace("\n", " | ").split("|")]
+
+
+def angle(q, subject):
+    """The sets of words a line must meet to answer the question: one set per idea."""
+    own = set(mind.words(subject))
+    out = []
+    for w in mind.words(q):
+        if w in own or w in mind.STOP or len(w) < 4 or w in ("quel", "quels", "quelle", "quelles", "what", "which", "where", "when", "liste", "groupe", "associée", "lesquels", "auxquels", "musicale"):
+            continue
+        out.append(next((set(map(mind.norm, a)) for a in ANGLES if mind.norm(w) in map(mind.norm, a)), {mind.norm(w)}))
+    return [s for i, s in enumerate(out) if s not in out[:i]]
+
+
 async def study(b, subject, questions, count=60):
     """A subject and its questions -> a dossier of sources, with what each says."""
     t = time.time()
@@ -102,14 +124,25 @@ async def study(b, subject, questions, count=60):
     rows, engines = await sweep(b, queries, TOOLS)
     pages, rest = await harvest(b, rows, subject, count)
     md = [f"{len(rows)} addresses met, {len(pages) + len(rest)} read, {len(pages)} speak of the subject, on {len({p['site'] for p in pages})} sites.\n"]
+    used = set()
     for q in questions:
-        w = [x for x in mind.words(q) if x not in mind.STOP and len(x) > 3]
+        w = angle(q, subject)
         found = []
         for p in pages:
             for l in dict.fromkeys(re.sub(r"\s+", " ", x).strip() for x in p["text"].split("\n")):
-                n = sum(x in l.lower() for x in w)
-                if len(l) > 40 and w and n >= max(1, len(w) / 2) and (exact_name(l, subject) or exact_name(p["title"], subject)):
-                    found.append((n + bool(exact_name(l, subject)), l[:420], p["url"]))
+                if not 40 < len(l) < 4000 or l.count("](") > 4 or l.startswith("|") or (l in used):
+                    continue
+                # A long paragraph gives its best sentence and the next.
+                cut = re.split(r"(?<=[.!?»])\s+(?=[A-ZÀ-Ý«\"])", l) if len(l) > 420 else [l]
+                best = (0, "")
+                for i, s_ in enumerate(cut):
+                    have = set(mind.norm(s_).split()) | set(re.findall(r"\w+", mind.norm(s_)))
+                    n = sum(bool(x & have) for x in w)
+                    on = bool(exact_name(s_, subject))
+                    if n and (on or exact_name(p["title"], subject)):
+                        best = max(best, (n + 1.5 * on + .5 * bool(exact_name(p["title"], subject)), " ".join(cut[i:i + 2])[:420]))
+                if best[0]:
+                    found.append((*best, p["url"], l))
         found.sort(key=lambda x: -x[0])
         # Mirrors repeat the same lines: one is enough.
         once, heads = [], set()
@@ -118,9 +151,12 @@ async def study(b, subject, questions, count=60):
             if k not in heads:
                 heads.add(k)
                 once.append(x)
-        found = once
+        # Two lines per page at most: the voices count, not the length of one.
+        per = Counter()
+        found = [x for x in once if not (per.update([x[2]]) or per[x[2]] > 2)]
+        used |= {x[3] for x in found[:10]}
         md.append(f"## {q}\n")
-        md += [f"- {l} ({u})" for _, l, u in found[:12]] or ["Zero passage met."]
+        md += [f"- {l} ({u})" for _, l, u, _ in found[:10]] or ["Zero passage met."]
         md.append("")
     md.append("## Sources\n")
     for p in pages:
@@ -227,7 +263,8 @@ async def presence(b, name, own, angles=(), count=60):
     """A name on the web: ranks per engine, records in the bases, what others say, namesakes, state of its sites."""
     t = time.time()
     mine = [SAME(o) for o in own]
-    is_mine = lambda u: any(SAME(u) == m or SAME(u).startswith(m + "/") or ("/" not in m and HOST(u).endswith("." + m)) for m in mine)
+    bare = re.sub(r"[^a-z0-9]", "", mind.norm(name))
+    is_mine = lambda u: HOST(u).split(".")[0].replace("-", "") == bare or SAME(u).split("/")[-1].lstrip("@").replace("-", "").replace("_", "") == bare and re.search(PLATFORMS, HOST(u)) or any(SAME(u) == m or SAME(u).startswith(m + "/") or ("/" not in m and HOST(u).endswith("." + m)) for m in mine)
     alone = await b.search(name, ("web", "news", "music", "social"), True)
     rows, engines = await sweep(b, [f'"{name}"'] + [f"{name} {a}" for a in angles], ("web", "news", "music", "social"))
     known = {SAME(x["url"]) for x in rows}
@@ -245,9 +282,10 @@ async def presence(b, name, own, angles=(), count=60):
     try:
         s = (await b.get(elsewhere.WD + "action=wbsearchentities&language=en&limit=5&search=" + elsewhere.quote(name))).json()["search"]
         for x in s:
-            md.append(f"- Wikidata {x['id']}: {x.get('label', '')}, {x.get('description', 'zero description')}")
+            if exact_name(x.get("label", ""), name):
+                md.append(f"- Wikidata {x['id']}: {x['label']}, {x.get('description', 'zero description')}")
         wd = next((x["id"] for x in s if exact_name(x.get("label", ""), name)), None)
-        md += [] if s else ["- Wikidata: zero"]
+        md += [] if wd else ["- Wikidata: zero"]
     except Exception as e:
         md.append(f"- Wikidata: {type(e).__name__}")
     if wd:
@@ -261,7 +299,12 @@ async def presence(b, name, own, angles=(), count=60):
         ("OpenAlex", "https://api.openalex.org/works?per-page=1&search=" + elsewhere.quote(f'"{name}"'), lambda j: [f"{j['meta']['count']} works"]),
     ):
         try:
-            got = take((await b.get(url)).json())
+            j = await b.get(url)
+            for wait in (2, 4):
+                if j.status_code == 503:
+                    await asyncio.sleep(wait)
+                    j = await b.get(url)
+            got = take(j.json())
             md.append(f"- {lab}: " + ("; ".join(got) or "zero"))
         except Exception as e:
             md.append(f"- {lab}: unread ({type(e).__name__})")
