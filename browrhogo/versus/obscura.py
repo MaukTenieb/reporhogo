@@ -16,6 +16,6 @@ async def main():
                 o, e = b"", b"timeout"
             rows.append({"url": u, "seconds": round(time.time() - t, 2), "text": o.decode("utf-8", "replace"), "error": e.decode("utf-8", "replace")[-200:]})
     t = time.time()
-    await asyncio.gather(*(one(l.split("\t")[0]) for l in open(LIST) if l.strip()))
+    await asyncio.gather(*(one(l.strip().split("\t")[0]) for l in open(LIST) if l.strip()))
     json.dump({"seconds": round(time.time() - t, 2), "rows": rows}, open(OUT, "w"))
 asyncio.run(main())

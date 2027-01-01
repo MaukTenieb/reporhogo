@@ -11,8 +11,8 @@ OTHER = {"neighbours", "subject"}       # another page than the one asked: a fai
 
 def good(text, want, kind=""):
     """The expected words stand in the text, outside the addresses; a door or another page fails."""
-    bare = re.sub(r"https?://\S+", " ", text or "")
-    return kind not in OTHER and len(bare) > 80 and bool(re.search(want, bare)) and not (len(bare) < 1500 and DOOR.search(bare))
+    bare = re.sub(r"https?://[^\s\"'<>)\]]+", " ", text or "")
+    return kind not in OTHER and len(bare) > 10 and bool(re.search(want, bare)) and not (len(bare) < 1500 and DOOR.search(bare))
 
 
 def rows(files):

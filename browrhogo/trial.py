@@ -48,7 +48,7 @@ async def box(lang, install, script, seconds=100):
         put = f"npm init -y >/dev/null && npm install --silent --no-audit --no-fund --ignore-scripts {' '.join(map(quoted, install))} >&2 && ls node_modules > l"
         go = "timeout 45 node s.mjs"
     cmd = f"cat > s.{ext} && {put} && if grep -qiE '{DISGUISE}' l; then echo disguise >&2; exit 77; fi; {go}"
-    args = ["docker", "run", "--rm", "-i", "--name", name, "--memory", "1g", "--cpus", "2", "--pids-limit", "256", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only",
+    args = ["docker", "run", "--rm", "-i", "--name", name, "--dns", "1.1.1.1", "--memory", "1g", "--cpus", "2", "--pids-limit", "256", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only",
             "--tmpfs", "/work:exec,size=500m,uid=1000,gid=1000", "--tmpfs", "/tmp:size=200m,uid=1000,gid=1000", "--user", "1000:1000", "-w", "/work", "-e", "HOME=/work", "-e", "PYTHONIOENCODING=utf-8", IMAGES[lang], "sh", "-c", cmd]
     try:
         return await sh(args, seconds, script.encode())
@@ -229,7 +229,7 @@ async def hub(b, url, seconds=150):
     if not mandate():
         return None
     if HUB["up"] is None:
-        c, o, e = await sh(["docker", "run", "-d", "--rm", "--name", "hub", "--memory", "1500m", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "-p", "127.0.0.1:1200:1200", "-e", f"UA={UA}", "-e", "NO_RANDOM_UA=true", "-e", "CACHE_TYPE=memory", "diygod/rsshub:latest"], seconds)
+        c, o, e = await sh(["docker", "run", "-d", "--rm", "--name", "hub", "--dns", "1.1.1.1", "--memory", "1500m", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "-p", "127.0.0.1:1200:1200", "-e", f"UA={UA}", "-e", "NO_RANDOM_UA=true", "-e", "CACHE_TYPE=memory", "diygod/rsshub:latest"], seconds)
         HUB["up"] = c == 0
         for _ in range(40 if c == 0 else 0):
             c, o, e = await sh(["curl", "-fsS", "-m", "20", "http://127.0.0.1:1200/api/radar/rules"], 25)

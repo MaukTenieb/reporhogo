@@ -3,6 +3,7 @@ import asyncio
 import re
 from urllib.parse import parse_qsl, quote, unquote, urlsplit
 
+import holders
 import hunt as chase
 
 # Address of a catalogue -> the Wikidata property that holds its identifier.
@@ -60,13 +61,35 @@ def asked(url):
 async def copy(b, url, closed, extract):
     """The nearest archived copy that holds the page and not its door."""
     bare = url.split("#")[0]
-    for u in dict.fromkeys([bare, bare.split("?")[0] if not asked(url) and "=" in bare else bare]):
+    for u in dict.fromkeys([bare, bare.split("?")[0] if not asked(url) and "=" in bare else bare] + holders.names(bare)):
         for turn in range(2):
             a = await b.archive(u) if turn == 0 else await latest(b, u)
             if a and not closed(200, {}, a[1]):
                 x = await b.cpu(extract, a[1], url)
-                if len(x["text"]) > 200:
+                if len(x["text"]) > 200 and not holders.lost(url, url, x["text"], x["title"]):
                     return {**x, "way": f"Wayback Machine, copy of {a[0][:8]}", "html": a[1], "kind": "copy"}
+    return None
+
+
+async def before(b, url, closed, extract):
+    """The page is gone: of one copy a year, the most recent that still holds it."""
+    try:
+        r = await b.get("https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp&filter=statuscode:200&filter=mimetype:text/html&collapse=timestamp:4&limit=40&url=" + quote(url, safe=""))
+        stamps = [x[0] for x in r.json()[1:]][::-1]
+    except Exception:
+        return None
+
+    async def one(stamp):
+        try:
+            c = await b.get(f"https://web.archive.org/web/{stamp}id_/{url}")
+            x = await b.cpu(extract, c.text, url) if c.status_code == 200 and not closed(200, {}, c.text) else None
+            return {**x, "way": f"Wayback Machine, copy of {stamp[:8]}, the page is gone since", "kind": "copy"} if x and len(x["text"]) > 200 and not holders.lost(url, url, x["text"], x["title"]) else None
+        except Exception:
+            return None
+    for i in range(0, min(len(stamps), 24), 8):
+        x = next((x for x in await asyncio.gather(*map(one, stamps[i:i + 8])) if x), None)
+        if x:
+            return x
     return None
 
 

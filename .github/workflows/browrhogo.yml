@@ -9,7 +9,7 @@ on:
   issues:
     types: [opened]
   push:
-    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/trial.py', 'browrhogo/elsewhere.py', 'browrhogo/study.py', 'browrhogo/work.py', 'browrhogo/serve.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/elsewhere.py', 'browrhogo/study.py', 'browrhogo/work.py', 'browrhogo/serve.py', 'browrhogo/state.py', 'browrhogo/holders.py', 'browrhogo/kits.py', 'browrhogo/facts.py', 'browrhogo/trial.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
 permissions:
   contents: read
 jobs:
@@ -60,7 +60,7 @@ jobs:
           for i in $(seq 1 90); do curl -fs localhost:8080/health >/dev/null && exit 0; sleep 1; done; tail -20 /tmp/mind.log; exit 1
       - name: Run
         # BROW_MANDATE: the single agreement of the owner, browrhogo/MANDATE.md. Absent, unknown programs stay off.
-        env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}', BROW_MANDATE: '${{ vars.BROW_MANDATE }}'}
+        env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}', BROW_MANDATE: '${{ vars.BROW_MANDATE }}', REDDIT_ID: '${{ secrets.REDDIT_ID }}', REDDIT_SECRET: '${{ secrets.REDDIT_SECRET }}'}
         run: |
           # Light engine: Obscura, standard build, fixed version. Without it, Chrome draws every page.
           O=~/bv/obscura-0.3.0
@@ -92,6 +92,7 @@ jobs:
             mkdir -p recipes && cp -r /tmp/brow/recipes/. recipes/ 2>/dev/null || true
             mkdir -p dossiers && cp -r /tmp/brow/dossiers/. dossiers/ 2>/dev/null || true
             cp /tmp/brow/sites.json . 2>/dev/null || true
+            cp /tmp/brow/hunts.json . 2>/dev/null || true
             ls -1r runs | tail -n +41 | while read -r d; do rm -rf "runs/$d"; done
             ls -1r runs | jq -Rn '[inputs]' > runs.json
             git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
@@ -119,6 +120,7 @@ jobs:
             OLD=$(git rev-parse HEAD)
             jq -s '.[0] * .[1]' sites.json /tmp/brow/learned.json > s && mv s sites.json
             cp /tmp/brow/notes.json learned.json
+            cp /tmp/brow/hunts.json . 2>/dev/null || true
             git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
             git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo: ways"
             git push -q "--force-with-lease=brow:$OLD" "$SITE" next:brow && break

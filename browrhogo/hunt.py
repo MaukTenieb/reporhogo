@@ -1,6 +1,6 @@
 """The hunt: a task stops, BrowRhogo searches forges, forums and open data for those who solved it, tries their
 solutions one after the other, and keeps the one that works for the next time."""
-import asyncio, html, json, re, time
+import asyncio, html, json, math, re, time
 from urllib.parse import quote, quote_plus, urlsplit
 
 # Relays that fetch a closed page in someone's place, and tools that fool a human check, stay out.
@@ -62,7 +62,20 @@ def variants(tpl, ids, names):
 RAW = {"gitea": "/raw/branch/{}/README.md", "gitlab": "/-/raw/HEAD/README.md", "gitee": "/raw/{}/README.md"}
 GITEA = ("codeberg.org", "code.forgejo.org", "gitea.com", "git.disroot.org", "notabug.org", "opendev.org", "try.gogs.io")
 GITLAB = ("gitlab.com", "foss.heptapod.net", "gitgud.io", "framagit.org")
-row = lambda name, url, about, stars, readme: {"name": name or "", "url": url, "about": about or "", "stars": stars or 0, "readme": readme}
+row = lambda name, url, about, stars, readme, fresh="", licence="", issues=0: {"name": name or "", "url": url, "about": about or "", "stars": stars or 0, "readme": readme, "fresh": (fresh or "")[:10], "licence": (licence or "")[:40], "issues": issues}
+
+
+def worth(r):
+    """Fresh, licensed, followed, with tickets that live: the order in which the projects get read."""
+    age = (time.time() - time.mktime(time.strptime(r["fresh"], "%Y-%m-%d"))) / 86400 if re.fullmatch(r"\d{4}-\d\d-\d\d", r.get("fresh") or "") else 900
+    return math.log10(1 + r["stars"]) + (2 if age < 120 else 1 if age < 400 else 0) + .5 * bool(r.get("licence")) + .3 * (0 < (r.get("issues") or 0) < 400)
+
+
+# Each launch takes the next round of words, and leaves aside the addresses that it already tried.
+ROUNDS = [("{}", "{} api", "{} scraper", "{} data", "{} archive", "{} json", "{} client"),
+          ("{} dataset", "{} dump", "{} crawler", "{} rss", "{} export", "{} downloader"),
+          ("{} 爬虫", "{} парсер", "{} スクレイピング", "{} extracteur", "{} raspador", "{} 크롤러"),
+          ("{} unofficial", "{} mirror", "{} open data", "{} backup", "{} reverse engineering", "awesome {}")]
 
 
 FORGE = re.compile(r"https?://((?:www\.)?(?:github\.com|gitlab\.com|codeberg\.org|bitbucket\.org|gitee\.com|gitcode\.com|framagit\.org|git\.sr\.ht|sourceforge\.net/projects|notabug\.org|gitea\.com|salsa\.debian\.org|gitlab\.[\w.]+|git\.[\w.]+))/([\w.~-]+(?:/[\w.-]+)?)")
@@ -72,9 +85,18 @@ def sources(q):
     """The forges of Reporhogo that answer without a key, and Software Heritage for all the others."""
     u, p = quote_plus(q), quote(q, safe="")
     yield "GitHub", f"https://api.github.com/search/repositories?q={u}&sort=stars&per_page=40", lambda d: [
-        row(x["full_name"], x["html_url"], x["description"], x["stargazers_count"], f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md") for x in d["items"]]
+        row(x["full_name"], x["html_url"], x["description"], x["stargazers_count"], f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md", x.get("pushed_at"), (x.get("license") or {}).get("spdx_id"), x.get("open_issues_count")) for x in d["items"] if not x.get("archived")]
     yield "npm", f"https://registry.npmjs.org/-/v1/search?text={u}&size=8", lambda d: [
         row("npm " + x["package"]["name"], x["package"]["links"]["npm"], x["package"].get("description"), 0, "https://registry.npmjs.org/" + x["package"]["name"]) for x in d["objects"]]
+    yield "Docker Hub", f"https://hub.docker.com/v2/search/repositories/?query={u}&page_size=10", lambda d: [
+        row("docker " + x["repo_name"], "https://hub.docker.com/r/" + x["repo_name"], x.get("short_description"), x.get("star_count"), f"https://hub.docker.com/v2/repositories/{x['repo_name']}/") for x in d["results"] if "/" in x["repo_name"]]
+    yield "Hugging Face", f"https://huggingface.co/api/datasets?search={u}&limit=10&sort=downloads&direction=-1", lambda d: [
+        row("dataset " + x["id"], "https://huggingface.co/datasets/" + x["id"], "dataset " + " ".join(x.get("tags", []))[:200], x.get("likes"), f"https://huggingface.co/datasets/{x['id']}/raw/main/README.md", x.get("lastModified") or "") for x in d]
+    if " " not in q:
+        for n in (q, q + "-api", q + "-scraper", q + "-client", "py" + q, q + "py"):
+            yield "PyPI " + n, f"https://pypi.org/pypi/{quote(n.lower(), safe='')}/json", lambda d: [
+                row("pypi " + d["info"]["name"], next((v for v in (d["info"].get("project_urls") or {}).values() if re.match(r"https://github\.com/[\w.-]+/[\w.-]+/?$", v)), d["info"]["package_url"]), d["info"]["summary"], 0, d["info"]["package_url"].rstrip("/").replace("/project/", "/pypi/") + "/json",
+                    max((f["upload_time"] for f in d.get("urls", [])), default=""), d["info"].get("license_expression") or d["info"].get("license") or "")]
     for h in GITLAB:
         yield h, f"https://{h}/api/v4/projects?search={u}&order_by=last_activity_at&simple=true&per_page=8", lambda d: [
             row(x["path_with_namespace"], x["web_url"], x["description"], x["star_count"], x["web_url"] + RAW["gitlab"]) for x in d]
@@ -179,14 +201,18 @@ async def solve(b, url, flat, closed):
     keys = ids + names
     here = urlsplit(url).netloc
     told = {}
+    past = b.hunts.setdefault(here, {"round": 0, "tried": {}})
+    fresh = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 30 * 86400))
+    past["tried"] = {k: v for k, v in past["tried"].items() if v[:10] > fresh}
+    asked = [w.format(name) for w in ROUNDS[past["round"] % len(ROUNDS)]]
     repos, talks = await asyncio.gather(
-        forges(b, [name, f"{name} api", f"{name} scraper", f"{name} data", f"{name} archive", f"{name} json", f"{name} client"], told),
+        forges(b, asked, told),
         forums(b, [f"{name} public api without key json endpoint", f"{name} open data dump rss feed", f"{name} 403 alternative api"]))
     low = name.lower()
     repos = [r for r in repos if low in (r["name"] + r["about"]).lower()]
     useful = lambda r: bool(re.search(r"\bapi|data|json|archive|dump|client|wrapper|extract|crawl|scrap|feed|rss", r["name"] + " " + r["about"], re.I))
     repos = [r for r in repos if low in r["name"].lower() or useful(r)]
-    repos.sort(key=lambda r: (-(low in r["name"].lower()) - useful(r), -r["stars"]))
+    repos.sort(key=lambda r: (-(low in r["name"].lower()) - useful(r), -worth(r)))
     about = [x for x in talks if low in (x["name"] + x["text"] + x["url"]).lower()]
 
     async def text(u):
@@ -262,7 +288,7 @@ async def solve(b, url, flat, closed):
     tests = {}
     for tpl, src in cand.items():
         for v in variants(tpl, ids, names):
-            if urlsplit(v).netloc and v != url and "/github.com/" not in v and not ACTS.search(v):
+            if v not in past["tried"] and urlsplit(v).netloc and v != url and "/github.com/" not in v and not ACTS.search(v):
                 tests.setdefault(v, (tpl, src))
     rank = sorted(tests, key=lambda v: (-sum(k.lower() in v.lower() for k in keys), -bool(GOOD.search(v)), urlsplit(v).netloc == here, len(v)))[:45]
     same = [v for v in rank if urlsplit(v).netloc == here][6:]      # six trials at most on the closed site itself
@@ -286,6 +312,9 @@ async def solve(b, url, flat, closed):
         return v, "works" if len(body) > 400 and hit else "answers beside the target", body
     log = await asyncio.gather(*(attempt(v) for v in rank))
     wins = []
+    past["tried"].update({v: time.strftime("%Y-%m-%d ") + state for v, state, _ in log if state != "works"})
+    past["tried"] = dict(list(past["tried"].items())[-400:])
+    past["round"] += not any(state == "works" for _, state, _ in log)
     for v, state, body in log:
         if state == "works":
             tpl = v
@@ -294,7 +323,7 @@ async def solve(b, url, flat, closed):
             wins.append({"address": v, "route": tpl, "source": tests[v][1], "size": len(body), "body": body})
     wins.sort(key=lambda w: ("{" not in w["route"], "json" not in w["address"] and "api" not in w["address"], -min(w["size"], 200000)))
     return {"ok": bool(wins), "forges": told, "wins": wins[:5], "tried": [{"address": v, "state": s} for v, s, _ in log], "repos": repos[:8],
-            "talks": [{"name": x["name"], "url": x["url"]} for x in about[:8]], "seen": {"repositories": len(repos), "threads": len(about), "addresses": len(cand)}, "seconds": round(time.time() - t, 2)}
+            "talks": [{"name": x["name"], "url": x["url"]} for x in about[:8]], "round": past["round"], "seen": {"repositories": len(repos), "threads": len(about), "addresses": len(cand)}, "seconds": round(time.time() - t, 2)}
 
 
 INSTALL = re.compile(r"^\s*(?:[$>]\s*)?((?:pip3?|pipx|uv|uvx|npm|npx|pnpm|yarn|brew|go|cargo|docker|gem|apt|git clone|python3? -m)\s+[^\n`]{4,140})", re.M)

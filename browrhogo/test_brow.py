@@ -206,6 +206,64 @@ class T(unittest.TestCase):
             os.environ["BROW_LOCAL"] = "1"
 
 
+class Ways(unittest.TestCase):
+    """The modules of 2027, offline."""
+    def test_data_of_the_page(self):
+        import state
+        html = '<html><title>Dub plates - YouTube</title><script>var ytInitialData = {"contents":[{"title":{"runs":[{"text":"Dub plates of Brooklyn"}]},"description":"' + "A long talk about dub plates and basements in the city. " * 12 + '","trackingParams":"CAAQ123456789012345678901234"}]};</script></html>'
+        text = state.read(html, "Dub plates")
+        self.assertIn("Dub plates of Brooklyn", text)
+        self.assertNotIn("CAAQ", text)
+        self.assertEqual(state.read(html, "Quantum gardening manual"), "")
+        x = brow.given(html, "https://example.org/")
+        self.assertTrue(x and "basements" in x["text"])
+
+    def test_gone_pages(self):
+        import holders
+        self.assertTrue(holders.lost("http://a.com/deep/page", "https://www.b.com/", "news " * 900))
+        self.assertTrue(holders.lost("http://suck.com/", "http://suck.com/", "The domain suck.com is for sale"))
+        self.assertFalse(holders.lost("https://a.com/x", "https://www.a.com/x", "An article. " * 400))
+
+    def test_doors(self):
+        self.assertIn("discord.com/api/v10/invites/python", brow.door_for("https://discord.com/invite/python"))
+        self.assertIn("trending/rss?geo=FR", brow.door_for("https://trends.google.com/trending?geo=FR"))
+        self.assertIn("isbn=0143039431", brow.door_for("https://www.amazon.com/dp/0143039431"))
+
+    def test_boxes(self):
+        import kits
+        self.assertEqual(kits.spoken("WEBVTT\nKind: captions\n\n1\n00:00.000 --> 00:02.000\n<c>Good</c> morning\n\n00:02.000 --> 00:03.000\nGood morning\nHow are you"), "Good morning\nHow are you")
+        self.assertTrue(kits.VIDEO.search("https://www.ted.com/talks/x") and not kits.VIDEO.search("https://example.org/talks"))
+
+    def test_facts(self):
+        import facts
+        e = {"claims": {"P571": [{"rank": "normal", "mainsnak": {"datavalue": {"value": {"time": "+1991-02-20T00:00:00Z", "precision": 11}}}}],
+                        "P1082": [{"rank": "normal", "mainsnak": {"datavalue": {"value": {"amount": "+10"}}}, "qualifiers": {"P585": [{"datavalue": {"value": {"time": "+1990"}}}]}},
+                                  {"rank": "normal", "mainsnak": {"datavalue": {"value": {"amount": "+20"}}}, "qualifiers": {"P585": [{"datavalue": {"value": {"time": "+2020"}}}]}}]}}
+        self.assertEqual(facts.values(e, facts.pids("année de création")), ("P571", ["1991-02-20"]))
+        self.assertEqual(facts.values(e, facts.pids("population")), ("P1082", ["20"]))
+
+    def test_kinds(self):
+        self.assertEqual(brow.work.guess("Bilan de situation de la musique de Muslimgauze : labels")[0], "study")
+        self.assertEqual(brow.work.guess("Trouve la transcription de la conférence TED de Ken Robinson")[0], "transcript")
+        self.assertEqual(brow.work.guess("Comment télécharger les sous-titres d'une vidéo ?")[0], "howto")
+
+    def test_race(self):
+        """A full copy stops Chrome; a slow copy lets Chrome answer."""
+        async def go():
+            async with brow.Brow(tempfile.mkdtemp(), None, 1) as b:
+                async def slow(url):
+                    await asyncio.sleep(9)
+                b.render = slow
+                t = asyncio.get_event_loop().time()
+                async def copies():
+                    return [{"text": "x" * 2000, "way": "public index"}, None]
+                got = await b.race("https://example.org/", asyncio.ensure_future(copies()))
+                return got, asyncio.get_event_loop().time() - t
+        got, took = asyncio.run(go())
+        self.assertIsNone(got)
+        self.assertLess(took, 5)
+
+
 class Elsewhere(unittest.TestCase):
     def test_words(self):
         import elsewhere as e

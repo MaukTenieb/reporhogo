@@ -1,0 +1,136 @@
+"""Wikidata as a base to query: the cells of a comparison, the works of a person. Each value carries its record,
+and the encyclopedia article that confirms it when it does."""
+import asyncio
+import json
+import re
+from urllib.parse import quote
+
+WD = "https://www.wikidata.org/w/api.php?format=json&"
+PROPS = [  # the word of a column -> the properties that answer it, the best first
+    (r"capitale|capital\b", ("P36",)), (r"population|habitants", ("P1082",)), (r"superficie|area\b", ("P2046",)), (r"cr[ée]ateur|creator|auteur|author|concepteur|d[ée]velopp|fondateur|founder|designer", ("P287", "P112", "P170", "P50", "P178")),
+    (r"licen[cs]e", ("P275", "P6216")), (r"typage|typing", ("P7078",)), (r"langage|programming language|[ée]crit en", ("P277",)), (r"protocol", ("P2700",)), (r"ann[ée]e|date|year|lanc[ée]|sortie|cr[ée]ation|released|founded", ("P571", "P577", "P580", "P1619")),
+    (r"r[ée]alisateur|director", ("P57",)), (r"genre|style", ("P136",)), (r"label", ("P264",)), (r"pays|country", ("P17", "P495", "P27")), (r"si[èe]ge|headquarter", ("P159",)), (r"effectif|employ", ("P1128",)), (r"monnaie|currency", ("P38",)),
+    (r"langue|language", ("P37", "P407", "P364")), (r"syst[èe]me|\bos\b|platform", ("P306",)), (r"site|url|adresse", ("P856",)), (r"directeur|pr[ée]sident|dirig|\bceo\b|head", ("P488", "P169", "P1037", "P35"))]
+pids = lambda col: next((p for w, p in PROPS if re.search(w, col, re.I)), ())
+
+
+async def entities(b, ids, props="claims|labels|descriptions|sitelinks"):
+    got = {}
+    for i in range(0, len(ids), 50):
+        r = await b.get(WD + f"action=wbgetentities&languages=fr|en|mul&props={props}&ids=" + "|".join(ids[i:i + 50]))
+        got.update(r.json().get("entities", {}))
+    return got
+
+
+label = lambda e: next((e["labels"][l]["value"] for l in ("fr", "mul", "en") if l in e.get("labels", {})), "")
+
+
+async def seek(b, name, limit=8):
+    got = await asyncio.gather(*(b.get(WD + f"action=wbsearchentities&type=item&limit={limit}&uselang={l}&language={l}&search={quote(name)}") for l in ("en", "fr")), return_exceptions=True)
+    return list(dict.fromkeys(x["id"] for r in got if not isinstance(r, Exception) and r.status_code == 200 for x in r.json().get("search", [])))
+
+
+def traits(e):
+    kinds = {c["mainsnak"].get("datavalue", {}).get("value", {}).get("id") for c in e.get("claims", {}).get("P31", [])} - {None}
+    words = {w for d in e.get("descriptions", {}).values() for w in re.findall(r"[^\W\d_]{5,}", d["value"].lower())}
+    return set() if "Q4167410" in kinds else kinds | words
+
+
+async def family(b, items):
+    """« Python, Ruby, Go »: of all that bear these names, the ones that share a nature."""
+    found = await asyncio.gather(*(seek(b, x) for x in items))
+    ents = await entities(b, list(dict.fromkeys(q for f in found for q in f)))
+    weight = lambda q: len(ents.get(q, {}).get("sitelinks", {}))
+    tr = {q: traits(e) for q, e in ents.items()}
+    score = {}
+    for t in {t for s in tr.values() for t in s}:
+        holders = [max((weight(q) for q in f if t in tr.get(q, ())), default=-1) for f in found]
+        score[t] = (sum(h >= 0 for h in holders), sum(h for h in holders if h > 0))
+    shared = [t for t in score if score[t][0] > 1] if len(items) > 1 else []
+    top = max((score[t][0] for t in shared), default=0)
+    strong = {t for t in shared if score[t][0] == top}
+    return [ents.get(max((q for q in f if tr.get(q)), key=lambda q: (len(tr[q] & strong), weight(q)), default="")) for f in found]
+
+
+def values(e, props):
+    """The current values of the first property that the record fills: ids, years, numbers, text."""
+    for p in props:
+        cs = [c for c in e.get("claims", {}).get(p, []) if c.get("rank") != "deprecated" and c["mainsnak"].get("datavalue")]
+        if not cs:
+            continue
+        best = [c for c in cs if c["rank"] == "preferred"]
+        when = lambda c: max((q["datavalue"]["value"]["time"] for k in ("P585", "P580") for q in c.get("qualifiers", {}).get(k, []) if q.get("datavalue")), default="")
+        if not best:
+            best = [c for c in cs if "P582" not in c.get("qualifiers", {})] or cs
+            if p in ("P1082", "P1128"):
+                best = [max(best, key=when)]
+        if p in ("P571", "P577", "P580", "P1619"):
+            best = [min(best, key=lambda c: c["mainsnak"]["datavalue"]["value"]["time"])]
+        out = []
+        for c in best[:4]:
+            v = c["mainsnak"]["datavalue"]["value"]
+            if isinstance(v, str):
+                out.append(v)
+            elif "id" in v:
+                out.append(v["id"])
+            elif "time" in v:
+                out.append(re.sub(r"-00", "", v["time"][1:11]) if v.get("precision", 9) > 9 else v["time"][1:5])
+            elif "amount" in v:
+                out.append(v["amount"].lstrip("+"))
+        if out:
+            return p, out
+    return "", []
+
+
+async def cells(b, items, cols):
+    """One row per item: {column: (value, sources)}."""
+    ents = await family(b, items)
+    need, raw = set(), []
+    for e in ents:
+        row = {c: values(e, pids(c)) if e else ("", []) for c in cols}
+        raw.append(row)
+        need |= {v for _, vs in row.values() for v in vs if re.fullmatch(r"Q\d+", v)}
+    names = {k: label(x) for k, x in (await entities(b, list(need), "labels")).items()} if need else {}
+
+    async def page(e):
+        for l in ("en", "fr"):
+            s = (e or {}).get("sitelinks", {}).get(l + "wiki")
+            if s:
+                r = await b.get(f"https://{l}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&titles={quote(s['title'])}")
+                return f"https://{l}.wikipedia.org/wiki/{quote(s['title'].replace(' ', '_'))}", next(iter(r.json()["query"]["pages"].values())).get("extract", "")
+        return "", ""
+    pages = await asyncio.gather(*(page(e) for e in ents), return_exceptions=True)
+    out = []
+    for e, row, pg in zip(ents, raw, pages):
+        link, text = pg if isinstance(pg, tuple) else ("", "")
+        res = {}
+        for c, (p, vs) in row.items():
+            show = [names.get(v, v) for v in vs]
+            show = [v for v in show if v and not re.fullmatch(r"Q\d+", v)]
+            if show:
+                seen = any((v[:4] if re.match(r"\d{4}(-|$)", v) else v).lower() in text.lower() for v in show)
+                res[c] = (", ".join(show), [f"https://www.wikidata.org/wiki/{e['id']}#{p}"] + ([link] if seen else []))
+        out.append(res)
+    return out
+
+
+async def works(b, who, aim):
+    """The films or the books of a person, with their first year: rows of title and date."""
+    film = bool(re.search(r"films?\b|movies?|filmograph", aim, re.I))
+    if not film and not re.search(r"\blivres?\b|\bbooks?\b|romans?\b|novels?|bibliograph|nouvelles\b", aim, re.I):
+        return []
+    ents = await entities(b, await seek(b, who))
+    people = [e for e in ents.values() if "Q5" in traits(e)]
+    if not people:
+        return []
+    q = max(people, key=lambda e: len(e.get("sitelinks", {})))["id"]
+    part = "?w wdt:P57 wd:%s." % q if film else "?w wdt:P50 wd:%s." % q
+    novel = " { ?w wdt:P7937 wd:Q8261 } UNION { ?w wdt:P31 wd:Q8261 }" if re.search(r"romans?\b|novels?", aim, re.I) and not film else ""
+    for extra in ([novel, ""] if novel else [""]):
+        s = f'SELECT ?w ?wLabel (MIN(?d) AS ?y) (COUNT(DISTINCT ?l) AS ?n) WHERE {{ {part}{extra} OPTIONAL {{ ?w wdt:P577 ?d }} OPTIONAL {{ ?l schema:about ?w }} SERVICE wikibase:label {{ bd:serviceParam wikibase:language "fr,en,mul". }} }} GROUP BY ?w ?wLabel ORDER BY ?y LIMIT 300'
+        r = await b.get("https://query.wikidata.org/sparql?format=json&query=" + quote(s), headers={"Accept": "application/sparql-results+json"})
+        rows = [{"title": x["wLabel"]["value"], "date": x.get("y", {}).get("value", "")[:4], "url": x["w"]["value"].replace("http:", "https:").replace("/entity/", "/wiki/")} for x in r.json()["results"]["bindings"]
+                if not re.fullmatch(r"Q\d+", x["wLabel"]["value"]) and (film or extra or int(x["n"]["value"]) > 0)]
+        if len(rows) > 3:
+            return rows
+    return []
