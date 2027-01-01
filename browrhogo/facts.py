@@ -176,13 +176,13 @@ async def answer(b, aim, who):
             best = (", ".join(show), e, p, link, title, hit)
             break
     if not best:
-        return await box(b, aim, exact[0] if exact and not rest else None)
+        return await box(b, aim, exact[0] if exact and not rest else None) or (await press(b, aim, name) if props[0] in OFFICE else None)
     v, e, p, link, title, hit = best
     if p in OFFICE:
         # An office changes hands: the name has to stand as the holder of today in the article. Otherwise the press decides.
         now = await box(b, aim, e)
         if not now or not {w for w in re.findall(r"[^\W\d_]{4,}", now["answer"].lower())} & {w for w in re.findall(r"[^\W\d_]{4,}", v.lower())}:
-            return None
+            return await press(b, aim, name)
         return {**now, "state": "established", "proof": now["proof"] + [{"answer": v, "source": f"https://www.wikidata.org/wiki/{e['id']}#{p}", "quote": f"{label(e)}: {v}", "way": "record"}]}
     if re.search(r"ann[ée]e|year", aim, re.I):
         v = v[:4]
@@ -220,6 +220,45 @@ async def box(b, aim, e):
                 v = m[2].strip()
                 return {"ok": True, "answer": v, "state": "one source", "others": [], "proof": [{"answer": v, "source": f"https://{l}.wikipedia.org/wiki/{quote(s['title'].replace(' ', '_'))}", "quote": f"{head.strip('= ')} : {re.sub(r'[*]+ *', '', m[0].split('[[')[0]).strip(' :')}, {v}", "way": "http"}]}
     return None
+
+
+NAME = r"(?:[A-ZÀ-Ý][\w’'-]+\s+(?:(?:de|des|du|d['’]|le|la|von|van|der|ben|el|al)\s+)?){1,2}[A-ZÀ-Ý][\w’'-]+"
+TAKES = r"nomm[ée]e?|reconduite?|[ée]lue?|prend (?:la t[êe]te|les commandes|ses fonctions|officiellement)|succ[èe]de|remplace|nouve(?:au|lle) (?:patronn?e?|pr[ée]sidente?|directeur|directrice)|(?:actuel(?:le)?\s+)?(?:pr[ée]sidente?(?:[- ](?:directeur|directrice))?|directeur|directrice|PDG)|(?:is |has been |was )?(?:named|appointed|re-?elected|elected)|takes over|new (?:director|president|head|chief|ceo)|(?:current )?(?:director|president|chief executive|ceo|chair(?:man|woman)?)"
+LEAVES = r"(?:remplace(?:ment de|r)?|succ[èe]de(?:r)? [àa]|successeur de|d[ée]mission de|d[ée]part de|ancien(?:ne)?|ex-?|former|replac(?:es|ing)|succeed(?:s|ing)|resignation of|predecessor|apr[èe]s)\s+(?:\w+\s+){0,3}?$"
+
+
+def holders_met(rows, name):
+    """Names that titles and first lines give to an office: one vote per site, those who leave set aside."""
+    key = [w for w in re.findall(r"[^\W\d_]{4,}", name.lower())]
+    votes = {}
+    for x in rows:
+        for s in re.split(r"(?<=[.!?…])\s+|\s[|–—]\s", x["title"] + " . " + x["text"]):
+            low = s.lower()
+            if not all(w in low for w in key):
+                continue
+            for m in re.finditer(NAME, s):
+                who = m[0].strip()
+                if any(w in who.lower() for w in key) or re.search(r"^(?:Le|La|Les|The|Un|Une|Son|Sa|Mus[ée]e|Centre|Radio|Minist|Pr[ée]sident|Conseil|Palais|Ch[âa]teau)\b", who):
+                    continue
+                if re.search(LEAVES, s[max(0, m.start() - 60):m.start()], re.I) or re.search(r"^\W{0,3}(?:d[ée]missionne|quitte|a quitt[ée]|resign|steps? down|leaves)", s[m.end():m.end() + 30], re.I):
+                    continue
+                if re.search(TAKES, s[m.end():m.end() + 90], re.I) or re.search(rf"(?:{TAKES})\W+(?:\w+\W+){{0,2}}$", s[max(0, m.start() - 60):m.start()], re.I):
+                    site = ".".join(re.sub(r"^https?://", "", x["url"]).split("/")[0].split(".")[-2:])
+                    votes.setdefault(who.split()[-1].lower(), {}).setdefault(site, {"answer": who, "source": x["url"], "quote": s.strip()[:260], "way": "press"})
+    return sorted(votes.values(), key=len, reverse=True)
+
+
+async def press(b, aim, name):
+    """Who holds an office today: the base and the encyclopedia come late, the press votes. Three sites at least, and a clear lead."""
+    y = __import__("time").strftime("%Y")
+    got = await asyncio.gather(*(b.search(q, ("web", "news")) for q in (f"{name} nommé président directeur", f"{name} président directeur {y}", f"{name} new director president appointed", f"qui dirige {name}")), return_exceptions=True)
+    rows = list({x["url"]: x for g in got if isinstance(g, dict) for x in g["results"]}.values())
+    top = holders_met(rows, name)
+    if not top or len(top[0]) < 3 or len(top) > 1 and len(top[0]) < 1.4 * len(top[1]):
+        return None
+    proof = list(top[0].values())
+    full = max((p["answer"] for p in proof), key=lambda a: sum(p["answer"] == a for p in proof))
+    return {"ok": True, "answer": full, "state": "established", "others": [list(v.values())[0] for v in top[1:3]], "proof": proof[:6]}
 
 
 async def datasets(b, words, shape):

@@ -265,6 +265,13 @@ class Ways(unittest.TestCase):
         x = asyncio.run(facts.answer(B(), "Qui dirige le Centre Pompidou ?", ["Centre Pompidou"]))
         self.assertEqual(x["answer"], "Laurent Le Bon")
 
+    def test_the_press_votes(self):
+        import facts
+        t = lambda n, title, text="": {"url": f"https://site{n}.fr/a", "title": title, "text": text}
+        top = facts.holders_met([t(1, "Jeanne Martin nommée présidente du musée du Fleuve"), t(2, "Le musée du Fleuve a un nouveau patron", "Jeanne Martin remplace Paul Durand à la tête du musée du Fleuve."),
+                                 t(3, "Jeanne Martin, présidente du musée du Fleuve, ouvre l'exposition"), t(4, "Après la démission de Paul Durand, le musée du Fleuve attend"), t(5, "Paul Durand, directeur du musée du Fleuve, parle")], "musée du Fleuve")
+        self.assertEqual((len(top[0]), list(top[0].values())[0]["answer"], len(top[1])), (3, "Jeanne Martin", 1))
+
     def test_kinds(self):
         self.assertEqual(brow.work.guess("Bilan de situation de la musique de Muslimgauze : labels")[0], "study")
         self.assertEqual(brow.work.guess("Trouve la transcription de la conférence TED de Ken Robinson")[0], "transcript")

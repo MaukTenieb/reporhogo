@@ -23,7 +23,7 @@ Code under the MIT License. By Mauk Tenieb & Korhogo.
 import argparse, asyncio, hashlib, importlib, io, ipaddress, json, os, re, sys, time
 from html import unescape
 from pathlib import Path
-from urllib.parse import quote, quote_plus, urljoin, urlsplit, urldefrag
+from urllib.parse import parse_qsl, quote, quote_plus, urljoin, urlsplit, urldefrag
 
 
 class Later:
@@ -1308,6 +1308,8 @@ class Brow:
             for i, (title, link, text) in enumerate(rows):
                 if not link:
                     continue
+                if "/news/apiclick" in link:        # the address of the article, in place of the counter of the engine
+                    link = dict(parse_qsl(urlsplit(link).query)).get("url") or link
                 key = (field, re.sub(r"^https?://(www\.)?|/$", "", link))
                 e = found.setdefault(key, {"field": field, "title": tag(title), "url": link, "text": tag(text)[:400], "by": [], "ranks": {}, "score": 0})
                 e["by"] += [name] if name not in e["by"] else []

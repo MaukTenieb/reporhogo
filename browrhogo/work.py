@@ -1095,12 +1095,12 @@ async def job(b, aim):
                 shut.append(url)
         if not r["ok"] and kind == "fact":
             try:
-                g = await asyncio.wait_for(facts.answer(b, aim, names(aim)), 25)
+                g = await asyncio.wait_for(facts.answer(b, aim, names(aim)), 45)
             except Exception as e:
                 g = None
                 say(f"Wikidata stays silent: {type(e).__name__}")
             if g:
-                say("Wikidata answers, Wikipedia confirms" if len(g["proof"]) > 1 else "the summary table of Wikipedia answers")
+                say("the press votes" if g["proof"][0]["way"] == "press" else "Wikidata answers, Wikipedia confirms" if len(g["proof"]) > 1 else "the article of Wikipedia answers")
                 missing += [] if len(g["proof"]) > 1 else ["a second independent source"]
             g = g or await quick(b, aim, plan, say)
             if g:
