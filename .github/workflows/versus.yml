@@ -1,0 +1,19 @@
+name: versus
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  obscura:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - name: Obscura, standard build
+        run: |
+          mkdir -p /tmp/o && curl -fsSL https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz | tar xz -C /tmp/o
+          B=$(find /tmp/o -name obscura -type f | head -1); $B --version; ls -la $(dirname $B)
+          /usr/bin/time -v $B fetch https://quotes.toscrape.com/js/ --dump text --quiet 2>&1 >/dev/null | grep -E "Maximum|Elapsed"
+          python3 browrhogo/versus/obscura.py $B browrhogo/versus/pages.tsv /tmp/obscura.json 8
+      - uses: actions/upload-artifact@v4
+        with: {name: obscura, path: /tmp/obscura.json}
