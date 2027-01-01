@@ -356,6 +356,7 @@ class Brow:
             self.sites = {}
         self.tired, self.hunted, self.doors = set(), set(), {}
         self.hosts, self.pw, self.chrome = {}, None, None
+        self.slim, self.wanted = False, {}
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.quick, self.lights = os.environ.get("BROW_OBSCURA"), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
@@ -369,6 +370,8 @@ class Brow:
         return self
 
     async def __aexit__(self, *a):
+        if self.wanted:
+            (self.root / "wanted.json").write_text(json.dumps(self.wanted, ensure_ascii=False, indent=0), "utf-8")
         (self.root / "sites.json").write_text(json.dumps(self.sites, ensure_ascii=False, indent=0, sort_keys=True), "utf-8")
         await self.http.aclose()
         await self.plain.aclose()
@@ -379,7 +382,7 @@ class Brow:
         self.pool.shutdown(cancel_futures=True)
 
     def cpu(self, f, *a):
-        return asyncio.get_running_loop().run_in_executor(self.pool, f, *a)
+        return asyncio.get_running_loop().run_in_executor(None if self.slim else self.pool, f, *a)
 
     async def get(self, url, tries=2, limit=MAX_BYTES, **kw):
         """GET with four connections per host at most, one retry after a pause the site asks for."""
@@ -628,6 +631,13 @@ class Brow:
                     x = door["data"] if isinstance(door["data"], dict) else {}
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
         near = None
+        for route in known.get("routes", []) if not d["ok"] and d["closed"] != "private address" else []:
+            await self.follow(url, d, route)
+            if d["ok"]:
+                if aside:
+                    aside.cancel()
+                aside = None
+                break
         if not d["ok"] and d["closed"]:
             x, a = await (aside or self.copies(url))
             aside = None
@@ -642,10 +652,6 @@ class Brow:
                 d.setdefault("kind", "copy")
         if aside:
             aside.cancel()
-        for route in known.get("routes", []) if not d["ok"] else []:
-            await self.follow(url, d, route)
-            if d["ok"]:
-                break
         if hunt and not self.mine and not d["ok"] and d["closed"] != "private address" and host not in self.hunted and time.time() - known.get("hunted", 0) > 7 * 86400:
             # The way is shut: search for those who found another one.
             self.hunted.add(host)
@@ -676,9 +682,11 @@ class Brow:
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
         elif not self.mine and not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if rest and known.get("hunted"):
             self.sites[host] = known
+        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and time.time() - known.get("learned", 0) > 7 * 86400:
+            self.wanted.setdefault(host, url)       # the answer leaves now; the search for a better way follows it
         if not keep_html:
             d.pop("html", None)
         if self.doors.get(url):
@@ -700,8 +708,9 @@ class Brow:
         try:
             u = re.sub(r"\{(\d)\}", lambda m: quote(keys[int(m[1])], safe=""), route["route"])
             r = await self.get(u, tries=1)
-            if r.status_code == 200 and len(r.text) > 400:
-                d.update(ok=True, way="known route: " + u[:120], text=self.body(r.text))
+            low = r.text[:3_000_000].lower()
+            if r.status_code == 200 and len(low) > 400 and not closed(200, r.headers, low[:60000]) and all(low.count(w) > u.lower().count(w) for w in chase.proof(url)):
+                d.update(ok=True, kind="page", way="learned way: " + u[:120], text=self.body(r.text), source=route.get("source", ""))
         except (IndexError, httpx.HTTPError):
             pass
 
@@ -1330,6 +1339,7 @@ def write_csv(path, rows):
 async def run(text, out, memory=None, workers=None, mine=None):
     t, jobs = time.time(), parse(text)
     async with Brow(out, memory, workers, mine) as b:
+        b.slim = len(jobs) < 3 and all(j[0] in ("read", "search", "pick", "js", "pdf", "assets", "shot", "phone", "look", "watch") for j in jobs)
         async def one(i, job):
             verb, what, opt = job
             try:
@@ -1377,8 +1387,8 @@ async def run(text, out, memory=None, workers=None, mine=None):
             except Exception as e:
                 r = {"url": what, "ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
             return {"n": i, "order": verb, **r}
-        # Chrome starts at once, beside the first requests, when an order is likely to use it.
-        warm = asyncio.ensure_future(b.browser()) if any(j[0] != "search" for j in jobs) else None
+        # Chrome weighs ten times the rest: it starts ahead only for the orders that always use it.
+        warm = asyncio.ensure_future(b.browser()) if mine or any(j[0] in ("shot", "phone", "look", "open", "goal", "js", "pdf", "assets") for j in jobs) else None
         res = await asyncio.gather(*(one(i, j) for i, j in enumerate(jobs, 1)))
         if warm:
             await asyncio.gather(warm, return_exceptions=True)
@@ -1471,6 +1481,30 @@ async def run(text, out, memory=None, workers=None, mine=None):
     return res, wall
 
 
+async def learn(memory, limit=8):
+    """After the answers: for each site that gave no page of its own, a search through the forges for a way that works."""
+    root = Path(memory).parent
+    want = json.loads((root / "wanted.json").read_text("utf-8")) if (root / "wanted.json").exists() else {}
+    got, notes = {}, []
+    async with Brow(root / "learn", memory) as b:
+        async def one(host, url):
+            try:
+                h = await asyncio.wait_for(chase.solve(b, url, flat, closed), 150)
+            except Exception as e:
+                h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
+            routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
+            got[host] = {"learned": int(time.time()), **({"routes": routes} if routes else {})}
+            notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error")})
+        await asyncio.gather(*(one(*x) for x in list(want.items())[:limit]))
+        b.wanted = {}
+        for k, v in got.items():
+            b.sites[k] = {**b.sites.get(k, {}), **v}
+    (root / "learned.json").write_text(json.dumps(got, ensure_ascii=False), "utf-8")
+    (root / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1), "utf-8")
+    for n in notes:
+        print(n["site"], n["forges"], n["seen"], n["seconds"], n["error"] or "", [r["route"] for r in n["routes"]] or "zero way")
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("orders", nargs="?", help="file of orders; standard input when absent")
@@ -1478,7 +1512,11 @@ if __name__ == "__main__":
     a.add_argument("--memory", help="folder of the previous readings of watch")
     a.add_argument("--mine", metavar="FOLDER", help="your own computer: visible browser, profile kept in FOLDER, you pass the human checks and sign-ins")
     a.add_argument("--mcp", action="store_true", help="server for an assistant (Claude, Cursor…) on this computer, over standard input and output")
+    a.add_argument("--learn", action="store_true", help="search the forges for a way into the sites that stayed shut in the last run")
     x = a.parse_args()
+    if x.learn:
+        asyncio.run(learn(x.memory))
+        sys.exit()
     if x.mcp:
         import serve
         asyncio.run(serve.main(x.memory, x.mine))

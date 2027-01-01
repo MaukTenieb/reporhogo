@@ -57,29 +57,58 @@ def variants(tpl, ids, names):
     return list(dict.fromkeys(out))
 
 
-async def forges(b, queries):
-    """GitHub, GitLab, Codeberg, npm: the repositories that treat the same matter."""
-    J = lambda r: r.json()
-    asks = []
-    for q in queries:
-        u = quote_plus(q)
-        asks += [(f"https://api.github.com/search/repositories?q={u}&sort=stars&per_page=8", lambda d: [(x["full_name"], x["html_url"], x["description"] or "", x["stargazers_count"], f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md") for x in d["items"]]),
-                 (f"https://gitlab.com/api/v4/projects?search={u}&order_by=star_count&per_page=5", lambda d: [(x["path_with_namespace"], x["web_url"], x["description"] or "", x["star_count"], x["web_url"] + "/-/raw/HEAD/README.md") for x in d]),
-                 (f"https://codeberg.org/api/v1/repos/search?q={u}&sort=stars&order=desc&limit=5", lambda d: [(x["full_name"], x["html_url"], x["description"] or "", x["stars_count"], x["html_url"] + "/raw/branch/" + x["default_branch"] + "/README.md") for x in d["data"]]),
-                 (f"https://registry.npmjs.org/-/v1/search?text={u}&size=8", lambda d: [("npm " + x["package"]["name"], x["package"]["links"]["npm"], x["package"].get("description") or "", 0, "https://registry.npmjs.org/" + x["package"]["name"]) for x in d["objects"]])]
+RAW = {"gitea": "/raw/branch/{}/README.md", "gitlab": "/-/raw/HEAD/README.md", "gitee": "/raw/{}/README.md"}
+GITEA = ("codeberg.org", "code.forgejo.org", "gitea.com", "git.disroot.org", "notabug.org", "opendev.org", "try.gogs.io")
+GITLAB = ("gitlab.com", "foss.heptapod.net", "gitgud.io", "framagit.org")
+row = lambda name, url, about, stars, readme: {"name": name or "", "url": url, "about": about or "", "stars": stars or 0, "readme": readme}
 
-    async def one(u, f):
+
+def sources(q):
+    """The forges of Reporhogo that answer without a key, and Software Heritage for all the others."""
+    u, p = quote_plus(q), quote(q, safe="")
+    yield "GitHub", f"https://api.github.com/search/repositories?q={u}&sort=stars&per_page=10", lambda d: [
+        row(x["full_name"], x["html_url"], x["description"], x["stargazers_count"], f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md") for x in d["items"]]
+    yield "npm", f"https://registry.npmjs.org/-/v1/search?text={u}&size=8", lambda d: [
+        row("npm " + x["package"]["name"], x["package"]["links"]["npm"], x["package"].get("description"), 0, "https://registry.npmjs.org/" + x["package"]["name"]) for x in d["objects"]]
+    for h in GITLAB:
+        yield h, f"https://{h}/api/v4/projects?search={u}&order_by=last_activity_at&simple=true&per_page=8", lambda d: [
+            row(x["path_with_namespace"], x["web_url"], x["description"], x["star_count"], x["web_url"] + RAW["gitlab"]) for x in d]
+    for h in GITEA:
+        yield h, f"https://{h}/api/v1/repos/search?q={u}&sort=stars&order=desc&limit=8", lambda d, h=h: [
+            row(x["full_name"], x.get("html_url") or f"https://{h}/{x['full_name']}", x["description"], x["stars_count"], (x.get("html_url") or f"https://{h}/{x['full_name']}") + RAW["gitea"].format(x.get("default_branch") or "master")) for x in d["data"]]
+    yield "Gitee", f"https://gitee.com/api/v5/search/repositories?q={u}&per_page=8", lambda d: [
+        row(x["full_name"], x["html_url"], x["description"], x["stargazers_count"], x["html_url"].removesuffix(".git") + RAW["gitee"].format(x.get("default_branch") or "master")) for x in d]
+    yield "Pagure", f"https://pagure.io/api/0/projects?pattern=*{p}*&per_page=8&short=true", lambda d: [
+        row(x["fullname"], "https://pagure.io/" + x["fullname"], x["description"], 0, "https://pagure.io/" + x["fullname"]) for x in d["projects"]]
+    yield "Launchpad", f"https://api.launchpad.net/1.0/projects?ws.op=search&text={u}&ws.size=8", lambda d: [
+        row(x["name"], x["web_link"], x["summary"], 0, x["web_link"]) for x in d["entries"]]
+    yield "Radicle", "https://seed.radicle.garden/api/v1/repos?show=all&perPage=500", lambda d: [
+        row(y.get("name"), "https://app.radicle.xyz/nodes/seed.radicle.garden/" + x["rid"], y.get("description"), 0, f"https://seed.radicle.garden/api/v1/repos/{x['rid']}/readme/{x.get('payloads', {}).get('xyz.radicle.project', {}).get('meta', {}).get('head', '')}")
+        for x in d for y in [x.get("payloads", {}).get("xyz.radicle.project", {}).get("data", {})] if q.split()[0].lower() in (str(y.get("name")) + str(y.get("description"))).lower()]
+    yield "Software Heritage", f"https://archive.softwareheritage.org/api/1/origin/search/{p}/?limit=60&with_visit=true", lambda d: [
+        row(urlsplit(x["url"]).netloc + urlsplit(x["url"]).path.rstrip("/"), x["url"], "", 0, x["url"]) for x in d if not re.search(r"//(www\.)?(github\.com|gitlab\.com|codeberg\.org|gitee\.com|registry\.npmjs|pypi\.org)", x["url"])][:10]
+
+
+async def forges(b, queries, log=None):
+    """The repositories that treat the same matter, in every forge at once. The large ones get every question, the small ones the name."""
+    async def one(name, u, f):
         try:
-            r = await asyncio.wait_for(b.get(u, tries=1), 8)
-            return f(J(r)) if r.status_code == 200 else []
-        except Exception:
+            r = await asyncio.wait_for(b.get(u, tries=1), 9)
+            got = f(r.json()) if r.status_code == 200 else []
+            if log is not None:
+                log[name] = max(log.get(name, 0), len(got)) if r.status_code == 200 else log.get(name, f"HTTP {r.status_code}")
+            return got
+        except Exception as e:
+            if log is not None:
+                log.setdefault(name, type(e).__name__)
             return []
+    asks = {(n, u): f for i, q in enumerate(queries) for n, u, f in sources(q) if i == 0 or n in ("GitHub", "npm", "gitlab.com", "codeberg.org", "Gitee")}
     seen, out = set(), []
-    for rows in await asyncio.gather(*(one(*a) for a in asks)):
+    for rows in await asyncio.gather(*(one(n, u, f) for (n, u), f in asks.items())):
         for x in rows:
-            if x[1] not in seen:
-                seen.add(x[1])
-                out.append(dict(zip(("name", "url", "about", "stars", "readme"), x)))
+            if x["url"] not in seen:
+                seen.add(x["url"])
+                out.append(x)
     return out
 
 
@@ -113,8 +142,9 @@ async def solve(b, url, flat, closed):
     t, name, (ids, names) = time.time(), brand(url), idents(url)
     keys = ids + names
     here = urlsplit(url).netloc
+    told = {}
     repos, talks = await asyncio.gather(
-        forges(b, [name, f"{name} api", f"{name} data", f"{name} archive", f"{name} json"]),
+        forges(b, [name, f"{name} api", f"{name} scraper", f"{name} data", f"{name} archive", f"{name} json", f"{name} client"], told),
         forums(b, [f"{name} public api without key json endpoint", f"{name} open data dump rss feed", f"{name} 403 alternative api"]))
     low = name.lower()
     repos = [r for r in repos if low in (r["name"] + r["about"]).lower()]
@@ -204,7 +234,7 @@ async def solve(b, url, flat, closed):
                 tpl = tpl.replace(quote(k, safe=""), "{%d}" % i)
             wins.append({"address": v, "route": tpl, "source": tests[v][1], "size": len(body), "body": body})
     wins.sort(key=lambda w: ("{" not in w["route"], "json" not in w["address"] and "api" not in w["address"], -min(w["size"], 200000)))
-    return {"ok": bool(wins), "wins": wins[:5], "tried": [{"address": v, "state": s} for v, s, _ in log], "repos": repos[:8],
+    return {"ok": bool(wins), "forges": told, "wins": wins[:5], "tried": [{"address": v, "state": s} for v, s, _ in log], "repos": repos[:8],
             "talks": [{"name": x["name"], "url": x["url"]} for x in about[:8]], "seen": {"repositories": len(repos), "threads": len(about), "addresses": len(cand)}, "seconds": round(time.time() - t, 2)}
 
 

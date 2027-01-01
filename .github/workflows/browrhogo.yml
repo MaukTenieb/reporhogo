@@ -101,6 +101,26 @@ jobs:
             gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -F /tmp/reply.md
             gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY"
           fi
+      - name: Ways
+        # The answers are out. For each site that stayed shut, the forges say how others read it.
+        if: always() && hashFiles('browrhogo/brow.py') != ''
+        continue-on-error: true
+        timeout-minutes: 6
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -s /tmp/brow/wanted.json ] || exit 0
+          env -u GH_TOKEN -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py --learn --memory /tmp/brow/watch
+          SITE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          for i in $(seq 1 15); do
+            cd /tmp && rm -rf /tmp/now && git clone -q --depth 1 -b brow "$SITE" /tmp/now && cd /tmp/now || exit 0
+            OLD=$(git rev-parse HEAD)
+            jq -s '.[0] * .[1]' sites.json /tmp/brow/learned.json > s && mv s sites.json
+            cp /tmp/brow/notes.json learned.json
+            git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
+            git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo: ways"
+            git push -q "--force-with-lease=brow:$OLD" "$SITE" next:brow && break
+            sleep $((RANDOM % 6 + 1))
+          done
   test:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest

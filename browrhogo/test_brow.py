@@ -232,6 +232,16 @@ class Elsewhere(unittest.TestCase):
         self.assertEqual(a["result"]["serverInfo"]["name"], "browrhogo")
         self.assertEqual({t["name"] for t in b["result"]["tools"]}, {"read", "search", "study", "presence", "seo", "orders"})
 
+    def test_every_forge(self):
+        import hunt
+        names = [n for n, _, _ in hunt.sources("bandcamp")]
+        self.assertEqual(len(names), len(set(names)))
+        for n in ("GitHub", "gitlab.com", "framagit.org", "codeberg.org", "Gitee", "Launchpad", "Radicle", "Pagure", "Software Heritage"):
+            self.assertIn(n, names)
+        f = {n: f for n, _, f in hunt.sources("bandcamp")}
+        x = f["notabug.org"]({"data": [{"full_name": "a/b", "description": None, "stars_count": 1}]})[0]
+        self.assertEqual((x["url"], x["about"], x["readme"]), ("https://notabug.org/a/b", "", "https://notabug.org/a/b/raw/branch/master/README.md"))
+
     def test_study_orders(self):
         import study
         self.assertEqual(brow.parse("study dub | origin, studios\npresence Ann Lee | https://ann.org | music\nseo https://ann.org 9"),
