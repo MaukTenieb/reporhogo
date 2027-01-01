@@ -94,6 +94,14 @@ def sources(q):
         row(urlsplit(x["url"]).netloc + urlsplit(x["url"]).path.rstrip("/"), x["url"], "", 0, x["url"]) for x in d if not re.search(r"//(www\.)?(github\.com|gitlab\.com|codeberg\.org|gitee\.com|registry\.npmjs|pypi\.org)", x["url"])][:10]
 
 
+async def brief(job, seconds, nothing=""):
+    """A slow source gives what it can in its time, and holds back none of the others."""
+    try:
+        return await asyncio.wait_for(job, seconds)
+    except Exception:
+        return nothing
+
+
 async def forges(b, queries, log=None):
     """The repositories that treat the same matter, in every forge at once. The large ones get every question, the small ones the name."""
     async def one(name, u, f):
@@ -123,7 +131,7 @@ async def forges(b, queries, log=None):
             log["open engines"] = len(rows)
         return rows
     seen, out = set(), []
-    for rows in await asyncio.gather(engines(), *(one(n, u, f) for (n, u), f in asks.items())):
+    for rows in await asyncio.gather(brief(engines(), 40, []), *(one(n, u, f) for (n, u), f in asks.items())):
         for x in rows:
             if x["url"] not in seen:
                 seen.add(x["url"])
@@ -153,7 +161,7 @@ async def forums(b, queries):
     async def web(q):
         s = await b.search(q, ("web", "code", "social"))
         out.extend({"name": e["title"], "url": e["url"], "text": e["text"]} for e in s["results"][:10])
-    await asyncio.gather(*(stack(q) for q in queries), issues(queries[0]), *(web(q) for q in queries), return_exceptions=True)
+    await asyncio.gather(*(stack(q) for q in queries), issues(queries[0]), *(brief(web(q), 40) for q in queries), return_exceptions=True)
     return list({x["url"]: x for x in out}.values())
 
 
@@ -233,9 +241,9 @@ async def solve(b, url, flat, closed):
         d = await b.read(x["url"], hunt=False, last=False)
         return d["text"] + "\n" + "\n".join(h for _, h in d.get("links", []))
     readmes, pages = await asyncio.gather(asyncio.gather(*(text(r["readme"]) for r in repos[:16])),
-                                          asyncio.gather(*(page(x) for x in about[:10]), return_exceptions=True))
+                                          asyncio.gather(*(brief(page(x), 20) for x in about[:10])))
     extra, listed, sources_ = await asyncio.gather(asyncio.gather(*(manual(r, c) for r, c in zip(repos, readmes))), asyncio.gather(*(files(r) for r in repos[:24])),
-                                                   asyncio.gather(*(code(r) for r in repos[:14])))
+                                                   asyncio.gather(*(brief(code(r), 30) for r in repos[:14])))
     extra = [e + "\n" + paths(c) for e, c in zip(extra, list(sources_) + [""] * len(extra))]
     direct = dict(x for l in listed for x in l)
     stock = [(r["url"], (c + "\n" + m).replace('\\"', '"')) for r, c, m in zip(repos, readmes, extra)] + [(x["url"], x["text"] + "\n" + (p if isinstance(p, str) else "")) for x, p in zip(about, pages)] + [(x["url"], x["text"]) for x in about[10:]]

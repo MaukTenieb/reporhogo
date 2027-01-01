@@ -717,7 +717,7 @@ class Brow:
             d["way"] = (d["way"] + " + " if d["ok"] else "") + short[0]
             d["ok"] = True
             d.setdefault("kind", "record")
-        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 4 or time.time() - known.get("learned", 0) > 7 * 86400):
+        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 5 or time.time() - known.get("learned", 0) > 7 * 86400):
             self.wanted.setdefault(host, url)       # the answer leaves now; the search for a better way follows it
         if not keep_html:
             d.pop("html", None)
@@ -1540,19 +1540,27 @@ async def run(text, out, memory=None, workers=None, mine=None):
     return res, wall
 
 
-async def learn(memory, limit=8):
+async def learn(memory, limit=12):
     """After the answers: for each site that gave no page of its own, a search through the forges for a way that works."""
     root = Path(memory).parent
     want = json.loads((root / "wanted.json").read_text("utf-8")) if (root / "wanted.json").exists() else {}
     got, notes = {}, []
     async with Brow(root / "learn", memory) as b:
+        gate = asyncio.Semaphore(4)
+
         async def one(host, url):
+            async with gate:
+                await search(host, url)
+
+        async def search(host, url):
             try:
-                h = await asyncio.wait_for(chase.solve(b, url, flat, closed), 240)
+                h = await asyncio.wait_for(chase.solve(b, url, flat, closed), 150)
             except Exception as e:
                 h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
             routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
-            got[host] = {"lv": 4, "learned": int(time.time()), **({"routes": routes} if routes else {})}
+            if h.get("error"):
+                return notes.append({"site": host, "url": url, "routes": [], "seen": {}, "forges": {}, "tried": [], "seconds": None, "error": h["error"]})
+            got[host] = {"lv": 5, "learned": int(time.time()), **({"routes": routes} if routes else {})}
             notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error")})
         await asyncio.gather(*(one(*x) for x in list(want.items())[:limit]))
         b.wanted = {}

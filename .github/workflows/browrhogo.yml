@@ -105,7 +105,7 @@ jobs:
         # The answers are out. For each site that stayed shut, the forges say how others read it.
         if: always() && hashFiles('browrhogo/brow.py') != ''
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 9
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           [ -s /tmp/brow/wanted.json ] || exit 0
