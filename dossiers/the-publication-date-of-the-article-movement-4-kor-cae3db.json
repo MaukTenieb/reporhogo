@@ -1,0 +1,30 @@
+{
+ "question": "the publication date of the article MOVEMENT 4 korhogo.substack.com",
+ "asked": [
+  "the publication date of the article MOVEMENT 4 korhogo.substack.com",
+  "publication article MOVEMENT 4 korhogo.substack.com",
+  "MOVEMENT 4 korhogo.substack.com",
+  "MOVEMENT 4 korhogo.substack.com wikipedia",
+  "date de publication de l'article MOVEMENT 4 korhogo.substack.com",
+  "when was the article MOVEMENT 4 korhogo.substack.com published",
+  "publication date of the article MOVEMENT 4 korhogo.substack.com in English",
+  "what is the publication date for MOVEMENT 4 on korhogo.substack.com"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/MOVEMENT_4_korhogo.substack.com": "empty",
+  "https://fr.wikipedia.org/wiki/MOVEMENT_4_korhogo.substack.com": "empty",
+  "https://vitaminek.substack.com/p/le-4b-movement-ou-comment-les-coreennes": "search extract",
+  "https://www.contrabandcamp.com/p/the-goat-tournament-day-4-movement": "http",
+  "https://starhawk.substack.com/p/13-principles-for-a-welcoming-movement": "public index, Exa"
+ },
+ "claims": [
+  {
+   "answer": "Sep 09, 2024",
+   "quote": "Sep 09, 2024 We are wrapping up some of Starhawk's helpful principles in building a broad-based movement.",
+   "source": "https://starhawk.substack.com/p/13-principles-for-a-welcoming-movement",
+   "way": "public index, Exa"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

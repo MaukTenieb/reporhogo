@@ -1,0 +1,734 @@
+{
+ "seconds": 97.63,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les films réalisés par David Lynch avec titre et année",
+   "title": "Liste les films réalisés par David Lynch avec titre et année",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Six Men Getting Sick (Six Times)",
+     "année": "1967",
+     "url": "https://en.wikipedia.org/wiki/Six_Men_Getting_Sick_(Six_Times)",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Absurd Encounter with Fear",
+     "année": "1968",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Fictitious Anacin Commercial",
+     "année": "1968",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Sailing with Bushnell Keeler",
+     "année": "1968",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "The Alphabet",
+     "année": "1968",
+     "url": "https://en.wikipedia.org/wiki/The_Short_Films_of_David_Lynch",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Early Experiments",
+     "année": "1968",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "The Grandmother",
+     "année": "1970",
+     "url": "https://en.wikipedia.org/wiki/The_Short_Films_of_David_Lynch",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "The Amputee",
+     "année": "1974",
+     "url": "https://en.wikipedia.org/wiki/The_Short_Films_of_David_Lynch",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "The Cowboy and the Frenchman",
+     "année": "1988",
+     "url": "https://en.wikipedia.org/wiki/The_Short_Films_of_David_Lynch",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Premonitions Following an Evil Deed",
+     "année": "1995",
+     "url": "https://en.wikipedia.org/wiki/Lumière_and_Company",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Sunset #1",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Head with Hammer",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Where Are the Bananas?",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "You're Not Supposed to Be Here",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Pierre and Sonny Jim",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Steam Chain/Factory Mask",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Bees #1",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Dead Mouse with Ants",
+     "année": "2001",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Coyote #1",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Steps",
+     "année": "2002",
+     "url": "https://fr.wikipedia.org/wiki/2007_au_cinéma",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Laura Palmer",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "The Pig Walks",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "The Short Films of David Lynch Easter Egg",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "BlueBob Egg",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Lunch with Lynch Contest Announcement",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Bees #2",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Coyote #2",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Kitchen Window",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Lunch with Lynch Contest Drawing",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Darkened Room",
+     "année": "2002",
+     "url": "https://en.wikipedia.org/wiki/Darkened_Room",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Industrial Soundscape",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "The Disc of Sorrow Is Installed",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Bees #3",
+     "année": "2002",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Water Circus",
+     "année": "2003",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Bees #4",
+     "année": "2003",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Dining Room Window",
+     "année": "2003",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Interior Dining Room",
+     "année": "2003",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Lamp",
+     "année": "2003",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Boat",
+     "année": "2003",
+     "url": "https://fr.wikipedia.org/wiki/Boat",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Agave",
+     "année": "2004",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Painted Lady",
+     "année": "2004",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Bug Crawls",
+     "année": "2004",
+     "url": "https://fr.wikipedia.org/wiki/2004_au_cinéma",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Scene from a David Lynch DV Project",
+     "année": "2005",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Intervalometer Experiments",
+     "année": "2007",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Absurda",
+     "année": "2007",
+     "url": "https://en.wikipedia.org/wiki/Absurda",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "More Things That Happened",
+     "année": "2007",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Ballerina",
+     "année": "2007",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "David Lynch Cooks Quinoa",
+     "année": "2007",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Twin Peaks festival greeting",
+     "année": "2008",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Dream #7",
+     "année": "2010",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Lady Blue Shanghai",
+     "année": "2010",
+     "url": "https://en.wikipedia.org/wiki/Lady_Blue_Shanghai",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "The 3 Rs",
+     "année": "2011",
+     "url": "https://fr.wikipedia.org/wiki/Festival_international_du_film_de_Vienne",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Memory Film",
+     "année": "2012",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Idem Paris",
+     "année": "2013",
+     "url": "https://en.wikipedia.org/wiki/Idem_Paris",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Fire (Pożar)",
+     "année": "2015",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "What Did Jack Do?",
+     "année": "2017",
+     "url": "https://en.wikipedia.org/wiki/What_Did_Jack_Do%3F",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "This Video of David Lynch Is Not What It Seems",
+     "année": "2018",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Ant Head",
+     "année": "2018",
+     "url": "https://fr.wikipedia.org/wiki/2018_au_cinéma",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Waiting for Mr. Lynch",
+     "année": "2018",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "The Story of a Small Bug",
+     "année": "2020",
+     "url": "https://fr.wikipedia.org/wiki/2020_au_cinéma",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "The Adventures of Alan R.",
+     "année": "2020",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "The Spider and the Bee",
+     "année": "2020",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "How Was Your Day Honey?",
+     "année": "2020",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "We'll Deliver 'Em",
+     "année": "2024",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "The Moon's Glow",
+     "année": "2024",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Will There Be Anything Else?",
+     "année": "2024",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film"
+    },
+    {
+     "titre": "Six Figures Getting Sick",
+     "année": "1967",
+     "url": "https://fr.wikipedia.org/wiki/1967_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Les Français vus par les Français",
+     "année": "1988",
+     "url": "https://fr.wikipedia.org/wiki/1988_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Industrial Symphony No. 1: The Dream of the Broken Hearted",
+     "année": "1990",
+     "url": "https://fr.wikipedia.org/wiki/1990_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Lumière et Compagnie",
+     "année": "1995",
+     "url": "https://fr.wikipedia.org/wiki/1995_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Out Yonder",
+     "année": "2007",
+     "url": "https://fr.wikipedia.org/wiki/Out_Yonder",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Chacun son cinéma",
+     "année": "2007",
+     "url": "https://fr.wikipedia.org/wiki/Chacun_son_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "I Touch A Red Button Man",
+     "année": "2011",
+     "url": "https://fr.wikipedia.org/wiki/2011_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Fire (Pozar)",
+     "année": "2015",
+     "url": "https://fr.wikipedia.org/wiki/2015_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "Qu'a fait Jack ?",
+     "année": "2017",
+     "url": "https://fr.wikipedia.org/wiki/2017_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "David Lynch's Comic-Con Message",
+     "année": "2017",
+     "url": "https://fr.wikipedia.org/wiki/David_Lynch's_Comic-Con_Message?action=edit&redlink=1",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "I Have a Radio",
+     "année": "2020",
+     "url": "",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages"
+    },
+    {
+     "titre": "David Lynch: Don't Look at Me",
+     "année": "1989",
+     "url": "https://fr.wikipedia.org/wiki/1989_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Hollywood Mavericks",
+     "année": "1990",
+     "url": "https://fr.wikipedia.org/wiki/1990_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Jonathan Ross Presents for One Week Only",
+     "année": "1990",
+     "url": "https://fr.wikipedia.org/wiki/1990_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Crumb",
+     "année": "1994",
+     "url": "https://fr.wikipedia.org/wiki/1994_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Pretty as a Picture: The Art of David Lynch",
+     "année": "1997",
+     "url": "https://fr.wikipedia.org/wiki/1997_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "I Don't Know Jack",
+     "année": "2001",
+     "url": "https://fr.wikipedia.org/wiki/2001_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Eraserhead Stories",
+     "année": "2001",
+     "url": "https://fr.wikipedia.org/wiki/2001_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Dennis Hopper: The Decisive Moments",
+     "année": "2004",
+     "url": "https://fr.wikipedia.org/wiki/2004_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Midnight Movies: From the Margin to the Mainstream",
+     "année": "2005",
+     "url": "https://fr.wikipedia.org/wiki/2005_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Lynch",
+     "année": "2007",
+     "url": "https://fr.wikipedia.org/wiki/2007_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "School of Thought",
+     "année": "2008",
+     "url": "https://fr.wikipedia.org/wiki/2008_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Sunshine Superman: The Journey of Donovan",
+     "année": "2008",
+     "url": "https://fr.wikipedia.org/wiki/2008_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Transcendendo Lynch",
+     "année": "2009",
+     "url": "https://fr.wikipedia.org/wiki/2009_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Great Directors",
+     "année": "2009",
+     "url": "https://fr.wikipedia.org/wiki/2009_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "2012: Time For Change",
+     "année": "2010",
+     "url": "https://fr.wikipedia.org/wiki/2010_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Meditation Creativity Peace",
+     "année": "2011",
+     "url": "https://fr.wikipedia.org/wiki/2011_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Side by Side",
+     "année": "2012",
+     "url": "https://fr.wikipedia.org/wiki/2012_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Harry Dean Stanton: Partly Fiction",
+     "année": "2012",
+     "url": "https://fr.wikipedia.org/wiki/2012_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "It's a Beautiful World",
+     "année": "2014",
+     "url": "https://fr.wikipedia.org/wiki/2014_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "My Beautiful Broken Brain",
+     "année": "2016",
+     "url": "https://fr.wikipedia.org/wiki/2016_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires"
+    },
+    {
+     "titre": "Six Men Getting Sick",
+     "année": "1966",
+     "url": "",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Eraserhead",
+     "année": "1977",
+     "url": "https://fr.wikipedia.org/wiki/1977_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "The Elephant Man",
+     "année": "1980",
+     "url": "",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Dune",
+     "année": "1984",
+     "url": "https://fr.wikipedia.org/wiki/1984_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Blue Velvet",
+     "année": "1986",
+     "url": "https://fr.wikipedia.org/wiki/1986_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Wild at Heart",
+     "année": "1990",
+     "url": "",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Twin Peaks: Fire Walk with Me",
+     "année": "1992",
+     "url": "https://fr.wikipedia.org/wiki/1992_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Lumière: Premonitions Following an Evil Deed",
+     "année": "1996",
+     "url": "",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Lost Highway",
+     "année": "1997",
+     "url": "https://fr.wikipedia.org/wiki/1997_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "The Straight Story",
+     "année": "1999",
+     "url": "",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films"
+    },
+    {
+     "titre": "Mulholland Drive",
+     "année": "2001",
+     "url": "https://fr.wikipedia.org/wiki/2001_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "INLAND EMPIRE",
+     "année": "2006",
+     "url": "https://fr.wikipedia.org/wiki/2006_au_cinéma",
+     "sources": "https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#David_Lynch_movies_and_short_films https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Elephant Man",
+     "année": "1980",
+     "url": "https://fr.wikipedia.org/wiki/1980_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Sailor et Lula",
+     "année": "1990",
+     "url": "https://fr.wikipedia.org/wiki/1990_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Une histoire vraie",
+     "année": "1999",
+     "url": "https://fr.wikipedia.org/wiki/1999_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    },
+    {
+     "titre": "Twin Peaks : Les Pièces manquantes du dossier",
+     "année": "2014",
+     "url": "https://fr.wikipedia.org/wiki/2014",
+     "sources": "https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "David Lynch",
+    "site": "",
+    "columns": [
+     "titre",
+     "année"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: list, subject « David Lynch », columns titre, année",
+    "  5.1 s  reads 18 pages that may hold the list",
+    " 25.1 s  29 rows in https://en.wikipedia.org/wiki/David_Lynch",
+    " 25.1 s  66 rows in https://en.wikipedia.org/wiki/David_Lynch_filmography",
+    " 25.1 s  26 rows in https://fr.wikipedia.org/wiki/David_Lynch",
+    " 25.1 s  11 rows in https://fr.wikipedia.org/wiki/Eraserhead",
+    " 25.1 s  12 rows in https://fr.wikipedia.org/wiki/Dune_%28film%2C_1984%29",
+    " 25.1 s  9 rows in https://www.theguardian.com/film/2025/jan/17/david-lynch-films-and-tv-shows-ranked",
+    " 25.1 s  17 rows in https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work",
+    " 25.1 s  6 rows in https://www.allocine.fr/personne/fichepersonne-648/filmographie/",
+    " 25.2 s  244 rows in http://www.openculture.com/2017/11/what-makes-a-david-lynch-film-lynchian-a-video-essay.html",
+    " 25.2 s  13 rows in https://en.wikipedia.org/wiki/The_Short_Films_of_David_Lynch",
+    " 34.6 s  keeps 66 rows of https://en.wikipedia.org/wiki/David_Lynch_filmography#Short_film: items",
+    " 41.6 s  keeps 26 rows of https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Courts_métrages: items",
+    " 48.2 s  keeps 20 rows of https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Films_documentaires: items",
+    " 56.7 s  keeps 17 rows of https://www.documentarytube.com/blog/david-lynch-movies-and-tv-shows-a-guide-to-his-work#D: Les films réalisés par David Lynch avec題",
+    " 63.2 s  keeps 11 rows of https://fr.wikipedia.org/wiki/David_Lynch#Filmographie_/_Longs_métrages: items",
+    " 69.5 s  keeps 10 rows of https://en.wikipedia.org/wiki/David_Lynch#Filmography_/_Film: items",
+    " 77.8 s  rejects 12 rows of https://fr.wikipedia.org/wiki/Dune_%28film%2C_1984%29: rows",
+    " 85.6 s  keeps 10 rows of https://en.wikipedia.org/wiki/The_Short_Films_of_David_Lynch: items",
+    " 97.3 s  rejects 9 rows of https://www.theguardian.com/film/2025/jan/17/david-lynch-films-and-tv-shows-ranked: rows",
+    " 97.3 s  done"
+   ],
+   "text": "Obtenu\n\n- Six Men Getting Sick (Six Times) · 1967\n- Absurd Encounter with Fear · 1968\n- Fictitious Anacin Commercial · 1968\n- Sailing with Bushnell Keeler · 1968\n- The Alphabet · 1968\n- Early Experiments · 1968\n- The Grandmother · 1970\n- The Amputee · 1974\n- The Cowboy and the Frenchman · 1988\n- Premonitions Following an Evil Deed · 1995\n- Sunset #1 · 2001\n- Head with Hammer · 2001\n- Where Are the Bananas? · 2001\n- You're Not Supposed to Be Here · 2001\n- Pierre and Sonny Jim · 2001\n- Steam Chain/Factory Mask · 2001\n- Bees #1 · 2001\n- Dead Mouse with Ants · 2001\n- Coyote #1 · 2002\n- Steps · 2002\n- Laura Palmer · 2002\n- The Pig Walks · 2002\n- The Short Films of David Lynch Easter Egg · 2002\n- BlueBob Egg · 2002\n- Lunch with Lynch Contest Announcement · 2002\n- Bees #2 · 2002\n- Coyote #2 · 2002\n- Kitchen Window · 2002\n- Lunch with Lynch Contest Drawing · 2002\n- Darkened Room · 2002\n- Industrial Soundscape · 2002\n- The Disc of Sorrow Is Installed · 2002\n- Bees #3 · 2002\n- Water Circus · 2003\n- Bees #4 · 2003\n- Dining Room Window · 2003\n- Interior Dining Room · 2003\n- Lamp · 2003\n- Boat · 2003\n- Agave · 2004\n- Painted Lady · 2004\n- Bug Crawls · 2004\n- Scene from a David Lynch DV Project · 2005\n- Intervalometer Experiments · 2007\n- Absurda · 2007\n- More Things That Happened · 2007\n- Ballerina · 2007\n- David Lynch Cooks Quinoa · 2007\n- Twin Peaks festival greeting · 2008\n- Dream #7 · 2010\n- Lady Blue Shanghai · 2010\n- The 3 Rs · 2011\n- Memory Film · 2012\n- Idem Paris · 2013\n- Fire (Pożar) · 2015\n- What Did Jack Do? · 2017\n- This Video of David Lynch Is Not What It Seems · 2018\n- Ant Head · 2018\n- Waiting for Mr. Lynch · 2018\n- The Story of a Small Bug · 2020\n- The Adventures of Alan R. · 2020\n- The Spider and the Bee · 2020\n- How Was Your Day Honey? · 2020\n- We'll Deliver 'Em · 2024\n- The Moon's Glow · 2024\n- Will There Be Anything Else? · 2024\n- Six Figures Getting Sick · 1967\n- Les Français vus par les Français · 1988\n- Industrial Symphony No. 1: The Dream of the Broken Hearted · 1990\n- Lumière et Compagnie · 1995\n- Out Yonder · 2007\n- Chacun son cinéma · 2007\n- I Touch A Red Button Man · 2011\n- Fire (Pozar) · 2015\n- Qu'a fait Jack ? · 2017\n- David Lynch's Comic-Con Message · 2017\n- I Have a Radio · 2020\n- David Lynch: Don't Look at Me · 1989\n- Hollywood Mavericks · 1990\n- Jonathan Ross Presents for One Week Only · 1990\n- Crumb · 1994\n- Pretty as a Picture: The Art of David Lynch · 1997\n- I Don't Know Jack · 2001\n- Eraserhead Stories · 2001\n- Dennis Hopper: The Decisive Moments · 2004\n- Midnight Movies: From the Margin to the Mainstream · 2005\n- Lynch · 2007\n- School of Thought · 2008\n- Sunshine Superman: The Journey of Donovan · 2008\n- Transcendendo Lynch · 2009\n- Great Directors · 2009\n- 2012: Time For Change · 2010\n- Meditation Creativity Peace · 2011\n- Side by Side · 2012\n- Harry Dean Stanton: Partly Fiction · 2012\n- It's a Beautiful World · 2014\n- My Beautiful Broken Brain · 2016\n- Six Men Getting Sick · 1966\n- Eraserhead · 1977\n- The Elephant Man · 1980\n- Dune · 1984\n- Blue Velvet · 1986\n- Wild at Heart · 1990\n- Twin Peaks: Fire Walk with Me · 1992\n- Lumière: Premonitions Following an Evil Deed · 1996\n- Lost Highway · 1997\n- The Straight Story · 1999\n- Mulholland Drive · 2001\n- INLAND EMPIRE · 2006\n- Elephant Man · 1980\n- Sailor et Lula · 1990\n- Une histoire vraie · 1999\n- Twin Peaks : Les Pièces manquantes du dossier · 2014\n\nManque: rien",
+   "seconds": 97.34,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

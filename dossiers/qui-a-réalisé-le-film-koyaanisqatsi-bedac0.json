@@ -1,0 +1,53 @@
+{
+ "question": "Qui a réalisé le film Koyaanisqatsi ?",
+ "asked": [
+  "Qui a réalisé le film Koyaanisqatsi ?",
+  "réalisé film Koyaanisqatsi",
+  "Koyaanisqatsi",
+  "Koyaanisqatsi wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Koyaanisqatsi": "http",
+  "https://fr.wikipedia.org/wiki/Koyaanisqatsi": "http",
+  "https://pypi.org/project/koyaanisqatsi": "public index, neighbouring pages",
+  "https://www.npmjs.com/package/koyaanisqatsi": "human check",
+  "https://catalog.afi.com/Film/69890-KOYAANISQATSI": "Wayback Machine, copy of 20241226",
+  "https://philipglass.com/films/koyaanisqatsi/": "http",
+  "https://www.film-documentaire.fr/4DACTION/w_fiche_film/20630": "http",
+  "https://www.moma.org/calendar/events/9037": "public index, Exa",
+  "https://www.criterion.com/films/28034-koyaanisqatsi": "Wayback Machine, copy of 20261124",
+  "https://www.cinematheque.fr/film/56619.html": "http",
+  "https://www.imdb.com/title/tt0085809/": "Wayback Machine, copy of 20261221",
+  "https://www.timeout.com/london/film/koyaanisqatsi": "http",
+  "http://www.criterion.com/films/28034": "Wayback Machine, copy of 20250217",
+  "https://www.icp.org/content/koyaanisqatsi": "http"
+ },
+ "claims": [
+  {
+   "answer": "Godfrey Reggio",
+   "quote": "***Koyaanisqatsi*** est un film documentaire expérimental réalisé par Godfrey Reggio et sorti en 1982.",
+   "source": "https://fr.wikipedia.org/wiki/Koyaanisqatsi",
+   "way": "http"
+  },
+  {
+   "answer": "Godfrey Reggio",
+   "quote": "Koyaanisqatsi. 1982. USA. Directed by Godfrey Reggio. Original music by Philip Glass. Cinematography by Ron Fricke. 35mm. 86 min.",
+   "source": "https://www.moma.org/calendar/events/9037",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "Godfrey Reggio",
+   "quote": "Godfrey Reggio’s *Koyaanisqatsi* was nevertheless a sensation when it was released in 1983.",
+   "source": "https://www.criterion.com/films/28034-koyaanisqatsi",
+   "way": "Wayback Machine, copy of 20261124"
+  },
+  {
+   "answer": "Godfrey Reggio",
+   "quote": "Koyaanisqatsi 1983, directed by Godfrey Reggio | Film review",
+   "source": "https://www.timeout.com/london/film/koyaanisqatsi",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 6
+}

@@ -1,0 +1,78 @@
+{
+ "question": "En quelle année sort l'album Ghosts de Techno Animal ?",
+ "asked": [
+  "En quelle année sort l'album Ghosts de Techno Animal ?",
+  "En sort l'album Ghosts Techno Animal",
+  "Ghosts de Techno Animal",
+  "Ghosts de Techno Animal wikipedia",
+  "Quand est sorti l'album Ghosts de Techno Animal ?",
+  "Dans quelle année est sorti l'album Ghosts de Techno Animal ?",
+  "L'album Ghosts de Techno Animal est-il sorti en quelle année ?",
+  "Quelle est l'année de sortie de l'album Ghosts de Techno Animal ?"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Ghosts_de_Techno_Animal": "same subject, www.discogs.com, en.debaser.it, www.allmusic.com",
+  "https://fr.wikipedia.org/wiki/Ghosts_de_Techno_Animal": "same subject, www.discogs.com, en.debaser.it, www.allmusic.com",
+  "https://www.discogs.com/release/68314-Techno-Animal-Ghosts": "public API",
+  "https://godflesh.com/projects/t.a.html": "search extract",
+  "https://www.allmusic.com/artist/techno-animal-mn0000024102": "Wayback Machine, copy of 20261028",
+  "https://www.discogs.com/master/19403": "public API",
+  "https://genius.com/albums/Techno-animal/Ghosts": "same subject, en.wikipedia.org, technoanimal.bandcamp.com, www.allmusic.com",
+  "https://www.allmusic.com/album/ghosts-mw0000072377": "public index, Exa",
+  "https://ondarock.com/monographs/techno-animal": "http",
+  "https://musicbrainz.org/release/57126bd5-2bd6-4cd9-bdf6-8281fa4c12a6": "obscura",
+  "https://www.gutsofdarkness.com/god/music?objet=21321": "http",
+  "https://www.albumoftheyear.org/album/97225-techno-animal-ghosts.php": "Wayback Machine, copy of 20260628",
+  "https://en.debaser.it/techno-animal/ghosts/review": "public index, Exa",
+  "http://xisuma.blogspot.com/2014/11/techno-animal-ghosts-1991.html": "http",
+  "https://rateyourmusic.com/release/album/techno_animal/ghosts/": "public index, the same subject on the same site",
+  "https://www.ebay.fr/itm/TECHNO-ANIMAL-Ghosts-CD-Mint-Condition-GODFLESH-JK-BROADRICK-JESU-NAPALM-DEATH/313289267369?hash=item48f17ed8a9:g:bOYAAOSwY0BfgFSa": "public index, neighbouring pages",
+  "https://en.wikipedia.org/wiki/Ghosts_(Techno_Animal_album)": "http",
+  "https://en.wikipedia.org/wiki/Techno_Animal": "http",
+  "https://www.discogs.com/release/179311": "search extract",
+  "https://musicbrainz.org/release-group/8103b161-b337-3629-93a2-a1490359c5bf": "obscura",
+  "https://www.discogs.com/artist/326-Techno-Animal": "public API",
+  "https://musicbrainz.org/artist/e9a7c1b9-dcb6-4cf5-b200-f9630ac68ec7": "obscura",
+  "https://tidal.com/artist/3575032": "search extract"
+ },
+ "claims": [
+  {
+   "answer": "1991",
+   "quote": "date: 1991",
+   "source": "https://www.discogs.com/master/19403",
+   "way": "public API"
+  },
+  {
+   "answer": "2003",
+   "quote": "The project would effectively be revived by the two Techno Animal alone for a second album, **Mass Destruction** (2003), with more pronounced metal tendencies and grindcoreand, paradoxically, much closer to what could be heard in Atari Teenage Riot. The infern",
+   "source": "https://ondarock.com/monographs/techno-animal",
+   "way": "http"
+  },
+  {
+   "answer": "1992",
+   "quote": "1992 | Ghosts Techno Animal Primary Artist | Techno Animal",
+   "source": "https://www.allmusic.com/artist/techno-animal-mn0000024102",
+   "way": "Wayback Machine, copy of 20261028"
+  },
+  {
+   "answer": "1991",
+   "quote": "first-release-date: 1991",
+   "source": "https://www.discogs.com/artist/326-Techno-Animal",
+   "way": "public API"
+  },
+  {
+   "answer": "1991",
+   "quote": "***Ghosts*** (1991)",
+   "source": "https://en.wikipedia.org/wiki/Ghosts_(Techno_Animal_album)",
+   "way": "http"
+  },
+  {
+   "answer": "1991",
+   "quote": "Techno Animal's debut album *Ghosts* was released in 1991.",
+   "source": "https://en.wikipedia.org/wiki/Techno_Animal",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 6
+}

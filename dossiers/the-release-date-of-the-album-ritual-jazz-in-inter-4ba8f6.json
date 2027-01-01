@@ -1,0 +1,44 @@
+{
+ "question": "the release date of the album Ritual Jazz In Interzone discogs.com",
+ "asked": [
+  "the release date of the album Ritual Jazz In Interzone discogs.com",
+  "release album Ritual Jazz Interzone discogs.com",
+  "Ritual Jazz In Interzone discogs.com",
+  "Ritual Jazz In Interzone discogs.com wikipedia",
+  "date de sortie de l'album Ritual Jazz In Interzone discogs.com",
+  "release date of Ritual Jazz In Interzone on discogs.com",
+  "when was Ritual Jazz In Interzone released discogs.com",
+  "what is the release date for Ritual Jazz In Interzone on discogs.com"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Ritual_Jazz_In_Interzone_discogs.com": "empty",
+  "https://fr.wikipedia.org/wiki/Ritual_Jazz_In_Interzone_discogs.com": "empty",
+  "https://www.discogs.com/master/474676-Interzone-Interzone": "public index, Exa",
+  "https://www.discogs.com/release/3317908-Interzone-Interzone": "public index, Exa",
+  "https://www.discogs.com/release/1372879-Gregg-Bendians-Interzone-Myriad": "search extract",
+  "https://www.discogs.com/release/1306407-Gregg-Bendians-Interzone-Gregg-Bendians-Interzone": "public index, Exa",
+  "https://mauktenieb.bandcamp.com/album/ritual-jazz-in-interzone-album": "chrome"
+ },
+ "claims": [
+  {
+   "answer": "1981-06-05",
+   "quote": "Interzone is an album by [Interzone](https://exa.ai/library/organization/s12kn6c42my), first released on 1981-06-05.",
+   "source": "https://www.discogs.com/master/474676-Interzone-Interzone",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "1989",
+   "quote": "Interzone is an official Cassette release by Interzone, released in 1989 via Telesfeer in Kingdom of Belgium (13 tracks).",
+   "source": "https://www.discogs.com/release/3317908-Interzone-Interzone",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "1996",
+   "quote": "Gregg Bendian's Interzone is an official CD release of the album Gregg Bendian's Interzone by Gregg Bendian's Interzone, released in 1996 via Eremite Records in United States (6 tracks).",
+   "source": "https://www.discogs.com/release/1306407-Gregg-Bendians-Interzone-Gregg-Bendians-Interzone",
+   "way": "public index, Exa"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

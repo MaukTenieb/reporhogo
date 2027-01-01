@@ -1,0 +1,9 @@
+{
+ "url": "https://fr.wikipedia.org/",
+ "goal": "le lieu de naissance de Philippe Druillet",
+ "answer": "Toulouse",
+ "steps": [
+  "go https://fr.wikipedia.org/wiki/Philippe_Druillet",
+  "text #mwAg > table:nth-child(3)"
+ ]
+}

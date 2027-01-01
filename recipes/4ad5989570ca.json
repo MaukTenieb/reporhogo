@@ -1,0 +1,9 @@
+{
+ "url": "https://github.com/",
+ "goal": "the number of stars of the repository httpx",
+ "answer": "16.3k",
+ "steps": [
+  "go https://github.com/encode/httpx",
+  "text #repos-split-pane-content > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > div:nth-child(2)"
+ ]
+}

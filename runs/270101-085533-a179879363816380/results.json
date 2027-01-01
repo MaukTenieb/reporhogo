@@ -1,0 +1,450 @@
+{
+ "seconds": 59.16,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Étude de tout ce qui existe sur l'illbient : origine, labels, artistes actuels, scène, réseaux sociaux",
+   "title": "Étude de tout ce qui existe sur l'illbient : origine, labels, artistes actuels, scène, réseaux sociaux",
+   "ok": true,
+   "records": [
+    {
+     "site": "en.wikipedia.org",
+     "title": "Illbient - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 16103,
+     "engines": "wikipedia en, parallel, mwmbl, exa"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Illbient — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 11857,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "daily.redbullmusicacademy.com",
+     "title": "Detuning the City: An Oral History of Illbient | Red Bull Music Academy Daily",
+     "url": "https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history",
+     "date": "",
+     "way": "http",
+     "length": 54498,
+     "engines": "parallel, exa"
+    },
+    {
+     "site": "en.wiktionary.org",
+     "title": "illbient - Wiktionary, the free dictionary",
+     "url": "https://en.wiktionary.org/wiki/illbient",
+     "date": "",
+     "way": "http",
+     "length": 1442,
+     "engines": "parallel, exa"
+    },
+    {
+     "site": "theshfl.com",
+     "title": "Illbient and Beyond · Shfl",
+     "url": "https://theshfl.com/guide/Illbient-and-Beyond",
+     "date": "",
+     "way": "http",
+     "length": 18072,
+     "engines": "parallel, exa"
+    },
+    {
+     "site": "allmusic.com",
+     "title": "Illbient Music Style Overview | AllMusic",
+     "url": "https://www.allmusic.com/style/illbient-ma0000012348",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 4097,
+     "engines": "parallel"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Trip hop — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Trip_hop",
+     "date": "",
+     "way": "http",
+     "length": 14535,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "medium.com",
+     "title": "Medium",
+     "url": "https://medium.com/dancing-about-architecture/illbient-tension-and-the-brooklyn-immersionist-movement-dj-olive-in-conversation-6abdbe6c53d4",
+     "date": "2015-09-26",
+     "way": "Wayback Machine, copy of 20261205",
+     "length": 55291,
+     "engines": "exa"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Ambient — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Ambient",
+     "date": "",
+     "way": "http",
+     "length": 16068,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Acid Kirk — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Acid_Kirk",
+     "date": "",
+     "way": "http",
+     "length": 3558,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Hip-hop industriel — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Hip-hop_industriel",
+     "date": "",
+     "way": "http",
+     "length": 8685,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "DJ Spooky — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/DJ_Spooky",
+     "date": "",
+     "way": "http",
+     "length": 4319,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "discogs.com",
+     "title": "Illbient Style — 846 masters | Discogs",
+     "url": "https://www.discogs.com/music/style/illbient?sort=sold",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "parallel"
+    },
+    {
+     "site": "daily.redbullmusicacademy.com",
+     "title": "Interview: Rich Panciera, AKA Lloop, on Illbient | Red Bull Music Academy Daily",
+     "url": "https://daily.redbullmusicacademy.com/2014/08/lloop-interview/",
+     "date": "",
+     "way": "http",
+     "length": 15549,
+     "engines": "exa"
+    },
+    {
+     "site": "discogs.com",
+     "title": "Illbient Music | Discogs",
+     "url": "https://www.discogs.com/style/illbient",
+     "date": "",
+     "way": "Wayback Machine, copy of 20260718",
+     "length": 1844,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "sonaa.ca",
+     "title": "Illbient (70-100 BPM) : histoire, morceaux et production · SONAA",
+     "url": "https://sonaa.ca/styles/ambient/illbient",
+     "date": "",
+     "way": "http",
+     "length": 10909,
+     "engines": "parallel"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "We (illbient group) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/We_%28illbient_group%29",
+     "date": "",
+     "way": "http",
+     "length": 3810,
+     "engines": "wikipedia en"
+    },
+    {
+     "site": "musicbrainz.org",
+     "title": "Tag “illbient” - MusicBrainz",
+     "url": "http://musicbrainz.org/tag/illbient",
+     "date": "",
+     "way": "obscura",
+     "length": 2978,
+     "engines": "exa"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "DJ Spooky - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/DJ_Spooky",
+     "date": "",
+     "way": "http",
+     "length": 8389,
+     "engines": "wikipedia en"
+    },
+    {
+     "site": "tracklist.live",
+     "title": "Illbient Music: Artists, Releases & Labels | Tracklister",
+     "url": "https://tracklist.live/discover/styles/Illbient",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 6582,
+     "engines": "exa, parallel"
+    },
+    {
+     "site": "sonaa.ca",
+     "title": "Illbient (70-100 BPM): history, tracks & production · SONAA",
+     "url": "https://sonaa.ca/en/styles/ambient/illbient",
+     "date": "",
+     "way": "http",
+     "length": 11058,
+     "engines": "parallel"
+    },
+    {
+     "site": "minatrix.fr",
+     "title": "Illbient — dub-ambient sombre et expérimental : histoire, son, artistes",
+     "url": "https://minatrix.fr/news/id-273",
+     "date": "2025-11-15",
+     "way": "http",
+     "length": 4963,
+     "engines": "exa"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "Ghosts (Techno Animal album) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ghosts_%28Techno_Animal_album%29",
+     "date": "",
+     "way": "http",
+     "length": 2905,
+     "engines": "wikipedia en"
+    },
+    {
+     "site": "insheepsclothinghifi.com",
+     "title": "Cracked Loops and Collapsed Cities: The Story of Illbient in 5 Tracks | In Sheeps Clothing",
+     "url": "https://insheepsclothinghifi.com/cracked-loops-and-collapsed-cities-the-story-of-illbient-in-5-tracks",
+     "date": "",
+     "way": "http",
+     "length": 6944,
+     "engines": "parallel, exa"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Illbient Tool – Morceau avec paroles par We – Apple Music",
+     "url": "https://music.apple.com/fr/album/illbient-tool/280059859?i=280059891&uo=4",
+     "date": "1996-09-10",
+     "way": "extract of an engine",
+     "length": 2977,
+     "engines": "itunes"
+    },
+    {
+     "site": "bsky.app",
+     "title": "Post de @getmusic.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/getmusic.bsky.social/post/3n5yiejue6m2e",
+     "date": "2026-12-31",
+     "way": "extract of an engine",
+     "length": 641,
+     "engines": "bluesky"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Illbient Music – Morceau avec paroles par Illbient Marby – Apple Music",
+     "url": "https://music.apple.com/fr/album/illbient-music/1650388659?i=1650388662&uo=4",
+     "date": "2022-10-18",
+     "way": "http",
+     "length": 2469,
+     "engines": "itunes"
+    },
+    {
+     "site": "bsky.app",
+     "title": "@ryallin.bsky.social on Bluesky",
+     "url": "https://bsky.app/profile/ryallin.bsky.social/post/3n5wwnowp622w",
+     "date": "2026-12-31",
+     "way": "obscura",
+     "length": 453,
+     "engines": "bluesky"
+    },
+    {
+     "site": "melodigging.com",
+     "title": "Illbient - Melodigging",
+     "url": "https://www.melodigging.com/genre/illbient",
+     "date": "",
+     "way": "Wayback Machine, copy of 20260719",
+     "length": 28673,
+     "engines": "parallel"
+    },
+    {
+     "site": "everynoise.com",
+     "title": "Every Noise at Once - illbient",
+     "url": "https://everynoise.com/engenremap-illbient.html#tunnel",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 9925,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "allmusic.com",
+     "title": "Illbient Music Genre Overview | AllMusic",
+     "url": "https://www.allmusic.com/genre/illbient-ma0000012348",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 3855,
+     "engines": "exa"
+    },
+    {
+     "site": "bsky.app",
+     "title": "Post de @digthisclub.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/digthisclub.bsky.social/post/3n5uforvt2m2u",
+     "date": "2026-12-30",
+     "way": "chrome + public API",
+     "length": 2127,
+     "engines": "bluesky"
+    },
+    {
+     "site": "getmusic.fm",
+     "title": "Tag | GetMusic",
+     "url": "https://getmusic.fm/tags/illbient",
+     "date": "",
+     "way": "Wayback Machine, copy of 20260215",
+     "length": 1294,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "sonichits.com",
+     "title": "Illbient Videos, Lyrics, Full Albums & Bios | SonicHits",
+     "url": "http://sonichits.com/tag/illbient",
+     "date": "",
+     "way": "Wayback Machine, copy of 20140905",
+     "length": 7865,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "bsky.app",
+     "title": "Post de @all-trip-hop.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/all-trip-hop.bsky.social/post/3n5d5ks2jfc24",
+     "date": "2026-12-23",
+     "way": "chrome + public API",
+     "length": 2873,
+     "engines": "bluesky"
+    },
+    {
+     "site": "igloomag.com",
+     "title": "Igloo Magazine :: Illbient",
+     "url": "https://igloomag.com/tag/illbient",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 5612,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "alchetron.com",
+     "title": "Illbient - Alchetron, The Free Social Encyclopedia",
+     "url": "https://alchetron.com/Illbient",
+     "date": "2017-08-18",
+     "way": "http",
+     "length": 1359,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎illbient canery – Morceau avec paroles par Zane Trow – Apple Music",
+     "url": "https://music.apple.com/fr/album/illbient-canery/1773057642?i=1773058139&uo=4",
+     "date": "2024-10-18",
+     "way": "extract of an engine",
+     "length": 2752,
+     "engines": "itunes"
+    },
+    {
+     "site": "bsky.app",
+     "title": "Post by @julesrawlinson.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/julesrawlinson.bsky.social/post/3n5bmwuvmmk2s",
+     "date": "2026-12-22",
+     "way": "obscura",
+     "length": 454,
+     "engines": "bluesky"
+    },
+    {
+     "site": "historyofsound.com",
+     "title": "Illbient | History of Sound",
+     "url": "https://historyofsound.com/illbient",
+     "date": "",
+     "way": "http",
+     "length": 360,
+     "engines": "parallel"
+    },
+    {
+     "site": "last.fm",
+     "title": "Illbient music | Last.fm",
+     "url": "http://www.last.fm/tag/illbient",
+     "date": "",
+     "way": "Wayback Machine, copy of 20260507",
+     "length": 4709,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "bsky.app",
+     "title": "Post de @pouler.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/pouler.bsky.social/post/3n56n6k2xis2c",
+     "date": "2026-12-21",
+     "way": "extract of an engine",
+     "length": 4412,
+     "engines": "bluesky"
+    },
+    {
+     "site": "wikimili.com",
+     "title": "Illbient - WikiMili, The Best Wikipedia Reader",
+     "url": "https://wikimili.com/en/Illbient",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "mdwiki.org",
+     "title": "Illbient - WikiProjectMed",
+     "url": "http://mdwiki.org/wiki/Illbient",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "sv.wikiital.com",
+     "title": "Illbient - wikiital.com",
+     "url": "https://sv.wikiital.com/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 2896,
+     "engines": "mwmbl"
+    }
+   ],
+   "way": "do, study",
+   "understood": {
+    "kind": "study",
+    "subject": "illbient",
+    "site": "",
+    "columns": [
+     "origine",
+     "labels",
+     "artistes actuels",
+     "scène",
+     "réseaux sociaux"
+    ],
+    "count": 0,
+    "questions": [
+     "origine",
+     "labels",
+     "artistes actuels",
+     "scène",
+     "réseaux sociaux"
+    ],
+    "model": true
+   },
+   "missing": [],
+   "steps": [
+    " 17.6 s  understands: study, subject « illbient »",
+    " 59.0 s  done"
+   ],
+   "text": "Obtenu\n\n363 adresses rencontrées, 47 lues, 45 parlent du sujet, sur 26 sites.\n\n## origine\n\n- **Illbient** is a genre of electronic music and an art movement that originated among hip-hop-influenced experimental musicians from New York City in the early 1990s.[1][2] The word \"illbient\" combines the hip-hop slang term \"ill\" with \"ambient\"; DJ Olive and DJ Spooky, pioneers of the genre, have claimed to have coined the term.[3] (https://en.wikipedia.org/wiki/Illbient)\n- For a brief moment in the ’90s, anything seemed possible. Artists, musicians and designers in New York City were creating together, and a new genre—eventually dubbed illbient—was born. (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- As the series went on, illbient figures like Spectre, Slotek (another WordSound act), and DJ Spooky began to crop up, as did Kevin Martin. (https://theshfl.com/guide/Illbient-and-Beyond)\n- **What do you think happened once the name illbient got coined more solidly?** (https://daily.redbullmusicacademy.com/2014/08/lloop-interview/)\n- Illbient is ambient music filtered through hip hop, born in Brooklyn in the mid 1990s: urban synth pads, slowed down breaks, spectral scratches, and the aesthetic of a New York loft after midnight. DJ Spooky acted as its theorist, and the label WordSound as its world in miniature. The name is a pun on ill and ambient, and the scene itself was short lived. (https://sonaa.ca/en/styles/ambient/illbient)\n- **Illbient**is a term coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in the early 1990s. The word \"Illbient\" is a portmanteau of the hip hop slang term \"ill\" (a positive expression: bad meaning good) and \"ambient\". (http://sonichits.com/tag/illbient)\n- Other definitions, such as those coined by the iconoclastic Helios Creed, state: \"although Eno invented ambient music while ill in bed - \"illbient\" is actually an extreme retro offshoot that demands that the listener produces a doctor's note before being allowed to purchase.\" (http://sonichits.com/tag/illbient)\n- **Illbient** is a genre of electronic music. The term was allegedly coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in 1994. The word \"Illbient\" combines the hip hop slang term \"ill\" (a positive expression: bad meaning good) and \"ambient\". (https://alchetron.com/Illbient)\n- **What would you define as the roots of illbient?** (https://medium.com/dancing-about-architecture/illbient-tension-and-the-brooklyn-immersionist-movement-dj-olive-in-conversation-6abdbe6c53d4)\n- That to me was the roots of illbient. On the good side. (https://medium.com/dancing-about-architecture/illbient-tension-and-the-brooklyn-immersionist-movement-dj-olive-in-conversation-6abdbe6c53d4)\n\n## labels\n\n- Besides DJ Olive and DJ Spooky, other notable names and acts that were part of the original illbient scene included Raz Mesinai, We™, Byzar, Spectre and the artists that were released on his WordSound label around that time. Subsequent illbient artists have included Techno Animal, Sixtoo and Odd Nosdam.[1] (https://en.wikipedia.org/wiki/Illbient)\n- The scene formed in the early 1990s among DJs, engineers and installation artists in Williamsburg, Brooklyn, Greenpoint and Manhattan's Lower East Side and East Village.[6] DJ Olive (Gregor Asch) dated the word to a 1994 night at the Gas Station, an Avenue B performance space where DJ Spooky ran his Molecular parties, when he answered a reporter who asked whether the music was ambient.[6] Asch and Rich Panciera (Lloo (https://en.wikipedia.org/wiki/Illbient)\n- 4. 1 2 3 (en) « Electronic » Downtempo » Illbient » (consulté le 29 octobre 2014), The Asphodel and WordSound record labels provide the settings for most illbient scene projects; the former is home to the excellent introductory compilation Incursions in Illbient, which features DJ Spooky, We, Byzar, and Sub Dub.. (https://fr.wikipedia.org/wiki/Illbient)\n- Rich Panciera and I both thought the word was funny and kinda cool, so we started a mixtape label called Illbient Recordings. We put out *Bulbbs* on cassette, a continuous mix of Rich’s own material, all loops. Then the word kinda took legs in the downtown scene and we ended the label. (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- Naut Humon already knew me from the records I’d put out. It’s true that Paul was out there hustling and he might have told Naut about other artists he didn’t know. He was the kinda guy who’d do that. But Naut came up to me and asked for a record. Asphodel had money and I had none. The Sub Dub album was the last thing we did. I was pissed they called the compilation illbient. I didn’t know that would be the title. (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- : This describes the sound of what is known as **illbient**, a genre of electronic music that arose in New York in the mid-1990s. The first **illbient** compilations were released by the Asphodel label—*Crooklyn Dub Consortium Vol. 1* in 1995 and *Incursions in Illbient* in 1996—and Olive was involved with both projects. (https://en.wiktionary.org/wiki/illbient)\n- Unsurprisingly, given its intensity, the moment only lasted a couple of years, but its reverberations continue to play out — the influence of WordSound, illbient, and the ultra-hard drum ’n’ bass of Witchman, Panacea, and the No U Turn label can be heard in dubstep and the darkness that continues to permeate certain corners of the electronic music multiverse. (https://theshfl.com/guide/Illbient-and-Beyond)\n- Some time after the illbient movement that brought him to prominence had faded away, DJ Spooky moved in a surprising-but-not-really direction, joining forces with pianist Matthew Shipp as part of the Thirsty Ear label’s Blue Series. *Optometry* features tracks by a group consisting of Shipp, bassist William Parker, drummer Guillermo E. Brown, and saxophonist Joe McPhee, with guest appearances by saxophonist Daniel Ca (https://theshfl.com/guide/Illbient-and-Beyond)\n- The Asphodel and WordSound record labels provide the settings for most illbient scene projects; the former is home to the excellent introductory compilation Incursions in Illbient, which features DJ Spooky, We, Byzar, and Sub Dub. Other major illbient artists include Tipsy, Spectre, Rob Swift, and Badawi. (https://www.allmusic.com/style/illbient-ma0000012348)\n- - [Illbient Music Artists | AllMusic](https://www.allmusic.com/style/illbient-ma0000012348/artists) The Asphodel and WordSound record labels provide the settings for most illbient scene projects; the former is home to the excellent introductory compilation Incursions in ... Other major illbient artists include Tipsy, Spectre, Rob Swift, and Badawi. --- (https://www.allmusic.com/style/illbient-ma0000012348)\n\n## artistes actuels\n\n- L'**illbient** est un genre de musique électronique. Le terme est attribué pour la première fois au genre par DJ Olive (en)[1] pour décrire une musique iconoclaste produite par une communauté d'artistes résidant dans les cités de Williamsburg à Brooklyn, New York en 1994[2]. « Illbient » est un jeu de mots entre le mot *ill*, un argot issu de la scène hip-hop (expressive positive pour exprimer la folie) et l'ambient. (https://fr.wikipedia.org/wiki/Illbient)\n- To most people, illbient is a footnote in ‘90s music history, another cold body in the great morgue of modern music categorization. To those that know, illbient was more than just a musical genre. Its key protagonists were a ragtag bunch of artists and musicians, thinkers and doers, interested in art, theorizing, technology and living. (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- But illbient also had all of these different sounds that each band pushed. (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- Other big names at the time included producer Raz Mesinai (who recorded as Badawi and was half of Sub Dub) and DJ Spooky That Subliminal Kid, a co-founder of the Soundlab collective, which included the various members of We and other artists who would become affiliated with illbient. (https://theshfl.com/guide/Illbient-and-Beyond)\n- Martin curated several compilations in the mid to late ’90s that fell under the illbient umbrella, most notably the two volumes of *Macro Dub Infection* and *Ambient IV: Isolationism*, a sprawling set that brought acts from Aphex Twin to legendary British improvisers AMM to post-rock act Seefeel together, all joined in his mind by their ability to conjure dark, foreboding atmospheres. In the early 2000s, he would shi (https://theshfl.com/guide/Illbient-and-Beyond)\n- - [Illbient Music Subgenre Overview | AllMusic](https://www.allmusic.com/subgenre/illbient-ma0000012348) # Illbient Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings. So dubbed by DJ Spooky (the style's defining artist), Illbient's eclectic, atmosphe (https://www.allmusic.com/style/illbient-ma0000012348)\n- - [Illbient Music Genre Overview | AllMusic](https://www.allmusic.com/genre/illbient-ma0000012348) # Illbient Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings. So dubbed by DJ Spooky (the style's defining artist), Illbient's eclectic, atmosphe (https://www.allmusic.com/style/illbient-ma0000012348)\n- Rich Panciera is a recording artist and engineer who released under the name Lloop in the ’90s and ’00s. Originally from Pennsylvania, he relocated to New York City in the ’90s and found himself involved in what came to be known as the illbient scene, performing on his own as well as within the group We™ alongside DJ Olive (Gregor Asch) and Once11 (Ignacio Platas). (https://daily.redbullmusicacademy.com/2014/08/lloop-interview/)\n- ### Quels sont les artistes clés du Illbient ? (https://sonaa.ca/styles/ambient/illbient)\n- - The Bug (UK illbient/electronic producer Kevin Martin) (http://musicbrainz.org/tag/illbient)\n\n## scène\n\n- 5. ↑ Reynolds, Simon (2013). *Energy Flash: A Journey Through Rave Music and Dance Culture*. Soft Skull Press. \"Unlike the UK's marijuana-infused ambient culture, New York's 'illbient' scene is less about wombing soundbaths and vegetative bliss, more about creating audio-sculptures and environmental soundscapes.\" (https://en.wikipedia.org/wiki/Illbient)\n- 3. ↑ (en) Simon Reynolds, Energy Flash: A Journey Through Rave Music and Dance Culture, Berkeley, CA, Soft Skull Press, 2013, 570 p. (ISBN 9781593764074), Unlike the UK's marijuana-infused ambient culture, New York's 'illbient' scene is less about wombing soundbaths and vegetative bliss, more about creating audio-sculptures and environmental soundscapes.. (https://fr.wikipedia.org/wiki/Illbient)\n- In the decade or so it existed, illbient acted as the experimental electronic backdrop to New York’s dance music scene, the arrival of the dot com generation and the gentrification of Brooklyn and Disney-ification of Manhattan that took hold in the ‘00s. Musically, it brought together dub, ambient and hip hop aesthetics, and found kinship in sounds emanating from Europe (namely jungle and trip hop), as well as the do (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- The interesting thing is that not all the illbient scene realized they were hip hop beat guys. But they were, in a mutated way. (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- Tracks & Reviews | AllMusic](https://www.allmusic.com/album/incursions-in-illbient-mw0000664463) ## Incursions in Illbient Review by AllMusic ### Incursions in Illbient Review by Sean Cooper A label sampler of sorts, Asphodel's late-'96 trip-hop offering presents a snapshot of the New York ambient/dub-hop scene through label signings DJ Spooky, Byzar, Sub Dub, and We. Despite the title's refere (https://www.allmusic.com/style/illbient-ma0000012348)\n- The following interview with Panciera, who currently resides in Vienna, was conducted as part of an oral history of illbient. It covers Panciera’s memories of the scene, New York City in the ’90s and the sonic and philosophical building blocks that underpinned his work. (https://daily.redbullmusicacademy.com/2014/08/lloop-interview/)\n- I don’t think that the battle over who created the name illbient had anything to do with the end of the scene. Every music scene is not without the ego clashes. (https://daily.redbullmusicacademy.com/2014/08/lloop-interview/)\n- **We™** was an illbient production and DJ collective that was formed in Williamsburg, Brooklyn in 1991 by DJ Olive a.k.a. Gregor Asch, Lloop a.k.a. (https://en.wikipedia.org/wiki/We_%28illbient_group%29)\n- À la fin des années 1990, le genre devient culte dans les milieux artistiques, mais reste très niche en raison de son caractère expérimental. Avec le regain d’intérêt pour le **dark ambient, le trip-hop, le glitch, le dub techno et l’industrial**, l’illbient revient cependant sur le devant de la scène. (https://minatrix.fr/news/id-273)\n- “The term illbient was a joke I told a reporter, English guy,” Gregor Asch of We™ said in an oral history of Illbient published by Red Bull Music Academy. “We were at a party called Molecular at the Gas Station listening to Akin Adams, from Byzar. He was playing bass on a chair in a puddle of water through some effects and two amps to the surrounding bleeding sound from the other people playing in the room. (https://insheepsclothinghifi.com/cracked-loops-and-collapsed-cities-the-story-of-illbient-in-5-tracks)\n\n## réseaux sociaux\n\n- Latest in a long line of excellent releases where @mhasselbalch.bsky.social gets a new thing and casually reinvents what might be done with it, in this case by midi sequencing the fx bus parameters of an SP404 (I think). Illbient dubhop. (https://bsky.app/profile/julesrawlinson.bsky.social/post/3n5bmwuvmmk2s)\n- British producers linked to the scene through Laswell and through compilations included Kevin Martin, whose first album as The Bug, *Tapping the Conversation* (1997), appeared on WordSound.[8] Mick Harris of Scorn played with Laswell and John Zorn in Painkiller.[13] Bandcamp Daily traced elements of dubstep back to the WordSound catalogue.[8] (https://en.wikipedia.org/wiki/Illbient)\n- 8. 1 2 3 Freeman, Philip (12 January 2017). \"The Roots of Dubstep Echo in the Haunting Sound of '90s Label WordSound\". *Bandcamp Daily*. (https://en.wikipedia.org/wiki/Illbient)\n- *Photo credits: Header - Tim Soter; DJ Olive - David Larkum; Lalalandia - DJ Olive Facebook; Byzar - Adam Lawrence, The Wire, December 1996 pg. 29; DJ Spooky - Magda, The Wire, August 1995; Cooler Flyer - Thump; Orb Flyer - Matt E. Silver; Howard Goldkrand at Soundlab - Tim Soter; The Early Aquatic Episode - djolive.com; Byzar - Adam Lawrence, The Wire, December 1996* (https://daily.redbullmusicacademy.com/2014/08/illbient-oral-history)\n- Not at all. Music fulfils a place in our lives, our social interactions, we work to it, we interact socially to it, we party to it. All we have to do is fulfil that creatively. It doesn’t matter what you think… The best way I can describe it is that the piano will never be the piano. (https://daily.redbullmusicacademy.com/2014/08/lloop-interview/)\n- Watching people on stage play music is boring as far as I’m concerned, and it really wipes out the whole social interaction side of it. There are other cultures where they would think that was an absolutely ridiculous idea. (https://daily.redbullmusicacademy.com/2014/08/lloop-interview/)\n- Lyrically and thematically, industrial hip hop embraces dystopian urban imagery, media critique, and social protest, mirroring its rugged sound design with stark, incisive narratives. (https://www.melodigging.com/genre/illbient)\n- Hip hop is a cultural and musical movement that emerged from Black, Latino, and Caribbean communities, centering around rapping (MCing), DJing/turntablism, sampling-based production, and rhythmic speech over beats. It prioritizes groove, wordplay, and storytelling, often reflecting the social realities of urban life. (https://www.melodigging.com/genre/illbient)\n\n## Sources\n\n### Illbient - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Illbient ·  · http\n\n> **Illbient** is a genre of electronic music and an art movement that originated among hip-hop-influenced experimental musicians from New York City in the early 1990s.[1][2] The word \"illbient\" combines the hip-hop slang term \"ill\" with \"ambient\"; DJ Olive and DJ Spooky, pioneers of the genre, have claimed to have coined the term.[3]\n> Though there are many individualistic variants of illbient, the music is characterized by dub- and industrial-influenced[4] layering of beats and soundscapes,[5] hip-hop-influenced use of breaks and samples, and a progressive approach to beat programming that encompasses many forms of world music and electronic music.\n> Besides DJ Olive and DJ Spooky, other notable names and acts that were part of the original illbient scene included Raz Mesinai, We™, Byzar, Spectre and the artists that were released on his WordSound label around that time. Subsequent illbient artists have included Techno Animal, Sixtoo and Odd Nosdam.[1]\n\n### Illbient — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Illbient ·  · http\n\n> …L'**illbient** est un genre de musique électronique. Le terme est attribué pour la première fois au genre par DJ Olive (en)[1] pour décrire une musique iconoclaste produite par une communauté d'artistes résidant dans les cités de Wi…\n> Bien qu'il existe plusieurs variantes d'illbient, la musique se caractérise par un paysage sonore orienté dub[3].\n> Le morceau *Buoy* de DJ Olive illustre l'approche expérimentale de DJ Olive, mêlant des sons ambient et des rythmes subtils, créant ainsi une atmosphère immersive et des textures sonores complexes propres au genre illbient[5]. *Dawa Zangpo* de Sub Dub,lui, est un exemple de la fusion entre dub et ambient, créant des paysages sonores profonds et envoûtants caractéristiques du genre musical[6].\n> 2. ↑ (en) « Electronic » Downtempo » Illbient » (consulté le 29 octobre 2014), Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings..\n\n### Detuning the City: An Oral History of Illbient | Red Bull Music Academy Daily\n\nhttps://daily.redbullmusicacademy.com/2014/08/illbient-oral-history ·  · http\n\n> # Detuning the City: An Oral History of Illbient\n> For a brief moment in the ’90s, anything seemed possible. Artists, musicians and designers in New York City were creating together, and a new genre—eventually dubbed illbient—was born.\n> To most people, illbient is a footnote in ‘90s music history, another cold body in the great morgue of modern music categorization. To those that know, illbient was more than just a musical genre. Its key protagonists were a ragtag bunch of artists and musicians, thinkers and doers, interested in art, theorizing, technology and living.\n> …In the decade or so it existed, illbient acted as the experimental electronic backdrop to New York’s dance music scene, the arrival of the dot com generation and the gentrification of Brooklyn and Disney-ification of Manhattan that took hold in the ‘00s. Music…\n> …The story of illbient is the story of an artistic and intellectual movement set in a city in the final throes of the century. It flourished during New York’s last permissive decade and ended when Giuliani tightened his grip, the millennium s…\n\n### illbient - Wiktionary, the free dictionary\n\nhttps://en.wiktionary.org/wiki/illbient ·  · http\n\n> : This describes the sound of what is known as **illbient**, a genre of electronic music that arose in New York in the mid-1990s. The first **illbient** compilations were released by the Asphodel label—*Crooklyn Dub Consortium Vol. 1* in 1995 and *Incursions in Illbient* in 1996—and Olive was involved with both projects.\n\n### Illbient and Beyond · Shfl\n\nhttps://theshfl.com/guide/Illbient-and-Beyond ·  · http\n\n> …One of the key scenes at the time was the “illbient” movement, based out of two Brooklyn neighborhoods, Williamsburg and Greenpoint (where Bill Laswell had a studio). The term, which combined “ill” and “ambient,” was allegedly coined by DJ Olive, who recorded on his own …\n> …tly European, and included Atari Teenage Riot founder Alec Empire, Andre Gurov, and DJ Vadim. There were some quieter pieces, too, by Gas and Mouse On Mars. As the series went on, illbient figures like Spectre, Slotek (another WordSound act), and DJ Spooky began to crop up, as did Kevin Martin.…\n> …e throbbing industrial-dub group Ice, which took a more aggressive but still slow-burning approach. Martin curated several compilations in the mid to late ’90s that fell under the illbient umbrella, most notably the two volumes of *Macro Dub Infection* and *Ambient IV: Isolationism*, a sprawling set that brought acts from Aphex Twin to legendary British improvisers AMM to post-rock act Seefeel together, a…\n\n### Illbient Music Style Overview | AllMusic\n\nhttps://www.allmusic.com/style/illbient-ma0000012348 ·  · public index, Exa\n\n> Illbient Music Style Overview | AllMusic\n> …Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings. So dubbed by DJ Spooky (the style's defining artist), Illbient's eclectic,…\n> - [Illbient Music Songs | AllMusic](https://www.allmusic.com/style/illbient-ma0000012348/songs) ## Illbient Song Highlights Time Out of Joint Paul D. Miller DJ Spooky Dazed and Confused Jimmy Page DJ Spooky World War 3 Kevin Martin The Bug / Warrior Queen Fucka (Tongue as a Weapon) The Bug The Big Pill Jason Kibler / Vernon Reid Yohimbe Brothers Elephant Scorn Uneasy Skanking Burt Bacharach /\n> - [Illbient Music Artists | AllMusic](https://www.allmusic.com/style/illbient-ma0000012348/artists) The Asphodel and WordSound record labels provide the settings for most illbient scene projects; the former is home to the excellent introductory compilation Incursions in ... Other major illbient artists include Tipsy, Spectre, Rob Swift, and Badawi. ---\n\n### Trip hop — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Trip_hop ·  · http\n\n> …/sup><sup>\\[22\\]</sup>, Radiohead<sup>\\[23\\]</sup> et Tame Impala<sup>\\[24\\]</sup> se sont également inspirés du genre. Le trip-hop développe quelques sous-genres musicaux comme l'illbient, un genre dérivé mêlant trip-hop, ambient et hip-hop industriel.…\n\n### Medium\n\nhttps://medium.com/dancing-about-architecture/illbient-tension-and-the-brooklyn-immersionist-movement-dj-olive-in-conversation-6abdbe6c53d4 · 2015-09-26 · Wayback Machine, copy of 20261205\n\n> # Illbient, tension and the Brooklyn Immersionist movement: DJ Olive in conversation\n> …ver the course of two months this past spring I interviewed a cast of characters who during the 1990s were involved in a short-lived, yet still resonating, musical movement called illbient. Originally I had pitched a story about one individual, Raz Mesinai aka Badawi, to the editor at the Red Bull Music Academy magazine. That idea ended up morphing into attempting to tell the story of illbient, a scene th…\n> …I started the series of interviews with Gregor Asch, aka DJ Olive. The reason was that of the little information available online about illbient one of the few solid pieces seems to be that Asch and Paul D. Miller (aka DJ Spooky) were responsible for coining the term. It stood to logic that either of them would therefore be the best place to start. Following my …\n> **What would you define as the roots of illbient?**\n\n### Ambient — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Ambient ·  · http\n\n> Illbient, psybient, dark ambient, ambient house, space music, post-rock\n> …chansons ambient house se caractérisent typiquement par des beats 4/4, des morceaux de synthétiseurs, et des échantillons vocaux ajoutés au style atmosphérique<sup>\\[14\\]</sup>. L'illbient est une autre forme d'ambient house.…\n\n### Acid Kirk — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Acid_Kirk ·  · http\n\n> | Genre musical | Acid techno, techno, acid house, electro, illbient, dark ambient, nu jazz |\n\n### Hip-hop industriel — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Hip-hop_industriel ·  · http\n\n> Le label allemand Mille Plateaux développe le son à travers ses compilations *Electric Ladyland*. Ice et Techno Animal ont également collaboré à maintes reprises avec El-P<sup>\\[2\\]</sup>, et d'autres représentants du label Def Jux. Le style illbient de DJ Spooky se rapprochent du développement du hip-hop industriel ; Mutamassik se rapproche de ces deux styles en plus du breakcore<sup>\\[11\\]</sup>.\n> Le hip-hop industriel est lié (et parfois même confondu avec) des variantes plus expérimentales du trip hop. Il a contribué également au développement du dubstep. Le illbient est également adjacent au hip-hop industriel, voire un possible sous-genre musical. Le hip-hop industriel contemporain est également associé au digital hardcore et au breakcore<sup>\\[23\\]</sup>.\n\n### DJ Spooky — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/DJ_Spooky ·  · http\n\n> | Genre musical | Electronica, nu jazz, dub, reggae, illbient, trip hop |\n> …**DJ Spooky**, né le à Washington, est un DJ et producteur de hip-hop américain. Il est connu pour ses expérimentations électroniques nommées illbient ou trip hop. Il a enregistré plus d'une dizaine d'albums depuis son premier album *Songs of a Dead Dreamer* (1996) et de nombreuses collaborations avec d'autres artistes notamment avec Yoko Ono pour son album *Yes I'm A…\n\n### Illbient Style — 846 masters | Discogs\n\nhttps://www.discogs.com/music/style/illbient?sort=sold ·  · extract of an engine\n\n> Style · Illbient 1989 — present 846 masters Illbient Illbient is a dark, atmospheric electronic style that fuses ambient soundscapes with hip hop-influenced beats and turntablist techniques. Read full history → ## Discover Illbient [Most Collected](https://discogs.com/music/style/illbient?sort=collected#discover) [Early Releases](https://discogs.com/music/style/illbient?sort=early#discover) [Most \n\n### Interview: Rich Panciera, AKA Lloop, on Illbient | Red Bull Music Academy Daily\n\nhttps://daily.redbullmusicacademy.com/2014/08/lloop-interview/ ·  · http\n\n> # Interview: Rich Panciera, AKA Lloop, on Illbient\n> Rich Panciera is a recording artist and engineer who released under the name Lloop in the ’90s and ’00s. Originally from Pennsylvania, he relocated to New York City in the ’90s and found himself involved in what came to be known as the illbient scene, performing on his own as well as within the group We™ alongside DJ Olive (Gregor Asch) and Once11 (Ignacio Platas).\n> The following interview with Panciera, who currently resides in Vienna, was conducted as part of an oral history of illbient. It covers Panciera’s memories of the scene, New York City in the ’90s and the sonic and philosophical building blocks that underpinned his work.\n> …For us, before illbient was a really rich time in Williamsburg. It was really exploding with creativity. It was like the perfect storm of really cheap, huge spaces and a lot of artists, getting out of Manhattan and coming to this one neighborh…\n\n### Illbient Music | Discogs\n\nhttps://www.discogs.com/style/illbient ·  · Wayback Machine, copy of 20260718\n\n> Illbient is characterized by dub-wise layering of soundscapes, hip hop-influenced use of\n> Explore More Popular Illbient Music\n> Explore More Early Illbient Music\n> ## Illbient Music Releases by Decade\n> ## Top Submitters of Illbient Music\n> ## Most Sold Illbient Releases This Month\n> Explore More Trending Illbient Music\n\n### Illbient (70-100 BPM) : histoire, morceaux et production · SONAA\n\nhttps://sonaa.ca/styles/ambient/illbient ·  · http\n\n> Ambient · 1992 · 70 à 100 BPM · aussi appelé Ill Bient, Illbient Dub\n> ## Illbient : motif de batterie (drum pattern)\n> …Sources : Attack Magazine, The Secrets of Techno Production (chapitres Textural Drone et Movement & Change) · Red Bull Music Academy Daily, Detuning the City: An Oral History of Illbient · AllMusic, Illbient Music Style Overview · connaissances générales · Attack Magazine, The Secrets of Techno Production (chapitre Textural Drone) · Tape Op, DJ Spooky: Electronic Music Production & Remix Culture · In Sh…\n> ### Qu’est-ce que le Illbient ?\n> ### Quels sont les artistes clés du Illbient ?\n> ### Avec quoi produit-on du Illbient ?\n> Écouter Illbient dans l’atlas · This page in English\n\n### We (illbient group) - Wikipedia\n\nhttps://en.wikipedia.org/wiki/We_%28illbient_group%29 ·  · http\n\n> | Genres | Electronica, trip hop, illbient, alternative dance |\n> …**We™** was an illbient production and DJ collective that was formed in Williamsburg, Brooklyn in 1991 by DJ Olive a.k.a. Gregor Asch, Lloop a.k.a. Rich Panciera and Once 11 a.k.a. Nacho a.k.a. Ignacio Platas.<sup>\\[1\\]</sup> They have release…\n> | Genres | Trip hop, experimental electronic, illbient, experimental hip-hop |\n> | Genres | Trip hop, experimental electronic, illbient, experimental hip-hop, instrumental hip-hop |\n\n### Tag “illbient” - MusicBrainz\n\nhttp://musicbrainz.org/tag/illbient ·  · obscura\n\n> This tag is associated with the genre illbient.\n> - The Bug (UK illbient/electronic producer Kevin Martin)\n> - What Do You Know About It by The Weakener (illbient alias of Mick Harris)\n> - As Is. by We™ (US illbient trio DJ Olive, Lloop, and Once 11)\n> - Cult Leader (1998 French illbient by Solo)\n\n### DJ Spooky - Wikipedia\n\nhttps://en.wikipedia.org/wiki/DJ_Spooky ·  · http\n\n> … (born September 6, 1970), known professionally as **DJ Spooky, That Subliminal Kid**, is an American electronic and experimental hip-hopian whose work is often called by critics \"illbient\" or \"trip hop\". He is a turntablist, record producer, philosopher, and author. He borrowed his stage name from the character The Subliminal Kid in the novel *Nova Express* by William S. Burroughs. Having studied philoso…\n\n### Illbient Music: Artists, Releases & Labels | Tracklister\n\nhttps://tracklist.live/discover/styles/Illbient ·  · public index, Exa\n\n> Illbient Music: Artists, Releases & Labels | Tracklister\n> Incursions in Illbient Various Artists\n> - [Illbient · Tracklist.live](https://tracklist.live/styles/348-illbient) Illbient · Tracklist.live # Illbient All years · 1,377 releases to play ## Records to know ### Liquid Recoil, 2000 ### The Second Coming Spectre, 1997 ### Mirage Saycet, 2015 ### H418ov21.C Beherit, 1994 ### Vae Solis Scorn, 1992 ### Combustication Medeski Martin & Wood, 1998 ### Balance Remakes Sur\n> - [Best Illbient Albums of All Time | Tracklister](https://tracklist.live/discover/best/Illbient) # Best Illbient Albums of All Time The top 50 illbient releases ranked by community ratings. Spanning 1990s to 2010s. ## Top 50 Illbient Albums 1 Ergo Proxy: Original Soundtrack, Opus 01 池頼広 2006 94.0K plays 2 ▲ Slow Magic 2011 26.6K plays 3 Deus Ex Alexander Brandon, Michiel van den Bos, Dan Gardop\n> - [Illbient from US | Tracklister](https://tracklist.live/discover/styles/Illbient/from/US) # Illbient from US 288 releases · 1989–2026 ## Top Illbient Artists from US S Scorn Group 37.2k releases TA Techno Animal Group 13k releases TF The Freight Elevator Quartet 712 releases TT The Third Eye Foundation 10k releases DS DJ Spooky 14.3k releases S Spectre 2.6k releases KR Kevin Richard Mart\n\n### Illbient (70-100 BPM): history, tracks & production · SONAA\n\nhttps://sonaa.ca/en/styles/ambient/illbient ·  · http\n\n> Ambient · 1992 · 70 to 100 BPM · also known as Ill Bient, Illbient Dub\n> Illbient is ambient music filtered through hip hop, born in Brooklyn in the mid 1990s: urban synth pads, slowed down breaks, spectral scratches, and the aesthetic of a New York loft after midnight. DJ Spooky acted as its theorist, and the label WordSound as its world in miniature. The name is a pun on ill and ambient, and the scene itself was short lived.\n> …Illbient runs 75 to 95 BPM, the tempo of slowed down hip hop rather than reggae, its feel coming from an MPC style swing of 54 to 58 percent and sampled breaks dragging slightly behind the grid. Hip hop breaks get slowed, filter…\n> …Sources: Attack Magazine, The Secrets of Techno Production (chapters Textural Drone and Movement & Change) · Red Bull Music Academy Daily, Detuning the City: An Oral History of Illbient · AllMusic, Illbient Music Style Overview · general knowledge · Attack Magazine, The Secrets of Techno Production (Textural Drone chapter) · Tape Op, DJ Spooky: Electronic Music Production & Remix Culture · In Sheep's C…\n\n### Illbient — dub-ambient sombre et expérimental : histoire, son, artistes\n\nhttps://minatrix.fr/news/id-273 · 2025-11-15 · http\n\n> *Analyse complète du genre Illbient : un hybride sombre d’ambient, de dub et de hip-hop, né dans le New York des années 90. Figure fondatrice : DJ Spooky. Écouter en ligne et télécharger des MP3 en haute qualité sur Minatrix.FM.*\n> **Illbient** est l’un des genres de musique électronique les plus mystérieux et les plus sous-estimés. Sombre, industriel, chaotique, il apparaît à New York au milieu des années 1990, devient culte chez les producteurs d’avant-garde et connaît aujourd’hui une véritable renaissance.\n> ## Qu’est-ce que l’Illbient ?\n> **Illbient** est un hybride d’ambient, de dub, de hip-hop, de noise et de textures post-industrielles.\n> Illbient, c’est la bande-son d’une mégapole nocturne, de couloirs cyberpunk et de monologues intérieurs en tête-à-tête avec la ville.\n> À la fin des années 1990, le genre devient culte dans les milieux artistiques, mais reste très niche en raison de son caractère expérimental. Avec le regain d’intérêt pour le **dark ambient, le trip-hop, le glitch, le dub techno et l’industrial**, l’illbient revient cependant sur le devant de la scène.\n\n### Ghosts (Techno Animal album) - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Ghosts_%28Techno_Animal_album%29 ·  · http\n\n> ***Ghosts*** is the debut album of the Illbient band Techno Animal, released on Pathological Records in 1991.[1]\n\n### Cracked Loops and Collapsed Cities: The Story of Illbient in 5 Tracks | In Sheeps Clothing\n\nhttps://insheepsclothinghifi.com/cracked-loops-and-collapsed-cities-the-story-of-illbient-in-5-tracks ·  · http\n\n> # Cracked Loops and Collapsed Cities: The Story of Illbient in 5 Tracks\n> …“The term illbient was a joke I told a reporter, English guy,” Gregor Asch of We™ said in an oral history of Illbient published by Red Bull Music Academy. “We were at a party called Molecular at the Gas Station listening to Akin Adams, fr…\n> Others remember it differently: “After graduating, I moved to New York and started writing for *The Village Voice* and *The Source*,” Paul D. Miller, a.k.a. DJ Spooky, said to Red Bull. “Illbient was a term I was using at the time for fun and kicks. I didn’t think anything of it, but I was using it actively.”\n> Regardless of the genesis, centered around a loose, shape-shifting crew of producers, DJs, and conceptual troublemakers, illbient married sound and noise, structure and sprawl, the club and the gallery. Artists like DJ Spooky, Spectre, and DJ Olive had ideas beyond music, constructing haunted realms from echoed samples and wide open space.\n\n### ‎Illbient Tool – Morceau avec paroles par We – Apple Music\n\nhttps://music.apple.com/fr/album/illbient-tool/280059859?i=280059891&uo=4 · 1996-09-10 · extract of an engine\n\n> We\n\n### Post de @getmusic.bsky.social — Bluesky\n\nhttps://bsky.app/profile/getmusic.bsky.social/post/3n5yiejue6m2e · 2026-12-31 · extract of an engine\n\n> Chaos Data - Art Block \"In my restless dreams...\" #experimental #darkambient #noise #industrial #idm #illbient #powernoise #deconstructedclub #music getmusic.fm/l/5cVwXg\n\n### ‎Illbient Music – Morceau avec paroles par Illbient Marby – Apple Music\n\nhttps://music.apple.com/fr/album/illbient-music/1650388659?i=1650388662&uo=4 · 2022-10-18 · http\n\n> Illbient Music - Trip Hop Downtempo Slow Songs\n\n### @ryallin.bsky.social on Bluesky\n\nhttps://bsky.app/profile/ryallin.bsky.social/post/3n5wwnowp622w · 2026-12-31 · obscura\n\n> Ended up relistening to Gyroscope and now it's got me 1) wanting to relisten to the rest of Geogaddi and 2) picturing making something similar to the (what RYM calls) 'Illbient' sound on it. Downtempo, ambient, not quite hypnagogic but very aggressive noisy tape fidelity loss with a clean mix on top\n\n### Illbient - Melodigging\n\nhttps://www.melodigging.com/genre/illbient ·  · Wayback Machine, copy of 20260719\n\n> Illbient is an experimental, sample-based offshoot of ambient and dub that emerged in mid‑1990s New York. Its name fuses hip‑hop slang “ill” (meaning striking, intense, or unsettling) with “ambient,” signaling music that is both atmospheric and disequilibrating.\n> …Sonically, it layers heavy dub bass and echo with downtempo breakbeats, detuned drones, gritty field recordings, and noise textures. Rather than offering placid ambience, illbient evokes urban decay and nocturnal space—collaging fragments of speech, sirens, vinyl crackle, and industrial hum into sprawling, cinematic soundscapes. Hip‑hop’s sampling ethos, dub’s studio-as-instrument approach, and t…\n> Issakidis-Drop It (1996 Illbient/trip hop)\n> Illbient took shape in New York City in the mid‑1990s, with artists and DJs drawing on ambient, hip hop, dub, and industrial/noise practices. The term is widely associated with DJ Olive (of We), capturing an “ill” twist on ambient: darker, more disorienting, and rooted in the city’s sound collage culture.\n\n### Every Noise at Once - illbient\n\nhttps://everynoise.com/engenremap-illbient.html#tunnel ·  · extract of an engine\n\n> Every Noise at Once · illbient scan list playlist new\n\n### Illbient Music Genre Overview | AllMusic\n\nhttps://www.allmusic.com/genre/illbient-ma0000012348 ·  · public index, Exa\n\n> Illbient Music Genre Overview | AllMusic\n> …Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings. So dubbed by DJ Spooky (the style's defining artist), Illbient's eclectic,…\n> - [Illbient Music Subgenre Overview | AllMusic](https://www.allmusic.com/subgenre/illbient-ma0000012348) Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings. So dubbed by DJ Spooky (the style's defining artist), Illbient's eclectic, atmospheric pastich\n> - [Illbient Music Style Overview | AllMusic](https://www.allmusic.com/style/illbient-ma0000012348) # Illbient Centered in New York City (Brooklyn in particular), illbient is a distinctly and consciously urban form of electronic music, aiming to express both the cultural variety and grimy decay of its surroundings. So dubbed by DJ Spooky (the style's defining artist), Illbient's eclectic, atmosphe\n\n### Post de @digthisclub.bsky.social — Bluesky\n\nhttps://bsky.app/profile/digthisclub.bsky.social/post/3n5uforvt2m2u · 2026-12-30 · chrome + public API\n\n> C Photon — Gritty EP (2004) Illbient, Abstract https://www.discogs.com/release/638336-C-Photon-Gritty-EP\n> - text: C Photon — Gritty EP (2004) Illbient, Abstract https://www.discogs.com/release/638336-C-Photon-Gritty-EP\n\n### Tag | GetMusic\n\nhttps://getmusic.fm/tags/illbient ·  · Wayback Machine, copy of 20260215\n\n> > Heavy dub, illbient darkness. All hail Scorn.\n\n### Illbient Videos, Lyrics, Full Albums & Bios | SonicHits\n\nhttp://sonichits.com/tag/illbient ·  · Wayback Machine, copy of 20140905\n\n> **Illbient**is a term coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in the early 1990s. The word \"Illbient\" is a portmanteau of the hip hop slang term \"ill\" (a positive expression: bad meaning good) and \"ambient\".\n> Other definitions, such as those coined by the iconoclastic Helios Creed, state: \"although Eno invented ambient music while ill in bed - \"illbient\" is actually an extreme retro offshoot that demands that the listener produces a doctor's note before being allowed to purchase.\"\n> Though there are many individualistic variants of Illbient, the music is characterized by interesting dub-wise layering of soundscapes, hip hop-influenced use of samples and a progressive approach to beat programming that encompasses all genres of world groove and electronic music. Usually, but not always, illbient uses beats more than purely ambient music, and often illbient includes loops in the recordings.\n\n### Post de @all-trip-hop.bsky.social — Bluesky\n\nhttps://bsky.app/profile/all-trip-hop.bsky.social/post/3n5d5ks2jfc24 · 2026-12-23 · chrome + public API\n\n> Skylab – #1 (1994): a psychedelic journey through Trip Hop, Downtempo, Illbient and experimental electronics. Abstract beats, atmospheric textures and the adventurous spirit of the 1990s underground.\n> - text: Skylab – #1 (1994): a psychedelic journey through Trip Hop, Downtempo, Illbient and experimental electronics. Abstract beats, atmospheric textures and the adventurous spirit of the 1990s underground. www.alltriphop.com/2025/05/skyl... #TripHop #Skylab\n\n### Igloo Magazine :: Illbient\n\nhttps://igloomag.com/tag/illbient ·  · extract of an engine\n\n> This half-dozen selection from Not Yet Remembered features an impressive This half-dozen selection from Not Yet Remembered features an impressive lineup,…\n\n### Illbient - Alchetron, The Free Social Encyclopedia\n\nhttps://alchetron.com/Illbient · 2017-08-18 · http\n\n> **Illbient** is a genre of electronic music. The term was allegedly coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in 1994. The word \"Illbient\" combines the hip hop slang term \"ill\" (a positive expression: bad meaning good) and \"ambient\".\n> Psychedelic musician Helios Creed joked that \"although Eno invented ambient music while ill in bed - 'illbient' is actually an extreme retro offshoot that demands that the listener produces a doctor's note before being allowed to purchase.\"\n> …Though there are many individualistic variants of illbient, the music is characterized by interesting dub-wise layering of soundscapes, hip hop-influenced use of samples and a progressive approach to beat programming that encompasses all genres of world groove and electronic mu…\n> Illbient was introduced to the public at large in 1996 through the Asphodel Records *Incursions in Illbient* compilation and a feature in *The Wire* magazine.\n\n### ‎illbient canery – Morceau avec paroles par Zane Trow – Apple Music\n\nhttps://music.apple.com/fr/album/illbient-canery/1773057642?i=1773058139&uo=4 · 2024-10-18 · extract of an engine\n\n> Zane Trow\n\n### Post by @julesrawlinson.bsky.social — Bluesky\n\nhttps://bsky.app/profile/julesrawlinson.bsky.social/post/3n5bmwuvmmk2s · 2026-12-22 · obscura\n\n> Latest in a long line of excellent releases where @mhasselbalch.bsky.social gets a new thing and casually reinvents what might be done with it, in this case by midi sequencing the fx bus parameters of an SP404 (I think). Illbient dubhop.\n\n### Illbient | History of Sound\n\nhttps://historyofsound.com/illbient ·  · http\n\n> Illbient is a genre of electronic music and an art movement that originated among hip hop-influenced artists from Williamsburg, New York City around 1994. DJ Olive, and DJ Spooky, pioneers of the genre, have both claimed to have coined the term. The word “illbient” combines the hip hop slang term “ill” (a positive expression: bad meaning good) and “ambient”.\n\n### Illbient music | Last.fm\n\nhttp://www.last.fm/tag/illbient ·  · Wayback Machine, copy of 20260507\n\n> …Illbient is a term coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in the early 1990s. The word \"Illbient\" is a portmant…\n> Illbient is a term coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in the early 1990s. The word \"Illbient\" is a portmanteau of the hip hop slang term \"ill\" (a positi… read more\n> Illbient is a term coined by DJ Olive to describe the iconoclastic music being produced by a community of artists based in the Williamsburg neighborhood of Brooklyn, New York in the early 1990s. The word \"Illbient\" is a portmanteau of the hip hop slang term \"ill\" (a positive expression: bad meaning good) and \"ambient\". Other definiti… read more\n\n### Post de @pouler.bsky.social — Bluesky\n\nhttps://bsky.app/profile/pouler.bsky.social/post/3n56n6k2xis2c · 2026-12-21 · extract of an engine\n\n> OUTSIDER HOUSE / ILLBIENT vaporwave Actress - Ghettoville 2014 might be my favorite actress project so far holy shit\n\n### Illbient - WikiMili, The Best Wikipedia Reader\n\nhttps://wikimili.com/en/Illbient ·  · extract of an engine\n\n> Contents Though there are many individualistic variants of illbient, the music is characterized by dub- and industrial-influenced[4] layering of beats an…\n\n### Illbient - WikiProjectMed\n\nhttp://mdwiki.org/wiki/Illbient ·  · extract of an engine\n\n> Though there are many individualistic variants of illbient, the music is characterized by dub- and industrial-influenced[4] layering of beats and soundsc…\n\n### Illbient - wikiital.com\n\nhttps://sv.wikiital.com/wiki/Illbient ·  · http\n\n> | Illbient band · Illbient musiker · Illbient album · Illbient EPs · Illbient singlar · Illbient videoalbum | |\n> Illbient är **en** stil av elektronisk musik. Termen kommer från fusionen av orden \"sjuk\" (\"cool\" / \"vacker\" enligt hiphopens slang ) och \" omgivande \". <sup>\\[1\\]</sup>\n> …Illbient , som var utbrett i stadsdelarna Williamsburg och Lower East Side i New York i mitten av 1990- talet, uppfanns av DJ Spooky , vars album *Songs of a Dead Dreamer* (1996) och *Riddim Warfare* (1998) är förorenade av \" el…\n> …The illbient kännetecknas av ljudlandskap som kombinerar abstrakta funkiga grooves , tung bas och ljud som kan hänföras till ambient, dub och jazz. Den kan också innehålla referenser till djungel- och orkestermusik. <sup>\\[2\\]</sup>…\n> 1. **^** <sup>*a*</sup> <sup>*b*</sup> <sup>*c*</sup> ( EN ) Paul Sullivan, Remixology: Tracing the Dub Diaspora , Reaktion Books, 2013, kapitel \"DJ Spooky and Illbient\".\n\n\nManque: rien",
+   "seconds": 58.96,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

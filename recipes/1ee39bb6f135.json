@@ -1,0 +1,9 @@
+{
+ "url": "https://www.lambiek.net/",
+ "goal": "the birth date of the artist Philippe Caza",
+ "answer": "2002",
+ "steps": [
+  "go https://www.lambiek.net/artists/c/caza.htm",
+  "text #comiclopedia > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(8)"
+ ]
+}

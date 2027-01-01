@@ -1,0 +1,53 @@
+{
+ "question": "the latest version of the package httpx pypi.org",
+ "asked": [
+  "the latest version of the package httpx pypi.org",
+  "package httpx pypi.org",
+  "pypi.org",
+  "pypi.org wikipedia",
+  "latest version of httpx on pypi.org",
+  "what is the current version of httpx on pypi",
+  "version of httpx package on pypi.org",
+  "httpx package version pypi.org"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Pypi.org": "http",
+  "https://fr.wikipedia.org/wiki/Pypi.org": "empty",
+  "https://pypi.org/project/pypi.org": "http + public API",
+  "https://www.npmjs.com/package/pypi.org": "public index, neighbouring pages",
+  "https://docs.pypi.org/": "http",
+  "http://www.python.org/dev/peps/pep-0711/": "http",
+  "https://deplog.dev/package-managers/pypi/httpx": "http",
+  "https://packagetrack.dev/pypi/httpx": "http",
+  "https://agentgid.com/tools/httpx": "http",
+  "https://pypistats.org/packages/httpx": "http",
+  "https://pythie.dev/packages/httpx": "http",
+  "https://deps.dev/pypi/httpx/0.29.0": "chrome",
+  "https://blog.python.org/2018/04/new-pypi-launched-legacy-pypi-shutting": "http",
+  "https://github.com/flet-dev/flet/issues/579": "http",
+  "https://en.wikipedia.org/w/index.php?title=Pypi.org&redirect=no": "http",
+  "https://pypi.org/": "http",
+  "https://www.wikidata.org/wiki/Property%20talk:P5568": "http",
+  "https://web.archive.org/web/20120503003036/http://pypi.python.org/mirrors": "http",
+  "https://blog.pypi.org/": "http",
+  "https://warehouse.readthedocs.io/api-reference/integration-guide/": "chrome",
+  "https://pythoninsider.blogspot.com/2018/04/new-pypi-launched-legacy-pypi-shutting.html": "http",
+  "https://github.com/flet-dev/flet/pull/579/commits/95e14eb8d425bef5c61b704036e78bc7ce35b076": "http",
+  "https://pyrank.org/package/httpx": "public index, Exa",
+  "https://fr.wikipedia.org/wiki/Yosys": "http",
+  "http://aur.archlinux.org/packages/backblaze-b2?O=40": "search extract",
+  "https://mail.python.org/pipermail/distutils-sig/2018-April/032192.html": "http",
+  "https://ecosystempulse.dev/pages/httpx.html": "http",
+  "http://lwn.net/Articles/870086/": "http"
+ },
+ "claims": [
+  {
+   "answer": "0.29.0",
+   "quote": "Latest version: 0.29.0",
+   "source": "https://pypistats.org/packages/httpx",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

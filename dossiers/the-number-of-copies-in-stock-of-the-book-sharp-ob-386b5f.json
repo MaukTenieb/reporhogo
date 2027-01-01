@@ -1,0 +1,47 @@
+{
+ "question": "the number of copies in stock of the book Sharp Objects books.toscrape.com",
+ "asked": [
+  "the number of copies in stock of the book Sharp Objects books.toscrape.com",
+  "copies stock book Sharp Objects books.toscrape.com",
+  "Sharp Objects",
+  "Sharp Objects wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Sharp_Objects": "http",
+  "https://fr.wikipedia.org/wiki/Sharp_Objects": "http",
+  "https://books.toscrape.com/catalogue/sharp-objects_997/index.html": "http",
+  "https://books.toscrape.com/": "http",
+  "https://unadhi.com/scraper/books_toscrape_100.csv": "http, text",
+  "https://www.vox.com/2018/7/22/17590172/sharp-objects-episode-3-recap-fix": "http",
+  "https://mydataprovider.com/downloads/samples/aiscript-books.csv": "http, text",
+  "https://www.betterworldbooks.com/product/detail/sharp-objects-a-novel-9780307341556": "public index, Exa",
+  "https://proxylane.dev/assets/research/playwright-bandwidth/2026-09-22/records.csv": "http, text",
+  "https://github.com/KrishnaBellamkonda/books-toscrape-scraping/blob/master/data.csv": "search extract",
+  "https://www.hbo.com/content/sharp-objects": "http",
+  "https://github.com/ash20240279/books-web-scraping/blob/main/all_books_dataset.csv": "search extract",
+  "https://www.vogue.com/article/sharp-objects-hbo-review": "http",
+  "https://proxynet.io/pt-br/blog/cheerio-web-scraping": "http"
+ },
+ "claims": [
+  {
+   "answer": "4",
+   "quote": "1,full,1,2026-09-22T12:46:42.377Z,Sharp Objects,https://books.toscrape.com/catalogue/sharp-objects_997/index.html,47.82,In stock,4",
+   "source": "https://proxylane.dev/assets/research/playwright-bandwidth/2026-09-22/records.csv",
+   "way": "http, text"
+  },
+  {
+   "answer": "4",
+   "quote": "1,lean,1,2026-09-22T12:46:48.387Z,Sharp Objects,https://books.toscrape.com/catalogue/sharp-objects_997/index.html,47.82,In stock,4",
+   "source": "https://proxylane.dev/assets/research/playwright-bandwidth/2026-09-22/records.csv",
+   "way": "http, text"
+  },
+  {
+   "answer": "4",
+   "quote": "Sharp Objects,Mystery,47.82,20,4,https://books.toscrape.com/catalogue/sharp-objects_997/index.html,https://books.toscrape.com/media/cache/c0/59/c05972805aa7201171b8fc71a5b00292.jpg,e00eb4fd7b871a48",
+   "source": "https://mydataprovider.com/downloads/samples/aiscript-books.csv",
+   "way": "http, text"
+  }
+ ],
+ "visits": 1,
+ "form": 2
+}

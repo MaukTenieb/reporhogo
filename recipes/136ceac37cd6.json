@@ -1,0 +1,9 @@
+{
+ "url": "https://store.steampowered.com/",
+ "goal": "the release date of the game Hades",
+ "answer": "27 févr. 2019",
+ "steps": [
+  "go https://store.steampowered.com/app/755800/Hades_Star/",
+  "text #genresAndManufacturer"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "url": "https://www.allocine.fr/",
+ "goal": "la durée du film Eraserhead",
+ "answer": "05\nMINUTES",
+ "steps": [
+  "go https://www.allocine.fr/rechercher/?q=Eraserhead",
+  "text #gd-col-right > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(5)"
+ ]
+}

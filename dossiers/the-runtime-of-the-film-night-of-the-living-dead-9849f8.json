@@ -1,0 +1,47 @@
+{
+ "question": "the runtime of the film Night of the Living Dead",
+ "asked": [
+  "the runtime of the film Night of the Living Dead",
+  "runtime film Night Living Dead",
+  "Night of the Living Dead",
+  "Night of the Living Dead wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Night_of_the_Living_Dead": "http",
+  "https://fr.wikipedia.org/wiki/Night_of_the_Living_Dead": "http",
+  "https://www.britannica.com/topic/Night-of-the-Living-Dead": "search extract",
+  "https://www.criterion.com/films/29331-night-of-the-living-dead": "search extract",
+  "https://catalog.afi.com/Film/19843-NIGHT-OF-THE-LIVING-DEAD": "public index, Exa",
+  "https://www.moma.org/calendar/film/565": "search extract",
+  "https://colehaddon.substack.com/p/a-tale-of-two-unexpected-heroes-night": "search extract",
+  "https://archive.org/details/notld_201610": "http",
+  "https://www.bfi.org.uk/features/night-living-dead-george-romero": "http",
+  "https://www.imdb.com/title/tt0063350": "search extract",
+  "https://nofilmschool.com/tag/night-living-dead": "Wayback Machine, copy of 20250217",
+  "https://catalog.afi.com/Catalog/moviedetails/19843": "search extract",
+  "https://sf-encyclopedia.com/entry/night_of_the_living_dead": "http",
+  "https://www.vaultofculture.com/vault/feature/kessler/wilderson": "http"
+ },
+ "claims": [
+  {
+   "answer": "96 minutes",
+   "quote": "er 1, 1968 (Pittsburgh, Pennsylvania) October 4, 1968 (United States) | | Running time | 96 minutes <sup>\\[1\\]</sup><sup>\\[2\\]</sup> | | Country | United Stat",
+   "source": "https://en.wikipedia.org/wiki/Night_of_the_Living_Dead",
+   "way": "http"
+  },
+  {
+   "answer": "96 minutes",
+   "quote": "Jones Judith O'Dea | | Pays de production | États-Unis | | Genre | Horreur | | Durée | 96 minutes | | Sortie | 1968 | Série Pour plus de détails, voir Fi",
+   "source": "https://fr.wikipedia.org/wiki/Night_of_the_Living_Dead",
+   "way": "http"
+  },
+  {
+   "answer": "96 min",
+   "quote": "n deteriorates, their chances of surviving the night lessen minute by minute. Length : 96 min Addeddate : 2016-10-27 03:23:57 Aspect\\_ratio : 1.37 : 1",
+   "source": "https://archive.org/details/notld_201610",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

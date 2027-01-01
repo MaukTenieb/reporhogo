@@ -1,0 +1,949 @@
+{
+ "seconds": 284.47,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Qui dirige le musée du Louvre ?",
+   "title": "Qui dirige le musée du Louvre ?",
+   "ok": true,
+   "records": [
+    {
+     "site": "bing.com",
+     "title": "Au Louvre-Lens, quand le « trop mignon » cache une part beaucoup plus sombre",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b379d97c9974dd3bb5eba78025cb81a&url=https%3a%2f%2fwww.lefigaro.fr%2farts-expositions%2fau-louvre-lens-quand-le-trop-mignon-cache-une-part-beaucoup-plus-sombre-20270101&c=15243440840908716134&mkt=en-us",
+     "date": "2027-01-01",
+     "way": "obscura",
+     "length": 11174,
+     "engines": "bing news"
+    },
+    {
+     "site": "louvre.fr",
+     "title": "Site officiel du musée du Louvre",
+     "url": "https://www.louvre.fr/",
+     "date": "",
+     "way": "http",
+     "length": 8441,
+     "engines": "bing, mwmbl"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "Louvre - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Louvre",
+     "date": "",
+     "way": "http",
+     "length": 118245,
+     "engines": "wikipedia en, exa, parallel, mwmbl"
+    },
+    {
+     "site": "louvre.fr",
+     "title": "Musée du Louvre Official Website",
+     "url": "https://www.louvre.fr/en/",
+     "date": "",
+     "way": "http",
+     "length": 1890,
+     "engines": "bing, exa"
+    },
+    {
+     "site": "britannica.com",
+     "title": "Louvre | Museum, Heist, Abu Dhabi, Collection, & Facts | Britannica",
+     "url": "https://www.britannica.com/topic/Louvre-Museum",
+     "date": "",
+     "way": "Wayback Machine, copy of 20261208",
+     "length": 8928,
+     "engines": "bing, parallel"
+    },
+    {
+     "site": "louvre.fr",
+     "title": "Visit - Everything you need to know before visiting the museum",
+     "url": "https://www.louvre.fr/en/visit",
+     "date": "",
+     "way": "http",
+     "length": 3750,
+     "engines": "exa, parallel"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Musée du Louvre — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre",
+     "date": "",
+     "way": "http",
+     "length": 290930,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "collections.louvre.fr",
+     "title": "Louvre site des collections",
+     "url": "https://collections.louvre.fr/en/",
+     "date": "",
+     "way": "http",
+     "length": 1489,
+     "engines": "bing, exa"
+    },
+    {
+     "site": "louvre.fr",
+     "title": "Explore - The treasures of the Louvre palace and collections",
+     "url": "https://www.louvre.fr/en/explore",
+     "date": "",
+     "way": "http",
+     "length": 1094,
+     "engines": "exa, parallel"
+    },
+    {
+     "site": "arxiv.org",
+     "title": "[2508.20858v1] Louvre: Relaxing Hardware Requirements of Quantum LDPC Codes by Routing with Expanded Quantum Instruction Set",
+     "url": "https://arxiv.org/abs/2508.20858v1",
+     "date": "",
+     "way": "http",
+     "length": 3320,
+     "engines": "arxiv"
+    },
+    {
+     "site": "arxiv.org",
+     "title": "[1605.00108v1] An analysis of visitors' length of stay through noninvasive Bluetooth monitoring in the Louvre Museum",
+     "url": "https://arxiv.org/abs/1605.00108v1",
+     "date": "",
+     "way": "http",
+     "length": 2483,
+     "engines": "arxiv"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Palais du Louvre — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Palais_du_Louvre",
+     "date": "",
+     "way": "http",
+     "length": 98119,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "arxiv.org",
+     "title": "[1605.02227v1] An analysis of visitors' behavior in the Louvre Museum: A study using Bluetooth data",
+     "url": "https://arxiv.org/abs/1605.02227v1",
+     "date": "",
+     "way": "http",
+     "length": 3272,
+     "engines": "arxiv"
+    },
+    {
+     "site": "ticket.louvre.fr",
+     "title": "Official Musée Du Louvre Ticketing Service",
+     "url": "https://ticket.louvre.fr/en",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 3735,
+     "engines": "bing"
+    },
+    {
+     "site": "en.m.wikipedia.org",
+     "title": "Louvre Palace - Wikipedia",
+     "url": "https://en.m.wikipedia.org/wiki/Louvre_Palace",
+     "date": "",
+     "way": "http",
+     "length": 129128,
+     "engines": "bing"
+    },
+    {
+     "site": "arxiv.org",
+     "title": "[2211.11139v1] Bisection of Trapezoids in Elamite Mathematics",
+     "url": "https://arxiv.org/abs/2211.11139v1",
+     "date": "",
+     "way": "http",
+     "length": 1962,
+     "engines": "arxiv"
+    },
+    {
+     "site": "presse.louvre.fr",
+     "title": "The Musée du Louvre at a glance - Espace presse du musée du Louvre",
+     "url": "https://presse.louvre.fr/le-musee-du-louvre-en-bref-1063000220316?lang=en",
+     "date": "2026-07-01",
+     "way": "http",
+     "length": 3615,
+     "engines": "parallel"
+    },
+    {
+     "site": "news.google.com",
+     "title": "Un premier livre, un dîner au Louvre, un Noël féérique… L’année magique de Maria Chiara de Bourbon-Siciles | Point de Vue",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOR2hPTlZsUFZxODJzWlB2NE83V1l4a3diSFRmUXdYdUpSTEdWTG1INjlJV0NHUUNGRF9Sa205ZUJ0LTEyaHc0U1ZfbXhoaW1iOXZBVU5yOUpDQ21zeUVJS3RpLUNZYWQ1d2FBUFBXSzVmMGJKaXEzdmV5cHRiWXBDMGQ1Qm9zbmFpTHdWZlFFaC1nanJCZV9sek1oOFpiUmg5VFVRRW1qZHljb2Y2b1NnS0x6Wm45Q0g3UGRIRXBXRlZtUXhORUNkSE4tS1ZmdE1FTzl0d2FlLXVLX2hZVTlScVZUbW53Wmlt?oc=5",
+     "date": "",
+     "way": "chrome",
+     "length": 12596,
+     "engines": "google news"
+    },
+    {
+     "site": "bsky.app",
+     "title": "discopath.bsky.social",
+     "url": "https://bsky.app/profile/discopath.bsky.social/post/3n62442iqp22r",
+     "date": "",
+     "way": "public API",
+     "length": 8172,
+     "engines": "bluesky"
+    },
+    {
+     "site": "arxiv.org",
+     "title": "[2209.14289v2] The Elamite Formula for The Area of a Regular Heptagon",
+     "url": "https://arxiv.org/abs/2209.14289v2",
+     "date": "",
+     "way": "http",
+     "length": 2296,
+     "engines": "arxiv"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Louvre – Morceau avec paroles par Peki & Baks – Apple Music",
+     "url": "https://music.apple.com/fr/album/louvre/1856540511?i=1856540513&uo=4",
+     "date": "2025-11-28",
+     "way": "extract of an engine",
+     "length": 3070,
+     "engines": "itunes"
+    },
+    {
+     "site": "archive.org",
+     "title": "RetroMacCast 155: Episode 155: Eight Pound iPod : RetroMacCast : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/RetroMacCast_155",
+     "date": "",
+     "way": "http",
+     "length": 4335,
+     "engines": "internet archive"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎The Louvre – Morceau avec paroles par Lorde – Apple Music",
+     "url": "https://music.apple.com/fr/album/the-louvre/1429662346?i=1429663166&uo=4",
+     "date": "2017-06-16",
+     "way": "extract of an engine",
+     "length": 4977,
+     "engines": "itunes"
+    },
+    {
+     "site": "arxiv.org",
+     "title": "[1811.02918v1] Analysis of visitors' mobility patterns through random walk in the Louvre museum",
+     "url": "https://arxiv.org/abs/1811.02918v1",
+     "date": "",
+     "way": "http",
+     "length": 2102,
+     "engines": "arxiv"
+    },
+    {
+     "site": "bsky.app",
+     "title": "mazzucchelli.bsky.social",
+     "url": "https://bsky.app/profile/mazzucchelli.bsky.social/post/3n623tq4s3s27",
+     "date": "",
+     "way": "public API",
+     "length": 7040,
+     "engines": "bluesky"
+    },
+    {
+     "site": "archive.org",
+     "title": "Spine 517: By Brakhage: An Anthology, Volume Two, Program 2 : Lost in Criterion : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/gfgrsfxyq3ipnrszn76j3yjbocdrifyfi3juxrjv",
+     "date": "",
+     "way": "http",
+     "length": 4703,
+     "engines": "internet archive"
+    },
+    {
+     "site": "pop.culture.gouv.fr",
+     "title": "musée du Louvre - POP - Plateforme Ouverte du Patrimoine",
+     "url": "https://pop.culture.gouv.fr/notice/museo/M5031",
+     "date": "",
+     "way": "http",
+     "length": 5581,
+     "engines": "parallel"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Louvre – Morceau avec paroles par Mathieu Lamboley – Apple Music",
+     "url": "https://music.apple.com/fr/album/louvre/1658411857?i=1658411901&uo=4",
+     "date": "2021-01-08",
+     "way": "extract of an engine",
+     "length": 4010,
+     "engines": "itunes"
+    },
+    {
+     "site": "bsky.app",
+     "title": "alainpolanski.bsky.social",
+     "url": "https://bsky.app/profile/alainpolanski.bsky.social/post/3n622ieal6m2o",
+     "date": "",
+     "way": "public API",
+     "length": 1751,
+     "engines": "bluesky"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "Louvre Pyramid - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
+     "date": "",
+     "way": "http",
+     "length": 39277,
+     "engines": "wikipedia en"
+    },
+    {
+     "site": "louvreinsider.com",
+     "title": "LouvreInsider — Which ticket to buy, when to go, and how to get in",
+     "url": "https://www.louvreinsider.com/",
+     "date": "",
+     "way": "http",
+     "length": 5374,
+     "engines": "bing"
+    },
+    {
+     "site": "doi.org",
+     "title": "The Economic Impact of the Louvre",
+     "url": "https://doi.org/10.1080/10632921.2011.573323",
+     "date": "",
+     "way": "public API",
+     "length": 3138,
+     "engines": "openalex"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Direction du musée du Louvre — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Direction_du_mus%C3%A9e_du_Louvre",
+     "date": "",
+     "way": "http",
+     "length": 26679,
+     "engines": "wikipedia fr, parallel, exa"
+    },
+    {
+     "site": "archive.org",
+     "title": "Gms In Paris The Moabite Stone That Says Yahawah ( Louvre Museum)( GMS Hollandsitdowns) : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/GmsInParisTheMoabiteStoneThatSaysYahawahLouvreMuseumGMSHollandsitdowns",
+     "date": "",
+     "way": "http",
+     "length": 3851,
+     "engines": "internet archive"
+    },
+    {
+     "site": "everything2.com",
+     "title": "Louvre - Everything2",
+     "url": "http://everything2.com/title/Louvre",
+     "date": "2001-12-09",
+     "way": "obscura",
+     "length": 6894,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎LOUVRE – Morceau avec paroles par Raez – Apple Music",
+     "url": "https://music.apple.com/fr/album/louvre/6824513199?i=6824513200&uo=4",
+     "date": "2026-10-25",
+     "way": "extract of an engine",
+     "length": 3283,
+     "engines": "itunes"
+    },
+    {
+     "site": "bsky.app",
+     "title": "aulouvrejaime.bsky.social",
+     "url": "https://bsky.app/profile/aulouvrejaime.bsky.social/post/3n5zxltuc322q",
+     "date": "",
+     "way": "public API",
+     "length": 1673,
+     "engines": "bluesky"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "École du Louvre — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89cole_du_Louvre",
+     "date": "",
+     "way": "http",
+     "length": 44167,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "doi.org",
+     "title": "The authenticity of the museum experience in the digital age: the case of the Louvre",
+     "url": "https://doi.org/10.1007/s10824-017-9309-x",
+     "date": "",
+     "way": "public API",
+     "length": 8785,
+     "engines": "openalex"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Louvre-Lens — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Louvre-Lens",
+     "date": "",
+     "way": "http",
+     "length": 47603,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "doi.org",
+     "title": "Du musée du louvre au territoire Louvre ?",
+     "url": "https://doi.org/10.4000/gc.12772",
+     "date": "",
+     "way": "public API",
+     "length": 12749,
+     "engines": "openalex"
+    },
+    {
+     "site": "worldmuseumguide.org",
+     "title": "The Louvre 2026: Hours, Tickets & What to See",
+     "url": "https://worldmuseumguide.org/museums/louvre/",
+     "date": "2026-07-01",
+     "way": "http",
+     "length": 21004,
+     "engines": "bing"
+    },
+    {
+     "site": "news.google.com",
+     "title": "Comment les bijoux volés du Louvre sont-ils réapparus en 2026 ? | Vogue France",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0xVEZXRl9uQ1Q0WlR1V0tIZWs3cXh2YlFPdGFOdW1jV19SSVdVUHE5SGVGZS0zcUVpU0pra1M3bVJGczZvSlZMN0VZZXVEa0NUcDNFZUFKVEJ5SlVYYmgzb1JwN3ppdDIzWUlIT1M5SUVpNGZibDdERVRrX3Njdw?oc=5",
+     "date": "2026-12-31",
+     "way": "chrome",
+     "length": 49644,
+     "engines": "google news"
+    },
+    {
+     "site": "news.google.com",
+     "title": "Artiste-voyageur, proche de Bonaparte, collectionneur... On a lu « Vivant Denon, l’aventurier du Louvre » - Sud Ouest",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONlhfT0o4TnlYZUN5aEdDZHgxTDNHUEJNZUJWYTFBUXBna0xaOTg1d2FPaWxhVXZNeWRKUmxQRVpPM3p6cnhwWXhYZHFzdHd0OWxsXzZFY0hLNHZfdUI5S05uaEYyVkd1M3pHdDVjZ25KMWFIZ3VZVjM1UGh5d002T2E0THVUWnBpM2tKNzg5LUxmTU9zZHlNX3VXanZOTzg0eVRsb1MzSDU1em9KdVM0MTNVcDN6SGtMMmJZTTd5cGNVZXJaZ1ZOY3VqOUVObnpQc0piMDhSUWpXWmFXZ2o1UXJDUW1mVms?oc=5",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "google news"
+    },
+    {
+     "site": "louvre.fr",
+     "title": "The palace - From the former palace of the French monarchs to the largest museum in the world",
+     "url": "https://www.louvre.fr/en/explore/the-palace",
+     "date": "",
+     "way": "http",
+     "length": 1535,
+     "engines": "exa"
+    },
+    {
+     "site": "publicdomainreview.org",
+     "title": "Louvre — Tag — The Public Domain Review",
+     "url": "http://publicdomainreview.org/tags/louvre/",
+     "date": "",
+     "way": "http",
+     "length": 925,
+     "engines": "mwmbl"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Louvre",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "the exact result asked; the pages below speak of the subject"
+   ],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Louvre »",
+    "  1.7 s  asks the engines and bases, round after round, until two sites agree",
+    "241.7 s  changes means: a study of the subject",
+    "284.1 s  done, with gaps"
+   ],
+   "text": "Réponse exacte introuvable ; voici les pages qui parlent du sujet\n\n446 addresses met, 46 read, 46 speak of the subject, on 20 sites.\n\n## dirige musée\n\n- **CRITIQUE -** Le Musée du Louvre a réuni une cinquantaine d’œuvres du Caravage espagnol, ami de Velázquez. Un ensemble dense, enrichi de toiles d’artistes qui se sont inspirés de ses créations. (http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b379d97c9974dd3bb5eba78025cb81a&url=https%3a%2f%2fwww.lefigaro.fr%2farts-expositions%2fau-louvre-lens-quand-le-trop-mignon-cache-une-part-beaucoup-plus-sombre-20270101&c=15243440840908716134&mkt=en-us)\n- **DÉCRYPTAGE -** Comme au Louvre, le Musée des Offices, le Palais Pitti et ses jardins craquent de partout. Mais Simone Verde, le directeur de ces hauts lieux de la Renaissance, a engagé d’importants chantiers de rénovation. (http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b379d97c9974dd3bb5eba78025cb81a&url=https%3a%2f%2fwww.lefigaro.fr%2farts-expositions%2fau-louvre-lens-quand-le-trop-mignon-cache-une-part-beaucoup-plus-sombre-20270101&c=15243440840908716134&mkt=en-us)\n- Plus de trois cents photographies, du Louvre, de ses œuvres, mais aussi des visiteurs célèbres et anonymes, des acteurs du musée, des lieux cachés et des coulisses. (https://www.louvre.fr/)\n- Retour sur la restauration d’une pièce maîtresse des collections du musée du Louvre, chef-d’œuvre de l’art byzantin du 6e siècle est seul feuillet quasi complet de diptyque impérial subsistant de nos jours. Vendredi 8 janvier à 12 h 30 (https://www.louvre.fr/)\n- The **Louvre**<sup>\\[a\\]</sup> (French: *Musée du Louvre* \\[myze dy luvʁ\\] <sup>ⓘ</sup>) is a national art museum in Paris, France.<sup>\\[3\\]</sup> It is located on the Right Bank of the Seine in the city's 1st arrondissement (district) and home to some of the most canonical works of Western art, including the *Mona Lisa*, *Venus de Milo*, and *Winged Victory*. The museum is housed in the Louvre Palace, originally bu (https://en.wikipedia.org/wiki/Louvre)\n- The Musée du Louvre contains approximately 500,000 objects<sup>\\[9\\]</sup> and displays 35,000 works of art in nine curatorial departments with more than 60,600 m<sup>2</sup> (652,000 sq ft) dedicated to the permanent collection.<sup>\\[2\\]</sup> The Louvre exhibits sculptures, objets d'art, paintings, drawings, and archaeological finds. At any given point in time, approximately 38,000 objects from prehistory to the 2 (https://en.wikipedia.org/wiki/Louvre)\n- Works painted after that date were once housed in the Louvre, but were transferred to the Musée d’Orsay upon its opening in 1986. The Louvre’s collection of French paintings from the 15th to the 19th century is unsurpassed in the world, and it also has many masterpieces by Italian Renaissance painters, which, in addition to the *Mona Lisa*, includes Leonardo’s *The Virgin, the Child Jesus, and Saint Anne* (1503–19) a (https://www.britannica.com/topic/Louvre-Museum)\n- Le **musée du Louvre** est un musée parisien situé au sein du palais du Louvre dans le 1<sup>er</sup> arrondissement. Il a le statut de musée national en France. (https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre)\n- Le palais comprend également le musée des Arts décoratifs et l'École du Louvre. La statue équestre de Louis XIV, dans la cour Napoléon, marque le point de départ de l'axe historique parisien. (https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre)\n- The Collections database consists of entries for more than 500,000 works in the Musée du Louvre and Musée National Eugène-Delacroix. Updated on a daily basis, it is the result of the continuous research and documentation efforts carried out by teams of experts from both museums. (https://collections.louvre.fr/en/)\n\n## Sources\n\n### Au Louvre-Lens, quand le « trop mignon » cache une part beaucoup plus sombre\n\nhttp://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b379d97c9974dd3bb5eba78025cb81a&url=https%3a%2f%2fwww.lefigaro.fr%2farts-expositions%2fau-louvre-lens-quand-le-trop-mignon-cache-une-part-beaucoup-plus-sombre-20270101&c=15243440840908716134&mkt=en-us · 2027-01-01 · obscura\n\n> # Au Louvre-Lens, quand le « trop mignon » cache une part beaucoup plus sombre\n> …Précisément, cette directrice du Louvre-Lens a conçu en ses murs un parcours tout de rose ou de bleu tendre sur ce thème de *« l’art qui fait du bien »*. Associée à Émilie Girard, directrice des Musées de la Ville de Strasbourg où l’exposition ira ensuite, el…\n> * En 300 trésors, le Louvre-Lens nous transporte dans l’imaginaire des Mille et une nuits\n> * Le Louvre-Lens confronté à une forte baisse de fréquentation et de nouvelles difficultés budgétaires\n> Au Louvre-Lens, quand le « trop mignon » cache une part beaucoup plus sombre\n> 3. ## Francisco de Zurbarán : les tableaux du maître de la peinture religieuse et de la nature morte s’exposent au Louvre\n> **CRITIQUE -** Le Musée du Louvre a réuni une cinquantaine d’œuvres du Caravage espagnol, ami de Velázquez. Un ensemble dense, enrichi de toiles d’artistes qui se sont inspirés de ses créations.\n\n### Site officiel du musée du Louvre\n\nhttps://www.louvre.fr/ ·  · http\n\n> Site officiel du musée du Louvre\n> Plus de trois cents photographies, du Louvre, de ses œuvres, mais aussi des visiteurs célèbres et anonymes, des acteurs du musée, des lieux cachés et des coulisses.\n> Retour sur la restauration d’une pièce maîtresse des collections du musée du Louvre, chef-d’œuvre de l’art byzantin du 6e siècle est seul feuillet quasi complet de diptyque impérial subsistant de nos jours. Vendredi 8 janvier à 12 h 30\n> Par Charlotte Chastel-Rousseau (conservatrice en chef au département des Peintures, musée du Louvre), en collaboration avec Francesca Whitlum-Cooper et Daniel Sobrino Ralston (National Gallery, Londres) et Rebecca Long (Art Institute of Chicago).\n> * ### Autour de l'exposition \"Louvre Photo\"\n> * ### Les Odyssées du Louvre, le podcast avec France Inter pour les 7-12 ans\n> Plus de contenus sur Louvre+\n> ### Autour de l'exposition \"Louvre Photo\"\n> ### Les Odyssées du Louvre, le podcast avec France Inter pour les 7-12 ans\n\n### Louvre - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Louvre ·  · http\n\n> | Location | Musée du Louvre, 75001, Paris, France |\n> …The **Louvre**<sup>\\[a\\]</sup> (French: *Musée du Louvre* \\[myze dy luvʁ\\] <sup>ⓘ</sup>) is a national art museum in Paris, France.<sup>\\[3\\]</sup> It is located on the Right Bank of the Seine in the city's 1st arrondissement (distr…\n> …The building was redesigned and extended many times to form the present Louvre Palace. In 1682, Louis XIV chose the Palace of Versailles for his household, leaving the Louvre primarily as a place to display the royal collection, including, from 1692, a collection of ancient Greek and Roman sculptu…\n> …The Musée du Louvre contains approximately 500,000 objects<sup>\\[9\\]</sup> and displays 35,000 works of art in nine curatorial departments with more than 60,600 m<sup>2</sup> (652,000 sq ft) dedicated to the permanent collection.<sup>\\[2\\]…\n> The Louvre Museum is located inside the Louvre Palace, in the centre of Paris, adjacent to the Tuileries Gardens. The two nearest Métro stations are Louvre–Rivoli and Palais Royal–Musée du Louvre, the latter having a direct underground access to the Carrousel du Louvre commercial mall.<sup>\\[11\\]</sup>\n\n### Musée du Louvre Official Website\n\nhttps://www.louvre.fr/en/ ·  · http\n\n> Through more than 300 photos of the Louvre – its visitors both famous and anonymous, its hidden nooks and behind-the-scenes corridors – ‘Louvre Photo’ invites visitors on a photographic journey through history to the present day. Beginning 4 November 2026.\n> The Louvre is calling upon the generosity of all in order to fund renovations to restore the Cour du Sphinx\n> ### La Chaire du Louvre: 'I want a museum. I need a museum. I imagine a museum.'\n\n### Louvre | Museum, Heist, Abu Dhabi, Collection, & Facts | Britannica\n\nhttps://www.britannica.com/topic/Louvre-Museum ·  · Wayback Machine, copy of 20261208\n\n> 29 paintings you can visit only at the Louvre\n> What was stolen from the Louvre?\n> ### What are some examples of famous artworks in the Louvre?\n> ### What was the Louvre originally used for?\n> ### What happened during the 2025 Louvre heist?\n> …**Louvre**, national museum and art gallery of France, housed in part of a large palace in Paris that was built on the right-bank site of the 12th-century fortress of Philip Augustus. It is the world’s most-visited art museum, w…\n> …In 1546 Francis I, who was a great art patron and collector, had the old fortress razed and began to build on its site another royal residence, the Louvre, which was added to by almost every subsequent French monarch. At Francis I’s death in 1547, only a small portion of the present Louvre was completed, under the architect Pierre Lescot. This original section is today th…\n> …The Louvre ceased to be a royal residence when Louis XIV moved his court to Versailles in 1682. The idea of using the Louvre as a public museum originated in the 18th century. Charles-Claude Flahaut de la Billarderie, the comte d’…\n\n### Visit - Everything you need to know before visiting the museum\n\nhttps://www.louvre.fr/en/visit ·  · http\n\n> Tips for finding your way around the Louvre.\n> The Pyramid is the Louvre’s main entrance. At peak times, you may also be able to use the Carrousel or Porte des Lions entrances.\n> Subject to availability, you may be able to rent an audio guide at the Louvre’s audio guide counters on the day of your visit.\n> Enjoy the Louvre experience with your children at no extra cost – admission to the permanent collections and temporary exhibitions is free for all visitors under the age of 18 (or 26 for EEA residents). The museum also offers guided tours, practical workshops and storytelling sessions in the palace, as well as a selection of online media resources to be enjoyed at home.\n> The museum offers a range of activities and tools for visiting the museum with groups of school children, disabled visitors and more: how to organise your visit, training, Louvre Pro membership, etc.\n> The Louvre strives to make the museum accessible to all visitors. Measures are taken to ensure visitors find everything they need in the exhibition rooms and at each step of their itinerary.\n\n### Musée du Louvre — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre ·  · http\n\n> | Nom local | Musée du Louvre |\n> …Le **musée du Louvre** est un musée parisien situé au sein du palais du Louvre dans le 1<sup>er</sup> arrondissement. Il a le statut de musée national en France. Ordonnées en neuf départements, ses collections présentent l'art occidental du…\n> …llections ne cessent de s'enrichir par des prises de guerre, acquisitions, mécénats, legs, donations, et découvertes archéologiques au cours des deux siècles suivants. En 2019, le Louvre conserve plus de 500 000 œuvres, dont plus de 36 000 sont exposées. Parmi ses pièces les plus célèbres figurent *La Joconde*, la *Vénus de Milo*, *Le Scribe accroupi*, la *Victoire de Samothrace* et le *Code de Hammurab…\n> …Avec 8,7 millions de visiteurs en 2024, dont trois quarts d'étrangers, le Louvre est le musée d'art le plus visité au monde et le site culturel payant le plus fréquenté de France. Les aménagements des années 1980 — en particulier l'entrée souterraine signalée par la pyramide de verre — l'ont adapté …\n\n### Louvre site des collections\n\nhttps://collections.louvre.fr/en/ ·  · http\n\n> The Collections database consists of entries for more than 500,000 works in the Musée du Louvre and Musée National Eugène-Delacroix. Updated on a daily basis, it is the result of the continuous research and documentation efforts carried out by teams of experts from both museums.\n> MNR works at the Musée du Louvre\n\n### Explore - The treasures of the Louvre palace and collections\n\nhttps://www.louvre.fr/en/explore ·  · http\n\n> # ExploreThe treasures of the Louvre palace and collections\n> The Collections database consists of entries for more than 500,000 works in the Musée du Louvre and Musée National Eugène-Delacroix.\n> All year round, the Louvre offers new things to see and do! Here you will find all the latest news on the museum’s ever-changing collections, contemporary art installations, life behind the scenes at the Louvre, and more.\n> The Carrousel and Tuileries Gardens are an integral part of the National Estate of the Musée du Louvre. As historic as they are ideal for taking a stroll, the gardens offer a range of family-friendly activities as diverse as the seasons all year round.\n\n### [2508.20858v1] Louvre: Relaxing Hardware Requirements of Quantum LDPC Codes by Routing with Expanded Quantum Instruction Set\n\nhttps://arxiv.org/abs/2508.20858v1 ·  · http\n\n> # Title:Louvre: Relaxing Hardware Requirements of Quantum LDPC Codes by Routing with Expanded Quantum Instruction Set\n> …egree 6), which exacerbates the noise susceptibility of the system. Building on the recent progress in implementing multiple two-qubit gates on a single chip, this work introduces Louvre -- a routing-based framework designed to reduce qubit connectivity requirements in GB codes. Specifically, Louvre-7 achieves degree reduction while preserving the depth of the syndrome extraction circuit, whereas Louvre…\n\n### [1605.00108v1] An analysis of visitors' length of stay through noninvasive Bluetooth monitoring in the Louvre Museum\n\nhttps://arxiv.org/abs/1605.00108v1 ·  · http\n\n> # Title:An analysis of visitors' length of stay through noninvasive Bluetooth monitoring in the Louvre Museum\n> …ntifying visitors' behavior provides new opportunities to apply computational and comparative analytical techniques. In this paper, we attempt to analyze visitors' behavior in the Louvre Museum from anonymized longitudinal datasets collected from noninvasive Bluetooth sensors. We examine visitors' length of stay in the museum and consider this relationship with occupation density around artwork. This da…\n\n### Palais du Louvre — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Palais_du_Louvre ·  · http\n\n> …Le **palais du Louvre** est un ancien palais royal situé dans le 1<sup>er</sup> arrondissement de Paris sur la rive droite de la Seine, entre le jardin des Tuileries et l'église Saint-Germain-l'Auxerrois. Résidence parisienne des souverains …\n> …D'abord forteresse dominant la Seine, accolé à l'extérieur de l'enceinte bâtie par Philippe Auguste en 1190, le château du Louvre devient la plus importante des demeures royales et de la cour sous Charles V au XIV<sup>e</sup> siècle, protégeant la bibliothèque royale et le Trésor. À partir de la Renaissance, le château et son imposant donjon sont …\n> …Désireux de constituer un immense complexe, Henri IV unit le Louvre au palais des Tuileries édifié par Catherine de Médicis, grâce à la construction de la Grande Galerie longeant la Seine. Ses successeurs étendent le « vieux Louvre » pour créer la Cour carrée, Louis XIV l'ornant d'une m…\n> …Le Louvre devenu un musée, le palais des Tuileries est toujours habité par les dirigeants des régimes successifs. L'idée ancienne de pleinement relier les deux palais et de supprimer les quartiers intermédiaires est encore tenace…\n\n### [1605.02227v1] An analysis of visitors' behavior in the Louvre Museum: A study using Bluetooth data\n\nhttps://arxiv.org/abs/1605.02227v1 ·  · http\n\n> # Title:An analysis of visitors' behavior in the Louvre Museum: A study using Bluetooth data\n> … apply a proper solution to the problem. This paper analyzes the visitor's sequential movements, the spatial layout, and the relationship between them in large-scale art museums - Louvre Museum - using anonymized data collected through noninvasive Bluetooth sensors. This enables us to unveil some features of visitor's behavior and spatial impact that shed some light on the mechanism of the museum overcr…\n\n### Official Musée Du Louvre Ticketing Service\n\nhttps://ticket.louvre.fr/en ·  · public index, Exa\n\n> Official Musée Du Louvre Ticketing Service\n> Watch out for ticket fraud! : stay vigilant when buying your tickets for the Musée du Louvre. Beware of the current increase in mirror sites. Do not purchase any tickets that supposedly allow you to jump the queue, and never buy your tickets from illicit street vendors. If you do, you may be refused entry to the museum.\n> ## OFFICIAL TICKETING SERVICE Musée du Louvre\n> However, in the event of a cancellation or modification of the relevant service by the Louvre, you will be entitled to a refund. Refund eligibility criteria are specified in the museum's Terms and Conditions.\n> Tickets include admission to all Louvre collections and to the Musée National Eugène-Delacroix, on the day of your visit to the Louvre or on the next day the Musée National Eugène-Delacroix is open.\n> - [Billetterie officielle du musée du Louvre](https://ticket.louvre.fr/) Du 19 décembre 2026 au 04 janvier 2027 : Afin d'offrir à tous les visiteurs des conditions d'accès, d’accueil et de visite optimales, la réservation est obligatoire pour tous, y compris les visiteurs bénéficiant de la gratuité ou porteurs de cartes. ---\n\n### Louvre Palace - Wikipedia\n\nhttps://en.m.wikipedia.org/wiki/Louvre_Palace ·  · http\n\n> | Current tenants | Louvre, Musée des Arts Décoratifs, École du Louvre, Center for Research and Restoration of Museums of France |\n> …The **Louvre Palace** (French: *Palais du Louvre*, \\[palɛ dy luvʁ\\]), often referred to simply as the **Louvre**, is a palace located on the Right Bank of the Seine in Paris, occupying a large expanse of land between the Tuileries G…\n> …While this area along the Seine had been inhabited for thousands of years,<sup>\\[2\\]</sup> the Louvre's history starts around 1190 with its first construction as the Louvre Castle defending the western front of the Wall of Philip II Augustus, the then new city-wall of Paris. The Louvre's oldest section still standing ab…\n> …For more than three centuries, the history and design of the Louvre was closely intertwined with that of the Tuileries Palace, created to the west of the Louvre by Queen Catherine de' Medici in 1564, with its main block finally demolished in 1883. The French Renaissance style Tuileries …\n\n### [2211.11139v1] Bisection of Trapezoids in Elamite Mathematics\n\nhttps://arxiv.org/abs/2211.11139v1 ·  · http\n\n> …sal lines has many examples in Babylonian mathematics. In this article, we study a similar problem in Elamite mathematics, inscribed on a clay tablet held in the collection of the Louvre Museum and thought to date from between 1894--1595 BC. We seek to demonstrate that this problem is different from typical Babylonian problems about bisecting trapezoids by transversal lines. We also identify some of the…\n\n### The Musée du Louvre at a glance - Espace presse du musée du Louvre\n\nhttps://presse.louvre.fr/le-musee-du-louvre-en-bref-1063000220316?lang=en · 2026-07-01 · http\n\n> **The Louvre, once a royal palace, bears witness to eight centuries of French history. From the time of its founding in 1793, the museum was intended to be universal. Its collections, among the finest in the world, span several thousand years and an area stretching from America to the confines of Asia.**\n> The Louvre began as a fortress with thick defensive walls, built in 1190 during the reign of Philippe Auguste. It became a royal residence in 1364 and was modified over the centuries according to changing styles and royal preferences. The Grande Galerie was built between 1595 and 1610, during the reign of Henri IV.\n> …In 1791, during the French Revolution, it was decreed that the Louvre should become a museum of the arts. The Muséum Central des Arts was inaugurated in 1793, and thereafter the palace was increasingly given over to the museum collections and their display to the public. From 1981 to 1989…\n\n### Un premier livre, un dîner au Louvre, un Noël féérique… L’année magique de Maria Chiara de Bourbon-Siciles | Point de Vue\n\nhttps://news.google.com/rss/articles/CBMi6AFBVV95cUxOR2hPTlZsUFZxODJzWlB2NE83V1l4a3diSFRmUXdYdUpSTEdWTG1INjlJV0NHUUNGRF9Sa205ZUJ0LTEyaHc0U1ZfbXhoaW1iOXZBVU5yOUpDQ21zeUVJS3RpLUNZYWQ1d2FBUFBXSzVmMGJKaXEzdmV5cHRiWXBDMGQ1Qm9zbmFpTHdWZlFFaC1nanJCZV9sek1oOFpiUmg5VFVRRW1qZHljb2Y2b1NnS0x6Wm45Q0g3UGRIRXBXRlZtUXhORUNkSE4tS1ZmdE1FTzl0d2FlLXVLX2hZVTlScVZUbW53Wmlt?oc=5 ·  · chrome\n\n> 4. Un premier livre, un dîner au Louvre, un Noël féérique… L’année magique de Maria Chiara de Bourbon-Siciles\n> # Un premier livre, un dîner au Louvre, un Noël féérique… L’année magique de Maria Chiara de Bourbon-Siciles\n> **Maria Chiara de Bourbon-Siciles, photographiée lors du Grand dîner du Louvre, le 3 mars 2026, à Paris.** © Domine Jerome/ABACA\n> **Maria Carolina et Maria Chiara de Bourbon-Siciles arrivent en tenues assorties, hommages au peintre Gustav Klimt, lors du Grand dîner du Louvre, le 3 mars 2026 à Paris.**\n> …Férues de mode, les deux sœurs ont cette année eu l’opportunité d’assister au gala de l’amfAR, à Cannes, ou encore au Grand Dîner du Louvre. Les princesses, qui partagent une passion pour l’art, ont également participé à de nombreux événements qui le mettent à l’honneur. **La Biennale de Venise, le Dîner des amis du musée d’art moderne de Paris…** Maria Car…\n\n### discopath.bsky.social\n\nhttps://bsky.app/profile/discopath.bsky.social/post/3n62442iqp22r ·  · public API\n\n> - text: Cheers 👊 Is Louvre slang for the left turn?\n> - text: Cracking shot! Hang it in the Louvre.\n\n### [2209.14289v2] The Elamite Formula for The Area of a Regular Heptagon\n\nhttps://arxiv.org/abs/2209.14289v2 ·  · http\n\n> …> Abstract:In this article, we study the inscription on the reverse of Susa Mathematical Text No.\\,2, a clay tablet held in the collection of the Louvre Museum and thought to date from between 1894--1595 BC. We focus on the formula given in this text for the approximate area of a regular heptagon. We give a geometric explanation for the formula and show that this approx…\n\n### ‎Louvre – Morceau avec paroles par Peki & Baks – Apple Music\n\nhttps://music.apple.com/fr/album/louvre/1856540511?i=1856540513&uo=4 · 2025-11-28 · extract of an engine\n\n> Peki & Baks\n\n### RetroMacCast 155: Episode 155: Eight Pound iPod : RetroMacCast : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/RetroMacCast_155 ·  · http\n\n> James and John discuss eBay Finds: Louvre Apple Store t-shirt, Apple notepad, and Apple sweat bands. James reviews his week with iPad, and news include iPhone OS 4 and things to do with old Macs.\n\n### ‎The Louvre – Morceau avec paroles par Lorde – Apple Music\n\nhttps://music.apple.com/fr/album/the-louvre/1429662346?i=1429663166&uo=4 · 2017-06-16 · extract of an engine\n\n> Lorde\n\n### [1811.02918v1] Analysis of visitors' mobility patterns through random walk in the Louvre museum\n\nhttps://arxiv.org/abs/1811.02918v1 ·  · http\n\n> # Title:Analysis of visitors' mobility patterns through random walk in the Louvre museum\n\n### mazzucchelli.bsky.social\n\nhttps://bsky.app/profile/mazzucchelli.bsky.social/post/3n623tq4s3s27 ·  · public API\n\n> - text: Cracking shot! Hang it in the Louvre.\n> - text: Cheers 👊 Is Louvre slang for the left turn?\n\n### Spine 517: By Brakhage: An Anthology, Volume Two, Program 2 : Lost in Criterion : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/gfgrsfxyq3ipnrszn76j3yjbocdrifyfi3juxrjv ·  · http\n\n> …For By Brakhage: An Anthology, Volume One many years ago we tried to do the whole set in a single episode like we were trying to get the new world record for getting through the Louvre the fastest. These are art films, so for Volume Two we're taking our time to appreciate them and dedicating an individual episode to each of the six \\\"Programs\\\" that Criterion breaks the set down into. This is episode …\n\n### musée du Louvre - POP - Plateforme Ouverte du Patrimoine\n\nhttps://pop.culture.gouv.fr/notice/museo/M5031 ·  · http\n\n> musée du Louvre - POP - Plateforme Ouverte du Patrimoine\n> POP | Plateforme ouverte du patrimoinemusée du Louvre\n> …Héritier des collections royales constituées dans les différentes résidences et au Louvre même dans la salle des antiques et le cabinet des tableaux du Roi. Sous Louis XV, le projet de présenter au public les tableaux du Roi fît naître l'idée de muséum. Le musée ouvre ses portes le 18 novembre 1793. Les coll…\n> …étrusques et romaines, et depuis la fin de l'antiquité, arts de l’Islam, peinture, sculpture, objets d'art et arts graphiques. A ces départements, s'ajoute une section histoire du Louvre, mettant en valeur le patrimoine architecturale et historique du bâtiment et une direction en charge des jardins et des œuvres qui y sont présentées.…\n> …Forteresse et siège du pouvoir pendant plusieurs siècles, « musée des musées » depuis la fin du 18e siècle, le Louvre est un lieu à tout point de vue singulier, à la croisée de l’histoire des arts, de l’histoire du patrimoine et de l’histoire de France. Il est nécessaire de considérer les huit siècles écoulés depuis la construction de …\n\n### ‎Louvre – Morceau avec paroles par Mathieu Lamboley – Apple Music\n\nhttps://music.apple.com/fr/album/louvre/1658411857?i=1658411901&uo=4 · 2021-01-08 · extract of an engine\n\n> Mathieu Lamboley\n\n### alainpolanski.bsky.social\n\nhttps://bsky.app/profile/alainpolanski.bsky.social/post/3n622ieal6m2o ·  · public API\n\n> - text: Une nouvelle année sous le signe de l’art. coLLORY d’Azur — Llory Czarnecka 18–23 janvier 2027 • Salle Monique Flochlay, Saint-Raphaël • 10h–20h • Entrée libre. MON PETIT LOUVRE • https://monpetitlouvre.art #SaintRaphael #ExpositionArt\n\n### Louvre Pyramid - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Louvre_Pyramid ·  · http\n\n> …The **Louvre Pyramid** (French: *Pyramide du Louvre*) is a large glass-and-metal entrance way and skylight designed by the Chinese-American architect I. M. Pei. The pyramid is in the main courtyard (Cour Napoléon) of the Louvre Pala…\n> Inside pictures: a view of the Louvre Museum in Paris from the underground lobby below the pyramid.\n> The pyramid and reflecting pools in the Cour Napoléon shown on a schematic of the Louvre\n> …The Grand Louvre project was announced in 1981 by François Mitterrand, the president of France. In 1983 the Chinese-American architect I. M. Pei was selected as its architect. The pyramid structure was initially designed by Pei in late …\n> The pyramid and the underground lobby were constructed to address limitations in the Louvre's previous layout, which was no longer capable of accommodating the steadily growing number of daily visitors.[7] Visitors entering through the pyramid descend into the spacious lobby then ascend into the main Louvre buildings.[5]\n\n### LouvreInsider — Which ticket to buy, when to go, and how to get in\n\nhttps://www.louvreinsider.com/ ·  · http\n\n> # Visiting the Louvre in 2026: tickets, hours & how to plan it right\n> €22 (≈$25) or €32 (≈$36) depending on where you're from. Every ticket is tied to a timed entry slot, and the wrong choice can cost you half a day in lines. This guide covers which ticket to buy, when to arrive, and how the entrances actually work. Prices and hours checked against louvre.fr.\n> Booking direct on louvre.fr is the cheapest way in. If you'd rather go with a guided tour, or want your ticket bundled with one, this is the highest-rated guided option we've found:\n> The Louvre isn't complicated once you see the system, but the system is rarely explained in one place. Here's the whole picture:\n> - The pass isn't a reservation The Paris Museum Pass covers your admission, but you still have to reserve a free timed slot for the Louvre. Most people learn this the hard way.\n> ### Paris Museum Pass & the Louvre\n> How the pass works at the Louvre, including the free timed reservation pass holders must still make, plus honest break-even math.\n\n### The Economic Impact of the Louvre\n\nhttps://doi.org/10.1080/10632921.2011.573323 ·  · public API\n\n> - 0: The Economic Impact of the Louvre\n\n### Direction du musée du Louvre — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Direction_du_mus%C3%A9e_du_Louvre ·  · http\n\n> # Direction du musée du Louvre\n> …Le **musée du Louvre** est créé en 1793. Il est dirigé, à partir de 1802 et jusqu'en 1968 par le directeur des Musées nationaux, de 1968 à 1992 par un directeur spécifique au musée, puis à partir de 1992 par un président-directeur. Les coll…\n> …Le musée du Louvre est créé le sous le nom muséum central des Arts de la République, après sa fermeture pour cause de difficultés d'organisation il ouvre définitivement le . À l'origine géré par le directeur des Musées nationaux, sa direc…\n> …Les missions du Louvre sont dans le cadre de son projet scientifique et culturel : conserver, protéger, restaurer et présenter au public ses œuvres, contribuer à l’acquisition de biens culturels pour enrichir les collections nationales, assur…\n> Le Louvre a aussi le droit de délivrer des autorisations d’occupation du domaine public à des personnes publiques ou privées, restaurants, magasins, etc., qui permettent de faire vivre financièrement le musée<sup>\\[1\\]</sup>.\n\n### Gms In Paris The Moabite Stone That Says Yahawah ( Louvre Museum)( GMS Hollandsitdowns) : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/GmsInParisTheMoabiteStoneThatSaysYahawahLouvreMuseumGMSHollandsitdowns ·  · http\n\n> # Gms In Paris The Moabite Stone That Says Yahawah ( Louvre Museum)( GMS Hollandsitdowns)\n> Gms In Paris The Moabite Stone That Says Yahawah ( Louvre Museum)( GMS Hollandsitdowns)\n\n### Louvre - Everything2\n\nhttp://everything2.com/title/Louvre · 2001-12-09 · obscura\n\n> Foremost French art museum located in Paris. The building was a royal fortress and palace built by Philip II in the late 12th cent. In 1546 Pierre Lescot was commissioned by Francis I to erect a new building on the site of the Louvre.\n> …The history of the Louvre began in 1190 when the then King of France, Philippe II Auguste, build a fortress to protect Paris, the kingdom's capital. Is was later used as the house for his successors. When the Renaissance came, it became unfashio…\n> …However with the French Revolution, ideas of art for the masses gained popularity, and in 1793 the Louvre was opened officialy as a museum. Thanks to the success of Napoleon in his wars throughout Europe, many masterpieces were added to the museum's collections. Thereafter, and until very recently, the museum remained uncha…\n> …one of the main tourist attractions in Paris, and that tourists are not rare in Paris, you will probably have to wait in the long queue besides the pyramid. On the other hand, the Louvre does not hold all of the artworks that are to be seen in Paris. It stops in 1848 ; later work is exhibited in the Musee d'Orsay, and the most recent contemporary art is to be found in the Pompidou Centre.…\n\n### ‎LOUVRE – Morceau avec paroles par Raez – Apple Music\n\nhttps://music.apple.com/fr/album/louvre/6824513199?i=6824513200&uo=4 · 2026-10-25 · extract of an engine\n\n> Raez\n\n### aulouvrejaime.bsky.social\n\nhttps://bsky.app/profile/aulouvrejaime.bsky.social/post/3n5zxltuc322q ·  · public API\n\n> - text: Zeus Ammon trônant sur un siège flanqué de béliers Musée du Louvre\n\n### École du Louvre — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/%C3%89cole_du_Louvre ·  · http\n\n> | Nom officiel | ECOLE DU LOUVRE |\n> L'**École du Louvre** (**EDL**) est un établissement d'enseignement supérieur français créé en 1882 dépendant du ministère de la Culture. Elle dispense un enseignement en histoire de l'art, archéologie, épigraphie, anthropologie et muséologie. Elle est située à Paris, dans l'aile de Flore du palais du Louvre.\n> Fondée le dans l'aile Mollien du palais du Louvre, selon le grand dessein de Jules Ferry, l’École du Louvre est d'abord appelée « École d'administration des musées ». La première mention du nom « École du Louvre » date du de la même année dans le premier rapport de son directeur, Louis Nicod de Ronchaud<sup>\\[1\\]</sup>.\n> …> Le décret du 24 janvier 1882 a institué l’École du Louvre. Il s'agit maintenant de l'organiser. \\[…\\] Le titre d'école d'administration, dont s'est servi Monsieur le Ministre des arts, ne doit pas être pris à la lettre. Ce que Monsieur Proust a voulu créer au Louvre et ce que …\n\n### The authenticity of the museum experience in the digital age: the case of the Louvre\n\nhttps://doi.org/10.1007/s10824-017-9309-x ·  · public API\n\n> - 0: The authenticity of the museum experience in the digital age: the case of the Louvre\n\n### Louvre-Lens — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Louvre-Lens ·  · http\n\n> | Gestionnaire | Établissement public du musée du Louvre-Lens (d) |\n> …Le **Louvre-Lens** est un établissement public de coopération culturelle à caractère administratif fondé par le conseil régional du Nord-Pas-de-Calais, le département du Pas-de-Calais, la communauté d'agglomération de Lens-Liévin, …\n> …u bâtiment, sous maîtrise d'ouvrage du conseil régional du Nord-Pas-de-Calais, accueille des expositions semi-permanentes représentatives de l'ensemble des collections du musée du Louvre, renouvelées régulièrement. Il accueille également des expositions temporaires de niveau national ou international. Le musée est desservi par des navettes TADAO le reliant au pôle gares toutes les 40 minutes.…\n> …Le musée du Louvre-Lens se déploie sur un parc de vingt hectares. Le parc paysager comprend 6 600 arbres, 26 000 arbustes et 700 vivaces, quatre hectares de prés et prairies fleuries et un hectare de pelouse rase. Les anciennes voies de c…\n\n### Du musée du louvre au territoire Louvre ?\n\nhttps://doi.org/10.4000/gc.12772 ·  · public API\n\n> …heim à Bilbao, le musée a suscité un engouement pour la géographie et l’aménagement du territoire. Dans cet article, on souhaite aller au-delà de l’objet musée en s’intéressant au Louvre entendu comme un tout compre­nant le Louvre-Lens et le Louvre Abu Dhabi et qui présente des enjeux territo­riaux et politiques singuliers. En effet, le rôle de l’État français dans l…\n> - 0: Du musée du louvre au territoire Louvre ?\n> - unstructured: BAUDELLE Guy, 2015, « L'installation du Louvre à Lens : un cas déjà célèbre », in Guy Baudelle, Gerhard Krauss et Jean-François Polo, 2015, Musées d'art et développement territorial, Rennes, Presses universitaires de Rennes, coll. Espace et territoires, p. 101-114.\n> - unstructured: BAUDELLE Guy, 2013, « The New Louvre in Lens (France). A Regionally Embedded National Project », European Planning Studies.\n> - unstructured: CHARNIER Jean-François, 2015, « Exposer un passé commun : univer­salisme et collections archéologiques », in Chastel-Rousseau, Charlotte, Des Cars, Laurence, Font-Réaulx, Dominique de, Le Louvre Abu Dhabi, nouveau musée universel ?, Presses universitaires de France, 174 p.\n\n### The Louvre 2026: Hours, Tickets & What to See\n\nhttps://worldmuseumguide.org/museums/louvre/ · 2026-07-01 · http\n\n> The Louvre is the world's largest art museum and a historic monument in Paris, France. Open Monday, Thursday, Saturday and Sunday: 9:00 AM – 6:00 PM; Wednesday and Friday: 9:00 AM – 9:00 PM; closed Tuesdays. Admission: €22 for EEA visitors; €32 for non-EEA visitors (since 14 January 2026). Allow 3–5 hours and book a timed ticket ahead.\n> ## The Louvre at a glance: hours, tickets and time needed\n> | The Louvre visitor essentials, checked 2026-09-25 | |\n> | Getting there | Metro: Line 1 to Palais Royal–Musée du Louvre (direct exit into museum) |\n> ## What is the Louvre known for?\n> The Louvre is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the city's 1st arrondissement.\n> The museum is housed in the Louvre Palace, originally built in the late 12th to 13th century under Philip II. Remnants of the fortress are visible in the basement of the museum. Due to urban expansion, the fortress eventually lost its defensive function, and in 1546 Francis I converted it into the primary residence of the French Kings.\n\n### Comment les bijoux volés du Louvre sont-ils réapparus en 2026 ? | Vogue France\n\nhttps://news.google.com/rss/articles/CBMifkFVX3lxTE0xVEZXRl9uQ1Q0WlR1V0tIZWs3cXh2YlFPdGFOdW1jV19SSVdVUHE5SGVGZS0zcUVpU0pra1M3bVJGczZvSlZMN0VZZXVEa0NUcDNFZUFKVEJ5SlVYYmgzb1JwN3ppdDIzWUlIT1M5SUVpNGZibDdERVRrX3Njdw?oc=5 · 2026-12-31 · chrome\n\n> # Comment les bijoux volés du Louvre sont-ils réapparus en 2026 ?\n> Du cambriolage du Louvre au podium de Schiaparelli, les Joyaux de la Couronne fascinent. Daniel Roseberry a fait renaître ces trésors disparus sous une forme spectaculaire qui a trouvé naturellement sa place sur les marches du Met Gala 2026.\n> …Les bijoux volés du Louvre ont marqué les deux dernières années. Paris a été secoué par le cambriolage du musée du Louvre, survenu le 19 octobre 2025 dans la matinée. Les Joyaux de la Couronne, estimés à près de 90 millions d’euros, sont alors dé…\n> ## Schiaparelli et les bijoux volés du Louvre\n> Diadème orné de 2 012 perles, broche incrustée de 2 438 diamants… L’histoire spectaculaire des bijoux volés au Louvre\n> Huit joyaux inestimables ont été dérobés au musée du Louvre. Issues des collections royales et impériales, ces pièces d’exception portent en elles des histoires singulières.\n> …Retrouvera-t-on un jour les bijoux volés du Louvre ? Une difficulté majeure se pose aux enquêteurs : aucune de ces pièces n’a fait l’objet d’une expertise complète par le musée du Louvre. Par conséquent, les pierres ne disposent pas de passeports gemmologiques. Cette ab…\n\n### Artiste-voyageur, proche de Bonaparte, collectionneur... On a lu « Vivant Denon, l’aventurier du Louvre » - Sud Ouest\n\nhttps://news.google.com/rss/articles/CBMi5wFBVV95cUxONlhfT0o4TnlYZUN5aEdDZHgxTDNHUEJNZUJWYTFBUXBna0xaOTg1d2FPaWxhVXZNeWRKUmxQRVpPM3p6cnhwWXhYZHFzdHd0OWxsXzZFY0hLNHZfdUI5S05uaEYyVkd1M3pHdDVjZ25KMWFIZ3VZVjM1UGh5d002T2E0THVUWnBpM2tKNzg5LUxmTU9zZHlNX3VXanZOTzg0eVRsb1MzSDU1em9KdVM0MTNVcDN6SGtMMmJZTTd5cGNVZXJaZ1ZOY3VqOUVObnpQc0piMDhSUWpXWmFXZ2o1UXJDUW1mVms?oc=5 ·  · extract of an engine\n\n> Artiste-voyageur, proche de Bonaparte, collectionneur... On a lu « Vivant Denon, l’aventurier du Louvre » Sud Ouest\n\n### The palace - From the former palace of the French monarchs to the largest museum in the world\n\nhttps://www.louvre.fr/en/explore/the-palace ·  · http\n\n> ## A garden at the heart of the Louvre\n\n### Louvre — Tag — The Public Domain Review\n\nhttp://publicdomainreview.org/tags/louvre/ ·  · http\n\n> Charles Perrault is celebrated as the collector of some of the world’s best-known fairy tales. But his brothers were just as remarkable: Claude, an architect of the Louvre, and Pierre, who discovered the hydrological cycle. As Hugh Aldersey-Williams explores, all three were able to use positions within the orbit of the Sun King to advance their modern ideas about the world.\n\n\nManque: the exact result asked; the pages below speak of the subject",
+   "seconds": 284.08,
+   "file": "001.md",
+   "csv": "001.csv"
+  },
+  {
+   "n": 2,
+   "order": "do",
+   "url": "Qui dirige le Centre Pompidou ?",
+   "title": "Qui dirige le Centre Pompidou ?",
+   "ok": true,
+   "answer": "Laurent Le Bon",
+   "state": "one source",
+   "others": [],
+   "proof": [
+    {
+     "answer": "Laurent Le Bon",
+     "source": "https://fr.wikipedia.org/wiki/Centre_national_d%27art_et_de_culture_Georges-Pompidou",
+     "quote": "Présidents du centre Pompidou : Depuis 2021, Laurent Le Bon",
+     "way": "http"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Centre Pompidou",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "a second independent source"
+   ],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Centre Pompidou »",
+    "  0.9 s  the summary table of Wikipedia answers",
+    "  0.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\nLaurent Le Bon\n\n- https://fr.wikipedia.org/wiki/Centre_national_d%27art_et_de_culture_Georges-Pompidou « Présidents du centre Pompidou : Depuis 2021, Laurent Le Bon »\n\nManque: a second independent source",
+   "seconds": 0.93,
+   "file": "002.md"
+  },
+  {
+   "n": 3,
+   "order": "do",
+   "url": "Qui dirige Radio France ?",
+   "title": "Qui dirige Radio France ?",
+   "ok": true,
+   "records": [
+    {
+     "site": "bing.com",
+     "title": "Télécharger Radio France gratuitement sur Android, APK, iOS et Web - Numerama",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b379d962d734023b08adb259f409a39&url=https%3a%2f%2fwww.numerama.com%2ftelecharger%2fradio-france.html&c=9999835694113426532&mkt=en-us",
+     "date": "",
+     "way": "chrome",
+     "length": 10852,
+     "engines": "bing news"
+    },
+    {
+     "site": "radiofrance.com",
+     "title": "Accueil | Radio France",
+     "url": "https://www.radiofrance.com/",
+     "date": "",
+     "way": "http",
+     "length": 6346,
+     "engines": "bing, exa, parallel, mwmbl"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "Radio France - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Radio_France",
+     "date": "",
+     "way": "http",
+     "length": 13993,
+     "engines": "bing, wikipedia en, exa, marginalia, mwmbl"
+    },
+    {
+     "site": "radiofrance.fr",
+     "title": "Radio France | Écoutez en ligne vos radios",
+     "url": "https://www.radiofrance.fr/",
+     "date": "",
+     "way": "http",
+     "length": 64904,
+     "engines": "bing, mwmbl"
+    },
+    {
+     "site": "radiofrance.com",
+     "title": "Radio France | Radio France",
+     "url": "https://www.radiofrance.com/radio-france",
+     "date": "",
+     "way": "http",
+     "length": 12217,
+     "engines": "bing, exa"
+    },
+    {
+     "site": "en.wikipedia.org",
+     "title": "Radio France Internationale - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Radio_France_Internationale",
+     "date": "",
+     "way": "http",
+     "length": 20197,
+     "engines": "wikipedia en, marginalia"
+    },
+    {
+     "site": "musicbrainz.org",
+     "title": "Release group “Bruitages Radio France” by Archives Radio France - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/9670966e-084a-4f78-8c4f-71149e9d283d",
+     "date": "",
+     "way": "obscura",
+     "length": 2063,
+     "engines": "musicbrainz"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Radio France — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Radio_France",
+     "date": "",
+     "way": "http",
+     "length": 63970,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "Radio France internationale — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Radio_France_internationale",
+     "date": "",
+     "way": "http",
+     "length": 82218,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "radiofrance.com",
+     "title": "L'entreprise | Radio France",
+     "url": "https://www.radiofrance.com/lentreprise",
+     "date": "",
+     "way": "http",
+     "length": 3326,
+     "engines": "parallel"
+    },
+    {
+     "site": "musicbrainz.org",
+     "title": "Release group “Radio France Sessions EP” by St. Christopher - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/2b76fd45-c0cc-4af5-a60e-e8311c81415a",
+     "date": "",
+     "way": "obscura",
+     "length": 2213,
+     "engines": "musicbrainz"
+    },
+    {
+     "site": "studios.radiofrance.com",
+     "title": "Radio France Studios | Studios d’enregistrement et événementiels",
+     "url": "https://studios.radiofrance.com/",
+     "date": "",
+     "way": "http",
+     "length": 2905,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "musicbrainz.org",
+     "title": "Release group “Live at Radio France” by Patrick Gauthier - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/0012f7ef-1284-448d-847a-7f7409c24136",
+     "date": "",
+     "way": "obscura",
+     "length": 1920,
+     "engines": "musicbrainz"
+    },
+    {
+     "site": "snj-rf.fr",
+     "title": "SNJ Radio France – Premier syndicat de journalistes de la radio de service public",
+     "url": "https://snj-rf.fr/",
+     "date": "",
+     "way": "http",
+     "length": 1731,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "radiofrance.com",
+     "title": "Nos activités radiophoniques | Radio France",
+     "url": "https://www.radiofrance.com/nos-activites-radiophoniques",
+     "date": "",
+     "way": "http",
+     "length": 4809,
+     "engines": "parallel"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "France Info — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/France_Info",
+     "date": "",
+     "way": "http",
+     "length": 32080,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "apps.apple.com",
+     "title": "‎Radio France Internationale App - App Store",
+     "url": "https://apps.apple.com/us/app/rfi/id551782765",
+     "date": "",
+     "way": "http",
+     "length": 11442,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "streema.com",
+     "title": "Radio France Internationale (RFI) - FM 89.0 - Paris - Listen Online",
+     "url": "https://streema.com/radios/RFI_Monde",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 3105,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "wikidata.org",
+     "title": "Radio France Internationale",
+     "url": "https://www.wikidata.org/wiki/Q19912",
+     "date": "",
+     "way": "public API",
+     "length": 52921,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "news.google.com",
+     "title": "France Inter : L'Arcom saisit le comité d'éthique de Radio France après deux séquences du \"6/9\" - Puremédias",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX3FmV29WRFZuYjB1REFHaVI0S1Yxam04TWwzRmZfNV8tZXRNNHMtSzNjS2lISUhRd3AtLXVPOE81dEhaU1ZBZFFkVkROeHBJb1JBUjE3cGY3aWNwdE52R0dwazI2UjlvY0dZWjIzMllZQ3lkaEFuM1RfODRfcUIwdlNoRFZGcG5MclNBOXUybWdydk1vbUZSTUpVdUhBcUU0TFd0a2xMVE1xbVl5cFF3MWtyYVFTUGY2Qnpabi1R?oc=5",
+     "date": "2026-12-31",
+     "way": "chrome",
+     "length": 7309,
+     "engines": "google news"
+    },
+    {
+     "site": "doi.org",
+     "title": "Radio France Internationale",
+     "url": "https://doi.org/10.1002/9781405186407.wbiecr107",
+     "date": "",
+     "way": "public API",
+     "length": 4418,
+     "engines": "openalex"
+    },
+    {
+     "site": "radiofrance.fr",
+     "title": "Index | Radio France",
+     "url": "http://radiofrance.fr/index",
+     "date": "",
+     "way": "http",
+     "length": 351726,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Radio France – Morceau avec paroles par Michael E – Apple Music",
+     "url": "https://music.apple.com/fr/album/radio-france/1826953997?i=1826954276&uo=4",
+     "date": "2006-05-22",
+     "way": "extract of an engine",
+     "length": 3197,
+     "engines": "itunes"
+    },
+    {
+     "site": "deezer.com",
+     "title": "Radio France",
+     "url": "https://www.deezer.com/track/76717137",
+     "date": "",
+     "way": "public API",
+     "length": 6278,
+     "engines": "deezer"
+    },
+    {
+     "site": "rfi.fr",
+     "title": "Makala Radio France Internationale - RFI",
+     "url": "https://www.rfi.fr/sw/makala/",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 4946,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Radio France – Morceau avec paroles par Solid Space – Apple Music",
+     "url": "https://music.apple.com/fr/album/radio-france/1324890668?i=1324890983&uo=4",
+     "date": "2017-12-12",
+     "way": "extract of an engine",
+     "length": 3120,
+     "engines": "itunes"
+    },
+    {
+     "site": "news.google.com",
+     "title": "INFO RADIO FRANCE. Cyberattaques : le site des impôts suspendu à titre préventif jusqu'au 4 janvier – franceinfo",
+     "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQRERtOEJNUHJJZlJJdVNWUnBpUHRtaUJhaFh1eWp5VGl5MXlyX3NfNl82MmZ5ajAtanlmNUltZ0tVQVllNzB5VWdOSlRrYnN4amZxX2FJR2dJalZRcURBREJsdkhRallyVS1YREdJU1hiZ040XzBqRW9pSWZQbkM2RlUwM0FmYVFpTkl6Q0NhN3NPU1hfMkhnWXdKVzI2eDdGdTVmV216d2gxd3dFUTFKcVpZeXBjMjM2RVlORzhFVXZaMUJmeVV5RGZhWDdKSzFIWjNwQWZ6alRHc1g2TVJNUzlFQkxMYjNnaU9XaWt1MG42Nk1fWERqUGFzc2x1aUpOeDV6dEFWVGdKTGNp?oc=5",
+     "date": "2026-12-31",
+     "way": "chrome",
+     "length": 15659,
+     "engines": "google news"
+    },
+    {
+     "site": "github.com",
+     "title": "GitHub - wlourf/podrf: gestion podcasts Radio France · GitHub",
+     "url": "http://github.com/wlourf/podrf",
+     "date": "",
+     "way": "http",
+     "length": 2360,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "radiofrance.com",
+     "title": "Comment nous écouter ? | Radio France",
+     "url": "https://www.radiofrance.com/comment-nous-ecouter",
+     "date": "",
+     "way": "http",
+     "length": 1268,
+     "engines": "exa"
+    },
+    {
+     "site": "radiofrance.com",
+     "title": "Découvrez l'entreprise Radio France",
+     "url": "https://www.radiofrance.com/nous-connaitre",
+     "date": "",
+     "way": "http",
+     "length": 3658,
+     "engines": "exa"
+    },
+    {
+     "site": "doi.org",
+     "title": "Radio France Concert Hall",
+     "url": "https://doi.org/10.1007/978-3-030-42450-3_22",
+     "date": "",
+     "way": "public API",
+     "length": 3820,
+     "engines": "openalex"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Hallelujah (Live à Notre-Dame) – Morceau avec paroles par Vianney, Gustavo Dudamel & Orchestre Philharmonique de Radio France – Apple Music",
+     "url": "https://music.apple.com/fr/album/hallelujah-live-%C3%A0-notre-dame/1800538656?i=1800538800&uo=4",
+     "date": "2025-04-15",
+     "way": "http",
+     "length": 4060,
+     "engines": "itunes"
+    },
+    {
+     "site": "radiofrance.fr",
+     "title": "France Musique – Écouter la radio en direct et podcasts",
+     "url": "https://www.radiofrance.fr/francemusique",
+     "date": "",
+     "way": "http",
+     "length": 42128,
+     "engines": "bing"
+    },
+    {
+     "site": "radiofrance.fr",
+     "title": "Radio France - Recherche",
+     "url": "http://radiofrance.fr/recherche",
+     "date": "",
+     "way": "http",
+     "length": 1499,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "bsky.app",
+     "title": "rss-optimus.bsky.social",
+     "url": "https://bsky.app/profile/rss-optimus.bsky.social/post/3n5zvpoto3o24",
+     "date": "",
+     "way": "public API",
+     "length": 2225,
+     "engines": "bluesky"
+    },
+    {
+     "site": "inosmi.ru",
+     "title": "Radio France Internationale (Франция) - последние публикации на русском и обзоры событий - ИноСМИ",
+     "url": "https://inosmi.ru/rfi_fr/",
+     "date": "",
+     "way": "http",
+     "length": 5679,
+     "engines": "mwmbl"
+    },
+    {
+     "site": "music.apple.com",
+     "title": "‎Ando como hormiguita – Morceau avec paroles par Birds on a Wire, Rosemary Standley, Dom La Nena & La Maitrise De Radio France – Apple Music",
+     "url": "https://music.apple.com/fr/album/ando-como-hormiguita/1817143694?i=1817144252&uo=4",
+     "date": "2025-07-24",
+     "way": "extract of an engine",
+     "length": 3566,
+     "engines": "itunes"
+    },
+    {
+     "site": "rfi.fr",
+     "title": "Écouter RFI Monde en direct - RFI",
+     "url": "https://www.rfi.fr/fr/direct-monde",
+     "date": "",
+     "way": "http",
+     "length": 4260,
+     "engines": "bing"
+    },
+    {
+     "site": "news.google.com",
+     "title": "Deux problèmes sur France Inter, mais l'Arcom ne sanctionne pas et se décharge en demandant... au comité d'éthique de Radio France de se pencher sur la présentation des invités ! | Jean-Marc Morandini",
+     "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxOUnBKWHBxVGdoQ1NXT0VEUGFnUHVmWHhjRWkxNzVyNE9EUWhndzd2WDF0TzMwTVJhNlFRbE9XRFdBZTFCRGIyUTNWTmxMcTlVN0w2dFprOUJDRjhLNmxnbjRVcW8xSmR3X3lLZXRtdGlzTjRKeUpXU19Hbm5BMWw4VGlEenpsQVBpaWJjSkdzNk51Slhxb0hMOHcxWW9wZzA5aXVEa19RQjlKbTBXdG9ZTVZOUWtISlpycVNxNHlMRHc3bjhMR2NPNVBBVXRTNHNQVUM0LTVpUjBpTDBJelBhb3RTNHo5UjZQOXB3WGczd2JhYUZMeGY2aGp3Vk8wbXh0QTZCOVQwVnNBZFhoeWxUZHBoM2hZd0VvdlN0VzdQb2lUZGVoRk9GbGdISHZ5TkJfd2gyNlJmUDB4b3V1RnhrNTh3aGxUVGlZQmc?oc=5",
+     "date": "",
+     "way": "chrome",
+     "length": 5042,
+     "engines": "google news"
+    },
+    {
+     "site": "musicbrainz.org",
+     "title": "Release group “White Session (Radio France, Paris)” by Cat Power - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/8968ae90-edff-3c0d-86dc-c9b83a2a9462",
+     "date": "",
+     "way": "obscura",
+     "length": 1905,
+     "engines": "musicbrainz"
+    },
+    {
+     "site": "fr.wikipedia.org",
+     "title": "ici (radio) — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Ici_%28radio%29",
+     "date": "",
+     "way": "http",
+     "length": 32136,
+     "engines": "wikipedia fr"
+    },
+    {
+     "site": "musicbrainz.org",
+     "title": "Release group “Live at Radio France Bleu” by Old Moonshine Band - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/b1a3a2df-9a59-428d-a395-1b737a702f12",
+     "date": "",
+     "way": "obscura",
+     "length": 1964,
+     "engines": "musicbrainz"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Radio France",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "the exact result asked; the pages below speak of the subject"
+   ],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Radio France »",
+    "  1.4 s  asks the engines and bases, round after round, until two sites agree",
+    "241.4 s  changes means: a study of the subject",
+    "270.6 s  done, with gaps"
+   ],
+   "text": "Réponse exacte introuvable ; voici les pages qui parlent du sujet\n\n555 addresses met, 48 read, 42 speak of the subject, on 19 sites.\n\n## dirige\n\n- Tugan Sokhiev dirige pour la première fois ce concert dans la grande salle du Musikverein (https://www.radiofrance.fr/)\n- Le président du Conseil supérieur dirige dès lors l'information et la propagande. L'ensemble des membres du Conseil et l'administrateur sont nommés par le chef du Gouvernement. (https://fr.wikipedia.org/wiki/Radio_France)\n\n## Sources\n\n### Télécharger Radio France gratuitement sur Android, APK, iOS et Web - Numerama\n\nhttp://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b379d962d734023b08adb259f409a39&url=https%3a%2f%2fwww.numerama.com%2ftelecharger%2fradio-france.html&c=9999835694113426532&mkt=en-us ·  · chrome\n\n> Télécharger Radio France gratuitement sur Android, APK, iOS et Web - Numerama\n> Radio France est une application développée par la chaîne de radio française. Elle vous permet d’écouter en direct les diverses radios du groupe Radio France ainsi que l’ensemble des webradios et podcasts.\n> Avec Radio France, l’utilisateur dispose d’un outil complet pour écouter la radio par internet. Le groupe radio France regroupe plusieurs chaînes de radio thématiques et il y en a pour tous les goûts. Que vous soyez intéressé par l’information, la culture, l’actualité, la politique, l’humour, les infos locales, ou tous les types de musique, vous trouverez ce qui vous intéresse.\n> Vous pouvez accéder aux contenus Radio France depuis votre ordinateur en ouvrant le service en ligne depuis n’importe quel navigateur internet. Mais vous pouvez aussi télécharger l’application gratuite sur votre smartphone ou tablette sous Android ou iOS.\n\n### Accueil | Radio France\n\nhttps://www.radiofrance.com/ ·  · http\n\n> ## En ce moment avec Radio France\n> ### Un an après son lancement, Radio France dresse le premier bilan de son Baromètre du pluralisme\n> ### « Génération maintenant » : Radio France donne la parole aux jeunes sur toutes ses antennes\n> * Radio France un média de service public\n> * Les activités de Radio France\n> …Premier groupe radiophonique français avec près de 15 millions d’auditeurs chaque jour, Radio France porte avec ses 7 radios nationales et 44 stations locales les valeurs d’un grand média de service public. Produire une offre radiophonique de référence et favoriser l’accès de tous à l’information, à la culture et à la …\n> …Réputées internationalement, les quatre formations musicales de Radio France proposent à leurs publics une offre musicale d’exception, fondée sur l’excellence et la volonté de rendre la musique classique accessible à tous. Grâce à une programmation audacieuse, elles contribuent à faire rayonner …\n\n### Radio France - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Radio_France ·  · http\n\n> | Subsidiaries | France Inter France Bleu France Culture France Musique France Info FIP Mouv' Sophia Arte (15%) Radio France Publicité |\n> **Radio France** (French pronunciation: \\[ʁadjo fʁɑ̃s\\]) is the French national public radio broadcaster.\n> …The two principal missions of Radio France are to create and develop programming across all of its stations, and to oversee the development and management of its musical ensembles. These consist of the Orchestre National de France (National Orchestra of France),…\n> …Télédiffusion de France), archive and training services (INA — Institut National de l'Audiovisuel), and production services (SFP — Société Française de Production). At that point, Radio France became an independent public service radio broadcaster under state control.…\n> In 2000, Radio France reorganised its network of stations. France Bleu became a purely regional network mainly broadcasting on FM, while the national AM frequencies were reassigned to France Info. Several FIP stations in major cities were closed and replaced by the youth-oriented station Le Mouv'.\n\n### Radio France | Écoutez en ligne vos radios\n\nhttps://www.radiofrance.fr/ ·  · http\n\n> Au réveil, sur la route, au travail ou à la maison… Depuis des générations, les radios de Radio France partagent votre quotidien. Pour vous informer, vous divertir, vous faire découvrir le monde, vous faire réfléchir, rire ou vibrer.\n> Promptez l'IA de Radio France\n> * Les rendez-vous de la Médiatrice de Radio France\n> En un clic, tous les RDV de la Médiatrice de Radio France\n> Les données recueillies par Radio France sont destinées à l'envoi par\n> programmes, évènements et actualités de Radio France et de ses chaînes\n> Radio France. Elles seront conservées pendant la durée prévue par la norme\n> suivante : Radio France, Délégué à la protection des données, 116 avenue\n> suivante : dpdp@radiofrance.com, en\n> vous devez enregistrer lesdites directives auprès de Radio France. A ce\n> * Les Bonnes Ondes de Radio France\n> Chaque semaine, l'équipe éditoriale prépare une sélection de podcasts, pour vous guider dans les trésors de Radio France. Dans l'air du temps ou sur un thème librement inspiré : laissez-vous tenter. Vous trouverez forcément votre bonheur. Bonnes ondes garanties !\n\n### Radio France | Radio France\n\nhttps://www.radiofrance.com/radio-france ·  · http\n\n> Logo de Radio France, 1975. Collection Archives écrites de Radio France\n> # Le démantèlement de l'ORTF prend effet le 1er janvier 1975, la télévision et la radio sont scindées. Le monopole et les obligations de service public sont maintenus. Radio France est créée.\n> Le siège de l’ancien ORTF est dévolu à la nouvelle société nationale de radiodiffusion, Radio France, dont la présidence revient à Jacqueline Baudrier. La jeune entreprise conserve les chaînes historiques que sont **France Inter, France Culture, France Musique et Fip**,ainsi queles **Orchestres,** le **Chœur** et la **Maîtrise**.\n> Au début des années 1980, deux lois s’inscrivent dans l’histoire de Radio France : celle du 9 novembre 1981, par laquelle Radio France perd le monopole de la radiodiffusion, puis celle 29 juillet 1982 sur la communication audiovisuelle instituant la Haute Autorité de la Communication Audiovisuelle qui deviendra le CSA.\n\n### Radio France Internationale - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Radio_France_Internationale ·  · http\n\n> …n interlanguage link to the source of your translation. A model attribution edit summary is `Content in this edit is translated from the existing French Wikipedia article at [[:fr:Radio France internationale]]; see its history for attribution.` * You may also add the template `{{Translated|fr|Radio France internationale}}` to the talk page. * For more guidance, see Wikipedia:Translation. |…\n> | | This article **needs more citations**. Please help improve this article by adding citations to reliable sources. Unsourced material may be challenged and removed. *Find sources:* \"Radio France Internationale\" – news **·** newspapers **·** books **·** scholar **·** JSTOR *(April 2026)* *(Learn how and when to remove this message)* |\n> **Radio France Internationale**, usually referred to as **RFI**, is the state-owned international radio news network of France. With 59.5 million listeners in 2022, it is one of the most-listened-to international radio stations in the world, along with Deutsche Welle, the BBC World Service and Voice of America.[1][2][*non-primary source needed*]\n\n### Release group “Bruitages Radio France” by Archives Radio France - MusicBrainz\n\nhttps://musicbrainz.org/release-group/9670966e-084a-4f78-8c4f-71149e9d283d ·  · obscura\n\n> ~ Release group by Archives Radio France\n> | Sonothèque | Archives Radio France | 4×CD | 63 + 38 + 68 + 52 | * FR1989 | Auvidis Tempo, Auvidis | A 6153, A6153 | 3298490061534 |\n\n### Radio France — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Radio_France ·  · http\n\n> | Radio France *Société Nationale de Radiodiffusion Radio France* | |\n> | Site web | www.radiofrance.com www.radiofrance.fr |\n> **Radio France** est la société nationale de radiodiffusion française qui gère les stations de radio publiques en France métropolitaine, plusieurs formations musicales ainsi qu'un label d'édition de disques et de musique.\n> …La société nationale de radiodiffusion Radio France naît le <sup>\\[5\\]</sup>, date effective d’application de la loi n<sup>o</sup> 74-696 du <sup>\\[6\\]</sup>, qui supprime l’Office de radiodiffusion-télévision française (ORTF) et crée sept organismes autonomes : Radio Fr…\n> Radio France conserve la dénomination des chaînes de radios utilisée par l’ORTF (France Inter, France Culture, France Musique, FIP) et crée RFI qui reprend ce qui reste des activités radiophoniques extérieures de la Direction des Affaires étrangères et de la Coopération de l’ORTF.\n> …En 1980, face à la multiplication des radios pirates au milieu des années 1970 et dans la perspective de la fin du monopole de Radio France où François Mitterrand devienne président de la République, mais aussi pour démontrer à l'État la capacité de Radio France à gérer les stations régionales, qui échappent encore à son giron, Jacqueline Baudrier crée troi…\n\n### Radio France internationale — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Radio_France_internationale ·  · http\n\n> **Radio France internationale** (**RFI**), est une station de radio publique française à diffusion internationale, fondée le .\n> Le naît Radio France internationale (RFI), une entité du nouveau groupe Radio France. La radio est financée par la redevance audiovisuelle et le ministère des Affaires étrangères<sup>\\[8\\]</sup><sup>,</sup><sup>\\[23\\]</sup>.\n> …n anglais. Plusieurs émissions sont créées, telles que *Carrefour*, *24 heures en Afrique* ou *Mondial sport*, mais une bonne partie des programmes provient des autres stations de Radio France. Rapidement, la radio rencontre l'adhésion des auditeurs, majoritairement des Africains et non des Français expatriés<sup>\\[14\\]</sup><sup>,</sup><sup>\\[23\\]</sup>.…\n> …<sup>\\[26\\]</sup>. Le , la mise en place de l'état de siège en Pologne conduit la radio à relancer la section polonaise en trois jours seulement. En , Michèle Cotta, présidente de Radio France, choisit Hervé Bourges pour diriger la station. Ce dernier veut rendre le développement de la station irréversible. Il fait adopter au gouvernement un plan quinquennal de développement qui prévoit de créer un service mo…\n\n### L'entreprise | Radio France\n\nhttps://www.radiofrance.com/lentreprise ·  · http\n\n> Radio France, aujourd’hui premier groupe radiophonique de France avec plus de 14 millions d'auditeurs quotidiens, accompagne la vie des Français. Ses **sept antennes** affichent chacune leur personnalité propre et une complémentarité qui répond aux attentes de tous les publics.\n> Radio France est également la **première entreprise culturelle de France** et une référence en matière d'information grâce à la richesse et à la qualité de ses programmes. Son offre musicale unique et ses **quatre formations musicales** d’excellence sont reconnues sur la scène internationale.\n> **Établissement de service public**, Radio France déploie une culture d’entreprise basée sur cinq valeurs essentielles : la confiance, l’indépendance, la proximité, les services et l’innovation. Engagée et responsable, Radio France exerce l’ensemble des activités dans le respect de tous ses publics, auditeurs, partenaires et collaborateurs dans toute leur diversité, et de l’environnement.\n\n### Release group “Radio France Sessions EP” by St. Christopher - MusicBrainz\n\nhttps://musicbrainz.org/release-group/2b76fd45-c0cc-4af5-a60e-e8311c81415a ·  · obscura\n\n> | Radio France Sessions EP (marbled blue vinyl) | St. Christopher | 7\" Vinyl | 4 | * US1993-11 | Slumberland Records | SLR 19 | |\n> | Radio France Sessions EP (black vinyl) | St. Christopher | 7\" Vinyl | 4 | * US1993-11 | Slumberland Records | SLR 19 | |\n\n### Radio France Studios | Studios d’enregistrement et événementiels\n\nhttps://studios.radiofrance.com/ ·  · http\n\n> **Radio France Studios**, l’excellence et le savoir-faire au service de vos enjeux d’entreprise.\n> Donnez vie à vos idées avec Radio France Studios !\n\n### Release group “Live at Radio France” by Patrick Gauthier - MusicBrainz\n\nhttps://musicbrainz.org/release-group/0012f7ef-1284-448d-847a-7f7409c24136 ·  · obscura\n\n> | Live at Radio France | Patrick Gauthier | Digital Media | 4 | * XW2024-05-15 | Patrick Gauthier | | 859786860113 |\n\n### SNJ Radio France – Premier syndicat de journalistes de la radio de service public\n\nhttps://snj-rf.fr/ ·  · http\n\n> Ce tract n’aurait pas dû exister. Radio France dispose de multiples chartes et règles qui encadrent les …\n> Le service public se doit d’être exemplaire, mais Radio France et France Télévisions l’ont oublié. Depuis …\n\n### Nos activités radiophoniques | Radio France\n\nhttps://www.radiofrance.com/nos-activites-radiophoniques ·  · http\n\n> 1er groupe radiophonique français, Radio France s'appuie sur 7 chaînes complémentaires (France Inter, franceinfo, France Culture, France Musique, Fip et Mon petit France Inter) ainsi que sur les 44 stations locales composant le réseau ICI.\n> ## La production et la diffusion de contenus radiophoniques est l’une des deux activités essentielles à Radio France\n> La vocation de Radio France est de proposer une offre riche et accessible, de valoriser la richesse de notre production et d’intégrer les nouveaux usages de la radio.\n> Radio France propose des programmes complémentaires, accessibles à tous et reflète la diversité de la société française à travers 7 radios :\n> - France Inter est la chaîne généraliste de référence du service public et la première radio du groupe radiophonique Radio France. Pluraliste et intergénérationnelle, elle s'adresse à tous, anime le débat public, éclaire les enjeux de l'époque et soutient la scène artistique et culturelle française, notamment en matière de musique ;\n\n### France Info — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/France_Info ·  · http\n\n> | Propriétaire | Radio France et France Télévisions |\n> | Site web | www.franceinfo.fr/en-direct/radio.html www.radiofrance.fr/franceinfo |\n> **France Info** est une radio publique d'information française créée le par Roland Faure et Jérôme Bellay son premier directeur jusqu'en 1989. La station fait partie du groupe Radio France et diffuse l'actualité, 24 heures sur 24 et 7 jours sur 7.\n> …onsidérée comme la « grande sœur » ayant inspiré dix ans plus tard, la radio *Mouv'*<sup>\\[1\\]</sup><sup>,</sup><sup>\\[2\\]</sup>, la première station FM publique Radio 7 du groupe Radio France destinée au jeunes, est lancée le <sup>\\[3\\]</sup><sup>,</sup><sup>\\[4\\]</sup>. En pleine période d'explosion des centaines de stations pirates devenues radios libres puis radios locales privées, Radio 7 connaît un cert…\n> … à posséder un site web, elle le lance en 1996<sup>\\[11\\]</sup>. En 2002, l'équipe de France Info est marquée par la disparition de Julien Prunet, premier journaliste non voyant à Radio France. L'association Lire dans le noir est créée en son souvenir et, en 2009, France Info soutient la création du prix Lire dans le noir du livre audio.…\n\n### ‎Radio France Internationale App - App Store\n\nhttps://apps.apple.com/us/app/rfi/id551782765 ·  · http\n\n> RFI (Radio France Internationale) is a news radio broadcasting worldwide from Paris, France.\n\n### Radio France Internationale (RFI) - FM 89.0 - Paris - Listen Online\n\nhttps://streema.com/radios/RFI_Monde ·  · public index, Exa\n\n> Radio France Internationale (RFI) - FM 89.0 - Paris - Listen Online\n> # Radio France Internationale (RFI) - FM 89.0 - Paris\n> ## About Radio France Internationale (RFI)\n> …Radio France Internationale (RFI) est une radio publique française d'information à vocation mondiale. Basée dans la région parisienne, elle propose une couverture continue de l'actualité internationale, des analyses, des reportages,…\n> ### How can I listen to Radio France Internationale (RFI) live online? expand_more\n> Press Play on this page to listen to Radio France Internationale (RFI) live for free, with no account needed. You can also listen on your phone with Simple Radio, Streema's free app for iOS and Android.\n> ### What frequency is Radio France Internationale (RFI) on? expand_more\n> Radio France Internationale (RFI) broadcasts on 89.0 FM in Paris, France. On Streema you can listen online from anywhere, without a radio.\n> ### What kind of programming does Radio France Internationale (RFI) have? expand_more\n\n### Radio France Internationale\n\nhttps://www.wikidata.org/wiki/Q19912 ·  · public API\n\n> - title: Category:Radio France internationale\n\n### France Inter : L'Arcom saisit le comité d'éthique de Radio France après deux séquences du \"6/9\" - Puremédias\n\nhttps://news.google.com/rss/articles/CBMivgFBVV95cUxOX3FmV29WRFZuYjB1REFHaVI0S1Yxam04TWwzRmZfNV8tZXRNNHMtSzNjS2lISUhRd3AtLXVPOE81dEhaU1ZBZFFkVkROeHBJb1JBUjE3cGY3aWNwdE52R0dwazI2UjlvY0dZWjIzMllZQ3lkaEFuM1RfODRfcUIwdlNoRFZGcG5MclNBOXUybWdydk1vbUZSTUpVdUhBcUU0TFd0a2xMVE1xbVl5cFF3MWtyYVFTUGY2Qnpabi1R?oc=5 · 2026-12-31 · chrome\n\n> # France Inter : L'Arcom saisit le comité d'éthique de Radio France après deux séquences du \"6/9\"\n> France Inter : L'Arcom saisit le comité d'éthique de Radio France après deux séquences du \"6/9\"\n> … toute précision utile à la bonne compréhension\"* concernant l'identité de ses intervenants, surtout dans ce contexte politique fort. Elle a également saisi le comité d'éthique de Radio France pour que l'éditeur examine cette question de déontologie et évite la reproduction de cette situation.…\n\n### Radio France Internationale\n\nhttps://doi.org/10.1002/9781405186407.wbiecr107 ·  · public API\n\n> …- abstract: Radio France Internationale began in 1929 with the creation of the French national office of radio broadcasting. Two years later, in 1931, Radio France began broadcasting to French colonies in 20 languages under the name Poste Colon…\n> - volume-title: Radio France Internationale: Instrument de la présence française dans le monde\n\n### Index | Radio France\n\nhttp://radiofrance.fr/index ·  · http\n\n> - Le meilleur du Festival Radio France Occitanie Montpellier\n> - Les symphonies de Sibelius par l'Orchestre Philharmonique de Radio France\n> - Au Festival Radio France Occitanie à Montpellier\n> - Festival de Radio France et Montpellier\n> - Festival de Radio France Montpellier Occitanie\n> - L'orchestre philharmonique de Radio France, au fil du temps\n> ## Tous les podcasts de Radiofrance\n\n### ‎Radio France – Morceau avec paroles par Michael E – Apple Music\n\nhttps://music.apple.com/fr/album/radio-france/1826953997?i=1826954276&uo=4 · 2006-05-22 · extract of an engine\n\n> Michael E\n\n### Radio France\n\nhttps://www.deezer.com/track/76717137 ·  · public API\n\n> - title_short: Radio France\n\n### Makala Radio France Internationale - RFI\n\nhttps://www.rfi.fr/sw/makala/ ·  · extract of an engine\n\n> Pata ratiba ya Radio France Internationale (RFI): podcasts, mahojiano, ripoti, wageni\n\n### ‎Radio France – Morceau avec paroles par Solid Space – Apple Music\n\nhttps://music.apple.com/fr/album/radio-france/1324890668?i=1324890983&uo=4 · 2017-12-12 · extract of an engine\n\n> Solid Space\n\n### INFO RADIO FRANCE. Cyberattaques : le site des impôts suspendu à titre préventif jusqu'au 4 janvier – franceinfo\n\nhttps://news.google.com/rss/articles/CBMijAJBVV95cUxQRERtOEJNUHJJZlJJdVNWUnBpUHRtaUJhaFh1eWp5VGl5MXlyX3NfNl82MmZ5ajAtanlmNUltZ0tVQVllNzB5VWdOSlRrYnN4amZxX2FJR2dJalZRcURBREJsdkhRallyVS1YREdJU1hiZ040XzBqRW9pSWZQbkM2RlUwM0FmYVFpTkl6Q0NhN3NPU1hfMkhnWXdKVzI2eDdGdTVmV216d2gxd3dFUTFKcVpZeXBjMjM2RVlORzhFVXZaMUJmeVV5RGZhWDdKSzFIWjNwQWZ6alRHc1g2TVJNUzlFQkxMYjNnaU9XaWt1MG42Nk1fWERqUGFzc2x1aUpOeDV6dEFWVGdKTGNp?oc=5 · 2026-12-31 · chrome\n\n> # *:* info radio france Cyberattaques : le site des impôts suspendu à titre préventif jusqu'au 4 janvier\n\n### GitHub - wlourf/podrf: gestion podcasts Radio France · GitHub\n\nhttp://github.com/wlourf/podrf ·  · http\n\n> la conversion et le taggage de podcasts de Radio France (testé\n\n### Comment nous écouter ? | Radio France\n\nhttps://www.radiofrance.com/comment-nous-ecouter ·  · http\n\n> ## Les radios de Radio France\n> Écoutez toutes les émissions, les directs, les webradios et podcasts de nos antennes gratuitement depuis la plateforme de Radio France\n> Une application disponible gratuitement pour écouter tous les directs, les podcasts et les webradios de Radio France\n> Besoin d'aide ? Trouvez les réponses aux questions les plus fréquemment posées sur Radio France\n\n### Découvrez l'entreprise Radio France\n\nhttps://www.radiofrance.com/nous-connaitre ·  · http\n\n> Le rayonnement de Radio France dans le monde\n> # Née en 1975 Radio France est une société nationale de radiodiffusion, constituée sous la forme d'une société anonyme à capitaux publics dont l'État est l'unique l'actionnaire\n> …Premier groupe radiophonique français, Radio France s'appuie sur sept chaînes complémentaires : France Inter, franceinfo, France Culture, France Musique, Fip et Mouv' ainsi que sur les 44 stations locales composant le réseau ICI et sur ses quatre formations musicales : l…\n> La plateforme d'écoute de nos antennes et l'application Radio France enrichissent aujourd'hui notre offre de programmes, grâce à de nombreux contenus enrichis, audacieux et exclusifs, accessibles partout.\n> … s’habillait d’un cri du cœur “La Maison de la Radio... et de la Musique !”. Cet éclairage inédit, qui a duré tout l’été 2020, était alors un nouveau témoignage de l’engagement de Radio France pour le secteur musical et plus largement de la culture et de ses acteurs, particulièrement sinistrés dans la crise.…\n\n### Radio France Concert Hall\n\nhttps://doi.org/10.1007/978-3-030-42450-3_22 ·  · public API\n\n> - 0: Radio France Concert Hall\n\n### ‎Hallelujah (Live à Notre-Dame) – Morceau avec paroles par Vianney, Gustavo Dudamel & Orchestre Philharmonique de Radio France – Apple Music\n\nhttps://music.apple.com/fr/album/hallelujah-live-%C3%A0-notre-dame/1800538656?i=1800538800&uo=4 · 2025-04-15 · http\n\n> Orchestre Philharmonique de Radio France\n\n### France Musique – Écouter la radio en direct et podcasts\n\nhttps://www.radiofrance.fr/francemusique ·  · http\n\n> Les grandes pages du répertoire des concertos et de la musique symphonique choisies dans les concerts des formations de Radio France.\n> Noël avec la Maîtrise de Radio France : Benjamin Britten et Fabien Waksman sous la direction de Sofi Jeannin\n> L’Histoire du soldat de Stravinsky et Into the Little Hill de George Benjamin, par le Philhar' de Radio France\n> L’Oratorio de Noël de Bach par Trevor Pinnock, le Chœur de Radio France et l’Orchestre National de France au TCE\n> L’Espagne de Ravel, Falla et Aubert par Javier Perianes, Fabien Gabel et l'Orchestre Philharmonique de Radio France\n> Nathan Mierdl à la tête de l’Orchestre Philharmonique de Radio France\n> Agé de 30 ans, Félix Benati fait partie des jeunes chefs à suivre. Formé au Conservatoire national supérieur de Paris, il a notamment été remarqué en remplaçant au pied levé Mikko Franck à la tête de l'Orchestre Philharmonique de Radio France en avril 2025.\n\n### Radio France - Recherche\n\nhttp://radiofrance.fr/recherche ·  · http\n\n> Promptez l'IA de Radio France\n\n### rss-optimus.bsky.social\n\nhttps://bsky.app/profile/rss-optimus.bsky.social/post/3n5zvpoto3o24 ·  · public API\n\n> - text: Ciné-thérapie du vendredi 01 janvier 2027 #rss-optimus #actualite #culture #radiofrance 🗞️ Radio France - Arts & Divertissements\n\n### Radio France Internationale (Франция) - последние публикации на русском и обзоры событий - ИноСМИ\n\nhttps://inosmi.ru/rfi_fr/ ·  · http\n\n> Radio France Internationale\n> Radio France InternationaleФранция\n\n### ‎Ando como hormiguita – Morceau avec paroles par Birds on a Wire, Rosemary Standley, Dom La Nena & La Maitrise De Radio France – Apple Music\n\nhttps://music.apple.com/fr/album/ando-como-hormiguita/1817143694?i=1817144252&uo=4 · 2025-07-24 · extract of an engine\n\n> Birds on a Wire, Rosemary Standley, Dom La Nena & La Maitrise De Radio France\n\n### Écouter RFI Monde en direct - RFI\n\nhttps://www.rfi.fr/fr/direct-monde ·  · http\n\n> Suivez toute l'information avec Radio France Internationale en direct. Retrouvez notre grille des programmes et écoutez nos derniers journaux chaque demi-heure.\n\n### Deux problèmes sur France Inter, mais l'Arcom ne sanctionne pas et se décharge en demandant... au comité d'éthique de Radio France de se pencher sur la présentation des invités ! | Jean-Marc Morandini\n\nhttps://news.google.com/rss/articles/CBMiygJBVV95cUxOUnBKWHBxVGdoQ1NXT0VEUGFnUHVmWHhjRWkxNzVyNE9EUWhndzd2WDF0TzMwTVJhNlFRbE9XRFdBZTFCRGIyUTNWTmxMcTlVN0w2dFprOUJDRjhLNmxnbjRVcW8xSmR3X3lLZXRtdGlzTjRKeUpXU19Hbm5BMWw4VGlEenpsQVBpaWJjSkdzNk51Slhxb0hMOHcxWW9wZzA5aXVEa19RQjlKbTBXdG9ZTVZOUWtISlpycVNxNHlMRHc3bjhMR2NPNVBBVXRTNHNQVUM0LTVpUjBpTDBJelBhb3RTNHo5UjZQOXB3WGczd2JhYUZMeGY2aGp3Vk8wbXh0QTZCOVQwVnNBZFhoeWxUZHBoM2hZd0VvdlN0VzdQb2lUZGVoRk9GbGdISHZ5TkJfd2gyNlJmUDB4b3V1RnhrNTh3aGxUVGlZQmc?oc=5 ·  · chrome\n\n> # Deux problèmes sur France Inter, mais l'Arcom ne sanctionne pas et se décharge en demandant... au comité d'éthique de Radio France de se pencher sur la présentation des invités !\n> radio france, france inter, Arcom\n> L'Arcom estime que « des précisions supplémentaires auraient été opportunes », mais considère que Radio France n'a pas manqué à ses obligations!\n> Résultat, dans les deux dossiers, aucune mise en demeure et aucune sanction. L'Arcom a choisi de saisir le comité d'éthique de Radio France afin qu'il se penche sur la présentation des invités à l'antenne.\n\n### Release group “White Session (Radio France, Paris)” by Cat Power - MusicBrainz\n\nhttps://musicbrainz.org/release-group/8968ae90-edff-3c0d-86dc-c9b83a2a9462 ·  · obscura\n\n> # White Session (Radio France, Paris)\n> | White Session (Radio France, Paris) | Cat Power | (unknown) | 8 | * FR1998-09-26 | | | |\n\n### ici (radio) — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Ici_%28radio%29 ·  · http\n\n> | Différents noms | Radio France + nom du territoire ( <sup>\\[1\\]</sup>–) Radio Bleue (-) France Bleu + nom du territoire (du au ) ici + nom du territoire depuis le <sup>\\[2\\]</sup><sup>,</sup><sup>\\[3\\]</sup><sup>,</sup><sup>\\[4\\]</sup> |\n> **Ici**, initialement **France Bleu**, est un réseau de stations de radios généralistes française de service public à vocation régionale. Ce réseau des radios locales publiques françaises est décliné en 44 stations FM généralistes publiques de proximité. Il est créé à l'initiative du PDG de Radio France Jean-Marie Cavada en .\n> …, situées dans les régions et les départements. Ces contenus sont relayés en soirée, durant la nuit puis le midi, par un programme national. Ce réseau fait partie du groupe public Radio France, similaire pour la télévision, à celui contituant France 3 au sein de France Télévisions, dont notamment la mission d'information locale est commune aux deux réseaux.…\n\n### Release group “Live at Radio France Bleu” by Old Moonshine Band - MusicBrainz\n\nhttps://musicbrainz.org/release-group/b1a3a2df-9a59-428d-a395-1b737a702f12 ·  · obscura\n\n> # Live at Radio France Bleu\n> | Live at Radio France Bleu | Old Moonshine Band | Digital Media | 2 | * XW2014-09-25 | | | |\n\n\nManque: the exact result asked; the pages below speak of the subject",
+   "seconds": 270.59,
+   "file": "003.md",
+   "csv": "003.csv"
+  },
+  {
+   "n": 4,
+   "order": "do",
+   "url": "Compare Bitwig Studio et Ardour : licence, année",
+   "title": "Compare Bitwig Studio et Ardour : licence, année",
+   "ok": true,
+   "records": [
+    {
+     "item": "Bitwig Studio",
+     "licence": "",
+     "année": "",
+     "sources": ""
+    },
+    {
+     "item": "Ardour",
+     "licence": "licence publique générale GNU version 2 ou ultérieure",
+     "année": "2005-09-23",
+     "sources": "licence: https://www.wikidata.org/wiki/Q640004#P275 ; année: https://www.wikidata.org/wiki/Q640004#P571"
+    }
+   ],
+   "way": "do, compare",
+   "understood": {
+    "kind": "compare",
+    "subject": "Bitwig Studio",
+    "site": "",
+    "columns": [
+     "licence",
+     "année"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "Bitwig Studio: licence, année"
+   ],
+   "steps": [
+    "  0.0 s  understands: compare, subject « Bitwig Studio »",
+    "  0.0 s  compares Bitwig Studio, Ardour on licence, année",
+    "  1.0 s  Wikidata fills 2 cells of 4",
+    " 19.7 s  Bitwig Studio: 9 pages read",
+    "242.9 s  Ardour: 0 pages read",
+    "242.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Bitwig Studio: licence ? · année ?\n  \n- Ardour: licence licence publique générale GNU version 2 ou ultérieure · année 2005-09-23\n  licence: https://www.wikidata.org/wiki/Q640004#P275 ; année: https://www.wikidata.org/wiki/Q640004#P571\n\nManque: Bitwig Studio: licence, année",
+   "seconds": 242.94,
+   "file": "004.md",
+   "csv": "004.csv"
+  }
+ ]
+}

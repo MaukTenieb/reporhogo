@@ -1,0 +1,65 @@
+{
+ "question": "the version of the program Kabine",
+ "asked": [
+  "the version of the program Kabine",
+  "program Kabine",
+  "Kabine",
+  "Kabine wikipedia",
+  "versions of the Kabine software",
+  "Kabine program different versions",
+  "versions available for Kabine",
+  "Kabine software release versions"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Kabine": "http",
+  "https://fr.wikipedia.org/wiki/Kabine": "empty",
+  "https://pypi.org/project/kabine": "http",
+  "https://www.npmjs.com/package/kabine": "human check",
+  "https://kabine.dev/en/news/": "http",
+  "https://kabine.be/landingPage/0193e391650e7da1aa2545da6916a71a": "http",
+  "https://chrome-stats.com/d/rocks.kabine.app": "search extract",
+  "https://kabine.dev/en/docs/operation/": "http",
+  "https://thekabine.com/": "http",
+  "https://github.com/witscher/kabine": "http",
+  "https://stadtkulturbremen.de/die-kabine-das-neue-projekt-der-ag-kulturelle-bildung": "http",
+  "https://en.langenscheidt.com/german-english/kabine": "http",
+  "http://de.wikipedia.com/wiki/Kabine": "http",
+  "https://www.biancahoegel.de/flug/teile/kabine.html": "http",
+  "https://en.wikipedia.org/wiki/Heinkel_Kabine": "http",
+  "https://en.wikipedia.org/wiki/KabineKlar": "http",
+  "https://kabine.dev/en/": "http",
+  "https://kabine.dev/en/why-kabine/": "http",
+  "https://kabine.be/over-kabine/werken-bij-kabine": "http",
+  "https://en.langenscheidt.com/german-english/fahrerkabine": "http",
+  "https://kabine.net/pricing": "http",
+  "https://github.com/stepper-ghost/WMF-950-Firmware-Release-/releases/tag/v0.10.46": "http",
+  "https://www.diekabine.at/en/": "http",
+  "https://github.com/ElliottWilson/kabine": "http",
+  "https://www.core77.com/posts/117396/": "http",
+  "https://pypi.org/rss/project/kabinet/releases.xml": "http, feed",
+  "https://digitalintelligence.review/company/kabine": "http",
+  "https://www.diekabine.at/en/kabine/hoehle": "http"
+ },
+ "claims": [
+  {
+   "answer": "1.0.1",
+   "quote": "time refused one of the request's options), so no admin saw a hint for this release. From 1.0.1 on the check works; this update itself arrives as before, as a p",
+   "source": "https://kabine.dev/en/news/",
+   "way": "http"
+  },
+  {
+   "answer": "v0.2.0",
+   "quote": "he problem is fixed. ## Updating an older copy Copies created before the first release (v0.2.0, October 2026) need three things once. After that, updates arri",
+   "source": "https://kabine.dev/en/docs/operation/",
+   "way": "http"
+  },
+  {
+   "answer": "0.10.46",
+   "quote": "Release Kabine 0.10.46 · stepper-ghost/WMF-950-Firmware-Release- · GitHub Skip to con",
+   "source": "https://github.com/stepper-ghost/WMF-950-Firmware-Release-/releases/tag/v0.10.46",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

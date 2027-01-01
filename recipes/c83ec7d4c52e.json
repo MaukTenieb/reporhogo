@@ -1,0 +1,9 @@
+{
+ "url": "https://rubygems.org/",
+ "goal": "the latest version of the package sinatra",
+ "answer": "4.2.2",
+ "steps": [
+  "go https://rubygems.org/gems/sinatra",
+  "text body > div:nth-child(1) > header:nth-child(1) > div:nth-child(2)"
+ ]
+}

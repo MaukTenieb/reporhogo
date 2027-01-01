@@ -1,0 +1,7 @@
+{
+ "url": "https://mauktenieb.bandcamp.com/",
+ "goal": "the release date of the album Stable of Korhogo",
+ "steps": [
+  "text #music-grid > li:nth-child(27)"
+ ]
+}

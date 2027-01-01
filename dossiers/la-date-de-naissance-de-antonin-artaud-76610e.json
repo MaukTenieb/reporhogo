@@ -1,0 +1,95 @@
+{
+ "question": "la date de naissance de Antonin Artaud",
+ "asked": [
+  "la date de naissance de Antonin Artaud",
+  "naissance Antonin Artaud",
+  "Antonin Artaud",
+  "Antonin Artaud wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Antonin_Artaud": "http",
+  "https://fr.wikipedia.org/wiki/Antonin_Artaud": "http",
+  "https://www.britannica.com/biography/Antonin-Artaud": "search extract",
+  "https://francearchives.gouv.fr/fr/agent/301237173": "chrome",
+  "https://catalogue.bnf.fr/ark:/12148/cb118892409": "http",
+  "http://editions.bnf.fr/antonin-artaud": "http",
+  "https://agorha.inha.fr/ark:/54721/354a5add-7262-4d7b-be0a-d6002c451643": "http",
+  "https://www.centrepompidou.fr/fr/ressources/personne/ce4dzd": "http",
+  "https://www.allmovie.com/artist/p2448": "http",
+  "https://www.universalis.fr/encyclopedie/antonin-artaud": "http",
+  "https://openlibrary.org/works/OL66569A": "http",
+  "https://www.poetryfoundation.org/poets/antonin-artaud": "public index, Exa",
+  "http://moma.org/artists/12753": "search extract",
+  "https://campuspress.yale.edu/modernismlab/antonin-artaud/": "http"
+ },
+ "claims": [
+  {
+   "answer": "1933",
+   "quote": "tion aura fait gagner *corporellement* quelque chose<sup>\\[réf. nécessaire\\]</sup> ». En 1933, dans un article paru dans le numéro spécial *Cinéma 83* n<sup>o<",
+   "source": "https://fr.wikipedia.org/wiki/Antonin_Artaud",
+   "way": "http"
+  },
+  {
+   "answer": "4 septembre 1896",
+   "quote": "8) autorité de qualité * Information générale * Télécharger en RDF Date de naissance : 4 septembre 1896 Date de décès : 4 mars 1948 Description : théoric",
+   "source": "https://francearchives.gouv.fr/fr/agent/301237173",
+   "way": "chrome"
+  },
+  {
+   "answer": "4 septembre 1896",
+   "quote": "e Nom : Artaud Prénom : Antoine Marie Joseph Naissance et mort Date de naissance : 4 septembre 1896 Lieu de naissance : Marseille Commentaire Naissanc",
+   "source": "https://agorha.inha.fr/ark:/54721/354a5add-7262-4d7b-be0a-d6002c451643",
+   "way": "http"
+  },
+  {
+   "answer": "4 September 1896",
+   "quote": "# Antonin Artaud | Antonin Artaud | | |---|---| | Born | Antoine-Maria-Joseph Artaud 4 September 1896 Marseille, France | | Died | 4 March 1948 (aged 51)",
+   "source": "https://en.wikipedia.org/wiki/Antonin_Artaud",
+   "way": "http"
+  },
+  {
+   "answer": "1896-09-04",
+   "quote": "ce Langue(s) : français Genre : Masculin Naissance : 1896-09-04, Marseille (Bouches-du-Rhône) Mort : 1948-03-04",
+   "source": "https://catalogue.bnf.fr/ark:/12148/cb118892409",
+   "way": "http"
+  },
+  {
+   "answer": "1896",
+   "quote": "t Antonin Artaud) Peintre, Dessinateur, Illustrateur Nationalité française Naissance : 1896, Marseille (Bouches-du-Rhône, France) Décès : 1948, Ivry-sur-S",
+   "source": "https://www.centrepompidou.fr/fr/ressources/personne/ce4dzd",
+   "way": "http"
+  },
+  {
+   "answer": "1896",
+   "quote": "ous la direction de Guillaume Fau Préface Jean-Noël Jeanneney L’œuvre d’Antonin Artaud (1896-1948) occupe une position originale, au croisement de la littérat",
+   "source": "http://editions.bnf.fr/antonin-artaud",
+   "way": "http"
+  },
+  {
+   "answer": "Sep 4, 1896",
+   "quote": "redit: Wikipedia Watch or buy on: ## Antonin Artaud Active - 1917 - 2015 | Birth - Sep 4, 1896 | Death - Mar 4, 1948 | Genres - Drama, History, D",
+   "source": "https://www.allmovie.com/artist/p2448",
+   "way": "http"
+  },
+  {
+   "answer": "1939",
+   "quote": "### CARASCO RAYMONDE (1939-2009) + Écrit par Raphaël BASSAN + 983 mots Née en 1939 à Carcassonne, la cinéaste Raymonde Carasco entreprend, au milieu",
+   "source": "https://www.universalis.fr/encyclopedie/antonin-artaud",
+   "way": "http"
+  },
+  {
+   "answer": "4 September 1896",
+   "quote": "essayiste, dessinateur et poète français (1896-1948) | | | | --- | --- | | **Né(e)** | 4 September 1896 | | **Décédé(e)** | 4 March 1948 | --- ## 269 œuvre",
+   "source": "https://openlibrary.org/works/OL66569A",
+   "way": "http"
+  },
+  {
+   "answer": "1896",
+   "quote": "Antonin Artaud – Modernism Lab *Biography* by Pericles Lewis Antonin Artaud (1896-1948) was in fact the author of only a few plays, but he exerted",
+   "source": "https://campuspress.yale.edu/modernismlab/antonin-artaud/",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 5
+}

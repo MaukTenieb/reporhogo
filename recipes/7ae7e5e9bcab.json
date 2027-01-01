@@ -1,0 +1,9 @@
+{
+ "url": "https://www.rottentomatoes.com/",
+ "goal": "the runtime of the film Eraserhead",
+ "answer": "0:46",
+ "steps": [
+  "go https://www.rottentomatoes.com/m/eraserhead",
+  "text #hero-wrap > div:nth-child(1) > media-hero:nth-child(2) > div:nth-child(13) > carousel-slider:nth-child(2) > tile-video:nth-child(1)"
+ ]
+}

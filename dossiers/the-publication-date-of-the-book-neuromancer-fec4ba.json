@@ -1,0 +1,65 @@
+{
+ "question": "the publication date of the book Neuromancer",
+ "asked": [
+  "the publication date of the book Neuromancer",
+  "publication book Neuromancer",
+  "Neuromancer",
+  "Neuromancer wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Neuromancer": "http",
+  "https://fr.wikipedia.org/wiki/Neuromancer": "http",
+  "https://pypi.org/project/neuromancer": "http + public API",
+  "https://www.npmjs.com/package/neuromancer": "public API",
+  "https://ronutz.com/en/learn/neuromancer-editions-and-translations-from-ace-to-aleph": "search extract",
+  "https://www.britannica.com/topic/Neuromancer": "search extract",
+  "https://geo.itunes.apple.com/us/book/neuromancer/id357924113?mt=11&at=10lrBN&ct=ebbsite": "http",
+  "https://www.penguinrandomhouse.com/books/293994/neuromancer-by-william-gibson": "http",
+  "https://openlibrary.org/books/OL1627167M/Neuromancer": "http",
+  "https://www.goodreads.com/book/show/6088007-neuromancer": "search extract",
+  "https://www.wikidata.org/wiki/Q662029": "http",
+  "https://www.isfdb.org/cgi-bin/pl.cgi?23643=": "search extract",
+  "https://books.google.com/books?cad=1&id=Bd_UZAdvUDIC&source=gbs_book_other_versions_r": "http",
+  "https://search.worldcat.org/formats-editions/10980207?editionsView=true&fq=&sd=asc&se=yr": "search extract"
+ },
+ "claims": [
+  {
+   "answer": "July 1, 1984",
+   "quote": "| Genre | Science fiction (cyberpunk) | | Publisher | Ace Books | | Publication date | July 1, 1984 | | Pages | 271 | | Preceded by | *\"Burning Chrome\" (19",
+   "source": "https://en.wikipedia.org/wiki/Neuromancer",
+   "way": "http"
+  },
+  {
+   "answer": "1984-07",
+   "quote": "is locked in the most heavily guarded databank in the solar system. Date de publication 1984-07 Éditeur Ace Books Langue anglais Pages 271 Previews ava",
+   "source": "https://openlibrary.org/books/OL1627167M/Neuromancer",
+   "way": "http"
+  },
+  {
+   "answer": "1 July 1984",
+   "quote": "e ID 1475 retrieved 17 May 2025 publisher Ace Books 0 references publication date 1 July 1984 1 reference stated in Freebase Data Dumps place of pub",
+   "source": "https://www.wikidata.org/wiki/Q662029",
+   "way": "http"
+  },
+  {
+   "answer": "1984-07-00",
+   "quote": ".0 International License. - Publication: Neuromancer Publication Record # 23643 - - Date: 1984-07-00 - ISBN: 0-441-56956-0 [978-0-441-56956-4] - Publisher: Ace",
+   "source": "https://www.isfdb.org/cgi-bin/pl.cgi?23643=",
+   "way": "search extract"
+  },
+  {
+   "answer": "Jul 01, 2000",
+   "quote": "illiam Gibson ## By William GibsonRead by Robertson Dean Paperback $20.00 Published on Jul 01, 2000 | 336 Pages Buy from Other Retailers: Ebook Published",
+   "source": "https://www.penguinrandomhouse.com/books/293994/neuromancer-by-william-gibson",
+   "way": "http"
+  },
+  {
+   "answer": "July 1, 1984",
+   "quote": "erword) 3.88 387,729 ratings 20,525 reviews ... 268 pages, Kindle Edition First published July 1, 1984 ### About the author #### William Gibson L ---",
+   "source": "https://www.goodreads.com/book/show/6088007-neuromancer",
+   "way": "search extract"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

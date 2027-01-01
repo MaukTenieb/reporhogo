@@ -1,0 +1,842 @@
+{
+ "seconds": 330.96,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les albums de Muslimgauze sortis chez Staalplaat avec titre et année",
+   "title": "Liste les albums de Muslimgauze sortis chez Staalplaat avec titre et année",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Single # four",
+     "année": "2026",
+     "url": "https://muslimgauze.bandcamp.com/album/single-four?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music https://staalplaat.bandcamp.com/album/jerusalaam#Jerusalaam_/_discographie"
+    },
+    {
+     "titre": "Muslimgauze AR80",
+     "année": "2026",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-ar80?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music https://staalplaat.bandcamp.com/album/jerusalaam#Jerusalaam_/_discographie"
+    },
+    {
+     "titre": "Shia Psam remix",
+     "année": "2026",
+     "url": "https://muslimgauze.bandcamp.com/album/shia-psam-remix?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music https://staalplaat.bandcamp.com/album/jerusalaam#Jerusalaam_/_discographie"
+    },
+    {
+     "titre": "Single # Three",
+     "année": "2026",
+     "url": "https://muslimgauze.bandcamp.com/album/single-three?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music https://staalplaat.bandcamp.com/album/jerusalaam#Jerusalaam_/_discographie"
+    },
+    {
+     "titre": "Muslimgauze-Muslimlahore",
+     "année": "19 Dec 2025",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-muslimlahore?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "AR 71 12\" Single",
+     "année": "13 Nov 2025",
+     "url": "https://muslimgauze.bandcamp.com/album/ar-71-12-single?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "No human rights for Arabs in Israel doubleCD",
+     "année": "10 Aug 2025",
+     "url": "https://muslimgauze.bandcamp.com/album/no-human-rights-for-arabs-in-israel-doublecd?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Single# One",
+     "année": "04 Jul 2025",
+     "url": "https://muslimgauze.bandcamp.com/album/single-one?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Tape 13",
+     "année": "23 Apr 2025",
+     "url": "https://muslimgauze.bandcamp.com/album/tape-13?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muslimgauze Memorial Mix Part 5",
+     "année": "24 Oct 2024",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-memorial-mix-part-5?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Hammer & Sickle",
+     "année": "06 Apr 2024",
+     "url": "https://muslimgauze.bandcamp.com/album/hammer-sickle-2?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "No Human Rights For Arabs In Israel (The Remix)",
+     "année": "28 Dec 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/no-human-rights-for-arabs-in-israel-the-remix?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muslimgauze Memorial Mix Part 4",
+     "année": "20 Nov 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-memorial-mix-part-4?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Port Said audio NL",
+     "année": "03 Nov 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/port-said-audio-nl?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "The Remix",
+     "année": "01 Sep 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/the-remix?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Home demo tracks",
+     "année": "18 May 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/home-demo-tracks?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "eye for an eye",
+     "année": "30 Apr 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/eye-for-an-eye?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muslimgauze Memorial Mix Part 3",
+     "année": "02 Feb 2023",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-memorial-mix-part-3?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Turn On Arabic American Radio",
+     "année": "01 Dec 2022",
+     "url": "https://muslimgauze.bandcamp.com/album/turn-on-arabic-american-radio?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Unfinished Mosque",
+     "année": "03 Nov 2022",
+     "url": "https://muslimgauze.bandcamp.com/album/unfinished-mosque?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muslimgauze Memorial Mixtape 2",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-memorial-mixtape-2?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Zealot postcard",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/zealot-postcard?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muhammadunize",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/muhammadunize-2?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muslimgauze Memorial Mixtape 1",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze-memorial-mixtape-1?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Bedouin In Mercedes",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/bedouin-in-mercedes?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Kaliskinazure tape 5",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/kaliskinazure-tape-5?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Jackal the Invizible",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/jackal-the-invizible?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "live",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/live?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Narcotic LP",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/narcotic-lp?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Various ‎– Dub Zap Pro",
+     "année": "09 Jan 2021",
+     "url": "https://staalplaatlabel.bandcamp.com/album/various-dub-zap-pro?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Arab American Radio",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/arab-american-radio?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Techno Arabaqua",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/techno-arabaqua?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "A.P reworks Muslimgauze two",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/a-p-reworks-muslimgauze-two?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Sadaam'sChildren",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/sadaamschildren?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Demo",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/demo?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Abyssinia Selasie",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/abyssinia-selasie?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Ali Zarin",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/ali-zarin?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Baghdad",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/baghdad?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Chechnya Over Dub",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/chechnya-over-dub?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Deceiver Vol 3 & 4",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/deceiver-vol-3-4?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Drugsherpa",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/drugsherpa?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Fedayeen",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/fedayeen?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Hafaz Al Assad",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/hafaz-al-assad?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Hindu Kush On",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/hindu-kush-on?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "In Search Of Ahmad Shah Masood (Extra Noize Versions)",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/in-search-of-ahmad-shah-masood-extra-noize-versions?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Jerusalaam",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/jerusalaam?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Keffeen Head",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/keffeen-head?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Libya Tour Guide",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/libya-tour-guide?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Melt",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/melt?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Minaret Speaker",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/minaret-speaker?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Mohammad Ali Jinnah",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/mohammad-ali-jinnah?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Mort Aux Vaches",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/mort-aux-vaches?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Red Madrassa",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/red-madrassa?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Rhiza Coil Of Resin",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/rhiza-coil-of-resin?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Sect Of Hari Krishna",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/sect-of-hari-krishna?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Staalplaat Sonderangebote Re-mixs",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/staalplaat-sonderangebote-re-mixs?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Tajik And Persian Blind",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/tajik-and-persian-blind?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Un​-​used Re​-​mix's 1994​-​1995",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/un-used-re-mixs-1994-1995?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Your Mines in Kabul",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/your-mines-in-kabul?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Zilver / Feel The Hiss",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/zilver-feel-the-hiss?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Zurif Moussa (Part Three)",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/zurif-moussa-part-three?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "A.P Reworks Muslimgauze",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/a-p-reworks-muslimgauze?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Al Jar Zia Audio",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/al-jar-zia-audio?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Ayatollah Dollar",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/ayatollah-dollar?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Azad",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/azad?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Azure Deux",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/azure-deux?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Beirut Transister",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/beirut-transister?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Betrayal",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/betrayal?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Beyond The Blue Mosque",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/beyond-the-blue-mosque?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Blue Mosque",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/blue-mosque?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Cobra Head Soup",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/cobra-head-soup?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Damascus",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/damascus?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Deceiver",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/deceiver?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Hamas Arc",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/hamas-arc?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Hamas Cinema Gaza Strip",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/hamas-cinema-gaza-strip?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Iran",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/iran?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Iranair Inflight Magazine",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/iranair-inflight-magazine?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Iranian Female Olympic Table Tennis Team Theme",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/iranian-female-olympic-table-tennis-team-theme?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Islamic Songs",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/islamic-songs?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Izlamaphobia",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/izlamaphobia?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Jaagheed Zarb",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/jaagheed-zarb?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Jah-Mearab",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/jah-mearab?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Jebel Tariq",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/jebel-tariq?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Kashmiri Queens",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/kashmiri-queens?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Lazhareem Ul Leper",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/lazhareem-ul-leper?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Madrass Sitar Burner",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/madrass-sitar-burner?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Muslimgauze",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/muslimgauze?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "No Human Rights For Arabs In Israel",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/no-human-rights-for-arabs-in-israel?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Observe With Sadiq Bey",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/observe-with-sadiq-bey?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Occupied Territories",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/occupied-territories?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Re-Mixs Vol 3",
+     "année": "1989",
+     "url": "https://muslimgauze.bandcamp.com/album/re-mixs-vol-3?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Sandtrafikar",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/sandtrafikar?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Sarin Israel Nes Ziona",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/sarin-israel-nes-ziona?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Satyajit Eye",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/satyajit-eye?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Souk Bou Saada",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/souk-bou-saada?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Speaking With Hamas",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/speaking-with-hamas?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Sulaymaniyah",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/sulaymaniyah?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Sycophant of Purdah",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/sycophant-of-purdah?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Tandoor Dog",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/tandoor-dog?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Turkish Berlina",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/turkish-berlina?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Uzbekistani Bizzare And Souk",
+     "année": "",
+     "url": "https://staalplaat.bandcamp.com/album/uzbekistani-bizzare-and-souk",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Vampire Of Tehran",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/vampire-of-tehran?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Zealot",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/zealot?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Zuriff Moussa",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/zuriff-moussa?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Azzazin",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/azzazin?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Babylon is Iraq",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/babylon-is-iraq?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Ingaza",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/ingaza?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Lalique Gadaffi Handgrenade",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/lalique-gadaffi-handgrenade?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Maroon",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/maroon?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Mullah Said",
+     "année": "1989",
+     "url": "https://muslimgauze.bandcamp.com/album/mullah-said?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Return Of Black September",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/return-of-black-september?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Port Said",
+     "année": "",
+     "url": "https://muslimgauze.bandcamp.com/album/port-said?label=3278989697&tab=music",
+     "sources": "https://staalplaat.bandcamp.com/music"
+    },
+    {
+     "titre": "Kabul",
+     "année": "1983",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Opaques",
+     "année": "1983",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Hunting Out with an Aerial Eye",
+     "année": "1984",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Buddhist on Fire",
+     "année": "1984",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Blinded Horses",
+     "année": "1985",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Flajelata",
+     "année": "1986",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Hajj",
+     "année": "1986",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Jazirat-Ul-Arab",
+     "année": "1987",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Abu Nidal",
+     "année": "1987",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Coup d'etat",
+     "année": "1987",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "The Rape of Palestine",
+     "année": "1988",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Uzi",
+     "année": "1989",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Mazar-I-Sharif",
+     "année": "1989",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Sonar vs Muslimgauze",
+     "année": "1989",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Muslimgauze vs Species of Fishes",
+     "année": "1999",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Hussein Mahmood Jeeb Tehar Gass",
+     "année": "1999",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Lo-Fi India Abuse",
+     "année": "1999",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    },
+    {
+     "titre": "Bass Communion V Muslimgauze",
+     "année": "1999",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Muslimgauze_discography"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Muslimgauze",
+    "site": "",
+    "columns": [
+     "titre",
+     "année"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "année: 89 of 130 rows empty"
+   ],
+   "steps": [
+    "  0.0 s  understands: list, subject « Muslimgauze », columns titre, année",
+    " 10.0 s  reads 20 pages that may hold the list, and MusicBrainz",
+    " 64.6 s  225 rows in https://staalplaat.bandcamp.com/music",
+    " 64.6 s  208 rows in https://muslimgauze.bandcamp.com/music",
+    " 64.6 s  21 rows in https://en.wikipedia.org/wiki/Muslimgauze",
+    " 64.6 s  131 rows in https://en.wikipedia.org/wiki/Muslimgauze_discography",
+    " 64.6 s  129 rows in https://fr.wikipedia.org/wiki/Muslimgauze",
+    " 64.6 s  4 rows in https://muslimgauze.bandcamp.com/album/iran",
+    " 64.6 s  131 rows in https://en.wikipedia.org/wiki/Bryn_Jones_discography",
+    " 64.6 s  4 rows in https://muslimgauze.bandcamp.com/album/live",
+    " 64.6 s  18 rows in https://fr.wikipedia.org/wiki/Von_Magnet",
+    " 64.6 s  128 rows in https://explore.band/en/artist/muslimgauze",
+    " 64.6 s  4 rows in https://staalplaat.bandcamp.com/album/jerusalaam",
+    " 64.6 s  8 rows in https://en.wikipedia.org/wiki/Mullah_Said",
+    " 73.5 s  keeps 131 rows of https://en.wikipedia.org/wiki/Muslimgauze_discography#as_Muslimgauze_/_Studio_albums: items",
+    " 78.5 s  keeps 129 rows of https://fr.wikipedia.org/wiki/Muslimgauze#Discographie_/_Albums: items",
+    " 83.7 s  keeps 131 rows of https://en.wikipedia.org/wiki/Bryn_Jones_discography#as_Muslimgauze_/_Studio_albums: rows",
+    " 89.7 s  keeps 38 rows of https://fr.wikipedia.org/wiki/Muslimgauze#Discographie_/_Morceaux_sur_des_compilations: items",
+    " 96.7 s  keeps 18 rows of https://fr.wikipedia.org/wiki/Von_Magnet#Discographie_/_Albums_studio_et_live: items",
+    "102.9 s  keeps 4 rows of https://muslimgauze.bandcamp.com/album/iran#Iran_/_discography: items",
+    "108.6 s  keeps 4 rows of https://muslimgauze.bandcamp.com/album/live#live_/_discography: items",
+    "114.3 s  keeps 4 rows of https://staalplaat.bandcamp.com/album/jerusalaam#Jerusalaam_/_discographie: items",
+    "114.3 s  keeps the lists that answer for « Staalplaat » too",
+    "114.3 s  no clean list: the open model copies the items from the text of the best pages",
+    "283.9 s  opens 106 pages, one per item, for the missing fields",
+    "329.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Single # four · 2026\n- Muslimgauze AR80 · 2026\n- Shia Psam remix · 2026\n- Single # Three · 2026\n- Muslimgauze-Muslimlahore · 19 Dec 2025\n- AR 71 12\" Single · 13 Nov 2025\n- No human rights for Arabs in Israel doubleCD · 10 Aug 2025\n- Single# One · 04 Jul 2025\n- Tape 13 · 23 Apr 2025\n- Muslimgauze Memorial Mix Part 5 · 24 Oct 2024\n- Hammer & Sickle · 06 Apr 2024\n- No Human Rights For Arabs In Israel (The Remix) · 28 Dec 2023\n- Muslimgauze Memorial Mix Part 4 · 20 Nov 2023\n- Port Said audio NL · 03 Nov 2023\n- The Remix · 01 Sep 2023\n- Home demo tracks · 18 May 2023\n- eye for an eye · 30 Apr 2023\n- Muslimgauze Memorial Mix Part 3 · 02 Feb 2023\n- Turn On Arabic American Radio · 01 Dec 2022\n- Unfinished Mosque · 03 Nov 2022\n- Muslimgauze Memorial Mixtape 2 · ?\n- Zealot postcard · ?\n- Muhammadunize · ?\n- Muslimgauze Memorial Mixtape 1 · ?\n- Bedouin In Mercedes · ?\n- Kaliskinazure tape 5 · ?\n- Jackal the Invizible · ?\n- live · ?\n- Narcotic LP · ?\n- Various ‎– Dub Zap Pro · 09 Jan 2021\n- Arab American Radio · ?\n- Techno Arabaqua · ?\n- A.P reworks Muslimgauze two · ?\n- Sadaam'sChildren · ?\n- Demo · ?\n- Abyssinia Selasie · ?\n- Ali Zarin · ?\n- Baghdad · ?\n- Chechnya Over Dub · ?\n- Deceiver Vol 3 & 4 · ?\n- Drugsherpa · ?\n- Fedayeen · ?\n- Hafaz Al Assad · ?\n- Hindu Kush On · ?\n- In Search Of Ahmad Shah Masood (Extra Noize Versions) · ?\n- Jerusalaam · ?\n- Keffeen Head · ?\n- Libya Tour Guide · ?\n- Melt · ?\n- Minaret Speaker · ?\n- Mohammad Ali Jinnah · ?\n- Mort Aux Vaches · ?\n- Red Madrassa · ?\n- Rhiza Coil Of Resin · ?\n- Sect Of Hari Krishna · ?\n- Staalplaat Sonderangebote Re-mixs · ?\n- Tajik And Persian Blind · ?\n- Un​-​used Re​-​mix's 1994​-​1995 · ?\n- Your Mines in Kabul · ?\n- Zilver / Feel The Hiss · ?\n- Zurif Moussa (Part Three) · ?\n- A.P Reworks Muslimgauze · ?\n- Al Jar Zia Audio · ?\n- Ayatollah Dollar · ?\n- Azad · ?\n- Azure Deux · ?\n- Beirut Transister · ?\n- Betrayal · ?\n- Beyond The Blue Mosque · ?\n- Blue Mosque · ?\n- Cobra Head Soup · ?\n- Damascus · ?\n- Deceiver · ?\n- Hamas Arc · ?\n- Hamas Cinema Gaza Strip · ?\n- Iran · ?\n- Iranair Inflight Magazine · ?\n- Iranian Female Olympic Table Tennis Team Theme · ?\n- Islamic Songs · ?\n- Izlamaphobia · ?\n- Jaagheed Zarb · ?\n- Jah-Mearab · ?\n- Jebel Tariq · ?\n- Kashmiri Queens · ?\n- Lazhareem Ul Leper · ?\n- Madrass Sitar Burner · ?\n- Muslimgauze · ?\n- No Human Rights For Arabs In Israel · ?\n- Observe With Sadiq Bey · ?\n- Occupied Territories · ?\n- Re-Mixs Vol 3 · 1989\n- Sandtrafikar · ?\n- Sarin Israel Nes Ziona · ?\n- Satyajit Eye · ?\n- Souk Bou Saada · ?\n- Speaking With Hamas · ?\n- Sulaymaniyah · ?\n- Sycophant of Purdah · ?\n- Tandoor Dog · ?\n- Turkish Berlina · ?\n- Uzbekistani Bizzare And Souk · ?\n- Vampire Of Tehran · ?\n- Zealot · ?\n- Zuriff Moussa · ?\n- Azzazin · ?\n- Babylon is Iraq · ?\n- Ingaza · ?\n- Lalique Gadaffi Handgrenade · ?\n- Maroon · ?\n- Mullah Said · 1989\n- Return Of Black September · ?\n- Port Said · ?\n- Kabul · 1983\n- Opaques · 1983\n- Hunting Out with an Aerial Eye · 1984\n- Buddhist on Fire · 1984\n- Blinded Horses · 1985\n- Flajelata · 1986\n- Hajj · 1986\n- Jazirat-Ul-Arab · 1987\n- Abu Nidal · 1987\n- Coup d'etat · 1987\n- The Rape of Palestine · 1988\n- Uzi · 1989\n- Mazar-I-Sharif · 1989\n- Sonar vs Muslimgauze · 1989\n- Muslimgauze vs Species of Fishes · 1999\n- Hussein Mahmood Jeeb Tehar Gass · 1999\n- Lo-Fi India Abuse · 1999\n- Bass Communion V Muslimgauze · 1999\n\nManque: année: 89 of 130 rows empty",
+   "seconds": 329.92,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

@@ -1,0 +1,1398 @@
+{
+ "date": "2027-01-01",
+ "blocks": {
+  "human check": {
+   "nothing yet": 48,
+   "copy of an open index": 61,
+   "record in Wikidata": 1,
+   "same subject on other pages": 2,
+   "official access": 6,
+   "drawn page": 1
+  },
+  "too many requests (429)": {
+   "nothing yet": 4,
+   "copy of an open index": 3
+  },
+  "refused (403)": {
+   "nothing yet": 4,
+   "copy of an open index": 10,
+   "official access": 1,
+   "plain request": 1,
+   "free program of a forge": 1,
+   "same subject on other pages": 1
+  },
+  "unavailable (503)": {
+   "nothing yet": 1
+  }
+ },
+ "sites": [
+  {
+   "site": "boardgamegeek.com",
+   "closed": "human check",
+   "works": [
+    "address `https://api.theboardgamedb.com/v1/search?q={1}` (from https://theboardgamedb.com/blog/boardgamegeek-api-alternatives)",
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "genius.com",
+   "closed": "human check",
+   "works": [
+    "live source: MusicBrainz, ListenBrainz, Deezer (2027-01-01)",
+    "last answer: record of the same identifier, Wikidata Q304675"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "rateyourmusic.com",
+   "closed": "human check",
+   "works": [
+    "live twins: open.spotify.com, musicbrainz.org, deezer.com, songkick.com, musik-sammler.de",
+    "last answer: public index, Exa"
+   ],
+   "failed": [
+    "twins without the content: bbc.co.uk, viaf.org, d-nb.info, catalogue.bnf.fr, myspace.com"
+   ],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "vimeo.com",
+   "closed": "human check",
+   "works": [
+    "live source: Vimeo, official player and oEmbed (2027-01-01)"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.allmusic.com",
+   "closed": "human check",
+   "works": [
+    "live twins: musicbrainz.org, musik-sammler.de, idref.fr",
+    "last answer: public index, Exa"
+   ],
+   "failed": [
+    "twins without the content: bbc.co.uk, open.spotify.com, viaf.org, d-nb.info, catalogue.bnf.fr, deezer.com, myspace.com, songkick.com"
+   ],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.britannica.com",
+   "closed": "human check",
+   "works": [
+    "live twins: larousse.fr, facebook.com, universalis.fr, openstreetmap.org, lefigaro.fr"
+   ],
+   "failed": [
+    "twins without the content: viaf.org, data.gouv.fr, songkick.com, tiktok.com"
+   ],
+   "date": "2026-12-30",
+   "solved": true
+  },
+  {
+   "site": "www.goodreads.com",
+   "closed": "refused (403)",
+   "works": [
+    "live twins: universalis.fr, allocine.fr, spiegel.de, openlibrary.org, x.com",
+    "last answer: http"
+   ],
+   "failed": [
+    "twins without the content: viaf.org, sf-encyclopedia.com, bbc.co.uk, allmovie.com, catalogue.bnf.fr, idref.fr, nobelprize.org, babelio.com"
+   ],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.imdb.com",
+   "closed": "refused (403)",
+   "works": [
+    "address `https://v3.sg.media-imdb.com/suggestion/x/{0}.json` (from https://cors.dev/guides/free-movie-api)",
+    "live twins: rottentomatoes.com, allocine.fr, idref.fr, allmovie.com",
+    "last answer: public index, Exa"
+   ],
+   "failed": [
+    "twins without the content: sf-encyclopedia.com, bbc.co.uk, open.spotify.com, x.com, facebook.com, viaf.org, youtube.com, catalogue.bnf.fr"
+   ],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.instagram.com",
+   "closed": "too many requests (429)",
+   "works": [
+    "live source: Threads, same account (2027-01-01)"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.last.fm",
+   "closed": "human check",
+   "works": [
+    "live source: MusicBrainz, ListenBrainz (2027-01-01)",
+    "2027-01-01, taught by a session: The free API key ended on 1 December 2026: a key requires a Last.fm Pro subscription. ListenBrainz gives listens and listeners without a key, with the MusicBrainz identifier of the artist.",
+    "last answer: obscura"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.metmuseum.org",
+   "closed": "human check",
+   "works": [
+    "address `https://collectionapi.metmuseum.org/public/collection/v1/objects/{0}` (from https://freeapihub.com/apis/met-museum-api)",
+    "last answer: public API"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "www.themoviedb.org",
+   "closed": "human check",
+   "works": [
+    "live twins: rottentomatoes.com, allocine.fr, allmovie.com, youtube.com",
+    "last answer: public index, Exa"
+   ],
+   "failed": [
+    "twins without the content: sf-encyclopedia.com, bbc.co.uk, open.spotify.com, x.com, facebook.com, viaf.org"
+   ],
+   "date": "2027-01-01",
+   "solved": true
+  },
+  {
+   "site": "academic.oup.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "allmedianetwork.helprace.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "api.pullpush.io",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "apnews.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "app.postbox.so",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "apple.stackexchange.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "archive.is",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "audio.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "bytetools.bytevancer.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "careers.quora.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "catalog.afi.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "chrome-stats.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "commonslibrary.parliament.uk",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "concordbookshop.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "creditonline.hu",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "deepwiki.com",
+   "closed": "too many requests (429)",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "djolive.substack.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "docs.genius.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [
+    "addresses tried: 11 × answers beside the target, 1 × HTTP 405"
+   ],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "electronicmusic.fandom.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "embed.letterboxd.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "english.elpais.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "es.quora.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "exa.ai",
+   "closed": "too many requests (429)",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "faroutmagazine.co.uk",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "fr.quora.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "git.tricoteuses.fr",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "hackerneue.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "help.ableton.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "hordalek.substack.com",
+   "closed": "human check",
+   "works": [
+    "last answer: same subject, en.wikipedia.org, www.oxfordlearnersdictionaries.com, dictionary.cambridge.org"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "hypermuse.net",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "id.loc.gov",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "id.quora.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "isfdb.org",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "isni.org",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "it.quora.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "jp.quora.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "koramusic.app",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "korhogo.substack.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "lemmy.world",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "libraries.io",
+   "closed": "refused (403)",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "llm.dataforseo.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "m.famousfix.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "mauktenieb.medium.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "mdwiki.org",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "media.bandthewest.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "medium.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public API"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "metin2.fandom.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "metropole.toulouse.fr",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "mixmag.net",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "moma.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "musicbase.net",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "newreleases.discogs.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "news.rapgenius.com",
+   "closed": "refused (403)",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "observablehq.com",
+   "closed": "too many requests (429)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "orcid.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public API"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "orlando.cambridge.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "pares.cultura.gob.es",
+   "closed": "too many requests (429)",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "play-track.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "pt.quora.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "pyrank.org",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "raygum.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "record.club",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "releasealert.dev",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "retrocomputing.stackexchange.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "scispace.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "skizfernando.substack.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "sputnikmusic.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "stableaccount.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "stackshare.io",
+   "closed": "too many requests (429)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "streema.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "support.discogs.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "support.letterboxd.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "thecoolerkeg.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "thequietus.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "thesoundatlas.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "ticket.louvre.fr",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "twitter.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public API"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "venturebeat.com",
+   "closed": "too many requests (429)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "wikidata-externalid-url.toolforge.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.acronymfinder.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.allaboutjazz.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.allapi.io",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.amazon.fr",
+   "closed": "unavailable (503)",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.amctheatres.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.amoeba.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.arcanum.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.booking.cn",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.booking.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.computerhope.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.criterion.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.dickssportinggoods.com",
+   "closed": "refused (403)",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.discogs.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public API"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.etsy.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.flickchart.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.fnac.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.glassdoor.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [
+    "https://github.com/macctown/node-glassdoor: Node.js v22.24.0",
+    "addresses tried: 4 × sign-in, 4 × refused (403), 2 × HTTP 404"
+   ],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.hypermuse.net",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.isfdb.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.jstor.org",
+   "closed": "human check",
+   "works": [
+    "last answer: same subject, en.wikipedia.org, www.collinsdictionary.com, dictionary.cambridge.org"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.lafabriquedunet.fr",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.leboncoin.fr",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.legifrance.gouv.fr",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.marketwatch.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.mea.gov.in",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: open program, gallery-dl"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.merriam-webster.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.metal-archives.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.mojeek.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.moma.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.nature.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.npmjs.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public API"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.nytimes.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.poetryfoundation.org",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.premiere.fr",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.qobuz.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.quora.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.reddit.com",
+   "closed": "refused (403)",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.researchgate.net",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.reuters.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.rogerebert.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.roughtrade.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.sensesofcinema.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.shazam.com",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: same subject, mauktenieb.github.io, mauktenieb.bandcamp.com, github.com"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.simonandschuster.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.sitepoint.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.sncf-connect.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.spin.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, neighbouring pages"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.sport-histoire.fr",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.thecoolerkeg.co.uk",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-30",
+   "solved": false
+  },
+  {
+   "site": "www.tripadvisor.fr",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.whatdotheyknow.com",
+   "closed": "human check",
+   "works": [],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.whosampled.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Parallel"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  },
+  {
+   "site": "www.wikiwand.com",
+   "closed": "human check",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2026-12-31",
+   "solved": false
+  },
+  {
+   "site": "www.zeit.de",
+   "closed": "refused (403)",
+   "works": [
+    "last answer: public index, Exa"
+   ],
+   "failed": [],
+   "date": "2027-01-01",
+   "solved": false
+  }
+ ]
+}

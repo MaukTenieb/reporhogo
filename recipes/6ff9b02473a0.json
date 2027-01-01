@@ -1,0 +1,9 @@
+{
+ "url": "https://mauktenieb.bandcamp.com/",
+ "goal": "the release date of the album Ritual Jazz In Interzone",
+ "answer": "8 février 2023",
+ "steps": [
+  "go https://mauktenieb.bandcamp.com/album/ritual-jazz-in-interzone-album",
+  "text #trackInfoInner > div:nth-child(8)"
+ ]
+}

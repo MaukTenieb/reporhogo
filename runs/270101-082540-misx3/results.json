@@ -1,0 +1,62 @@
+{
+ "seconds": 64.15,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Compare Audacity, Ardour et Reaper : prix, systèmes, licence",
+   "title": "Compare Audacity, Ardour et Reaper : prix, systèmes, licence",
+   "ok": true,
+   "records": [
+    {
+     "item": "Audacity",
+     "prix": "gratuit",
+     "systèmes": "Windows, macOS and Linux",
+     "licence": "GPL",
+     "sources": "prix: https://www.audacityteam.org/faq/ ; systèmes: https://www.audacityteam.org/faq/ ; licence: https://support.audacityteam.org/basics/downloading-and-installing-audacity"
+    },
+    {
+     "item": "Ardour",
+     "prix": "US$1, US$10, US$0.23, US$45",
+     "systèmes": "Windows, macOS or iOS) will work on Linux",
+     "licence": "proprietary",
+     "sources": "prix: https://ardour.org/faq.html ; systèmes: https://ardour.org/requirements.html ; licence: https://ardour.org/faq.html"
+    },
+    {
+     "item": "Reaper",
+     "prix": "$60, $225, $5.33, $19.97",
+     "systèmes": "Windows, macOS, and linux",
+     "licence": "commercial",
+     "sources": "prix: https://www.reaper.fm/purchase.php ; systèmes: https://www.reaper.fm/ ; licence: https://www.reaper.fm/purchase.php"
+    }
+   ],
+   "way": "do, compare",
+   "understood": {
+    "kind": "compare",
+    "subject": "Audacity",
+    "site": "",
+    "columns": [
+     "prix",
+     "systèmes",
+     "licence"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: compare, subject « Audacity »",
+    "  0.0 s  compares Audacity, Ardour, Reaper on prix, systèmes, licence",
+    " 41.4 s  Audacity: 9 pages read",
+    " 41.4 s  Ardour: 9 pages read",
+    " 63.9 s  Reaper: 9 pages read",
+    " 63.9 s  done"
+   ],
+   "text": "Obtenu\n\n- Audacity: prix gratuit · systèmes Windows, macOS and Linux · licence GPL\n  prix: https://www.audacityteam.org/faq/ ; systèmes: https://www.audacityteam.org/faq/ ; licence: https://support.audacityteam.org/basics/downloading-and-installing-audacity\n- Ardour: prix US$1, US$10, US$0.23, US$45 · systèmes Windows, macOS or iOS) will work on Linux · licence proprietary\n  prix: https://ardour.org/faq.html ; systèmes: https://ardour.org/requirements.html ; licence: https://ardour.org/faq.html\n- Reaper: prix $60, $225, $5.33, $19.97 · systèmes Windows, macOS, and linux · licence commercial\n  prix: https://www.reaper.fm/purchase.php ; systèmes: https://www.reaper.fm/ ; licence: https://www.reaper.fm/purchase.php\n\nManque: rien",
+   "seconds": 63.88,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

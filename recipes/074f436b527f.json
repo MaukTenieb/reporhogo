@@ -1,0 +1,9 @@
+{
+ "url": "https://github.com/",
+ "goal": "the number of stars of the repository crawl4ai",
+ "answer": "89.6k",
+ "steps": [
+  "go https://github.com/unclecode/crawl4ai",
+  "text #repos-split-pane-content > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(15) > div:nth-child(2) > div:nth-child(2)"
+ ]
+}

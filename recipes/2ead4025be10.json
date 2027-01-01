@@ -1,0 +1,9 @@
+{
+ "url": "https://www.senscritique.com/",
+ "goal": "la durée du film Eraserhead",
+ "answer": "1 h 29 min",
+ "steps": [
+  "go https://www.senscritique.com/film/eraserhead/362236",
+  "text body"
+ ]
+}

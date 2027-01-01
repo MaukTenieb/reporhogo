@@ -1,0 +1,9 @@
+{
+ "url": "https://en.wikipedia.org/",
+ "goal": "the birth date of William S. Burroughs",
+ "answer": "June 16, 1885",
+ "steps": [
+  "go https://en.wikipedia.org/wiki/William_S._Burroughs",
+  "text body"
+ ]
+}

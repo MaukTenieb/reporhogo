@@ -1,0 +1,9 @@
+{
+ "url": "https://www.rottentomatoes.com/",
+ "goal": "the runtime of the film Stalker",
+ "answer": "1h 30m",
+ "steps": [
+  "go https://www.rottentomatoes.com/m/stalker_2020",
+  "text #modules-wrap > div:nth-child(16) > section:nth-child(2) > div:nth-child(2) > dl:nth-child(2) > div:nth-child(8)"
+ ]
+}

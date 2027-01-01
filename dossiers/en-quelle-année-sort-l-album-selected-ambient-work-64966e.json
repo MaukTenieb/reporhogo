@@ -1,0 +1,71 @@
+{
+ "question": "En quelle année sort l'album Selected Ambient Works 85-92 d'Aphex Twin ?",
+ "asked": [
+  "En quelle année sort l'album Selected Ambient Works 85-92 d'Aphex Twin ?",
+  "En sort l'album Selected Ambient Works 85-92 d'Aphex Twin",
+  "Selected Ambient Works 85-92 d'Aphex Twin",
+  "Selected Ambient Works 85-92 d'Aphex Twin wikipedia",
+  "Quand est sorti l'album Selected Ambient Works 85-92 d'Aphex Twin ?",
+  "L'album Selected Ambient Works 85-92 d'Aphex Twin est-il sorti en quelle année ?",
+  "Quelle est l'année de sortie de l'album Selected Ambient Works 85-92 d'Aphex Twi",
+  "Quand a été publié l'album Selected Ambient Works 85-92 d'Aphex Twin ?"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Selected_Ambient_Works_85-92_d'Aphex_Twin": "same subject, www.roughtrade.com, music.apple.com, www.allmusic.com",
+  "https://fr.wikipedia.org/wiki/Selected_Ambient_Works_85-92_d'Aphex_Twin": "same subject, www.roughtrade.com, music.apple.com, www.allmusic.com",
+  "https://apollorecords.bandcamp.com/album/selected-ambient-works-85-92": "obscura",
+  "https://www.allmusic.com/album/selected-ambient-works-85-92-mw0000213259": "Wayback Machine, copy of 20260822",
+  "https://www.musicradar.com/news/how-aphex-twin-made-saw-85-92": "http",
+  "https://pitchfork.com/reviews/albums/223-selected-ambient-works-85-92": "http",
+  "https://www.teepublic.com/hats/aphex-twin": "Wayback Machine, copy of 20260212",
+  "https://music.apple.com/us/album/selected-ambient-works-85-92/1668862636": "http",
+  "https://disconnexion.fr/produits/aphex-twin-selected-ambient-works-85-92/": "http",
+  "https://open.spotify.com/album/7aNclGRxTysfh6z0d8671k": "chrome",
+  "https://www.albumoftheyear.org/album/4347-aphex-twin-selected-ambient-works-85-92.php": "public index, Exa",
+  "https://www.deezer.com/en/album/12977824": "http",
+  "https://music.apple.com/fr/album/selected-ambient-works-85-92/1668862636": "http",
+  "https://play.spotify.com/album/7aNclGRxTysfh6z0d8671k": "chrome",
+  "https://fr.wikipedia.org/wiki/Selected_Ambient_Works_85-92": "http",
+  "https://fr.wikipedia.org/wiki/Aphex_Twin": "http",
+  "https://apollorecords.bandcamp.com/album/selected-ambient-works-85-92?t=1": "obscura",
+  "https://www.beatport.com/release/selected-ambient-works-8592/101968": "Wayback Machine, copy of 20251218",
+  "https://www.qobuz.com/fr-fr/album/selected-ambient-works-85-92-aphex-twin/e9457qdjm51fb": "public index, Exa",
+  "https://toozik.fr/fr/artiste/aphex-twin/album/selected-ambient-works-85-92": "http",
+  "https://www.wikidata.org/wiki/Q970352": "http",
+  "https://davesmusicdatabase.blogspot.com/1992/11/aphex-twin-released-selected-ambient.html": "Wayback Machine, copy of 20261001",
+  "https://contraportada.es/disco/aphex-twin/selected-ambient-works-85-92": "http",
+  "https://genius.com/albums/Aphex-twin/Selected-ambient-works-8592": "Wayback Machine, copy of 20261003",
+  "https://music.apple.com/us/album/actium/1668862636?mttn3pid=Apple-Shazam&mttnagencyid=s2n&mttnsiteid=125115&mttnsub1=Shazam_web&mttnsub2=08a25ffb-099e-4397-af95-f68b10dceb4a": "http",
+  "https://bleep.com/release/21887-aphex-twin-selected-ambient-works-85-92": "chrome",
+  "https://www.discogs.com/release/32662-Aphex-Twin-Selected-Ambient-Works-85-92": "public API",
+  "https://www.hhv-mag.com/feature/records-revisited-aphex-twin-selected-ambient-works-85-92-1992-2?lang=en": "http"
+ },
+ "claims": [
+  {
+   "answer": "1992",
+   "quote": "Selected Ambient Works 85-92 is the debut studio album by British electronic musician Richard D. James, released under his stage name Aphex Twin in 1992.",
+   "source": "https://www.teepublic.com/hats/aphex-twin",
+   "way": "Wayback Machine, copy of 20260212"
+  },
+  {
+   "answer": "1993",
+   "quote": "*Selected Ambient Works 85-92* (originally released on R&S records in 1993) was the album that crossed over from the techno world into the more indie homes.",
+   "source": "https://en.wikipedia.org/wiki/Selected_Ambient_Works_85-92_d'Aphex_Twin",
+   "way": "same subject, www.roughtrade.com, music.apple.com, www.allmusic.com"
+  },
+  {
+   "answer": "1993",
+   "quote": "*Selected Ambient Works 85-92* (originally released on R&S records in 1993) was the album that crossed over from the techno world into the more indie homes.",
+   "source": "https://fr.wikipedia.org/wiki/Selected_Ambient_Works_85-92_d'Aphex_Twin",
+   "way": "same subject, www.roughtrade.com, music.apple.com, www.allmusic.com"
+  },
+  {
+   "answer": "1992",
+   "quote": "**) est le premier album d'Aphex Twin (pseudonyme du musicien Richard D. James), sorti en 1992. Cet album est une compilation de morceaux qui auraient été compo",
+   "source": "https://fr.wikipedia.org/wiki/Selected_Ambient_Works_85-92",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 6
+}

@@ -1,0 +1,9 @@
+{
+ "url": "https://books.toscrape.com/",
+ "goal": "the number of copies in stock of the book The Requiem Red",
+ "answer": "19",
+ "steps": [
+  "go https://books.toscrape.com/catalogue/the-requiem-red_995/index.html",
+  "text #content_inner > article:nth-child(1) > div:nth-child(1)"
+ ]
+}

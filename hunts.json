@@ -1,0 +1,83 @@
+{
+"veritect.ai": {
+"round": 1,
+"tried": {}
+},
+"www.allmusic.com": {
+"round": 1,
+"tried": {
+"https://apps.apple.com/us/app/feeder-co-rss-feed-reader/mn0000299378": "2027-01-01 HTTP 404",
+"https://feedspot.com/infiniterss.php?_src=feed_title&followfeedid=2039684&q=scorn-mn0000299378:https%3A%2F%2Fwww.allmusic.com%2Frss": "2027-01-01 refused (403)",
+"https://www.youtube.com/@scorn-mn0000299378": "2027-01-01 HTTP 404"
+}
+},
+"www.glassdoor.com": {
+"round": 1,
+"tried": {
+"http://api.glassdoor.com/api/api.htm?v=1&format=json&t.p=120&t.k=fz6JLNDfgVs&action=employers&q=Overview&userip=192.168.43.42&useragent=Mozilla/%2F4.0": "2027-01-01 HTTP 410",
+"http://api.glassdoor.com/api/api.htm?v=1&format=json&t.p=120&t.k=fz6JLNDfgVs&action=employers&q=Working-at-Ubisoft-EI_IE13318.11%2C18.htm&userip=192.168.43.42&useragent=Mozilla/%2F4.0": "2027-01-01 HTTP 410",
+"https://feedspot.com/infiniterss.php?_src=feed_title&followfeedid=5480552&q=Overview:https%3A%2F%2Fwww.glassdoor.com%2Fblog%2Ffeed%2F": "2027-01-01 refused (403)",
+"https://feedspot.com/infiniterss.php?_src=feed_title&followfeedid=5480552&q=Working-at-Ubisoft-EI_IE13318.11%2C18.htm:https%3A%2F%2Fwww.glassdoor.com%2Fblog%2Ffeed%2F": "2027-01-01 refused (403)",
+"https://www.glassdoor.com/Jobs/Overview-Jobs-EOverview.htm?filter.countryId={BASE_CONFIG[": "2027-01-01 refused (403)",
+"https://www.glassdoor.com/Jobs/Overview-Jobs-EOverview.htm?filter.countryId={session.cookies.get(": "2027-01-01 refused (403)",
+"https://www.glassdoor.com/Overview/Working-at-Overview-EI_IEOverview.htm": "2027-01-01 refused (403)",
+"https://www.glassdoor.com/Overview/Worksgr-at-Overview-EI_IEOverview.htm": "2027-01-01 refused (403)",
+"https://www.glassdoor.com/Reviews/Overview-Reviews-EOverview.htm": "2027-01-01 refused (403)",
+"https://www.glassdoor.com/api-web/employer/find.htm?autocomplete=true&maxEmployersForAutocomplete=50&term=Overview": "2027-01-01 HTTP 404"
+}
+},
+"www.goodreads.com": {
+"round": 1,
+"tried": {
+"https://3389.Stephen_King/s/3389.Stephen_King": "2027-01-01 ConnectError",
+"https://3389.Stephen_King/search?q=3389.Stephen_King": "2027-01-01 ConnectError",
+"https://openlibrary.org/search.json?q=3389.Stephen_King&limit=5": "2027-01-01 answers beside the target",
+"https://proxy.cors.dev/3389.Stephen_King": "2027-01-01 HTTP 400",
+"https://www.goodreads.com/book/auto_complete?format=json&q=3389.Stephen_King": "2027-01-01 answers beside the target",
+"https://www.goodreads.com/book/auto_complete?format=json&q=3389.Stephen_King(query": "2027-01-01 answers beside the target",
+"https://www.goodreads.com/book/show/3389.Stephen_King": "2027-01-01 answers beside the target",
+"https://www.goodreads.com/review/list_rss/3389.Stephen_King": "2027-01-01 HTTP 404",
+"https://www.goodreads.com/review/list_rss/3389.Stephen_King?shelf=3389.Stephen_King&per_page=100&page=3389.Stephen_King": "2027-01-01 HTTP 404",
+"https://www.goodreads.com3389.Stephen_King.bookUrl}": "2027-01-01 ConnectError",
+"https://www.gutenberg.org/ebooks/search/?query=3389.Stephen_King": "2027-01-01 answers beside the target"
+}
+},
+"www.imdb.com": {
+"round": 1,
+"tried": {
+"https://api.imdbgraph.org/ratings/nm0000186": "2027-01-01 ConnectError",
+"https://v3.sg.media-imdb.com/suggestion/x/nm0000186.json": "2027-01-01 answers beside the target"
+}
+},
+"www.last.fm": {
+"round": 1,
+"tried": {
+"https://api.deezer.com/artist/Mauk%2BTenieb": "2027-01-01 refused (403)"
+}
+},
+"www.sport-histoire.fr": {
+"round": 1,
+"tried": {}
+},
+"www.themoviedb.org": {
+"round": 1,
+"tried": {
+"https://api.themoviedb.org/3/search/movie?query=5602-david-lynch&callback=test": "2027-01-01 sign-in",
+"https://api.themoviedb.org/3/search/movie?query=person&callback=test": "2027-01-01 sign-in",
+"https://coveralls.io/r/5602-david-lynch/themoviedb-api": "2027-01-01 human check",
+"https://coveralls.io/r/person/themoviedb-api": "2027-01-01 human check",
+"https://registry.npmjs.org/@5602-david-lynch/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.0.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@5602-david-lynch/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.1.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@5602-david-lynch/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.2.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@5602-david-lynch/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.3.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@person/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.0.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@person/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.1.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@person/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.2.tgz": "2027-01-01 HTTP 404",
+"https://registry.npmjs.org/@person/nestjs-themoviedb-api/-/nestjs-themoviedb-api-1.0.3.tgz": "2027-01-01 HTTP 404",
+"https://www.npmjs.com/@5602-david-lynch/nestjs-themoviedb-api": "2027-01-01 human check",
+"https://www.npmjs.com/@person/nestjs-themoviedb-api": "2027-01-01 human check",
+"https://www.npmjs.com/package/@5602-david-lynch/nestjs-themoviedb-api": "2027-01-01 human check",
+"https://www.npmjs.com/package/@person/nestjs-themoviedb-api": "2027-01-01 human check"
+}
+}
+}

@@ -1,0 +1,614 @@
+{
+ "seconds": 119.4,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Dresse la situation SEO/GEO de Mauk Tenieb",
+   "title": "Dresse la situation SEO/GEO de Mauk Tenieb",
+   "ok": true,
+   "engines_seen": {
+    "bluesky": 2,
+    "bing": 50,
+    "wikipedia fr": 0,
+    "wikipedia en": 5,
+    "internet archive": 18,
+    "google news": 2,
+    "musicbrainz": 36,
+    "bing news": 0,
+    "exa": 59,
+    "itunes": 12,
+    "lemmy": 0,
+    "deezer": 12,
+    "mwmbl": 5,
+    "parallel": 60,
+    "marginalia": 0
+   },
+   "records": [
+    {
+     "whose": "account",
+     "site": "archive.org",
+     "title": "Free Wolf in da Muthafuckin' Sheepfold (Live Mix 132) : Mauk Tenieb : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/mauk-tenieb-freewolf",
+     "date": "",
+     "way": "http",
+     "length": 4954,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "account",
+     "site": "archive.org",
+     "title": "Seez : Mauk Tenieb : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/seez-2",
+     "date": "",
+     "way": "http",
+     "length": 4930,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "account",
+     "site": "archive.org",
+     "title": "114 : Mauk Tenieb : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/mt-114",
+     "date": "",
+     "way": "http",
+     "length": 4482,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.github.io",
+     "title": "Mauk Tenieb",
+     "url": "https://mauktenieb.github.io/",
+     "date": "",
+     "way": "obscura",
+     "length": 1142,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.bandcamp.com",
+     "title": "Music | Mauk Tenieb",
+     "url": "https://mauktenieb.bandcamp.com/",
+     "date": "",
+     "way": "obscura",
+     "length": 5333,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "youtube.com",
+     "title": "Mauk Tenieb - Condotta Condottiere - YouTube",
+     "url": "https://youtube.com/watch?v=krZ274AtymA",
+     "date": "",
+     "way": "chrome",
+     "length": 4055,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "orcid.org",
+     "title": "Mauk Tenieb (0009-0007-9096-8267) - ORCID",
+     "url": "https://orcid.org/0009-0007-9096-8267",
+     "date": "",
+     "way": "public API",
+     "length": 9166,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "github.com",
+     "title": "MaukTenieb (Mauk Tenieb) · GitHub",
+     "url": "https://github.com/mauktenieb",
+     "date": "",
+     "way": "http",
+     "length": 5404,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.bandcamp.com",
+     "title": "The Fauna (album) | Mauk Tenieb",
+     "url": "https://mauktenieb.bandcamp.com/album/the-fauna-album",
+     "date": "",
+     "way": "chrome",
+     "length": 3112,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "youtube.com",
+     "title": "Mauk Tenieb - YouTube",
+     "url": "https://www.youtube.com/@mauktenieb/about",
+     "date": "",
+     "way": "chrome",
+     "length": 10156,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "korhogo.substack.com",
+     "title": "KORHOGO DIARY | Mauk Tenieb | Substack",
+     "url": "https://korhogo.substack.com/",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 640,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Illbient - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 16103,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "Release group “Mauk Tenieb” by Mauk Tenieb - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/17f92922-3068-4b87-9b6e-5a7a70331e67",
+     "date": "",
+     "way": "obscura",
+     "length": 1964,
+     "engines": "musicbrainz"
+    },
+    {
+     "whose": "other",
+     "site": "korhogo.substack.com",
+     "title": "About - KORHOGO DIARY",
+     "url": "https://korhogo.substack.com/about",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 2601,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.bandcamp.com",
+     "title": "Malika (album) | Mauk Tenieb",
+     "url": "https://mauktenieb.bandcamp.com/album/malika-album",
+     "date": "",
+     "way": "obscura",
+     "length": 3578,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "linktr.ee",
+     "title": "Mauk Tenieb Official Music - Listen to songs on Bandcamp | Check for Videos on Linktree",
+     "url": "https://linktr.ee/mauktenieb",
+     "date": "1794575360",
+     "way": "obscura",
+     "length": 5466,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.github.io",
+     "title": "Insert Koin — Mauk Tenieb",
+     "url": "https://mauktenieb.github.io/insertkoin",
+     "date": "",
+     "way": "chrome",
+     "length": 16995,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "clongclongmoo.org",
+     "title": "Mauk Tenieb – Esiön | clongclongmoo.org",
+     "url": "https://www.clongclongmoo.org/2021/04/07/mauk-tenieb-esion",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 6115,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "discogs.com",
+     "title": "Mauk Tenieb",
+     "url": "https://www.discogs.com/artist/9104440-Mauk-Tenieb",
+     "date": "",
+     "way": "public API",
+     "length": 25463,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "korhogo.substack.com",
+     "title": "Mighty Fauna Sips your Gas! - by Mauk Tenieb",
+     "url": "https://korhogo.substack.com/p/mighty-fauna-sips-your-gas",
+     "date": "",
+     "way": "Wayback Machine, copy of 20261019",
+     "length": 70887,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "One Got Fat - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/One_Got_Fat",
+     "date": "",
+     "way": "http",
+     "length": 8224,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "wikidata.org",
+     "title": "Mauk Tenieb - Wikidata",
+     "url": "https://www.wikidata.org/wiki/Q141544315",
+     "date": "",
+     "way": "http",
+     "length": 3146,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.bandcamp.com",
+     "title": "Mauk Tenieb (EP) | Mauk Tenieb",
+     "url": "https://mauktenieb.bandcamp.com/album/mauk-tenieb-ep-2",
+     "date": "",
+     "way": "obscura",
+     "length": 2312,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "20kbps.net",
+     "title": "Esiön by Mauk Tenieb | 20k368 | illbient",
+     "url": "https://20kbps.net/Releases/mauk-tenieb/esi%C3%B6n/",
+     "date": "",
+     "way": "http",
+     "length": 919,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.medium.com",
+     "title": "Medium",
+     "url": "https://mauktenieb.medium.com/",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 1793,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "dipitylitmag.substack.com",
+     "title": "Music Waves Q&A: Fire Beninois - Dipity Lit Mag's Substack",
+     "url": "https://dipitylitmag.substack.com/p/music-waves-q-and-a-fire-beninois",
+     "date": "",
+     "way": "http",
+     "length": 6391,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.github.io",
+     "title": "Korhogo Fauna, aka Hordalék or the Masks — Mauk Tenieb · concept albums, avatars, lore",
+     "url": "https://mauktenieb.github.io/katabase",
+     "date": "",
+     "way": "obscura",
+     "length": 3208,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎La Commune de Paris – Morceau avec paroles par MAUK TENIEB – Apple Music",
+     "url": "https://music.apple.com/fr/album/la-commune-de-paris/1608252344?i=1608252350&uo=4",
+     "date": "2022-01-30",
+     "way": "http",
+     "length": 2843,
+     "engines": "itunes"
+    },
+    {
+     "whose": "account",
+     "site": "deezer.com",
+     "title": "Kurva anyád (feat. Földes László - Hobo) - MAUK TENIEB, Földes László - Hobo - Deezer",
+     "url": "https://www.deezer.com/track/1346570642",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 1388,
+     "engines": "deezer"
+    },
+    {
+     "whose": "account",
+     "site": "bsky.app",
+     "title": "Post by @mauktenieb.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/mauktenieb.bsky.social/post/3lbcozfadtt2e",
+     "date": "2024-11-19",
+     "way": "obscura",
+     "length": 427,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "agier.blogspot.com",
+     "title": "Recent Music Heroes: Mauk Tenieb – Esiön (2021)",
+     "url": "https://agier.blogspot.com/2021/07/mauk-tenieb-esion-2021.html",
+     "date": "",
+     "way": "http",
+     "length": 25739,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "shazam.com",
+     "title": "MAUK TENIEB Discography - All albums, singles, EPs, and other releases. | Shazam",
+     "url": "https://www.shazam.com/en-us/artist/mauk-tenieb/1563527629/releases",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "slaps.com",
+     "title": "Mauk Tenieb - Slaps",
+     "url": "https://slaps.com/user/mauktenieb",
+     "date": "",
+     "way": "http",
+     "length": 999,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "record.club",
+     "title": "Mauk Tenieb – Record Club",
+     "url": "https://record.club/artists/mauk-tenieb",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 2827,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "vimeo.com",
+     "title": "MAUK TENIEB - Esiön (2021, full album)",
+     "url": "https://vimeo.com/534107712",
+     "date": "",
+     "way": "public API",
+     "length": 1562,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "mauktenieb.medium.com",
+     "title": "Medium",
+     "url": "https://mauktenieb.medium.com/experimental-hip-hop-made-in-90s-crooklyn-downtown-a-k-a-illbient-dub-hop-and-the-like-b1aed4a1f5cc",
+     "date": "2026-11-27",
+     "way": "extract of an engine",
+     "length": 34619,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "Groupe de parution « HarmincHat » par Mauk Tenieb - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/6a3e750c-483c-4c7a-9046-466cac70c41c",
+     "date": "",
+     "way": "chrome",
+     "length": 2378,
+     "engines": "musicbrainz"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "Groupe de parution « Malika » par Mauk Tenieb - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/e41c29b8-b856-4172-a99d-221bedc684bb",
+     "date": "",
+     "way": "chrome",
+     "length": 2368,
+     "engines": "musicbrainz"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "Release group “SHIA-34 (Live Mix 134)” by Mauk Tenieb - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/3e0438c7-a0e1-469c-9ad0-94e14f61c2cf",
+     "date": "",
+     "way": "obscura",
+     "length": 2028,
+     "engines": "musicbrainz"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "Release group “Marseille” by Mauk Tenieb - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/01d3f112-e53f-4abc-b983-d0be4b429cb8",
+     "date": "",
+     "way": "obscura",
+     "length": 1981,
+     "engines": "musicbrainz"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "Release group “Jean Misère (Paris Commune of Interzone)” by Mauk Tenieb - MusicBrainz",
+     "url": "https://musicbrainz.org/release-group/ef64dcfe-58bd-4ac9-9549-1b3acea7225d",
+     "date": "",
+     "way": "obscura",
+     "length": 2030,
+     "engines": "musicbrainz"
+    },
+    {
+     "whose": "account",
+     "site": "github.com",
+     "title": "GitHub - MaukTenieb/faunator: Tor inside a web page: web and .onion, no extension, no server. WebAssembly over Snowflake · GitHub",
+     "url": "https://github.com/MaukTenieb/faunator",
+     "date": "",
+     "way": "http",
+     "length": 3183,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "korhogo.substack.com",
+     "title": "MOVEMENT 4 - by Mauk Tenieb - KORHOGO DIARY",
+     "url": "https://korhogo.substack.com/p/movement-4",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 10420,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "redcoolmedia.net",
+     "title": "Mauk TENIEB - Condotta Condottiere",
+     "url": "https://www.redcoolmedia.net/download/videos/cinema/video-mauk-tenieb-condotta-condottiere",
+     "date": "",
+     "way": "http",
+     "length": 2958,
+     "engines": "parallel"
+    }
+   ],
+   "platforms": [
+    {
+     "platform": "YouTube",
+     "address": "https://www.youtube.com/@mauktenieb",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "Bandcamp",
+     "address": "https://mauktenieb.bandcamp.com/music",
+     "state": "read, bears the name",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "SoundCloud",
+     "address": "https://soundcloud.com/mauktenieb",
+     "state": "read, bears the name",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Substack",
+     "address": "https://mauktenieb.substack.com/archive",
+     "state": "read, bears the name",
+     "way": "http",
+     "last": ""
+    },
+    {
+     "platform": "Medium",
+     "address": "https://medium.com/@mauktenieb",
+     "state": "read, bears the name",
+     "way": "public API",
+     "last": ""
+    },
+    {
+     "platform": "GitHub",
+     "address": "https://github.com/mauktenieb",
+     "state": "read, bears the name",
+     "way": "http",
+     "last": ""
+    },
+    {
+     "platform": "Bluesky",
+     "address": "https://bsky.app/profile/mauktenieb.bsky.social",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "Instagram",
+     "address": "https://www.instagram.com/mauktenieb/",
+     "state": "shut (too many requests (429))",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "TikTok",
+     "address": "https://www.tiktok.com/@mauktenieb",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "X",
+     "address": "https://x.com/mauktenieb",
+     "state": "read, bears the name",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Facebook",
+     "address": "https://www.facebook.com/mauktenieb",
+     "state": "nothing under this address",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Vimeo",
+     "address": "https://vimeo.com/mauktenieb",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Last.fm",
+     "address": "https://www.last.fm/music/Mauk+Tenieb",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Rate Your Music",
+     "address": "https://rateyourmusic.com/artist/mauk-tenieb",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Genius",
+     "address": "https://genius.com/artists/Mauk-tenieb",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Linktree",
+     "address": "https://linktr.ee/mauktenieb",
+     "state": "read, bears the name",
+     "way": "obscura",
+     "last": ""
+    }
+   ],
+   "way": "do, situation",
+   "understood": {
+    "kind": "situation",
+    "subject": "Mauk Tenieb",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "the ranks of Google, the traffic, the answers of ChatGPT and Gemini: outside the reach of an anonymous visitor",
+    "Instagram: shut (too many requests (429))",
+    "Vimeo: shut (human check)",
+    "Last.fm: shut (human check)",
+    "Rate Your Music: shut (human check)",
+    "Genius: shut (human check)"
+   ],
+   "steps": [
+    "  0.0 s  understands: situation, subject « Mauk Tenieb »",
+    "  0.0 s  asks the engines and the bases, reads what speaks of the name",
+    "  0.0 s  knocks at 16 platforms",
+    " 60.0 s  audits https://mauktenieb.github.io/",
+    "119.2 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n## To do, by weight\n\n1. mauktenieb.github.io: description of n characters, 14 pages of 25\n2. a Wikidata entry, and zero Wikipedia article\n3. mauktenieb.github.io: h1 absent or multiple, 9 pages of 25\n4. mauktenieb.github.io: title of n characters, 8 pages of 25\n5. zero page under the expected address on TikTok, Facebook (the account may bear another address)\n\n## Platforms\n\n- YouTube: read, bears the name · https://www.youtube.com/@mauktenieb · chrome\n- Bandcamp: read, bears the name · https://mauktenieb.bandcamp.com/music · obscura\n- SoundCloud: read, bears the name · https://soundcloud.com/mauktenieb · obscura\n- Substack: read, bears the name · https://mauktenieb.substack.com/archive\n- Medium: read, bears the name · https://medium.com/@mauktenieb · public API\n- GitHub: read, bears the name · https://github.com/mauktenieb\n- Bluesky: read, bears the name · https://bsky.app/profile/mauktenieb.bsky.social · chrome\n- Instagram: shut (too many requests (429)) · https://www.instagram.com/mauktenieb/\n- TikTok: nothing under this address · https://www.tiktok.com/@mauktenieb · chrome\n- X: read, bears the name · https://x.com/mauktenieb · obscura\n- Facebook: nothing under this address · https://www.facebook.com/mauktenieb · obscura\n- Vimeo: shut (human check) · https://vimeo.com/mauktenieb\n- Last.fm: shut (human check) · https://www.last.fm/music/Mauk+Tenieb\n- Rate Your Music: shut (human check) · https://rateyourmusic.com/artist/mauk-tenieb\n- Genius: shut (human check) · https://genius.com/artists/Mauk-tenieb\n- Linktree: read, bears the name · https://linktr.ee/mauktenieb · obscura\n\n## Ranks on the bare name\n\n- bing: silent (0)\n- bluesky: zero of 2, 1 bear the name\n- google news: zero of 1, 0 bear the name\n- wikipedia en: zero of 2, 2 bear the name\n- bing news: silent (0)\n- exa: zero of 10, 10 bear the name\n- wikipedia fr: silent (0)\n- lemmy: silent (0)\n- internet archive: zero of 12, 10 bear the name\n- deezer: zero of 12, 8 bear the name\n- musicbrainz: silent (HTTP 503)\n- parallel: zero of 10, 10 bear the name\n- itunes: zero of 12, 12 bear the name\n- mwmbl: zero of 3, 3 bear the name\n- marginalia: silent (TimeoutError)\n\n## Records in the bases\n\n- Wikidata Q141544315: Mauk Tenieb, Musician and transmedia worldbuilder\n  16 properties, 0 encyclopedia articles, descriptions in en\n- MusicBrainz: unread (KeyError)\n- Wikipedia: One Got Fat (en); Illbient (en)\n- Wikipédia: zero\n- Internet Archive: 175 items\n- OpenAlex: 0 works\n\n## What others say: 15 pages, 11 sites\n\n### Mauk Tenieb (0009-0007-9096-8267) - ORCID\n\nhttps://orcid.org/0009-0007-9096-8267 ·  · public API\n\n> …- content: Transmedia Underground Worldbuilder — Mauk Tenieb aka Unkle Maukie, Honey Buzzard/Chrême/Ruzhyo-Bezdna/Ружьё-Бездна, Aube/Rosy Fingers, Plague of Justinian, Malika/Quintina, Naphta-Kerema, Truce/↑héé↑è↑e, Cadaver Synod, Croisière Noire, Grand Colonel, Poisoned Well, Há…\n\n### KORHOGO DIARY | Mauk Tenieb | Substack\n\nhttps://korhogo.substack.com/ ·  · extract of an engine\n\n> # KORHOGO DIARY Science fiction & mythopoiesis through the diary of the Fauna. By Mauk Tenieb · Launched 3 months ago Mighty Fauna Sips your Gas! Here is the Korhogo Fauna, bitches — MOVEMENT 1 Sep 22• Mauk Tenieb 23 Ventôse 233 — and so forth Oct 19• Mauk Tenieb 5 Ventôse 233 — and so forth Oct 15• Mauk Tenieb 12 Pluviôse 233 — and so forth Oct 15• Mauk Tenieb 7 Pluviôse 233 — and so forth Sep 23\n\n### Illbient - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Illbient ·  · http\n\n> * \"Illbient or dub-hop? One generation later, let the experimental hip hop of ’90s Crooklyn-Downtown speak\", Mauk Tenieb, *Medium*, 2026\n\n### About - KORHOGO DIARY\n\nhttps://korhogo.substack.com/about ·  · public index, Exa\n\n> - [KORHOGO DIARY | Mauk Tenieb | Substack](https://korhogo.substack.com/) KORHOGO DIARY | Mauk Tenieb | Substack # KORHOGO DIARY Science fiction & mythopoiesis through the diary of the Fauna. By Mauk Tenieb · Launched 3 months ago Mighty Fauna Sips your Gas! Here is the Korhogo Fauna, bitches — MOVEMENT 1 Sep 22• Mauk Tenieb 23 Ventôse 233 — and so forth ---\n> - [Archive - KORHOGO DIARY](https://korhogo.substack.com/archive) 23 Ventôse 233 — and so forth Oct 19• Mauk Tenieb 5 Ventôse 233 — and so forth Oct 15• Mauk Tenieb 12 Pluviôse 233 — and so forth Oct 15• Mauk Tenieb ### September 2026 7 Pluviôse 233 — and so forth Sep 23• Mauk Tenieb Mi ... Sep 22• Mauk Tenieb ---\n> - [Mighty Fauna Sips your Gas! - by Mauk Tenieb](https://korhogo.substack.com/p/mighty-fauna-sips-your-gas) # Mighty Fauna Sips your Gas! ### Here is the Korhogo Fauna, bitches — MOVEMENT 1 Mauk Tenieb Sep 22, 2026 ∙ Paid 9 Fructidor 232. Diary Tonight I envisioned a whole fictional universe. A lore: a detailed imaginary world, a virtual system, poetic by nature. Korhogo lore. The source? The mystical atm\n\n### Mauk Tenieb – Esiön | clongclongmoo.org\n\nhttps://www.clongclongmoo.org/2021/04/07/mauk-tenieb-esion ·  · extract of an engine\n\n> # [Mauk Tenieb – Esiön](https://clongclongmoo.org/2021/04/07/mauk-tenieb-esion/) Published Date: 7\\. April, 2021 Mauk Tenieb – Esiön [recommended](https://clongclongmoo.org/category/recommendations/) [20k368] ### Mauk Tenieb #### “Esiön” [](https://archive.org/download/20k368/cover.jpg) Can’t help seeing images from Blade Runner. Deckard tiredly gazing at the score on his piano. Roy and Pris in th\n\n### Mighty Fauna Sips your Gas! - by Mauk Tenieb\n\nhttps://korhogo.substack.com/p/mighty-fauna-sips-your-gas ·  · Wayback Machine, copy of 20261019\n\n> Auvergne looms large lately. The videos prove it. Tangible characters rule; I wring them dry. Mauk Tenieb, dogXim, C7H5N3O6. Now Auvergne.\n\n### One Got Fat - Wikipedia\n\nhttps://en.wikipedia.org/wiki/One_Got_Fat ·  · http\n\n> …\\]</sup> \"St. Peter\" by Black Spiders,<sup>\\[10\\]</sup> \"January\" by Venetian Snares,<sup>\\[11\\]</sup> \"Oh, Me; Oh, My\" by Nerf Herder,<sup>\\[12\\]</sup> \"Condotta, Condottiere\" by Mauk Tenieb,<sup>\\[13\\]</sup> and \"Aerosol Ball\" by The Felice Brothers.<sup>\\[14\\]</sup> Since their 2011 Green Naugahyde tour, Primus has played clips of the film during performances of \"Here Come the Bastards.\" A tribute to the …\n> 13. ↑ \"Condotta, Condottiere\". Mauk Tenieb. Archived from the original on December 19, 2021. Retrieved May 24, 2021.\n\n### Esiön by Mauk Tenieb | 20k368 | illbient\n\nhttps://20kbps.net/Releases/mauk-tenieb/esi%C3%B6n/ ·  · http\n\n> …Can't help seeing images from Blade Runner. Deckard tiredly gazing at the score on his piano. Roy and Pris in the Bradbury Building. It's but one evocation though, and Mauk Tenieb's album is lush with them. Murky bars some decades from now, where robot pets scurry around rugged looking patrons. The sand haze in the Texan desert where, just like that, William Burroughs might appear to you in a dre…\n\n### Music Waves Q&A: Fire Beninois - Dipity Lit Mag's Substack\n\nhttps://dipitylitmag.substack.com/p/music-waves-q-and-a-fire-beninois ·  · http\n\n> …> I have to give a shout-out to two musicians I was blessed with meeting since I started Fire Beninois: Mauk Tenieb and Hot Air Balloons. I have the honour of having made one album with each, and to call both of them my friends. You can find their music on all platforms. Just click on whichever cover inspires you the most : they are …\n\n### Recent Music Heroes: Mauk Tenieb – Esiön (2021)\n\nhttps://agier.blogspot.com/2021/07/mauk-tenieb-esion-2021.html ·  · http\n\n> …Minu mp3-mängijas on see album 44 minuti ja 35 sekundiline; tõepoolest, koosnedes vaid ühest kompositsioonist. Teises variandis on see jagatud 8 looks. Prantsuse artisti Mauk Tenieb`i album resoneerub suurepäraselt kunatise kultuurisündmusega – ei, ma ei mõtle olümpiamänge (kuigi jõudumööda vaatan ka seda), vaid taaskord meie ekraanidel (ETV+) linastuv Twin Peaks. Muusika, meeleolud, varjundid, näi…\n\n### MAUK TENIEB Discography - All albums, singles, EPs, and other releases. | Shazam\n\nhttps://www.shazam.com/en-us/artist/mauk-tenieb/1563527629/releases ·  · extract of an engine\n\n> album cover [MAUK TENIEB](https://shazam.com/artist/mauk-tenieb/1563527629) / Releases All Albums Singles EPs All Albums Singles EPs Sort By: Newest Newest Oldest Alphabetical (A-Z) Alphabetical (Z-A) [EP 2024 Waitin' - EP MAUK TENIEB](https://shazam.com/album/1739448403/waitin-ep) [](https://music.apple.com/us/album/waitin-ep/1739448403?itsct=Shazam_web&itscg=30201&mttnagencyid=769459046716559743\n\n### Mauk Tenieb - Slaps\n\nhttps://slaps.com/user/mauktenieb ·  · http\n\n> Sonic lore of KORHOGO: that transmedia music thing which the worldbuilder MAUK TENIEB sees proliferating... And whose 18 denizens—the FAUNA—would fanboy AF over: WordSound Recordings, Warp Records, Ipecac Recordings, Staalplaat, Tesco Organisation, Ek Verlag, Impulse!\n\n### Mauk Tenieb – Record Club\n\nhttps://record.club/artists/mauk-tenieb ·  · public index, Exa\n\n> ## Popular releases by Mauk Tenieb\n> - [Releases by Mauk Tenieb – Record Club](https://record.club/artists/mauk-tenieb/releases/) Releases by Mauk Tenieb – Record Club Person # Mauk Tenieb Followers 0 - Conapt / Erosion Jaune Honey Buzzard ft. Mauk Tenieb Release year 2025 - The Cube - Tribute to Clive Barker Mauk Tenieb Release year 2025 - Malika Mauk Tenieb Release year 2025 - The Fauna Mauk Tenieb Release year 2025 - SpineC\n> - [Tracks by Mauk Tenieb – Record Club](https://record.club/artists/mauk-tenieb/tracks) Tracks by Mauk Tenieb – Record Club Person # Mauk Tenieb 1. Heef (intro) Esiön More options for Heef (intro) 2. Kurva anyád Esiön More options for Kurva anyád 3. Novä Esiön More options for Novä 4. Esiön Esiön More options for Esiön 5. Jean Moulin au Panthéon Esiön More options for Jean Moulin au Pa\n> …- [Death of a Blackshirt - Still raised arms and head but now towards the ground… (2023) by Mauk Tenieb – Record Club](https://record.club/releases/singles/mauk-tenieb-death-of-a-blackshirt-still-raised-arms-and-head-but-now-towards-the-ground-gravity-take) Death of a Blackshirt - Still raised arms and head but now toward…\n\n### MOVEMENT 4 - by Mauk Tenieb - KORHOGO DIARY\n\nhttps://korhogo.substack.com/p/movement-4 ·  · public index, Exa\n\n> MOVEMENT 4 - by Mauk Tenieb - KORHOGO DIARY\n> - [KORHOGO DIARY | Mauk Tenieb | Substack](https://korhogo.substack.com/) # KORHOGO DIARY Science fiction & mythopoiesis through the diary of the Fauna. By Mauk Tenieb · Launched 3 months ago Mighty Fauna Sips your Gas! Here is the Korhogo Fauna, bitches — MOVEMENT 1 Sep 22• Mauk Tenieb 23 Ventôse 233 — and so forth Oct 19• Mauk Tenieb 5 Ventôse 233 — and so forth Oct 15•\n> - [Archive - KORHOGO DIARY](https://korhogo.substack.com/archive) Archive - KORHOGO DIARY 23 Ventôse 233 — and so forth Oct 19• Mauk Tenieb 5 Ventôse 233 — and so forth Oct 15• Mauk Tenieb 12 Pluviôse 233 — and so forth Oct 15• Mauk Tenieb ### September 2026 7 Pluviôse 233 — and so forth Sep 23• Mauk Tenieb Mighty Fauna Sips your Gas! Here is the Korhogo Fauna, bi\n> - [Mighty Fauna Sips your Gas! - by Mauk Tenieb](https://korhogo.substack.com/p/mighty-fauna-sips-your-gas) # Mighty Fauna Sips your Gas! ### Here is the Korhogo Fauna, bitches — MOVEMENT 1 Mauk Tenieb Sep 22, 2026 ∙ Paid 9 Fructidor 232. Diary Tonight I envisioned a whole fictional universe. A lore: a detailed imaginary world, a virtual system, poetic by nature. Korhogo lore. The source? The mystical atm\n\n### Mauk TENIEB - Condotta Condottiere\n\nhttps://www.redcoolmedia.net/download/videos/cinema/video-mauk-tenieb-condotta-condottiere ·  · http\n\n> This is the free video Mauk TENIEB - Condotta Condottiere that can be downloaded, played and edit with our RedcoolMedia movie maker MovieStudio free video editor online and AudioStudio free audio editor online\n> Play, download and edit the free video Mauk TENIEB - Condotta Condottiere.\n> …ns. \\[...\\] Can't help seeing images from Blade Runner. Deckard tiredly gazing at the score on his piano. Roy and Pris in the Bradbury Building. It's but one evocation though, and Mauk Tenieb's album is lush with them. Murky bars some decades from now, where robot pets scurry around rugged looking patrons. The sand haze in the Texan desert where, just like that, William Burroughs might appear to you in a dre…\n> Mauk Tenieb, 2021 (c) images and music\n\n## Accounts and releases under this name elsewhere: 29\n\n- Free Wolf in da Muthafuckin' Sheepfold (Live Mix 132) : Mauk Tenieb : Free Download, Borrow, and Streaming : Internet Archive · https://archive.org/details/mauk-tenieb-freewolf\n- Seez : Mauk Tenieb : Free Download, Borrow, and Streaming : Internet Archive · https://archive.org/details/seez-2\n- 114 : Mauk Tenieb : Free Download, Borrow, and Streaming : Internet Archive · https://archive.org/details/mt-114\n- Mauk Tenieb · https://mauktenieb.github.io/\n- Music | Mauk Tenieb · https://mauktenieb.bandcamp.com/\n- Mauk Tenieb - Condotta Condottiere - YouTube · https://youtube.com/watch?v=krZ274AtymA\n- MaukTenieb (Mauk Tenieb) · GitHub · https://github.com/mauktenieb\n- The Fauna (album) | Mauk Tenieb · https://mauktenieb.bandcamp.com/album/the-fauna-album\n- Mauk Tenieb - YouTube · https://www.youtube.com/@mauktenieb/about\n- Release group “Mauk Tenieb” by Mauk Tenieb - MusicBrainz · https://musicbrainz.org/release-group/17f92922-3068-4b87-9b6e-5a7a70331e67\n- Malika (album) | Mauk Tenieb · https://mauktenieb.bandcamp.com/album/malika-album\n- Mauk Tenieb Official Music - Listen to songs on Bandcamp | Check for Videos on Linktree · https://linktr.ee/mauktenieb\n- Insert Koin — Mauk Tenieb · https://mauktenieb.github.io/insertkoin\n- Mauk Tenieb · https://www.discogs.com/artist/9104440-Mauk-Tenieb\n- Mauk Tenieb - Wikidata · https://www.wikidata.org/wiki/Q141544315\n- Mauk Tenieb (EP) | Mauk Tenieb · https://mauktenieb.bandcamp.com/album/mauk-tenieb-ep-2\n- Medium · https://mauktenieb.medium.com/\n- Korhogo Fauna, aka Hordalék or the Masks — Mauk Tenieb · concept albums, avatars, lore · https://mauktenieb.github.io/katabase\n- ‎La Commune de Paris – Morceau avec paroles par MAUK TENIEB – Apple Music · https://music.apple.com/fr/album/la-commune-de-paris/1608252344?i=1608252350&uo=4\n- Kurva anyád (feat. Földes László - Hobo) - MAUK TENIEB, Földes László - Hobo - Deezer · https://www.deezer.com/track/1346570642\n- Post by @mauktenieb.bsky.social — Bluesky · https://bsky.app/profile/mauktenieb.bsky.social/post/3lbcozfadtt2e\n- MAUK TENIEB - Esiön (2021, full album) · https://vimeo.com/534107712\n- Medium · https://mauktenieb.medium.com/experimental-hip-hop-made-in-90s-crooklyn-downtown-a-k-a-illbient-dub-hop-and-the-like-b1aed4a1f5cc\n- Groupe de parution « HarmincHat » par Mauk Tenieb - MusicBrainz · https://musicbrainz.org/release-group/6a3e750c-483c-4c7a-9046-466cac70c41c\n- Groupe de parution « Malika » par Mauk Tenieb - MusicBrainz · https://musicbrainz.org/release-group/e41c29b8-b856-4172-a99d-221bedc684bb\n- Release group “SHIA-34 (Live Mix 134)” by Mauk Tenieb - MusicBrainz · https://musicbrainz.org/release-group/3e0438c7-a0e1-469c-9ad0-94e14f61c2cf\n- Release group “Marseille” by Mauk Tenieb - MusicBrainz · https://musicbrainz.org/release-group/01d3f112-e53f-4abc-b983-d0be4b429cb8\n- Release group “Jean Misère (Paris Commune of Interzone)” by Mauk Tenieb - MusicBrainz · https://musicbrainz.org/release-group/ef64dcfe-58bd-4ac9-9549-1b3acea7225d\n- GitHub - MaukTenieb/faunator: Tor inside a web page: web and .onion, no extension, no server. WebAssembly over Snowflake · GitHub · https://github.com/MaukTenieb/faunator\n\n## Own pages: 0\n\n\n\n## Answers of the engines that speak of something else: 1\n\n- « El Cabaret Rabioso », un cabaret queer et enragé au Manège de Reims - L'Hebdo du Vendredi · https://news.google.com/rss/articles/CBMisAFBVV95cUxQWDNFWnV6RVZUMU5fLXRMUmpnbDcyUEZNNUtnTXNZUW9FeVF4NF9senFPWmRKdmNqd0dhaVlnS1dBX19yMlMwVHBOakNTdlkzamtYUDlkYThpTFhRdThDSVZ4VEUyLUtWUzBQVDhGelVCLThOTHFpOG45Rmp5QzBsNVZIVDNRLXBRWEo1bUl4d2NRWGxzd0JKeXA4ZXZVMW5TZnprWDA4RVM5ZTlVNXNpUQ?oc=5\n\n## Site https://mauktenieb.github.io/\n\n25 pages read, 276 addresses known.\n\n- robots.txt: present; sitemap declared: https://mauktenieb.github.io/sitemap.xml, https://mauktenieb.github.io/insertkoin/sitemap.xml, https://mauktenieb.github.io/3615/sitemap.xml, https://mauktenieb.github.io/katabase/sitemap.xml, https://mauktenieb.github.io/reporhogo/sitemap.xml, https://mauktenieb.github.io/alchimie-delboy/sitemap.xml\n- llms.txt: present\n- answer engines admitted: OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User, Googlebot, bingbot, Applebot\n- training robots admitted: zero\n- titles used twice or more: Insert Koin — Mauk Tenieb\n\n### Faults, by number of pages\n\n- description of n characters: 14\n- h1 absent or multiple: 9\n- title of n characters: 8\n- og:image absent: 7\n- JSON-LD absent: 4\n- canonical absent: 2\n- n of n images without alt: 2\n- under n characters without script: 1\n\nManque: the ranks of Google, the traffic, the answers of ChatGPT and Gemini: outside the reach of an anonymous visitor; Instagram: shut (too many requests (429)); Vimeo: shut (human check); Last.fm: shut (human check); Rate Your Music: shut (human check); Genius: shut (human check)",
+   "seconds": 119.21,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

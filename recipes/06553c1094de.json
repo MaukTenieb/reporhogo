@@ -1,0 +1,9 @@
+{
+ "url": "https://archive.org/",
+ "goal": "the runtime of the film Night of the Living Dead",
+ "answer": "00:01:59",
+ "steps": [
+  "go https://archive.org/details/bronxny-Night_of_the_Living_Dead",
+  "text #maincontent > div:nth-child(5) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5) > dl:nth-child(1)"
+ ]
+}

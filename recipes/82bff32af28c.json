@@ -1,0 +1,9 @@
+{
+ "url": "https://crates.io/",
+ "goal": "the latest version of the package rand",
+ "answer": "v0.10.5",
+ "steps": [
+  "go https://crates.io/crates/rand",
+  "text body > div:nth-child(3) > main:nth-child(5) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1)"
+ ]
+}

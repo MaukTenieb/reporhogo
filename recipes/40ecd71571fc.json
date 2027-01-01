@@ -1,0 +1,9 @@
+{
+ "url": "https://mauktenieb.bandcamp.com/",
+ "goal": "the release date of the album Stable of Korhogo",
+ "answer": "10 Jun 2024",
+ "steps": [
+  "go https://mauktenieb.bandcamp.com/album/stable-of-korhogo-album",
+  "text body"
+ ]
+}

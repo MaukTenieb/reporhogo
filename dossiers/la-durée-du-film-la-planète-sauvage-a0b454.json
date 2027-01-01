@@ -1,0 +1,65 @@
+{
+ "question": "la durée du film La Planète sauvage",
+ "asked": [
+  "la durée du film La Planète sauvage",
+  "durée film Planète sauvage",
+  "La Planète sauvage",
+  "La Planète sauvage wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/La_Planète_sauvage": "http",
+  "https://fr.wikipedia.org/wiki/La_Planète_sauvage": "http",
+  "https://www.unifrance.org/film/10011/la-planete-sauvage": "public index, Exa",
+  "https://www.larousse.fr/encyclopedie/film/la_Plan%C3%A8te_sauvage/7769": "http",
+  "https://www.afca.asso.fr/ressources/repertoire-cinema-animation/534,La-Planete-sauvage": "http",
+  "https://adrc-asso.org/patrimoine/diffusion/films-et-cycles/la-planete-sauvage": "http",
+  "https://www.cinematheque.fr/film/la-planete-sauvage-49595": "http",
+  "http://www.metafilter.com/mefi/56910": "search extract",
+  "http://dvdtoile.com/Film.php?id=1780": "http",
+  "https://www.planetesauvage.com/cgv": "http",
+  "https://www.cinematheque.fr/film/49595.html": "http",
+  "https://www.idref.fr/273674854": "search extract",
+  "https://tv.apple.com/fr/movie/la-planete-sauvage/umc.cmc.1yl8zxvbhnhsop65ay9zoou1a": "http",
+  "https://www.imdb.com/fr/title/tt0070544/": "public index, Exa"
+ },
+ "claims": [
+  {
+   "answer": "72 minutes",
+   "quote": "on | France Tchécoslovaquie | | Genre | Animation Aventures Science-fiction | | Durée | 72 minutes | | Sortie | 1973 | Pour plus de détails, voir Fiche tec",
+   "source": "https://fr.wikipedia.org/wiki/La_Planète_sauvage",
+   "way": "http"
+  },
+  {
+   "answer": "1 h 12",
+   "quote": "France et Tchécoslovaquie - **Date de sortie :** 1973 - **Son :** couleurs - **Durée :** 1 h 12 - **Prix :** Prix spécial du jury, Cannes 1973 Résumé Sur la",
+   "source": "https://www.larousse.fr/encyclopedie/film/la_Plan%C3%A8te_sauvage/7769",
+   "way": "http"
+  },
+  {
+   "answer": "1 h 11 min",
+   "quote": "29 | | Pourri | 3 | ### Informations Studio : Argos Films Sortie : 1973 Durée : 1 h 11 min Classification : Tout public Régions d’origine : Fran",
+   "source": "https://tv.apple.com/fr/movie/la-planete-sauvage/umc.cmc.1yl8zxvbhnhsop65ay9zoou1a",
+   "way": "http"
+  },
+  {
+   "answer": "1h 12m",
+   "quote": "om/title/tt0070544/technical/) # Technical specifications ## Fantastic Planet - Runtime - 1h 12m(72 min) - Sound mix - Mono - Color - Color(Eastmancolor) - Aspe",
+   "source": "https://www.imdb.com/fr/title/tt0070544/",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "38:53",
+   "quote": "vage | | |---|---| | Film score by | | | Released | 1973 | | Genres | | | Length | 38:53 | | Label | DC Recordings | The film's score was composed by",
+   "source": "https://en.wikipedia.org/wiki/La_Planète_sauvage",
+   "way": "http"
+  },
+  {
+   "answer": "1 h 12 min",
+   "quote": "s Films, Les Films Armorial Année de production 1968 Sortie en France 06/12/1973 Durée 1 h 12 min ## Synopsis Les Draags vivent sur une planète étrange, à",
+   "source": "https://www.unifrance.org/film/10011/la-planete-sauvage",
+   "way": "public index, Exa"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

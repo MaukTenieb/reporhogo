@@ -1,0 +1,59 @@
+{
+ "question": "the birth place of Bill Laswell en.wikipedia.org",
+ "asked": [
+  "the birth place of Bill Laswell en.wikipedia.org",
+  "birth place Bill Laswell en.wikipedia.org",
+  "Bill Laswell",
+  "Bill Laswell wikipedia",
+  "naissance lieu de naissance Bill Laswell fr.wikipedia.org",
+  "where was Bill Laswell born en.wikipedia.org",
+  "place de naissance de Bill Laswell fr.wikipedia.org",
+  "Bill Laswell birthplace en.wikipedia.org"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Bill_Laswell": "http",
+  "https://fr.wikipedia.org/wiki/Bill_Laswell": "http",
+  "https://www.allmusic.com/artist/bill-laswell-mn0000075979": "public index, Exa",
+  "http://www.billlaswell.com/": "search extract",
+  "http://billlaswell.net/": "chrome",
+  "https://alchetron.com/Bill-Laswell": "http",
+  "https://zonker.net/tags/laswell/": "http",
+  "https://www.guitarworld.com/artists/bassists/bill-laswell-on-his-career-with-buckethead-john-lydon-ginger-baker-eddie-hazel": "http",
+  "https://jazzprofiles.com/profile/bill-laswell": "http",
+  "https://www.grammy.com/artists/bill-laswell/14999/": "http",
+  "https://billlaswell.net/track/fade": "chrome",
+  "https://musicbrainz.org/artist/8b7a121c-5b50-4912-ab4c-e49a631a2db0": "chrome",
+  "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/laswell-bill": "http",
+  "http://modreloaded.com/": "http",
+  "https://www.google.com/search?as_eq=wikipedia&q=%22Bill+Laswell%22": "human check",
+  "http://billlaswell.net": "chrome",
+  "https://en.wikipedia.org/wiki/Bill_Laswell_discography": "http",
+  "https://www.allmusic.com/artist/bill-laswell-mn0000075979/biography": "public index, neighbouring pages",
+  "https://billlaswell.bandcamp.com/": "chrome",
+  "http://www.turning-groove.de/DiscoLaswell.html": "Wayback Machine, copy of 20260116",
+  "https://billlaswell.bandcamp.com/album/akashic-bassmatter-raising-america-24-bit": "chrome",
+  "https://go.redirectingat.com?id=92X1583087&xcust=guitarworld_us_9506660080190024173&xs=1&url=https%3A%2F%2Fwww.instagram.com%2Fnagualsite%2F%3Fhl%3Den&sref=https%3A%2F%2Fwww.guitarworld.com": "public index, neighbouring pages",
+  "https://commons.wikimedia.org/wiki/File:Bill-laswell.jpg": "http",
+  "https://daily.redbullmusicacademy.com/2014/03/bill-laswell-introduction/": "http",
+  "https://billlaswell.net": "chrome",
+  "https://musicbrainz.org/release-group/52bd8c59-756f-3982-a5b4-627197bf5359": "chrome",
+  "https://musicbrainz.org/release-group/9f63c114-977d-4f3b-8f98-bd1d336fb866": "chrome",
+  "https://www.last.fm/music/Bill+Laswell": "http"
+ },
+ "claims": [
+  {
+   "answer": "Salem, Illinois",
+   "quote": "Bill Laswell was born William Otis Laswell on February 12, 1955, in Salem, Illinois.",
+   "source": "https://jazzprofiles.com/profile/bill-laswell",
+   "way": "http"
+  },
+  {
+   "answer": "Salem, Illinois",
+   "quote": "Born February 12, 1955 in Salem, Illinois, Laswell had an itinerant childhood, bouncing around Illinois, Kentucky and Texas, before winding up in Albion, Michigan.",
+   "source": "https://daily.redbullmusicacademy.com/2014/03/bill-laswell-introduction/",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

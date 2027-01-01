@@ -1,0 +1,1497 @@
+{
+ "seconds": 122.3,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Étudie la présence Internet de Skiz Fernando",
+   "title": "Étudie la présence Internet de Skiz Fernando",
+   "ok": true,
+   "engines_seen": {
+    "itunes": 0,
+    "wikipedia fr": 2,
+    "wikipedia en": 15,
+    "musicbrainz": 48,
+    "bing": 30,
+    "google news": 3,
+    "internet archive": 3,
+    "mwmbl": 43,
+    "bing news": 0,
+    "deezer": 11,
+    "bluesky": 22,
+    "lemmy": 0,
+    "marginalia": 15,
+    "parallel": 60,
+    "exa": 60
+   },
+   "records": [
+    {
+     "whose": "other",
+     "site": "de.wikipedia.org",
+     "title": "Skiz Fernando, Jr. – Wikipedia",
+     "url": "https://de.wikipedia.org/wiki/Skiz_Fernando,_Jr.",
+     "date": "",
+     "way": "http",
+     "length": 7863,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "bing.com",
+     "title": "Search News",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b376af5f7c544f98c210d8421855c10&url=https%3a%2f%2fwww.premiere.fr%2fStar%2fSpectre&c=11857610378728403715&mkt=en-us",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 227,
+     "engines": "bing news"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Skiz Fernando - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Skiz_Fernando",
+     "date": "",
+     "way": "http",
+     "length": 32145,
+     "engines": "wikipedia en, mwmbl, marginalia, parallel"
+    },
+    {
+     "whose": "other",
+     "site": "wordsound.com",
+     "title": "Skiz Bio",
+     "url": "http://www.wordsound.com/skza.html",
+     "date": "",
+     "way": "http",
+     "length": 2013,
+     "engines": "mwmbl, marginalia, parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "skizsoriginal.com",
+     "title": "The Chef — Skiz's Original",
+     "url": "http://www.skizsoriginal.com/your-tour-guide",
+     "date": "",
+     "way": "http",
+     "length": 1013,
+     "engines": "mwmbl, parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "youtube.com",
+     "title": "The Spice Factory",
+     "url": "https://www.youtube.com/watch?v=bLw4NbJa_Rs",
+     "date": "",
+     "way": "public API",
+     "length": 369,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "riceandcurry.wordpress.com",
+     "title": "Easy Asian Cooking, Part 1 ~ China, Korea, Thailand, Vietnam ~ with Gastronaut Skiz Fernando – Rice & Curry",
+     "url": "https://riceandcurry.wordpress.com/2013/03/01/easy-asian-cooking-part-1-china-korea-thailand-vietnam-with-gastronaut-skiz-fernando/",
+     "date": "2013-03-01",
+     "way": "http",
+     "length": 5650,
+     "engines": "mwmbl, marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "riceandcurry.wordpress.com",
+     "title": "Skiz Fernando – Page 3 – Rice & Curry",
+     "url": "https://riceandcurry.wordpress.com/tag/skiz-fernando/page/3/",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 8519,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "riceandcurry.wordpress.com",
+     "title": "Skiz Fernando – Page 2 – Rice & Curry",
+     "url": "https://riceandcurry.wordpress.com/tag/skiz-fernando/page/2/",
+     "date": "",
+     "way": "http",
+     "length": 8570,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "his",
+     "site": "youtube.com",
+     "title": "Skiz Fernando (Skiz's Original) - YouTube",
+     "url": "https://www.youtube.com/@SkizFernando",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "hypebeast.com",
+     "title": "SKIZ Fernando ‘The Chronicles of DOOM’ Biography Interview | Hypebeast",
+     "url": "https://hypebeast.com/2024/10/s-h-skiz-fernando-the-chronicles-of-doom-unraveling-raps-masked-iconoclast-biography-interview",
+     "date": "2024-10-25",
+     "way": "extract of an engine",
+     "length": 15367,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "riceandcurry.wordpress.com",
+     "title": "Skiz Fernando – Rice & Curry",
+     "url": "https://riceandcurry.wordpress.com/tag/skiz-fernando/",
+     "date": "",
+     "way": "http",
+     "length": 8073,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "npr.org",
+     "title": "Why MF DOOM's 'Operation: Doomsday' is one of the greatest albums of all time : Bullseye with Jesse Thorn : NPR",
+     "url": "https://www.npr.org/2024/11/22/1214662564/bullseye-with-jesse-canonball-mf-doom",
+     "date": "2024-11-22",
+     "way": "http",
+     "length": 2945,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "isni.org",
+     "title": "ISNI 0000000448837053 Skiz Fernando Jr (Gründer und Inhaber d…",
+     "url": "http://isni.org/isni/0000000448837053",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Sensational (musician) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sensational_%28musician%29",
+     "date": "",
+     "way": "http",
+     "length": 7388,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "baltimorebookfest.com",
+     "title": "Skiz Fernando - Baltimore Book Festival 2026",
+     "url": "https://baltimorebookfest.com/speaker/skiz-fernando",
+     "date": "2026-08-15",
+     "way": "http",
+     "length": 596,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "maximumfun.org",
+     "title": "Canonball: Writer, MC Skiz Fernando on MF Doom’s ‘Operation: Doomsday’ | Maximum Fun",
+     "url": "https://maximumfun.org/episodes/bullseye-with-jesse-thorn/canonball-writer-mc-skiz-fernando-on-mf-dooms-operation-doomsday/",
+     "date": "2024-11-22",
+     "way": "Wayback Machine, copy of 20260413",
+     "length": 4116,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "his",
+     "site": "skizfernando.tumblr.com",
+     "title": "Skiz World, Word",
+     "url": "https://skizfernando.tumblr.com/word",
+     "date": "",
+     "way": "http",
+     "length": 3068,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "thepitchkc.com",
+     "title": "KC Public Library brings in writer Skiz Fernando Jr. for presentation on the legacy of rap legend MF Doom",
+     "url": "https://www.thepitchkc.com/kc-public-library-brings-in-writer-skiz-fernando-jr-for-presentation-on-the-legacy-of-rap-legend-mf-doom/",
+     "date": "2025-03-12",
+     "way": "http",
+     "length": 9874,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post by @leonardosalvaggio.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/leonardosalvaggio.bsky.social/post/3lgjgzlhe5c2a",
+     "date": "2025-01-24",
+     "way": "obscura",
+     "length": 442,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @natepatrin.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/natepatrin.bsky.social/post/3mhbr4k7ikk25",
+     "date": "2026-03-17",
+     "way": "chrome",
+     "length": 1009,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "daily.redbullmusicacademy.com",
+     "title": "Industry Rule #4085: S.H. Fernando Jr. on Running An Independent Label | Red Bull Music Academy Daily",
+     "url": "https://daily.redbullmusicacademy.com/2014/06/industry-rule-skiz-fernando",
+     "date": "",
+     "way": "http",
+     "length": 10083,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Spectre (musicien) — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Spectre_%28musicien%29",
+     "date": "",
+     "way": "http",
+     "length": 3210,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Axiom Collection - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Axiom_Collection",
+     "date": "",
+     "way": "http",
+     "length": 9720,
+     "engines": "wikipedia en, marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "exa.ai",
+     "title": "Episode 21 - Skiz Fernando Interview",
+     "url": "https://exa.ai/library/podcast/vd8h5m4mk0t/episode/3t3sz6y3fkk",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "scaruffi.com",
+     "title": "The History of Rock Music. Spectre: biography, discography, reviews, best albums, ratings",
+     "url": "https://www.scaruffi.com/vol5/spectre.html",
+     "date": "",
+     "way": "http",
+     "length": 1063,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "roadsandkingdoms.com",
+     "title": "Skiz Fernando, Author at Roads & Kingdoms",
+     "url": "https://roadsandkingdoms.com/author/sfernando/",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 23523,
+     "engines": "marginalia, exa"
+    },
+    {
+     "whose": "other",
+     "site": "wordsound.com",
+     "title": "wordsoundvision",
+     "url": "http://www.wordsound.com/crooked/skiz.html",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 4410,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "theshfl.com",
+     "title": "Illbient and Beyond · Shfl",
+     "url": "https://theshfl.com/guide/Illbient-and-Beyond",
+     "date": "",
+     "way": "http",
+     "length": 18072,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "discogs.com",
+     "title": "Spectre",
+     "url": "https://www.discogs.com/artist/4991-Spectre",
+     "date": "",
+     "way": "public API",
+     "length": 7812,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Aftermathematics - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Aftermathematics",
+     "date": "",
+     "way": "http",
+     "length": 5626,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @austinmccoy.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/austinmccoy.bsky.social/post/3mvpuqrirbk2g",
+     "date": "2026-09-17",
+     "way": "chrome + public API",
+     "length": 3493,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "riceandcurry.wordpress.com",
+     "title": "Skiz Fernando on YouTube – Rice & Curry",
+     "url": "https://riceandcurry.wordpress.com/2014/11/19/skiz-fernando-on-youtube/",
+     "date": "2014-11-19",
+     "way": "http",
+     "length": 8799,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @sperrstunde.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/sperrstunde.bsky.social/post/3mv3bzf6jo42r",
+     "date": "2026-09-09",
+     "way": "chrome + public API",
+     "length": 2270,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "app.postbox.so",
+     "title": "Skiz Fernando (Skiz's Original) – YouTube Profil-Analyse | Postbox",
+     "url": "https://app.postbox.so/en/explorer/skiz-fernando-skizs-original_1119157",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 1106,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "spectrepan.bandcamp.com",
+     "title": "Ruff Kutz | Spectre",
+     "url": "https://spectrepan.bandcamp.com/album/ruff-kutz?action=buy",
+     "date": "",
+     "way": "chrome",
+     "length": 6441,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @circuitbenders.co.uk — Bluesky",
+     "url": "https://bsky.app/profile/circuitbenders.co.uk/post/3mtby3kic5k2h",
+     "date": "2026-08-17",
+     "way": "extract of an engine",
+     "length": 746,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @dartadams.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/dartadams.bsky.social/post/3lazsg4zfys2j",
+     "date": "2024-11-16",
+     "way": "chrome + public API",
+     "length": 5785,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "letterboxd.com",
+     "title": "‎Crooked (2002) directed by Skiz Fernando • Reviews, film + cast • Letterboxd",
+     "url": "https://letterboxd.com/film/crooked-2002",
+     "date": "",
+     "way": "Wayback Machine, copy of 20251102",
+     "length": 3296,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "mixerno.space",
+     "title": "Skiz Fernando (Skiz's Original) – YouTube subscriber count | Mixerno",
+     "url": "https://mixerno.space/youtube-channel-counter/UC4EgQKKFRCIzJAVGTK-wkHQ",
+     "date": "",
+     "way": "http",
+     "length": 3468,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Spectre - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spectre",
+     "date": "",
+     "way": "http",
+     "length": 4832,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "redemmas.org",
+     "title": "-- Skiz Fernando presents \"The Chronicles of DOOM: Unraveling Rap's Masked Iconoclast\" in conversation with Cullen Enn --",
+     "url": "https://redemmas.org/events/skiz-fernando-presents-the-chronicles-of-doom-unraveling-rap-s-masked-iconoclast-in-conversation-with-cullen-enn/",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 2414,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "oldheadzhiphoppodcast.podbean.com",
+     "title": "Episode 21 - Skiz Fernando Interview | The Old Headz Hip Hop Podcast",
+     "url": "https://oldheadzhiphoppodcast.podbean.com/e/skiz-raw-interview/",
+     "date": "",
+     "way": "http",
+     "length": 426,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "reelsmeals.com",
+     "title": "Chilaw Crab Curry by Skiz Fernando (Skiz's Original) (YouTube recipe)",
+     "url": "https://reelsmeals.com/recipes/chilaw-crab-curry",
+     "date": "",
+     "way": "http",
+     "length": 3084,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "linkedin.com",
+     "title": "Sign Up | LinkedIn",
+     "url": "https://linkedin.com/in/skiz-fernando-687b2124",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 1108,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "vimeo.com",
+     "title": "Skiz Fernando",
+     "url": "https://vimeo.com/user2700566",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "si.realtimesubcount.com",
+     "title": "Skiz Fernando (Skiz's Original) | Live subscribers",
+     "url": "https://si.realtimesubcount.com/UC4EgQKKFRCIzJAVGTK-wkHQ",
+     "date": "",
+     "way": "http",
+     "length": 1852,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "silent-watcher.net",
+     "title": "Bill Laswell Discography",
+     "url": "http://www.silent-watcher.net/billlaswell/discography/uvw/wscd050.html",
+     "date": "",
+     "way": "http",
+     "length": 6500,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "brainwashed.com",
+     "title": "Brainwashed - Spectre, \"The Last Shall Be First\"",
+     "url": "https://brainwashed.com/index.php?Itemid=855&catid=101&id=26427%3Aspectre-qthe-last-shall-be-firstq&option=com_content&view=article",
+     "date": "",
+     "way": "http",
+     "length": 4258,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "shadowsnake.com",
+     "title": "Links | Shadowsnake Logbook",
+     "url": "https://www.shadowsnake.com/links/",
+     "date": "",
+     "way": "http",
+     "length": 2229,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "flickchart.com",
+     "title": "Skiz Fernando - Movie Reviews",
+     "url": "https://www.flickchart.com/professional/skiz-fernando-0x0-1bf8a5/reviews",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "daily.bandcamp.com",
+     "title": "A Guide to Bill Laswell and Axiom | Bandcamp Daily",
+     "url": "https://daily.bandcamp.com/lists/bill-laswell-axiom-list",
+     "date": "2016-10-12",
+     "way": "chrome",
+     "length": 8432,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "wordsound.com",
+     "title": "Wordsound Records: : WS50: The Video Album",
+     "url": "http://www.wordsound.com/catalog/WSCD050.html",
+     "date": "",
+     "way": "http",
+     "length": 4943,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "thewire.co.uk",
+     "title": "Wordsound founder Skiz Fernando publishes cookery book - The Wire",
+     "url": "https://www.thewire.co.uk/news/19035/wordsound-founder-skiz-fernando-publishes-cookery-book",
+     "date": "",
+     "way": "http",
+     "length": 1329,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "blurb.com",
+     "title": "Member Profile: Skiz Fernando | Blurb Books",
+     "url": "https://www.blurb.com/user/Skiz",
+     "date": "",
+     "way": "http",
+     "length": 1828,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "rephonic.com",
+     "title": "Listener Numbers, Contacts, Similar Podcasts - Broken Record",
+     "url": "https://rephonic.com/podcasts/broken-record-with-rick-rubin-malcolm-gladwell-bru",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 11552,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "exclaim.ca",
+     "title": "Wordsound WS50: The Video Album | Exclaim!",
+     "url": "https://exclaim.ca/music/article/wordsound-ws50_video_album",
+     "date": "",
+     "way": "Wayback Machine, copy of 20210731",
+     "length": 1741,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "noteatingoutinny.com",
+     "title": "Coconut Curry Butternut Squash Soup – Not Eating Out in New York",
+     "url": "https://noteatingoutinny.com/2009/10/21/coconut-curry-butternut-squash-soup/",
+     "date": "",
+     "way": "http",
+     "length": 9416,
+     "engines": "marginalia"
+    },
+    {
+     "whose": "other",
+     "site": "artsatl.org",
+     "title": "Skiz Fernando in conversation with Chad Radford: The Chronicles of DOOM - ARTS ATL",
+     "url": "https://www.artsatl.org/event/skiz-fernando-in-conversation-with-chad-radford-the-chronicles-of-doom/",
+     "date": "",
+     "way": "http",
+     "length": 1685,
+     "engines": "marginalia"
+    }
+   ],
+   "platforms": [
+    {
+     "platform": "YouTube",
+     "address": "https://www.youtube.com/@skizfernando",
+     "state": "nothing under this address",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Bandcamp",
+     "address": "https://skizfernando.bandcamp.com/music",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "SoundCloud",
+     "address": "https://soundcloud.com/skizfernando",
+     "state": "nothing under this address",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Substack",
+     "address": "https://skizfernando.substack.com/archive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Medium",
+     "address": "https://medium.com/@skizfernando",
+     "state": "shut (human check)",
+     "way": "public API",
+     "last": ""
+    },
+    {
+     "platform": "GitHub",
+     "address": "https://github.com/skizfernando",
+     "state": "nothing under this address",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Bluesky",
+     "address": "https://bsky.app/profile/skizfernando.bsky.social",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "Instagram",
+     "address": "https://www.instagram.com/skizfernando/",
+     "state": "shut (too many requests (429))",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "TikTok",
+     "address": "https://www.tiktok.com/@skizfernando",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "X",
+     "address": "https://x.com/skizfernando",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Facebook",
+     "address": "https://www.facebook.com/skizfernando",
+     "state": "nothing under this address",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Vimeo",
+     "address": "https://vimeo.com/skizfernando",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Last.fm",
+     "address": "https://www.last.fm/music/Skiz+Fernando",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Rate Your Music",
+     "address": "https://rateyourmusic.com/artist/skiz-fernando",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Genius",
+     "address": "https://genius.com/artists/Skiz-fernando",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Linktree",
+     "address": "https://linktr.ee/skizfernando",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    }
+   ],
+   "way": "do, situation",
+   "understood": {
+    "kind": "situation",
+    "subject": "Skiz Fernando",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "les rangs de Google, la fréquentation, les réponses de ChatGPT et de Gemini : hors de portée d'un visiteur anonyme",
+    "Substack: fermée (contrôle humain)",
+    "Medium: fermée (contrôle humain)",
+    "Instagram: fermée (too many requests (429))",
+    "X: fermée (contrôle humain)",
+    "Vimeo: fermée (contrôle humain)",
+    "Last.fm: fermée (contrôle humain)",
+    "Rate Your Music: fermée (contrôle humain)",
+    "Genius: fermée (contrôle humain)",
+    "le site propre du nom : zéro trouvé"
+   ],
+   "steps": [
+    "  0.0 s  understands: situation, subject « Skiz Fernando »",
+    "  0.0 s  asks the engines and the bases, reads what speaks of the name",
+    "  0.0 s  knocks at 16 platforms",
+    "102.4 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n## À faire, par importance\n\n1. zéro page à l'adresse attendue sur YouTube, Bandcamp, SoundCloud, GitHub, TikTok, Facebook, Linktree (le compte existe peut-être à une autre adresse)\n\n## Plateformes\n\n- YouTube: zéro page à cette adresse · https://www.youtube.com/@skizfernando\n- Bandcamp: zéro page à cette adresse · https://skizfernando.bandcamp.com/music · chrome\n- SoundCloud: zéro page à cette adresse · https://soundcloud.com/skizfernando · obscura\n- Substack: fermée (contrôle humain) · https://skizfernando.substack.com/archive\n- Medium: fermée (contrôle humain) · https://medium.com/@skizfernando · public API\n- GitHub: zéro page à cette adresse · https://github.com/skizfernando\n- Bluesky: lue, au nom cherché · https://bsky.app/profile/skizfernando.bsky.social · chrome\n- Instagram: fermée (too many requests (429)) · https://www.instagram.com/skizfernando/\n- TikTok: zéro page à cette adresse · https://www.tiktok.com/@skizfernando · chrome\n- X: fermée (contrôle humain) · https://x.com/skizfernando\n- Facebook: zéro page à cette adresse · https://www.facebook.com/skizfernando · obscura\n- Vimeo: fermée (contrôle humain) · https://vimeo.com/skizfernando\n- Last.fm: fermée (contrôle humain) · https://www.last.fm/music/Skiz+Fernando\n- Rate Your Music: fermée (contrôle humain) · https://rateyourmusic.com/artist/skiz-fernando\n- Genius: fermée (contrôle humain) · https://genius.com/artists/Skiz-fernando\n- Linktree: zéro page à cette adresse · https://linktr.ee/skizfernando · chrome\n\n## Rangs sur le nom seul\n\n- internet archive: zéro adresse propre sur 3, 0 citent le nom\n- bing: zéro adresse propre sur 10, 0 citent le nom\n- itunes: zéro adresse propre sur 12, 0 citent le nom\n- bluesky: zéro adresse propre sur 15, 9 citent le nom\n- bing news: zéro adresse propre sur 1, 1 citent le nom\n- google news: zéro adresse propre sur 2, 0 citent le nom\n- wikipedia fr: zéro adresse propre sur 2, 1 citent le nom\n- deezer: zéro adresse propre sur 12, 0 citent le nom\n- lemmy: muet (0)\n- exa: 1 adresses propres sur 10, la première au rang 4\n- wikipedia en: zéro adresse propre sur 8, 5 citent le nom\n- musicbrainz: muet (HTTP 503)\n- mwmbl: zéro adresse propre sur 8, 8 citent le nom\n- parallel: zéro adresse propre sur 10, 8 citent le nom\n- marginalia: muet (TimeoutError)\n\n## Fiches dans les bases\n\n- Wikidata Q2292612: Spectre, American rapper, record producer\n  24 propriétés, 4 article d'encyclopédie, descriptions en de, fa, nb, da, nn, sv, en, nl, he, fr, pap, cy, tr, bn, as, es\n- MusicBrainz: Skiz Fernando, Jr.,  https://musicbrainz.org/artist/27600063-b99f-410a-93b0-28f85afe8c9c\n- Wikipedia: Aftermathematics (en); Skiz Fernando (en); Illbient (en); Spectre (en); Axiom Collection (en)\n- Wikipédia: Spectre (musicien) (fr)\n- Internet Archive: 3 items\n- OpenAlex: 0 works\n\n## Ce qu'en disent les tiers : 55 pages, 40 sites\n\n### Skiz Fernando, Jr. – Wikipedia\n\nhttps://de.wikipedia.org/wiki/Skiz_Fernando,_Jr. ·  · http\n\n> …r Likkle Jer alias *Megabyte* vier Jahre lang die wöchentliche Radioshow *The Dub Frequency* moderierte. Dies verstärkte den gemeinsamen Wunsch, selbst Musik zu machen. 1991 zogen Skiz Fernando und Likkle Jer nach New York, wo sie im Brooklyner Stadtteil Williamsburg auf den Reggae-Dub-Artist Dr. Israel trafen, der dort mit den *Bass Mind Studios* ein eigenes Aufnahmestudio besaß. In diesem kreativen Umfeld ve…\n> …Seinen Lebensunterhalt bestritt Skiz Fernando als Musikjournalist für Fanzines und Musikmagazine, wie die amerikanische Ausgabe des Rolling Stone, aber auch mit Artikeln für die New York Times und *Vibe*.<sup>\\[3\\]</sup> Im Jahr 1994 veröffentlichte er mit *The New…\n> Als der Hip-Hop-Produzent Prince Paul nach drei Alben seine Zusammenarbeit mit De La Soul beendete, veröffentlichte Skiz Fernando 1996 dessen Solodebüt *Psychoanalysis (What Is It ?)* auf WordSound (wiederveröffentlicht auf Tommy Boy Records).<sup>\\[8\\]</sup>\n\n### Search News\n\nhttp://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b376af5f7c544f98c210d8421855c10&url=https%3a%2f%2fwww.premiere.fr%2fStar%2fSpectre&c=11857610378728403715&mkt=en-us ·  · extract of an engine\n\n> Le port du masque est obligatoire Ce pourrait être la devise de Skiz Fernando : Spectre est l'un de ses nombreux pseudos avec Slotek, The Eye et The Ill Saint. A cela se rajoute les multiples projets ...\n\n### Skiz Fernando - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Skiz_Fernando ·  · http\n\n> …During his time in Harvard, Skiz Fernando would listen to the *Street Beat* show on WHRB, a student radio station.<sup>\\[12\\]</sup> The show was hosted by two Harvard College students, David Mays and Jonathan Shecter, who would later create *The Source*. Starte…\n> …Working as a journalist allowed Skiz Fernando to make connections in the music industry, giving him an opportunity to launch his own music career. In 1993, while working on a review for Material's *Hallucination Engine*, Fernando contacted the band's bassist Bill L…\n> …WordSound released its first albums in 1994: *The Red Shift* compilation album and *Scarab* by the band Scarab.<sup>\\[19\\]</sup> The band initially consisted of Skiz Fernando and his friend Professor Shehab.<sup>\\[20\\]</sup> During that time, Fernando was trying to capture the music of like-minded artists around himself. The resulting compilation *Certified Dope, Vol. 1* was released on Word…\n\n### Skiz Bio\n\nhttp://www.wordsound.com/skza.html ·  · http\n\n> …| S.H. Fernando Jr. a.k.a. \"Skiz\" **Bio** Skiz Fernando strikes a singular figure in the music industry. After graduating from Harvard and the Columbia University School of Journalism, he began his career as a music journalist for *The Source* magazine. He parlayed his knowl…\n\n### The Chef — Skiz's Original\n\nhttp://www.skizsoriginal.com/your-tour-guide ·  · http\n\n> …Culinary assassin Skiz Fernando is a chef, cookbook author, and gastronaut. He published *The New York Times* notable cookbook, **Rice & Curry: Sri Lankan Home Cooking** (Hippocrene Books) in 2012, and also showed Anthony Bourdain around the island fo…\n> **Contacts**: curryfiend@gmail.com /Facebook: Skiz’s Original/ Twitter @SkizFernando/ 410-733-0566\n\n### The Spice Factory\n\nhttps://www.youtube.com/watch?v=bLw4NbJa_Rs ·  · public API\n\n> - author_name: Skiz Fernando (Skiz's Original)\n\n### Easy Asian Cooking, Part 1 ~ China, Korea, Thailand, Vietnam ~ with Gastronaut Skiz Fernando – Rice & Curry\n\nhttps://riceandcurry.wordpress.com/2013/03/01/easy-asian-cooking-part-1-china-korea-thailand-vietnam-with-gastronaut-skiz-fernando/ · 2013-03-01 · http\n\n> # Easy Asian Cooking, Part 1 ~ China, Korea, Thailand, Vietnam ~ with Gastronaut Skiz Fernando\n> …Skiz Fernando returns to Hill Center to take you on a culinary tour of the Far East without ever leaving the kitchen. In this two-hour, hands-on class, Skiz seeks to demystify Asian ingredients and techniques as he instructs you in t…\n\n### Skiz Fernando – Page 3 – Rice & Curry\n\nhttps://riceandcurry.wordpress.com/tag/skiz-fernando/page/3/ ·  · extract of an engine\n\n> Tag: Skiz Fernando Here’s another quick, easy, and delicious one from the Pan Asian files. This one comes from Vietnam, which is one of my ultimate dinin…\n\n### Skiz Fernando – Page 2 – Rice & Curry\n\nhttps://riceandcurry.wordpress.com/tag/skiz-fernando/page/2/ ·  · http\n\n> When I got into this cooking game some 8 years ago, I never dreamed I would be an executive chef at a restaurant, or write a cookbook, or even have my own line of spices. But a lot of hard work, and a passion for food has got me to where I am today. At my … Continue reading Skiz Fernando on YouTube\n\n### SKIZ Fernando ‘The Chronicles of DOOM’ Biography Interview | Hypebeast\n\nhttps://hypebeast.com/2024/10/s-h-skiz-fernando-the-chronicles-of-doom-unraveling-raps-masked-iconoclast-biography-interview · 2024-10-25 · extract of an engine\n\n> In The MF DOOM Biography ‘The Chronicles of DOOM’, SKIZ Fernando Gives Us Some Form of Closure ## The author and music journalist knows that no one will ever be able to unmask the enigmatic MF DOOM, and he’s just fine with that. s h SKIZ Fernando The Chronicles of DOOM Unraveling Rap's Masked Iconoclast Biography Interview Astra Publishing House/Cheryl Kinion # In The MF DOOM Biography ‘The Chroni\n\n### Skiz Fernando – Rice & Curry\n\nhttps://riceandcurry.wordpress.com/tag/skiz-fernando/ ·  · http\n\n> Please join me for a light, healthy, SPICY dinner on Thursday: https://www.eventbrite.com/e/an-introduction-to-rice-curry-sri-lankan-home-cooking-with-gastronaut-skiz-fernando-bazaar-spices-tickets-26312953753 Continue reading Rice & Curry @ Union Market DC, Thursday, July 21st\n> Join Skiz Fernando on a unique tour of Sri Lanka Continue reading New Horizons for The New Year\n\n### Why MF DOOM's 'Operation: Doomsday' is one of the greatest albums of all time : Bullseye with Jesse Thorn : NPR\n\nhttps://www.npr.org/2024/11/22/1214662564/bullseye-with-jesse-canonball-mf-doom · 2024-11-22 · http\n\n> … one of the greatest albums of all time : Bullseye with Jesse Thorn** **Canonball is a segment that takes a closer look at albums that should be considered classics. This time, MC Skiz Fernando joins Bullseye to discuss the game changing album *Operation: Doomsday* by MF DOOM. Skiz just released a book that records the life and death of the hip-hop legend. It's called *The Chronicles of DOOM: Unraveling Rap's …\n> …This week, we will hear from Skiz Fernando. He's a writer, MC, producer and record label owner. He's written for The Source, The New York Times and Rolling Stone, to name a few. Skiz just wrote a new book, a biography of the late rapper MF DOOM, one of the most …\n\n### ISNI 0000000448837053 Skiz Fernando Jr (Gründer und Inhaber d…\n\nhttp://isni.org/isni/0000000448837053 ·  · extract of an engine\n\n> ISNI 0000000448837053 Skiz Fernando Jr (Gründer und Inhaber d…\n\n### Sensational (musician) - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Sensational_%28musician%29 ·  · http\n\n> In 2002, the Wordsound record label released the film *Crooked*, which starred Sensational as an underground rapper.<sup>\\[4\\]</sup>. Producer Skiz Fernando explained: \"I was just inspired by the life of Sensational, seeing how this guy lived, all the stuff he was into. The movie is partially based on his life, partly fictionalised.\"<sup>\\[3\\]</sup>\n\n### Skiz Fernando - Baltimore Book Festival 2026\n\nhttps://baltimorebookfest.com/speaker/skiz-fernando · 2026-08-15 · http\n\n> ## Austin McCoy presents “Living in a D.A.I.S.Y. Age: The Music, Culture, and World De La Soul Made” in conversation w/Skiz Fernando\n\n### Canonball: Writer, MC Skiz Fernando on MF Doom’s ‘Operation: Doomsday’ | Maximum Fun\n\nhttps://maximumfun.org/episodes/bullseye-with-jesse-thorn/canonball-writer-mc-skiz-fernando-on-mf-dooms-operation-doomsday/ · 2024-11-22 · Wayback Machine, copy of 20260413\n\n> # Canonball: Writer, MC Skiz Fernando on MF Doom’s ‘Operation: Doomsday’\n> …Canonball is a segment that takes a closer look at albums that should be considered classics. This time, MC Skiz Fernando joins Bullseye to discuss the game changing album *Operation: Doomsday* by MF Doom. Skiz just released a book that records the life and death of the hip-hop legend. It’s called *The Chronicles of DOOM: Unraveling Rap’s …\n> …This week, we will hear from Skiz Fernando. He’s a writer, MC, producer and record label owner. He’s written for The Source, The New York Times and Rolling Stone, to name a few. Skiz just wrote a new book, a biography of the late rapper MF Doom, one of the most …\n> ### Liked Canonball: Writer, MC Skiz Fernando on MF Doom’s ‘Operation: Doomsday’? Listen to these next...\n\n### Post by @leonardosalvaggio.bsky.social — Bluesky\n\nhttps://bsky.app/profile/leonardosalvaggio.bsky.social/post/3lgjgzlhe5c2a · 2025-01-24 · obscura\n\n> I invited music writer Skiz Fernando to my YouTube channel for an interview about the story of the most incredible hip hop group ever, the Wu-Tang Clan.\n\n### Post de @natepatrin.bsky.social — Bluesky\n\nhttps://bsky.app/profile/natepatrin.bsky.social/post/3mhbr4k7ikk25 · 2026-03-17 · chrome\n\n> (kiiiiiiiiinda wish Skiz Fernando knew this when he wrote that book and thought my Pitchfork review of 'Born Like This' was \"begrudging\")\n\n### Industry Rule #4085: S.H. Fernando Jr. on Running An Independent Label | Red Bull Music Academy Daily\n\nhttps://daily.redbullmusicacademy.com/2014/06/industry-rule-skiz-fernando ·  · http\n\n> …ules that they’ve learned throughout their time in the business. Record deals, booking agents, getting your publishing sorted and more. Our latest edition features Wordsound owner Skiz Fernando.…\n\n### Spectre (musicien) — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Spectre_%28musicien%29 ·  · http\n\n> | Nom de naissance | Skiz Fernando |\n> **Spectre**, de son vrai nom **Skiz Fernando**, est un musicien, rappeur et producteur de musique électronique américain. À la tête du label WordSound, sa musique réputée pour sa noirceur figure parmi les chefs de file de l'illbient.\n\n### Axiom Collection - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Axiom_Collection ·  · http\n\n> 7. Wordsound I-Powa – \"Dungeon of Dub\" (Skiz Fernando) – 5:33\n> - Skiz Fernando & Sassan Ghari – sounds\n\n### Episode 21 - Skiz Fernando Interview\n\nhttps://exa.ai/library/podcast/vd8h5m4mk0t/episode/3t3sz6y3fkk ·  · extract of an engine\n\n> # Episode 21 - Skiz Fernando Interview - **Podcast:** [The Old Headz Hip Hop Podcast](https://exa.ai/library/podcast/vd8h5m4mk0t) - **Published:** 2026-11-20T12:28:00+00:00 - **Duration:** 76:27.384 - **Language:** en - **Episode:** 22 - **Guests:** Skiz Fernando ## Transcript ... Today, we're interviewing hip hop journalist, author, and producer, Skiz Fernando. But first, Benj and I are going to \n\n### The History of Rock Music. Spectre: biography, discography, reviews, best albums, ratings\n\nhttps://www.scaruffi.com/vol5/spectre.html ·  · http\n\n> …| (Clicka qua per la versione Italiana) New York's illbient producer Spectre (Skiz Fernando), the founder of the label Wordsound, developed a unique style that fused hip-hop, dub and industrial music. His all-instrumental soundscapes were best deployed on the imposing gothic post-apocalyptic trilogy of **The I…\n\n### Skiz Fernando, Author at Roads & Kingdoms\n\nhttps://roadsandkingdoms.com/author/sfernando/ ·  · extract of an engine\n\n> Skiz Fernando. Join our newsletter to get exclusives on where our correspondents travel, what they eat, where they stay. Free to sign up\n\n### wordsoundvision\n\nhttp://www.wordsound.com/crooked/skiz.html ·  · extract of an engine\n\n> Operation: WordSoundVision Code Word: Crooked Skiz Fernando Writer/Producer/Director Skiz, aka S.H. Fernando Jr, strikes a singular figure in the media community. After graduating from Harvard and the Columbia University School of Journalism...\n\n### Illbient and Beyond · Shfl\n\nhttps://theshfl.com/guide/Illbient-and-Beyond ·  · http\n\n> …Working along similar lines at the same time was Skiz Fernando, a hip-hop journalist and beatmaker who pioneered an extremely dark, ominous style under the name Spectre. He founded the WordSound label with some spiritual and financial encouragement from Laswell, and released dozens…\n> …Scarab was a collaboration between WordSound Recordings founder/mastermind Skiz Fernando and Professor Shehab, an Iranian refugee and art school graduate. The Professor’s collection of tablas and Middle Eastern hand drums, and deep knowledge of Persian music, blended well with Fernando’s interest in dub and…\n> …Back in the mid to late 1990s, when Brooklyn was still dangerous, the WordSound label crept out of the Williamsburg/Greenpoint sewers. Run by journalist and producer Skiz Fernando and a crew of like-minded explorers, they made dub with impossibly deep bass (sometimes with help from Bill Laswell) and a mystical, psychedelic perspective. This compilation lays out a sound and a worldview that the la…\n\n### Spectre\n\nhttps://www.discogs.com/artist/4991-Spectre ·  · public API\n\n> - disambiguation: electronic/hip-hop producer Skiz Fernando Jr.\n\n### Aftermathematics - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Aftermathematics ·  · http\n\n> | 3. | \"Scratch Code\" | Skiz Fernando, Bill Laswell, Derek Showard | 5:53 |\n> | 7. | \"Lo-Tek\" | Skiz Fernando, Bill Laswell, Derek Showard | 5:33 |\n> | 9. | \"Posthuman\" | Skiz Fernando, Bill Laswell, Derek Showard | 4:30 |\n> | 10. | \"Dark Black\" | Skiz Fernando, Bill Laswell, Derek Showard | 5:44 |\n\n### Post de @austinmccoy.bsky.social — Bluesky\n\nhttps://bsky.app/profile/austinmccoy.bsky.social/post/3mvpuqrirbk2g · 2026-09-17 · chrome + public API\n\n> I'm doing a book event at the Baltimore Book Fest @redemmas.org this weekend! I'll be in conversation with SKIZ Fernando, who's published books about hip hop culture, Wu-Tang, and DOOM.\n> …- alt: Image is a multi-colored (light green, dark green, orange, forest green--I think?) flyer for a book talk at the Baltimore Book Festival with SKIZ Fernando. A headshot of me appears on the left and SKIZ's headshot appears on the right. They are below my name in large letters \"In conversation with SKIZ FERNANDO.\" The important information: Saturday, September 19, 5PM on the…\n> - text: I'm doing a book event at the Baltimore Book Fest @redemmas.org this weekend! I'll be in conversation with SKIZ Fernando, who's published books about hip hop culture, Wu-Tang, and DOOM. Join us! Saturday at Red Emmas at 5pm! Should be fun.\n\n### Skiz Fernando on YouTube – Rice & Curry\n\nhttps://riceandcurry.wordpress.com/2014/11/19/skiz-fernando-on-youtube/ · 2014-11-19 · http\n\n> …ail in their first few months, but show me the money, and I’m game. But my proudest achievement in this whole realm of food so far has got to be my YouTube channel, simply called *Skiz Fernando*.…\n> ## Please subscribe to Skiz Fernando on YouTube today!!!!\n> ## 7 thoughts on “Skiz Fernando on YouTube”\n> 1. Pingback: Skiz Fernando on YouTube | සතුටු වැස්ස බ්ලොග් කියවනය\n\n### Post de @sperrstunde.bsky.social — Bluesky\n\nhttps://bsky.app/profile/sperrstunde.bsky.social/post/3mv3bzf6jo42r · 2026-09-09 · chrome + public API\n\n> Do 10.09.26 20:00h Hafenklang Goldener Salon R.I.P. Sensational \\*\\*\\*\\* Film: \" Crooked (by WordSound Skiz Fernando) \" #hamburg #hh1009\n> - text: Do 10.09.26 20:00h Hafenklang Goldener Salon R.I.P. Sensational **** Film: \" Crooked (by WordSound Skiz Fernando) \" #hamburg #hh1009\n\n### Skiz Fernando (Skiz's Original) – YouTube Profil-Analyse | Postbox\n\nhttps://app.postbox.so/en/explorer/skiz-fernando-skizs-original_1119157 ·  · public index, Exa\n\n> Skiz Fernando (Skiz's Original) – YouTube Profil-Analyse | Postbox\n> …- [Skiz Fernando (Skiz's Original) – YouTube Profil-Analyse | Postbox](https://app.postbox.so/de/explorer/skiz-fernando-skizs-original_1119157) Skiz Fernando (Skiz's Original) – YouTube Profil-Analyse | Postbox # Skiz Fernando (Skiz's O…\n\n### Ruff Kutz | Spectre\n\nhttps://spectrepan.bandcamp.com/album/ruff-kutz?action=buy ·  · chrome\n\n> PAN digs into the archives of WordSound label founder Skiz Fernando Jr. (a.k.a. Spectre) to reissue his 1998 experimental hip-hop mixtape, Ruff Kutz, originally released as an extremely limited edition cassette. A 90 minute, mixtape featuring hits and remixes, previ- ously unreleased tracks, and dub-plate specials featuring Sensational, Mr Dead, Bill Las- well, Jungle Brothers, Kevin Martin and many more.\n\n### Post de @circuitbenders.co.uk — Bluesky\n\nhttps://bsky.app/profile/circuitbenders.co.uk/post/3mtby3kic5k2h · 2026-08-17 · extract of an engine\n\n> Article by Skiz Fernando of Spectre / Wordsound medium.com/@shfernandoj...\n\n### Post de @dartadams.bsky.social — Bluesky\n\nhttps://bsky.app/profile/dartadams.bsky.social/post/3lazsg4zfys2j · 2024-11-16 · chrome + public API\n\n> Went to Vinyl Index to see Brian Coleman interview Skiz Fernando about his DOOM book. Hell of a talk.\n> - text: Went to Vinyl Index to see Brian Coleman interview Skiz Fernando about his DOOM book. Hell of a talk.\n\n### ‎Crooked (2002) directed by Skiz Fernando • Reviews, film + cast • Letterboxd\n\nhttps://letterboxd.com/film/crooked-2002 ·  · Wayback Machine, copy of 20251102\n\n> Sensational Daniel Dejesus Matt Dawson Jon Shecter Smooth Eunice Liriano Futura Mr. Dead Nydia Ocasio Floyd Bobb Ras Kush Scotty Hard Tony Maimone Lloyd Prendergast Honeychild Torbitt Schwartz Shannon Moore Steven Santiago Nyikka McGhee Black Chameleon Ahmad 'Loco' Johnson Marvin \"Spade\" Benoit Skiz Fernando Nick Spooner Dave Collupy Mario Salerno Vance Vernon Wilder Setzer Karen Now Show All… Jodi Montana\n> …Fun and sincere ultra-low-budget movie directed by Wordsound label boss Skiz Fernando starring enigmatic and under-appreciated rapper Sensational, and Daniel Dejesus effectively playing the character of Skiz himself, with some supporting roles played by other artists on the label. All about being an arti…\n\n### Skiz Fernando (Skiz's Original) – YouTube subscriber count | Mixerno\n\nhttps://mixerno.space/youtube-channel-counter/UC4EgQKKFRCIzJAVGTK-wkHQ ·  · http\n\n> # Skiz Fernando (Skiz's Original) YouTube subscriber count\n> ## About Skiz Fernando (Skiz's Original)\n> YouTube rounds the public subscriber count for Skiz Fernando (Skiz's Original). Mixerno shows an estimate between updates when one is available. The graph records the values shown while this page is open.\n> Search another YouTube profileOpen Skiz Fernando (Skiz's Original) on YouTube\n\n### Spectre - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Spectre ·  · http\n\n> - Spectre (musician), alias of producer and rapper Skiz Fernando\n\n### -- Skiz Fernando presents \"The Chronicles of DOOM: Unraveling Rap's Masked Iconoclast\" in conversation with Cullen Enn --\n\nhttps://redemmas.org/events/skiz-fernando-presents-the-chronicles-of-doom-unraveling-rap-s-masked-iconoclast-in-conversation-with-cullen-enn/ ·  · extract of an engine\n\n> Skiz Fernando presents, The Chronicles of DOOM: Unraveling Rap's Masked Iconoclast, in conversation with Cullen Enn This event has already happened. Wednesday, October 30th 2024 7:00 pm Red Emma's. RSVP now. The definitive biography of MF DOOM...\n\n### Episode 21 - Skiz Fernando Interview | The Old Headz Hip Hop Podcast\n\nhttps://oldheadzhiphoppodcast.podbean.com/e/skiz-raw-interview/ ·  · http\n\n> Episode 21 - Skiz Fernando Interview\n\n### Chilaw Crab Curry by Skiz Fernando (Skiz's Original) (YouTube recipe)\n\nhttps://reelsmeals.com/recipes/chilaw-crab-curry ·  · http\n\n> Recipe by **Skiz Fernando (Skiz's Original)** on YouTubeAdded 20 October 2026.\n> ## Skiz Fernando (Skiz's Original) made this.\n> The recipe comes from Skiz Fernando (Skiz's Original)’s YouTube video. ReelsMeals wrote it down from the caption and the voiceover. Check the original if something looks off, and for anything about allergens.\n> Are you Skiz Fernando (Skiz's Original) and want this changed? Email \\[email protected\\].\n\n### Sign Up | LinkedIn\n\nhttps://linkedin.com/in/skiz-fernando-687b2124 ·  · extract of an engine\n\n> Position: WordSound Recordings, Skiz's Original Spice Blends CEO 1994-01-01 Experience: WordSound Recordings, Skiz's Original Spice Blends 1994-01-01 CEO Experience Seniority: Chief X Officer (CxO) Executive Experience Job Function: Business Development Sales Experience Employment Type: Full-time Experience Academic Qualification: Bachelor Degree ... Url Resources: personal website personal websit\n\n### Skiz Fernando (Skiz's Original) | Live subscribers\n\nhttps://si.realtimesubcount.com/UC4EgQKKFRCIzJAVGTK-wkHQ ·  · http\n\n> ## About ⁨Skiz Fernando (Skiz's Original)⁩\n\n### Bill Laswell Discography\n\nhttp://www.silent-watcher.net/billlaswell/discography/uvw/wscd050.html ·  · http\n\n> \"Pillars Of Smoke\" directed by Skiz Fernando and Panoptic\n> …Beginning with the very apt quote 'Music is our secret society' director Skiz Fernando takes us from 1994 to the present day, giving profiles of all the interesting characters who feature on his label along the way, not to mention some star names in the world of hip-hop and dub who drop jewels of knowledg…\n\n### Brainwashed - Spectre, \"The Last Shall Be First\"\n\nhttps://brainwashed.com/index.php?Itemid=855&catid=101&id=26427%3Aspectre-qthe-last-shall-be-firstq&option=com_content&view=article ·  · http\n\n> …Spectre, aka Skiz Fernando, was at the forefront of the sadly short-lived ambient dub/illbient/whatever genre hybrid that popped up in the middle to late part of the 20th century. While many have come and gone that were associated with the loosel…\n> …As Spectre, Skiz Fernando has not lost his penchant for underground hip-hop productions, a sound that may not have caught on at a large scale, but one that has remained faithful since he began the Wordsound label over two decades ago (with a lit…\n\n### Links | Shadowsnake Logbook\n\nhttps://www.shadowsnake.com/links/ ·  · http\n\n> Brooklyn born, headed by Skiz Fernando, music producer, journalist and film maker. Spectre’s music is also featured in *The Mindscape* score. Music from the dark regions of underground hiphop.\n\n### Skiz Fernando - Movie Reviews\n\nhttps://www.flickchart.com/professional/skiz-fernando-0x0-1bf8a5/reviews ·  · extract of an engine\n\n> Skiz Fernando - Movie Reviews Reader reviews of films featuring Skiz Fernando. See what the Flickchart community thinks of Skiz Fernando's body of work.\n\n### A Guide to Bill Laswell and Axiom | Bandcamp Daily\n\nhttps://daily.bandcamp.com/lists/bill-laswell-axiom-list · 2016-10-12 · chrome\n\n> …roup Praxis would later record an astonishing live album), a typically moody DJ Krush piece, and remixes of tracks from the Axiom Funk disc, to an early appearance by Spectre, aka Skiz Fernando, who would soon launch his own WordSound label on the Axiom model. There’s also a piece featuring novelist, composer and vocalist Liu Sola, singing atop a backing track composed by Laswell and DJ Rob Swift that sounds l…\n\n### Wordsound Records: : WS50: The Video Album\n\nhttp://www.wordsound.com/catalog/WSCD050.html ·  · http\n\n> …aturing \"The Greatest Thing You Never Heard,\" a WordSound Dubumentary. The film, like the label, is difficult to pin down. It's as much a personal journey seen through the eyes of Skiz Fernando as it is a musical tribute to different styles and similar attitudes. Skiz is the Eye behind WordSound, churning out records by his alter-ego Spectre, The Ill Saint; writing books (The New Beats: Exploring The Music, Cu…\n\n### Wordsound founder Skiz Fernando publishes cookery book - The Wire\n\nhttps://www.thewire.co.uk/news/19035/wordsound-founder-skiz-fernando-publishes-cookery-book ·  · http\n\n> # Wordsound founder Skiz Fernando publishes cookery book\n> WordSound and Black Hoodz label boss Skiz Fernando\n\n### Member Profile: Skiz Fernando | Blurb Books\n\nhttps://www.blurb.com/user/Skiz ·  · http\n\n> …A graduate of Harvard and the Columbia University School of Journalism, Skiz Fernando began his career as a music journalist for such publications as The New York Times, Rolling Stone, Spin, and Vibe. He parlayed his knowledge and expertise in the field of hip-hop into the critically-acclaimed book, The …\n\n### Listener Numbers, Contacts, Similar Podcasts - Broken Record\n\nhttps://rephonic.com/podcasts/broken-record-with-rick-rubin-malcolm-gladwell-bru ·  · extract of an engine\n\n> Recent guests on Broken Record include: David Porter Travis Barker Daniel Kessler Brittany Howard Skiz Fernando Daphne McWilliams Harvey Mason Jr. Daveed Diggs To view more recent guests and their details, simply. upgrade your Rephonic account\n\n### Wordsound WS50: The Video Album | Exclaim!\n\nhttps://exclaim.ca/music/article/wordsound-ws50_video_album ·  · Wayback Machine, copy of 20210731\n\n> …rdsound is celebrating ten years with their 50th release: *The Greatest Thing You Never Heard* is a 74-minute documentary on Wordsound written, directed and produced by label head Skiz Fernando. It suffers from poor editing and sound problems due to bad interview locations. On the other hand, it gives a good overview of the label and its many artists, along with appearances from Bill Laswell, Prince Paul, EPMD…\n\n### Coconut Curry Butternut Squash Soup – Not Eating Out in New York\n\nhttps://noteatingoutinny.com/2009/10/21/coconut-curry-butternut-squash-soup/ ·  · http\n\n> … milder touch of Indian spices for my first batch of this soup, a few weeks back. This time around, I gave the soup a Sri Lankan spin with a rich, roasted spice blend, courtesy of Skiz Fernando.…\n> …nd texture (check out this recipe for a good round-up of the rest), and the mixture I had was no exception. I’d met the cookbook author, food blogger, all-around passionate foodie Skiz Fernando at the Curry Takedown a few months back (yes, no kidding). His delicious Sri Lankan chicken curry didn’t win any awards that day, but you couldn’t find a frown on this guy throughout the eighty-degree afternoon as he se…\n\n### Skiz Fernando in conversation with Chad Radford: The Chronicles of DOOM - ARTS ATL\n\nhttps://www.artsatl.org/event/skiz-fernando-in-conversation-with-chad-radford-the-chronicles-of-doom/ ·  · http\n\n> # Skiz Fernando in conversation with Chad Radford: The Chronicles of DOOM\n\n## Comptes et parutions à ce nom ailleurs: 2\n\n- KC Public Library brings in writer Skiz Fernando Jr. for presentation on the legacy of rap legend MF Doom · https://www.thepitchkc.com/kc-public-library-brings-in-writer-skiz-fernando-jr-for-presentation-on-the-legacy-of-rap-legend-mf-doom/\n- Skiz Fernando · https://vimeo.com/user2700566\n\n## Pages propres: 2\n\n- Skiz Fernando (Skiz's Original) - YouTube · https://www.youtube.com/@SkizFernando\n- Skiz World, Word · https://skizfernando.tumblr.com/word\n\n\n## Réponses des moteurs hors sujet: 17\n\n- Fernando de Diego · https://fr.wikipedia.org/wiki/Fernando_de_Diego\n- Illbient · https://en.wikipedia.org/wiki/Illbient\n- Gun Talk (album) · https://en.wikipedia.org/wiki/Gun_Talk_%28album%29\n- S. H. Fernando Jr. is a writer and journalist · https://aalbc.com/authors/S.-H.-Fernando-Jr.\n- S.H. Fernando Jr. - Astra Publishing House · https://astrapublishinghouse.com/creator/s-h-fernando-jr-2311844\n- Suwannee Hulaween · https://en.wikipedia.org/wiki/Suwannee_Hulaween\n- Amanda Blanc - Wikipedia · https://en.wikipedia.org/wiki/Amanda_Blanc\n- Dame Amanda Blanc - Aviva plc · https://www.aviva.com/about-us/our-board-and-executives-overview/leader-profiles/amanda-blanc/\n- Aviva - Wikipedia · https://en.wikipedia.org/wiki/Aviva\n- Who Is Aviva CEO? Amanda Blanc & Past CEOs - corpdigest.com · https://corpdigest.com/company/aviva/ceo-history\n- Who is the current CEO of Aviva? - InsuredAndMore.com · https://insuredandmore.com/who-is-the-current-ceo-of-aviva\n- Who is Amanda Blanc? Meet Aviva's new CEO - Evening Standard · https://www.standard.co.uk/business/amanda-blanc-aviva-new-ceo-a4490031.html\n\nManque: les rangs de Google, la fréquentation, les réponses de ChatGPT et de Gemini : hors de portée d'un visiteur anonyme; Substack: fermée (contrôle humain); Medium: fermée (contrôle humain); Instagram: fermée (too many requests (429)); X: fermée (contrôle humain); Vimeo: fermée (contrôle humain); Last.fm: fermée (contrôle humain); Rate Your Music: fermée (contrôle humain); Genius: fermée (contrôle humain); le site propre du nom : zéro trouvé",
+   "seconds": 102.35,
+   "file": "001.md",
+   "csv": "001.csv"
+  },
+  {
+   "n": 2,
+   "order": "do",
+   "url": "Dresse la situation SEO/GEO de DJ Olive",
+   "title": "Dresse la situation SEO/GEO de DJ Olive",
+   "ok": true,
+   "engines_seen": {
+    "musicbrainz": 0,
+    "wikipedia fr": 48,
+    "wikipedia en": 48,
+    "itunes": 61,
+    "internet archive": 54,
+    "bluesky": 39,
+    "deezer": 60,
+    "google news": 13,
+    "bing": 60,
+    "bing news": 3,
+    "lemmy": 15,
+    "mwmbl": 76,
+    "parallel": 60,
+    "marginalia": 0,
+    "exa": 60
+   },
+   "records": [
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Musique électronique française — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Musique_%C3%A9lectronique_fran%C3%A7aise",
+     "date": "",
+     "way": "http",
+     "length": 7728,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Olive (surname) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Olive_%28surname%29",
+     "date": "",
+     "way": "http",
+     "length": 1844,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "whitney.org",
+     "title": "2008 WHITNEY BIENNIAL",
+     "url": "https://whitney.org/www/2008biennial/www/?page=artist_olive&section=artists",
+     "date": "",
+     "way": "http",
+     "length": 2700,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Kim Gordon - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kim_Gordon",
+     "date": "",
+     "way": "http",
+     "length": 43066,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "archive.org",
+     "title": "Ay Palas 25.03.2024 @ Acik Radyo : Ay Palas : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/ay-palas-20240325",
+     "date": "",
+     "way": "http",
+     "length": 4876,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "DJ Olive - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/DJ_Olive",
+     "date": "",
+     "way": "http",
+     "length": 5400,
+     "engines": "wikipedia en, mwmbl, parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "ableton.com",
+     "title": "DJ Olive: The Audio Janitor Takes Live Dubwise",
+     "url": "https://www.ableton.com/en/pages/artists/dj_olive/",
+     "date": "",
+     "way": "http",
+     "length": 9257,
+     "engines": "mwmbl, parallel"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.com",
+     "title": "DJ OLIVE",
+     "url": "http://www.djolive.com/",
+     "date": "",
+     "way": "http",
+     "length": 888,
+     "engines": "mwmbl, parallel, exa"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.bandcamp.com",
+     "title": "BALM | DJ Olive",
+     "url": "https://djolive.bandcamp.com/album/balm",
+     "date": "",
+     "way": "chrome",
+     "length": 12412,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "account",
+     "site": "youtube.com",
+     "title": "DJ Olive Interview (NYC, May 2003) - YouTube",
+     "url": "https://www.youtube.com/watch?v=iDJB9U8hwkI",
+     "date": "",
+     "way": "chrome",
+     "length": 7238,
+     "engines": "parallel"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.com",
+     "title": "DJ OLIVE BIOGRAPHY",
+     "url": "http://www.djolive.com/bio.html",
+     "date": "",
+     "way": "http",
+     "length": 8777,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.bandcamp.com",
+     "title": "DJ Olive",
+     "url": "https://djolive.bandcamp.com/",
+     "date": "",
+     "way": "obscura",
+     "length": 1116,
+     "engines": "exa"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.com",
+     "title": "DJ OLIVE",
+     "url": "http://www.djolive.com/home.html",
+     "date": "",
+     "way": "http",
+     "length": 3474,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "igloomag.com",
+     "title": "Igloo Magazine :: DJ Olive",
+     "url": "https://igloomag.com/tag/dj-olive",
+     "date": "",
+     "way": "http",
+     "length": 9187,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "solipsisticnation.com",
+     "title": "solipsistic NATION No. 75: DJ Olive, Live : solipsistic NATION",
+     "url": "http://solipsisticnation.com/?p=128",
+     "date": "",
+     "way": "http",
+     "length": 2267,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "soundohm.com",
+     "title": "DJ Olive – Syr 5 – Soundohm",
+     "url": "http://www.soundohm.com/product/syr-5",
+     "date": "",
+     "way": "http",
+     "length": 5810,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "bing.com",
+     "title": "DJ Olive vient d’ouvrir une boutique événementielle - midilibre.fr",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b376afac14f43abbad8bd827f8d25c9&url=https%3a%2f%2fwww.midilibre.fr%2f2024%2f10%2f16%2fdj-olive-vient-douvrir-une-boutique-evenementielle-12263293.php&c=13658956076445996849&mkt=en-us",
+     "date": "",
+     "way": "obscura",
+     "length": 11934,
+     "engines": "bing news"
+    },
+    {
+     "whose": "other",
+     "site": "nts.live",
+     "title": "DJ Olive | Discover music on NTS",
+     "url": "http://www.nts.live/artists/28718-dj-olive",
+     "date": "",
+     "way": "http",
+     "length": 6996,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "account",
+     "site": "discogs.com",
+     "title": "DJ Olive",
+     "url": "https://www.discogs.com/artist/11254-DJ-Olive",
+     "date": "",
+     "way": "public API",
+     "length": 10999,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "account",
+     "site": "amoeba.com",
+     "title": "DJ Olive - Biography - Amoeba Music",
+     "url": "https://www.amoeba.com/dj-olive/artist/154582/bio",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "chaindlk.com",
+     "title": "Dj Olive | Chain D.L.K.",
+     "url": "https://chaindlk.com/interviews/dj-olive",
+     "date": "2013-03-30",
+     "way": "http",
+     "length": 12179,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "igloomag.com",
+     "title": "Igloo Magazine :: DJ Olive :: Coco (Record Blanks)",
+     "url": "https://igloomag.com/reviews/dj-olive-coco-record-blanks",
+     "date": "2015-06-13",
+     "way": "http",
+     "length": 6630,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "allaboutjazz.com",
+     "title": "DJ Olive | Jazz Turntable – Biography, Albums & More | All About Jazz",
+     "url": "http://www.allaboutjazz.com/musicians/dj-olive",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 6332,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.bandcamp.com",
+     "title": "BODEGA | DJ Olive",
+     "url": "https://djolive.bandcamp.com/album/bodega",
+     "date": "",
+     "way": "chrome",
+     "length": 27818,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "music-map.com",
+     "title": "Music like DJ Olive - Similar Bands and Artists",
+     "url": "http://www.music-map.com/dj+olive",
+     "date": "",
+     "way": "Wayback Machine, copy of 20251202",
+     "length": 621,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "de.wikipedia.org",
+     "title": "DJ Olive – Wikipedia",
+     "url": "http://de.wikipedia.org/wiki/DJ_Olive",
+     "date": "",
+     "way": "http",
+     "length": 2932,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Illbient - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 16103,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "youtube.com",
+     "title": "Dj Olive - YouTube",
+     "url": "https://www.youtube.com/user/deejayolive",
+     "date": "",
+     "way": "chrome",
+     "length": 1960,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.bandcamp.com",
+     "title": "Somewhere | DJ Olive",
+     "url": "https://djolive.bandcamp.com/album/somewhere",
+     "date": "",
+     "way": "chrome",
+     "length": 5099,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "medium.com",
+     "title": "Medium",
+     "url": "https://medium.com/dancing-about-architecture/illbient-tension-and-the-brooklyn-immersionist-movement-dj-olive-in-conversation-6abdbe6c53d4",
+     "date": "2015-09-26",
+     "way": "Wayback Machine, copy of 20261205",
+     "length": 55291,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "@kompaktkiste.de on Bluesky",
+     "url": "https://bsky.app/profile/kompaktkiste.de/post/3n3vsa7kouc22",
+     "date": "2026-12-05",
+     "way": "obscura",
+     "length": 460,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.bandcamp.com",
+     "title": "Marchandise | DJ Olive",
+     "url": "https://djolive.bandcamp.com/merch",
+     "date": "",
+     "way": "chrome",
+     "length": 2491,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.bandcamp.com",
+     "title": "SLEEP | DJ Olive",
+     "url": "https://djolive.bandcamp.com/album/sleep",
+     "date": "",
+     "way": "chrome",
+     "length": 3537,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "music.youtube.com",
+     "title": "Votre navigateur est obsolète, veuillez le mettre à jour.",
+     "url": "https://music.youtube.com/podcast/ZkzPQLe50IY",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 154,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "SYR5 - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/SYR5",
+     "date": "",
+     "way": "http",
+     "length": 3010,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "andydetskas.com",
+     "title": "DJ Olive on Brave New Waves (profile, 1999) | Brave New Tapes",
+     "url": "https://www.andydetskas.com/brave-new-tapes/tapes/dj-olive-1999",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 6543,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "account",
+     "site": "musicbrainz.org",
+     "title": "DJ Olive - MusicBrainz",
+     "url": "https://musicbrainz.org/artist/3bfd8227-89f3-45ea-935d-c53c4a2c2d65",
+     "date": "",
+     "way": "obscura",
+     "length": 3489,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Bubblehouse - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bubblehouse",
+     "date": "",
+     "way": "http",
+     "length": 4355,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "his",
+     "site": "djolive.com",
+     "title": "DJ OLIVE DISCOGRAPHY",
+     "url": "http://www.djolive.com/discography.html",
+     "date": "",
+     "way": "http",
+     "length": 5788,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "@davidleheny.bsky.social on Bluesky",
+     "url": "https://bsky.app/profile/davidleheny.bsky.social/post/3myw72x64vc2l",
+     "date": "2026-10-28",
+     "way": "obscura",
+     "length": 446,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎DJ Olive - Apple Music",
+     "url": "https://music.apple.com/us/artist/dj-olive/7286801",
+     "date": "",
+     "way": "http",
+     "length": 5875,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "open.spotify.com",
+     "title": "Écoutez les titres de DJ Olive | Spotify",
+     "url": "https://open.spotify.com/artist/7hiBBRGcEpBft3kgoWhbSF",
+     "date": "",
+     "way": "http",
+     "length": 1165,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "sputnikmusic.com",
+     "title": "DJ Olive reviews, music, news - sputnikmusic",
+     "url": "http://sputnikmusic.com/band/DJ+Olive",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "wikimili.com",
+     "title": "DJ Olive - WikiMili, The Best Wikipedia Reader",
+     "url": "https://wikimili.com/en/DJ_Olive",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "account",
+     "site": "popmatters.com",
+     "title": "DJ Olive: Heaps As » PopMatters",
+     "url": "https://www.popmatters.com/dj-olive-heaps-as-2495682930.html",
+     "date": "2006-07-21",
+     "way": "http",
+     "length": 3499,
+     "engines": "parallel, exa"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Illbient — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 11857,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎Olive's Horn – Morceau avec paroles par Kim Gordon, DJ Olive & Ikue Mori – Apple Music",
+     "url": "https://music.apple.com/fr/album/olives-horn/1433987930?i=1433987935&uo=4",
+     "date": "2000-08-29",
+     "way": "extract of an engine",
+     "length": 3450,
+     "engines": "itunes"
+    },
+    {
+     "whose": "other",
+     "site": "archive.org",
+     "title": "Runny Noise- Japanoise : Runny Noise : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/RunnyNoise-Japanoise",
+     "date": "",
+     "way": "http",
+     "length": 5292,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @panospria.com — Bluesky",
+     "url": "https://bsky.app/profile/panospria.com/post/3ks2vspc3qy2o",
+     "date": "2024-05-09",
+     "way": "chrome",
+     "length": 965,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "SYR5 — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/SYR5",
+     "date": "",
+     "way": "http",
+     "length": 5204,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎Funky Cortado – Morceau avec paroles par DJ Olive – Apple Music",
+     "url": "https://music.apple.com/fr/album/funky-cortado/323939846?i=323940689&uo=4",
+     "date": "2003-07-13",
+     "way": "http",
+     "length": 3395,
+     "engines": "itunes"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @petriform.com — Bluesky",
+     "url": "https://bsky.app/profile/petriform.com/post/3n4w7ht74pk22",
+     "date": "2026-12-18",
+     "way": "chrome",
+     "length": 437,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "kliakos.com",
+     "url": "https://bsky.app/profile/kliakos.com/post/3jzvips4ycv2c",
+     "date": "",
+     "way": "public API",
+     "length": 1752,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "igloomag.com",
+     "title": "Igloo Magazine :: DJ Olive feat. Honeychild Coleman :: THWIS (The Agriculture)",
+     "url": "https://igloomag.com/reviews/dj-olive-feat-honeychild-coleman-thwis-the-agriculture",
+     "date": "2013-12-29",
+     "way": "http",
+     "length": 10662,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "mixi.jp",
+     "title": "DJ OLIVE | mixiコミュニティ",
+     "url": "https://mixi.jp/view_community.pl?id=13169",
+     "date": "",
+     "way": "http",
+     "length": 1198,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "48 Cameras — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/48_Cameras",
+     "date": "",
+     "way": "http",
+     "length": 5404,
+     "engines": "wikipedia fr"
+    }
+   ],
+   "platforms": [
+    {
+     "platform": "YouTube",
+     "address": "https://www.youtube.com/@djolive",
+     "state": "nothing under this address",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Bandcamp",
+     "address": "https://djolive.bandcamp.com/music",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "SoundCloud",
+     "address": "https://soundcloud.com/djolive",
+     "state": "read, bears the name",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Substack",
+     "address": "https://djolive.substack.com/archive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Medium",
+     "address": "https://medium.com/@djolive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "GitHub",
+     "address": "https://github.com/djolive",
+     "state": "read, bears the name",
+     "way": "http",
+     "last": ""
+    },
+    {
+     "platform": "Bluesky",
+     "address": "https://bsky.app/profile/djolive.bsky.social",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "Instagram",
+     "address": "https://www.instagram.com/djolive/",
+     "state": "shut (too many requests (429))",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "TikTok",
+     "address": "https://www.tiktok.com/@djolive",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "X",
+     "address": "https://x.com/djolive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Facebook",
+     "address": "https://www.facebook.com/djolive",
+     "state": "nothing under this address",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Vimeo",
+     "address": "https://vimeo.com/djolive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Last.fm",
+     "address": "https://www.last.fm/music/DJ+Olive",
+     "state": "read, bears the name",
+     "way": "public index, Exa",
+     "last": ""
+    },
+    {
+     "platform": "Rate Your Music",
+     "address": "https://rateyourmusic.com/artist/dj-olive",
+     "state": "read, bears the name",
+     "way": "Wayback Machine, copy of 20210321",
+     "last": ""
+    },
+    {
+     "platform": "Genius",
+     "address": "https://genius.com/artists/Dj-olive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Linktree",
+     "address": "https://linktr.ee/djolive",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    }
+   ],
+   "way": "do, situation",
+   "understood": {
+    "kind": "situation",
+    "subject": "DJ Olive",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "les rangs de Google, la fréquentation, les réponses de ChatGPT et de Gemini : hors de portée d'un visiteur anonyme",
+    "Substack: fermée (contrôle humain)",
+    "Medium: fermée (contrôle humain)",
+    "Instagram: fermée (too many requests (429))",
+    "X: fermée (contrôle humain)",
+    "Vimeo: fermée (contrôle humain)",
+    "Genius: fermée (contrôle humain)"
+   ],
+   "steps": [
+    "  0.0 s  understands: situation, subject « DJ Olive »",
+    "  0.0 s  asks the engines and the bases, reads what speaks of the name",
+    "  0.0 s  knocks at 16 platforms",
+    "106.2 s  audits http://www.djolive.com/",
+    "121.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n## À faire, par importance\n\n1. djolive.com: description absent, 20 pages sur 24\n2. djolive.com: h1 absent ou multiple, 20 pages sur 24\n3. djolive.com: canonical absent, 20 pages sur 24\n4. djolive.com: lang absent, 20 pages sur 24\n5. djolive.com: JSON-LD absent, 20 pages sur 24\n6. djolive.com: zéro plan de site déclaré\n7. djolive.com: zero robots.txt\n8. djolive.com: images sans texte de remplacement, 14 pages sur 24\n9. djolive.com: zero llms.txt\n10. zéro page à l'adresse attendue sur YouTube, TikTok, Facebook, Linktree (le compte existe peut-être à une autre adresse)\n\n## Plateformes\n\n- YouTube: zéro page à cette adresse · https://www.youtube.com/@djolive\n- Bandcamp: lue, au nom cherché · https://djolive.bandcamp.com/music · chrome\n- SoundCloud: lue, au nom cherché · https://soundcloud.com/djolive · obscura\n- Substack: fermée (contrôle humain) · https://djolive.substack.com/archive\n- Medium: fermée (contrôle humain) · https://medium.com/@djolive\n- GitHub: lue, au nom cherché · https://github.com/djolive\n- Bluesky: lue, au nom cherché · https://bsky.app/profile/djolive.bsky.social · chrome\n- Instagram: fermée (too many requests (429)) · https://www.instagram.com/djolive/\n- TikTok: zéro page à cette adresse · https://www.tiktok.com/@djolive · chrome\n- X: fermée (contrôle humain) · https://x.com/djolive\n- Facebook: zéro page à cette adresse · https://www.facebook.com/djolive · obscura\n- Vimeo: fermée (contrôle humain) · https://vimeo.com/djolive\n- Last.fm: lue, au nom cherché · https://www.last.fm/music/DJ+Olive · public index, Exa\n- Rate Your Music: lue, au nom cherché · https://rateyourmusic.com/artist/dj-olive · Wayback Machine, copy of 20210321\n- Genius: fermée (contrôle humain) · https://genius.com/artists/Dj-olive\n- Linktree: zéro page à cette adresse · https://linktr.ee/djolive · chrome\n\n## Rangs sur le nom seul\n\n- bing: zéro adresse propre sur 10, 0 citent le nom\n- bing news: zéro adresse propre sur 2, 2 citent le nom\n- bluesky: zéro adresse propre sur 15, 1 citent le nom\n- wikipedia fr: zéro adresse propre sur 8, 2 citent le nom\n- google news: zéro adresse propre sur 22, 1 citent le nom\n- itunes: zéro adresse propre sur 12, 12 citent le nom\n- deezer: zéro adresse propre sur 12, 0 citent le nom\n- exa: 4 adresses propres sur 10, la première au rang 1\n- internet archive: zéro adresse propre sur 12, 1 citent le nom\n- wikipedia en: zéro adresse propre sur 8, 7 citent le nom\n- musicbrainz: muet (HTTP 503)\n- parallel: 3 adresses propres sur 10, la première au rang 1\n- mwmbl: 2 adresses propres sur 15, la première au rang 6\n- lemmy: muet (TimeoutError)\n- marginalia: muet (TimeoutError)\n\n## Fiches dans les bases\n\n- Wikidata Q5205391: DJ Olive, American DJ\n  36 propriétés, 5 article d'encyclopédie, descriptions en en, de, nl, ga, ar, bn, as, es\n- MusicBrainz: DJ Olive, USA based DJ & remixer Gregor Asch https://musicbrainz.org/artist/3bfd8227-89f3-45ea-935d-c53c4a2c2d65; DJ Olive, French DJ & Producer https://musicbrainz.org/artist/a99e2c90-4ba4-4c20-8b8d-d4a0d167732b; DJ Olive Oil,  https://musicbrainz.org/artist/a596c592-67aa-4da8-8b6e-b35710d68f1e\n- Wikipedia: DJ Olive (en); Illbient (en); SYR5 (en); Moonshine (Dave Douglas album) (en); Bubblehouse (en)\n- Wikipédia: Illbient (fr); SYR5 (fr); 48 Cameras (fr); Discographie de Sonic Youth (fr); Techno hardcore (fr)\n- Internet Archive: 40 items\n- OpenAlex: 1471 works\n\n## Ce qu'en disent les tiers : 35 pages, 20 sites\n\n### Musique électronique française — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Musique_%C3%A9lectronique_fran%C3%A7aise ·  · http\n\n> …, principalement à Paris, notamment grâce à G.T.I alias Gangstar Toons Industry (Atomic Compressor, DJ La Carotte et DJ Kirin), Guiz-Ohm, Manu le Malin, Psychiatrick Sound System, DJ Olive et Mazen « Boss » qui ramènent, fin 1992, les premiers labels néerlandais tels que Mokum Records, Rotterdam Records, et Terror Traxx. Au milieu des années 1990 des lieux comme Le Gibus, une salle de concerts à Paris, ru…\n\n### Olive (surname) - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Olive_%28surname%29 ·  · http\n\n> - DJ Olive (born 1961), American DJ\n\n### 2008 WHITNEY BIENNIAL\n\nhttps://whitney.org/www/2008biennial/www/?page=artist_olive&section=artists ·  · http\n\n> *Dj Olive at Marina di Gioiosa Jonica Italy '06*\n> …DJ Olive the Audio Janitor (Gregor Asch) applies his skills as a DJ and turntablist to create atmospheric multimedia events that broaden conventional definitions of listening to music. Delivering both danceable bass-heavy sets a…\n> *Dj Olive at Marina di Gioiosa Jonica Italy '06.* Photograph by David Binney\n\n### Kim Gordon - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Kim_Gordon ·  · http\n\n> - *SYR5* (with DJ Olive and Ikue Mori) (2000)\n> 59. ↑ Dav, Heaton (1999–2013). \"Kim Gordon / Ikue Mori / DJ Olive: self-titled\". *PopMatters*. Spin Music, a division of SpinMedia. Retrieved April 29, 2013.\n\n### Ay Palas 25.03.2024 @ Acik Radyo : Ay Palas : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/ay-palas-20240325 ·  · http\n\n> 04. Sex Mob - Dominion (ft. DJ Olive) / The Hard Way\n\n### DJ Olive - Wikipedia\n\nhttps://en.wikipedia.org/wiki/DJ_Olive ·  · http\n\n> **Gregor Asch'** (born ca. 1961), better known by the stage names **DJ Olive** and **The Audio Janitor**;<sup>\\[1\\]</sup> is an American disc jockey and turntablist.\n> DJ Olive is a member of We, Lunchbox and Liminal. He has also collaborated with Kim Gordon, Ikue Mori, William Hooker, Zeena Parkins, Uri Caine, Medeski Martin and Wood, Dave Douglas, and various others.\n> - dj olive. Coco, Record blanks\n> - dj olive. So Me Free, Record blanks\n\n### DJ Olive: The Audio Janitor Takes Live Dubwise\n\nhttps://www.ableton.com/en/pages/artists/dj_olive/ ·  · http\n\n> # DJ Olive: The Audio Janitor Takes Live Dubwise\n> …DJ Olive's layered, multicultural music comes across like a dub convention: throbbing sub-bass and crosscut rhythms mix with syncopated guitar hiccups and hypnotic melodies. While his 2004 release *Bodega* has become a nu-dub cl…\n\n### Igloo Magazine :: DJ Olive\n\nhttps://igloomag.com/tag/dj-olive ·  · http\n\n> ### DJ Olive :: Coco (Record Blanks)\n> ### DJ Olive feat. Honeychild Coleman :: THWIS (The Agriculture)\n> Curators Scott Monteith (Deadbeat) and Gregor Asch (DJ Olive) reconnect the once-great Berlin-New York underground pipeline. The third double volume in the Air Texture series […]\n\n### solipsistic NATION No. 75: DJ Olive, Live : solipsistic NATION\n\nhttp://solipsisticnation.com/?p=128 ·  · http\n\n> # solipsistic NATION No. 75: DJ Olive, Live\n> …NATION** have turned out. In the last couple of months we’ve had some stellar sets from Nalepa, Hol Baumann and the Dub Beautiful Collective. We’re going to kick off February with DJ Olive’s performance recorded in Australia from on his album, *Heaps As, Live in Tasmania*, released by The Agriculture.…\n> …Rather than opening with a bombastic intro, DJ Olive’s music slyly creeps in, establishing some nice head nodding beats. Almost without you knowing it, Olive takes you on a journey that, to me, sonically captures what it’s like walk through the streets of New York City. D…\n> If you enjoy this week’s show then you might want to check out an earlier edition of **solipsistic NATION** featuring an interview with James Healy from The Agriculture and a mix of music from the label, including DJ Olive.\n\n### DJ Olive – Syr 5 – Soundohm\n\nhttp://www.soundohm.com/product/syr-5 ·  · http\n\n> …The fifth release in Sonic Youth's SYR series doesn't even feature Sonic Youth at all, but rather an avant-garde power trio of SY bassist Kim Gordon, turntablist DJ Olive, and programming electro-goddess Ikue Mori. The music is ultra-abstract and mood-driven, filling the listening space with a dark ambience constructed by Olive's incredibly resonant choice of samples and Mori's carefully…\n> DJ Olive, Ikue Mori, Kim Gordon\n> William Hooker, DJ Olive, Glenn Spearman\n> DJ Olive, Kim Gordon, Ikue Mori\n\n### DJ Olive vient d’ouvrir une boutique événementielle - midilibre.fr\n\nhttp://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b376afac14f43abbad8bd827f8d25c9&url=https%3a%2f%2fwww.midilibre.fr%2f2024%2f10%2f16%2fdj-olive-vient-douvrir-une-boutique-evenementielle-12263293.php&c=13658956076445996849&mkt=en-us ·  · obscura\n\n> # DJ Olive vient d’ouvrir une boutique événementielle\n> …ssent, car il a animé de nombreuses soirées dansantes en extérieur ou en intérieur, jusque très tard dans la nuit. S’il n’a pas la célébrité d’un David Guetta ou d’un Bob Sinclar, DJ Olive a quand même un palmarès impressionnant : champion de France en 1999, champion d’Europe en 2000, recordman du monde officialisé à Béziers en 2008, avec 125 heures d’affilée aux platines, soit 5 jours et 5 nuits sans arr…\n> DJ Olive, alias Olivier Gente a posé ses valises à Langogne, depuis une bonne vingtaine d’années et vient d’ouvrir sa boutique évènementielle au 45 boulevard De Gaulle.\n\n### DJ Olive | Discover music on NTS\n\nhttp://www.nts.live/artists/28718-dj-olive ·  · http\n\n> ### DJ Olive has been played over 20 times on NTS, first on 14 January 2016. DJ Olive's music has been featured on 26 episodes.\n> …ent\" the same year. He has started two recording labels in 2000, Phonomena and theAgriculture and continues to design and produce segments from multipolyomni's opera \"Quark Soup\". DJ Olive remains a member of Christian Marclay's turntable trio which has performed at the Whitney Museum in New York, the Pompidou Centre in Paris and the Philharmonia in Koln. He's recently recorded a project with Ikue Mori, K…\n> Mono feat. Fuchsia Daisy, Raz Mesinai (DJ Olive The Audio Janitor mix)\n> キム ゴードン, Kim Gordon, DJ オリーブ, DJ Olive, イクエ モリ, Ikue Mori\n\n### Dj Olive | Chain D.L.K.\n\nhttps://chaindlk.com/interviews/dj-olive · 2013-03-30 · http\n\n> …t relinquishing sonorities oscillating between mystical flames and urban “opticality”. After listening to the album, we had an interesting chat with Gregor Asch, better known as **Dj Olive**, one of the most visionary and proactive DJ’s and turntablist of the East Side. While speaking about “Thwis” we retraced his interesting musical and artistic path with some nice anecdotes. If you missed some stages, I…\n> **Dj Olive:** I’m very happy to have “Thwis” finally released after so long. It’s been an incredible journey. “Thwis feels like a piece of me yet apart from me. Like with my 2-year-old son I try to let the music lead me.\n> **Dj Olive:** What’s illbient? 🙂 I think I have a distant memory of a joke I said at a party once. Sometimes people don’t realize how sarcastic us newyorkers can be. 🙂\n> **Dj Olive:** Most defiantly. Living in Trinidad for a while when I was 5 opened my mind to a world of rhythms. Moving to Australia when I was 13 changed my life forever. Surviving public high school there was my defining moment.\n\n### Igloo Magazine :: DJ Olive :: Coco (Record Blanks)\n\nhttps://igloomag.com/reviews/dj-olive-coco-record-blanks · 2015-06-13 · http\n\n> # DJ Olive :: Coco (Record Blanks)\n> …Songs of innocence and experience. Greger Asch, aka DJ Olive the Audio Janitor, is the most consistently interesting artist to emerge from the illbient moment, that singular, high-density, low intensity mutation of Brooklyn hip-hop, Jamaican dub and ambient music that captured an…\n> …ons, long and extended players, vintage material welcoming new. The most imposing item currently in stock is **Balm**, a collection of work spanning 1995-2008, all the ambience of DJ Olive’s sleeping pills **Sleep**, **Buoy**, and **Triage** stretched across four discs of versions, outtakes, alternate takes, lost and found songs and sibling songs and a few new songs. “It is a kind of medicine,” he advises…\n> …over mosaic of NYC mom and pop shopfronts succeeded by Graffiti Tags of the World), serving up sweet, round-hipped skank, with the odd sharp edge. As always, no beat is foreign to DJ Olive—drum and bass, pachinko clink’n’clang, a Latin binge, expressed in a characteristic cadence all his own, mad, gritty dance that sinks deep into the amniotic fluid of circular ambient, then back out to play in traffic ag…\n\n### DJ Olive | Jazz Turntable – Biography, Albums & More | All About Jazz\n\nhttp://www.allaboutjazz.com/musicians/dj-olive ·  · public index, Exa\n\n> DJ Olive | Jazz Turntable – Biography, Albums & More | All About Jazz\n> …ifference.\" On Moonshine, his second album with Keystone, a sextet featuring Marcus Strickland (saxophone), Adam Benjamin (Fender Rhodes), Brad Jones (bass), Gene Lake (drums) and DJ Olive (turntables and laptop), Douglas once again focuses his modernist ...…\n> …oonshine is a continuation with Keystone--an electric sextet that includes Marcus Strickland (saxophones), Adam Benjamin (Fender Rhodes), Brad Jones (bass), Gene Lake (drums), and DJ Olive (turntables)--exploring in music, the life and art of 1920s silent film actor/director Roscoe “Fatty\" Arbuckle, whose career was abruptly ended when he was falsely accused of murder. Whether or not Douglas' odd juxtapos…\n> ### John Medeski, Billy Martin, John Scofield, DJ Logic, DJ Olive, Sex Mob, Antibalas, Marco Benevento, Vijay Iyer, Eric Krasno + Unite in Benefit for the Scotty Hard Trust\n\n### DJ Olive – Wikipedia\n\nhttp://de.wikipedia.org/wiki/DJ_Olive ·  · http\n\n> **DJ Olive** (\\* 1961 in Boston als *Gregor Asch*)<sup>\\[1\\]</sup> ist ein amerikanischer Klangkünstler und Turntablist, der vor allem im Illbient-Genre produziert, aber stark von Jazz und Neuer Improvisationsmusik beeinflusst ist.\n> …DJ Olive, der als Sohn des Ethnologen und Filmers Timothy Asch in Rhode Island, Nova Scotia, Trinidad und Australien aufwuchs, beendete 1987 seine Studien an der State University of New York Purchase mit einem Bachelor. Nachdem …\n> - *DJ Olive meets I/O3: Powerhouse Sessions* (Room40, 2002)\n> **Commons: DJ Olive**– Sammlung von Bildern, Videos und Audiodateien\n\n### Illbient - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Illbient ·  · http\n\n> **Illbient** is a genre of electronic music and an art movement that originated among hip-hop-influenced experimental musicians from New York City in the early 1990s.[1][2] The word \"illbient\" combines the hip-hop slang term \"ill\" with \"ambient\"; DJ Olive and DJ Spooky, pioneers of the genre, have claimed to have coined the term.[3]\n> Besides DJ Olive and DJ Spooky, other notable names and acts that were part of the original illbient scene included Raz Mesinai, We™, Byzar, Spectre and the artists that were released on his WordSound label around that time. Subsequent illbient artists have included Techno Animal, Sixtoo and Odd Nosdam.[1]\n> …The scene formed in the early 1990s among DJs, engineers and installation artists in Williamsburg, Brooklyn, Greenpoint and Manhattan's Lower East Side and East Village.[6] DJ Olive (Gregor Asch) dated the word to a 1994 night at the Gas Station, an Avenue B performance space where DJ Spooky ran his Molecular parties, when he answered a reporter who asked whether the music was ambient.[6] Asch and …\n\n### Medium\n\nhttps://medium.com/dancing-about-architecture/illbient-tension-and-the-brooklyn-immersionist-movement-dj-olive-in-conversation-6abdbe6c53d4 · 2015-09-26 · Wayback Machine, copy of 20261205\n\n> # Illbient, tension and the Brooklyn Immersionist movement: DJ Olive in conversation\n> …I started the series of interviews with Gregor Asch, aka DJ Olive. The reason was that of the little information available online about illbient one of the few solid pieces seems to be that Asch and Paul D. Miller (aka DJ Spooky) were responsible for coining the term. It stood to logi…\n> …We originally discussed publishing extracts from the DJ Olive interview but it never happened. So I’ve decided to self-publish it as I feel it has a lot of great moments especially with regards to the Brooklyn scene of the late ‘80s and early ‘90s that is now being referred to as …\n> Anyways, if you’re still reading there’s another 8,000 words to get through so I better shut up. Here is a fairly unabridged, but edited for reading logic, transcript of my conversation with DJ Olive. May I recommend firing up one of his mixes or one of the WeTM albums to accompany it.\n\n### @kompaktkiste.de on Bluesky\n\nhttps://bsky.app/profile/kompaktkiste.de/post/3n3vsa7kouc22 · 2026-12-05 · obscura\n\n> Written & produced, mixed, engineered, destroyed and rebuilt by Doof Fdoof Fdoof Fdoof (dj olive @djolive.bsky.social 👋 aka the audio janitor) at skin tone riddles, nelson bc, Canada. c&p 09.2026\n\n### Votre navigateur est obsolète, veuillez le mettre à jour.\n\nhttps://music.youtube.com/podcast/ZkzPQLe50IY ·  · extract of an engine\n\n> ETF006: DJ Olive Listens to Fir Sep 13, 2024 — The interview with DJ Olive was hosted and recorded by Dave Bellard (http://davidbellard.com/) . Additional sounds: • \"Graffiti Alley\n\n### SYR5 - Wikipedia\n\nhttps://en.wikipedia.org/wiki/SYR5 ·  · http\n\n> | Kim Gordon, DJ Olive and Ikue Mori chronology | |\n> ***ミュージカル パ一スペクティブ*** (*Myūjikaru pāsupekutibu*), (Musical Perspectives) (known as ***SYR5***) is a studio album by Kim Gordon, DJ Olive and Ikue Mori. It was released on August 29, 2000, by record label SYR, and was the fifth entry in the SYR series, despite not featuring Sonic Youth as a whole.\n> 2. 1 2 Rockermann, Kristin Sage. \"Kim Gordon/Ikue Mori/DJ Olive: *SYR5*: Pitchfork Review\". *Pitchfork*. Archived from the original on October 25, 2000. Retrieved April 21, 2013.\n\n### DJ Olive on Brave New Waves (profile, 1999) | Brave New Tapes\n\nhttps://www.andydetskas.com/brave-new-tapes/tapes/dj-olive-1999 ·  · extract of an engine\n\n> 35. [1999 A night in 1999: Derek Bailey and others Broadcast Patti Schmidt 47 min](https://andydetskas.com/brave-new-tapes/tapes/a-night-in-1999-derek-bailey-and-others/) 36. [1999 DJ Olive Profile Patti Schmidt 46 min](https://andydetskas.com/brave-new-tapes/tapes/dj-olive-1999/) 37. [1999 Dave Collier The Canadian cartoonist. Interview Patti Schmidt 40 min](https://andydetskas.com/brave-new-tape\n\n### Bubblehouse - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Bubblehouse ·  · http\n\n> ***Bubblehouse*** is a 1997 EP released by experimental jazz funk organ trio Medeski Martin & Wood. It features remixes and collaborations with saxophonist John Zorn, DJ Olive and DJ Logic.\n> * We/DJ Olive – Remix (Tracks 2 and 4 only)\n> * Mixed engineered and produced by We/DJ Olive, Loop, Once 11\n\n### @davidleheny.bsky.social on Bluesky\n\nhttps://bsky.app/profile/davidleheny.bsky.social/post/3myw72x64vc2l · 2026-10-28 · obscura\n\n> Jazz OTD: Dave Douglas recorded his set at the Umeå Jazz Festival in Sweden on October 28, 2005 (the date below is the album release date) with his riveting band Keystone: Marcus Strickland (ts), DJ Olive (turntables), Adam Benjamin (Fender Rhodes), Brad Jones (b), and Gene Lake (d). #jazzsky\n\n### DJ Olive reviews, music, news - sputnikmusic\n\nhttp://sputnikmusic.com/band/DJ+Olive ·  · extract of an engine\n\n> DJ Olive reviews, music, news - sputnikmusic\n\n### DJ Olive - WikiMili, The Best Wikipedia Reader\n\nhttps://wikimili.com/en/DJ_Olive ·  · extract of an engine\n\n> Related Research Articles Masada is a musical group with rotating personnel led by American saxophonist and composer John Zorn since the early 1990s. Dav…\n\n### Illbient — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Illbient ·  · http\n\n> …L'**illbient** est un genre de musique électronique. Le terme est attribué pour la première fois au genre par DJ Olive (en)[1] pour décrire une musique iconoclaste produite par une communauté d'artistes résidant dans les cités de Williamsburg à Brooklyn, New York en 1994[2]. « Illbient » est un jeu de mots entre le mot *ill*, un argot i…\n> Les artistes et groupes représentatifs du genre incluent notamment : Byzar[4], DJ Olive[1], DJ Spooky[1], Scorn, Sub Dub[4], Teargas & Plateglass, Techno Animal, We™[4], Witchman, et TWISTOR.\n> Le morceau *Buoy* de DJ Olive illustre l'approche expérimentale de DJ Olive, mêlant des sons ambient et des rythmes subtils, créant ainsi une atmosphère immersive et des textures sonores complexes propres au genre illbient[5]. *Dawa Zangpo* de Sub Dub,lui, est un exemple de la fusion entre dub et ambient, créant des paysages sonores profonds et envoûtants caractéristiques du genre musical[6].\n\n### Runny Noise- Japanoise : Runny Noise : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/RunnyNoise-Japanoise ·  · http\n\n> DJ Olive/Ikue Mori/Kim Gordon Stuck on Gum\n\n### Post de @panospria.com — Bluesky\n\nhttps://bsky.app/profile/panospria.com/post/3ks2vspc3qy2o · 2024-05-09 · chrome\n\n> Interview with DJ Olive from 2003, recorded outside The Loop Loft\n> DJ Olive Interview (NYC, May 2003)\n> …\"Illbient\" is a genre of music that originated among hip hop-influenced experimental musicians from New York City in the early 1990s. DJ Olive and DJ Spooky, pioneers of the genre, coined the term. This excerpt from a longer conversation with DJ Olive took place in NYC a few years after his appearance on Sonic Youth's album \"SYR5\" with Kim Gordon and Ikue Mori…\n\n### SYR5 — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/SYR5 ·  · http\n\n> ***SYR5*** est, comme son nom l'indique, le cinquième volet de la série Sonic Youth Recordings (SYR). C'est le seul disque de la série qui ne soit pas réalisé par le groupe entier : en effet seule Kim Gordon y participe, accompagnée par deux des membres de son Kim Gordon Quartet, Ikue Mori et DJ Olive ; le dernier membre du quartet, Jim O'Rourke, s'occupe de la production.\n\n### Post de @petriform.com — Bluesky\n\nhttps://bsky.app/profile/petriform.com/post/3n4w7ht74pk22 · 2026-12-18 · chrome\n\n> well I hooked up the gear I MEAN Santa set up the workshop or something so consider the DJ Olive Gaiden pre-show happening 2/3\n\n### kliakos.com\n\nhttps://bsky.app/profile/kliakos.com/post/3jzvips4ycv2c ·  · public API\n\n> - text: This interview with DJ Olive about Williamsburg in the 90s is giving me FOMO for something that happened when I was 10. Great read. https://walkonthewildsidenyc.substack.com/p/dj-olive?utm_source=substack&utm_medium=email&utm_content=share\n\n### Igloo Magazine :: DJ Olive feat. Honeychild Coleman :: THWIS (The Agriculture)\n\nhttps://igloomag.com/reviews/dj-olive-feat-honeychild-coleman-thwis-the-agriculture · 2013-12-29 · http\n\n> # DJ Olive feat. Honeychild Coleman :: THWIS (The Agriculture)\n> …Gregor Asch (aka DJ Olive) is one of this generation’s true big-city renaissance men: turntablist, producer and remixer (sometimes as “The Audio Janitor”); one of the central figures of the illbient moment as one-third of We ™; continuer and cur…\n> DJ Olive :: Coco (Record Blanks)\n\n### DJ OLIVE | mixiコミュニティ\n\nhttps://mixi.jp/view_community.pl?id=13169 ·  · http\n\n> : NYの変てこDJ『DJ OLIVE』好きな人はどうぞ。\n\n### 48 Cameras — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/48_Cameras ·  · http\n\n> …e pays, de cultures et de disciplines diverses : Rodolphe Burger, Andy Cairns, David Coulter, Sandy Dillon, Michael Gira, Marcel Kanche, Tom Heasley, Gerard Malanga, Martyn Bates, DJ Olive, Charlemagne Palestine, Philippe Poirier, Nicholas Royle, Eugène Savitzkaya, Scanner, Vesica Piscis, Aaron Ximm, etc. À la manière d’une certaine théorie des dominos, ces collaborations procèdent souvent d’accidents for…\n> Le collectif a de même participé en 1999 à l'album *Up from the archives* de Gerard Malanga, album paru sur le label Sub Rosa et comprenant également des interventions de William Burroughs, Angus MacLise, Thurston Moore, DJ Olive, Iggy Pop, Andy Warhol, etc.\n\n## Comptes et parutions à ce nom ailleurs: 11\n\n- DJ Olive Interview (NYC, May 2003) - YouTube · https://www.youtube.com/watch?v=iDJB9U8hwkI\n- DJ Olive · https://www.discogs.com/artist/11254-DJ-Olive\n- DJ Olive - Biography - Amoeba Music · https://www.amoeba.com/dj-olive/artist/154582/bio\n- Music like DJ Olive - Similar Bands and Artists · http://www.music-map.com/dj+olive\n- Dj Olive - YouTube · https://www.youtube.com/user/deejayolive\n- DJ Olive - MusicBrainz · https://musicbrainz.org/artist/3bfd8227-89f3-45ea-935d-c53c4a2c2d65\n- ‎DJ Olive - Apple Music · https://music.apple.com/us/artist/dj-olive/7286801\n- Écoutez les titres de DJ Olive | Spotify · https://open.spotify.com/artist/7hiBBRGcEpBft3kgoWhbSF\n- DJ Olive: Heaps As » PopMatters · https://www.popmatters.com/dj-olive-heaps-as-2495682930.html\n- ‎Olive's Horn – Morceau avec paroles par Kim Gordon, DJ Olive & Ikue Mori – Apple Music · https://music.apple.com/fr/album/olives-horn/1433987930?i=1433987935&uo=4\n- ‎Funky Cortado – Morceau avec paroles par DJ Olive – Apple Music · https://music.apple.com/fr/album/funky-cortado/323939846?i=323940689&uo=4\n\n## Pages propres: 10\n\n- DJ OLIVE · http://www.djolive.com/\n- BALM | DJ Olive · https://djolive.bandcamp.com/album/balm\n- DJ OLIVE BIOGRAPHY · http://www.djolive.com/bio.html\n- DJ Olive · https://djolive.bandcamp.com/\n- DJ OLIVE · http://www.djolive.com/home.html\n- BODEGA | DJ Olive · https://djolive.bandcamp.com/album/bodega\n- Somewhere | DJ Olive · https://djolive.bandcamp.com/album/somewhere\n- Marchandise | DJ Olive · https://djolive.bandcamp.com/merch\n- SLEEP | DJ Olive · https://djolive.bandcamp.com/album/sleep\n- DJ OLIVE DISCOGRAPHY · http://www.djolive.com/discography.html\n\n\n## Réponses des moteurs hors sujet: 6\n\n- Oliver Heldens · https://fr.wikipedia.org/wiki/Oliver_Heldens\n- Oliver Pitsch (@ot) / X · https://twitter.com/ot\n- D. J. Moore · https://en.wikipedia.org/wiki/D._J._Moore\n- Oliver Cheatham · https://fr.wikipedia.org/wiki/Oliver_Cheatham\n- djoze (José Oliveira) on Keybase · https://keybase.io/djoze\n- VirtualDJ - Download VirtualDJ · https://virtualdj.com/download/\n\n## Site http://www.djolive.com/\n\n24 pages read, 24 addresses known.\n\n- robots.txt: absent; sitemap declared: zero\n- llms.txt: absent\n- answer engines admitted: OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User, Googlebot, bingbot, Applebot\n- training robots admitted: GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended, Bytespider, meta-externalagent\n- titles used twice or more: DJ OLIVE\n\n### Faults, by number of pages\n\n- description absent: 20\n- h1 absent ou multiple: 20\n- canonical absent: 20\n- lang absent: 20\n- JSON-LD absent: 20\n- og:image absent: 20\n- images sans texte de remplacement: 14\n- page presque vide sans script: 2\n\nManque: les rangs de Google, la fréquentation, les réponses de ChatGPT et de Gemini : hors de portée d'un visiteur anonyme; Substack: fermée (contrôle humain); Medium: fermée (contrôle humain); Instagram: fermée (too many requests (429)); X: fermée (contrôle humain); Vimeo: fermée (contrôle humain); Genius: fermée (contrôle humain)",
+   "seconds": 121.95,
+   "file": "002.md",
+   "csv": "002.csv"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "url": "https://en.wikipedia.org/",
+ "goal": "the birth place of Bill Laswell",
+ "answer": "Salem, Illinois",
+ "steps": [
+  "go https://en.wikipedia.org/wiki/Bill_Laswell",
+  "text #mwIg"
+ ]
+}

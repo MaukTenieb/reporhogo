@@ -1,0 +1,358 @@
+{
+ "seconds": 104.84,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les albums de Mauk Tenieb avec la date de sortie et le nombre de pistes",
+   "title": "Liste les albums de Mauk Tenieb avec la date de sortie et le nombre de pistes",
+   "ok": true,
+   "records": [
+    {
+     "album": "Esiön",
+     "date de sortie": "2021-03-15",
+     "nombre de pistes": "8",
+     "url": "https://musicbrainz.org/release/cd5fa971-c487-4d71-9fee-c351546484e2",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Yellow Dragon over Qin",
+     "date de sortie": "2021-04-16",
+     "nombre de pistes": "4",
+     "url": "https://musicbrainz.org/release/dc5999f2-35af-42af-8cc7-76683c157f61",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "SpineCam 1",
+     "date de sortie": "2021-09-29",
+     "nombre de pistes": "11",
+     "url": "https://musicbrainz.org/release/86488213-c948-42f3-83a4-89e744865a04",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Fire-ALPA the air",
+     "date de sortie": "2021-10-20",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/12fcdf8f-0ea5-4aea-b728-5577c2753385",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "SpineCam 2",
+     "date de sortie": "2021-12-08",
+     "nombre de pistes": "13",
+     "url": "https://musicbrainz.org/release/16ad6c54-d09a-4abd-ba7e-fbb2c91dcbd0",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Rituális",
+     "date de sortie": "2021-12-09",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/5180bf2c-3118-46f5-9c4e-b5ccda9b6028",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Chärckoal",
+     "date de sortie": "2022-01-10",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/32e670d6-46af-4f98-980e-f27bf52822ee",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Trachinians",
+     "date de sortie": "2022-01-29",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/1d89f0ab-4a80-4060-9db7-e6854dacc1e5",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Mauk Tenieb",
+     "date de sortie": "2022-04-01",
+     "nombre de pistes": "4",
+     "url": "https://musicbrainz.org/release/bad34c13-3a27-4007-873a-1f7b6f84079d",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Opalistan",
+     "date de sortie": "2022-04-07",
+     "nombre de pistes": "5",
+     "url": "https://musicbrainz.org/release/0cb51067-ff85-446e-ba96-85c3fcf3095e",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "First Anniversary of Olive Oatman",
+     "date de sortie": "2022-04-13",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/534df588-7a69-4508-9ea6-a25b9b241d66",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Wisdom",
+     "date de sortie": "2022-05-21",
+     "nombre de pistes": "5",
+     "url": "https://musicbrainz.org/release/2e48d261-fdb2-42fb-8a08-37436c0f8012",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Time is an Unknown Species",
+     "date de sortie": "2022-05-31",
+     "nombre de pistes": "7",
+     "url": "https://musicbrainz.org/release/d983f483-5fbf-4b5e-a85f-fc5975a387d0",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Bosphore Bomba",
+     "date de sortie": "2022-07-08",
+     "nombre de pistes": "8",
+     "url": "https://musicbrainz.org/release/608858ad-d788-42b5-a62d-4540a5317e58",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Radical Extra",
+     "date de sortie": "2022-07-19",
+     "nombre de pistes": "8",
+     "url": "https://musicbrainz.org/release/e8150061-e58c-442d-a627-9589b42c41e3",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "SpineCam 3",
+     "date de sortie": "2022-09-01",
+     "nombre de pistes": "4",
+     "url": "https://musicbrainz.org/release/64d526f4-4731-48e4-b065-ae7784e8fef6",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Race de vipères ! [Brood of Vipers!]",
+     "date de sortie": "2023-01-10",
+     "nombre de pistes": "12",
+     "url": "https://musicbrainz.org/release/05dbd2ef-5569-4b0d-af3e-e27da566141b",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Ritual Jazz in Interzone",
+     "date de sortie": "2023-02-08",
+     "nombre de pistes": "11",
+     "url": "https://musicbrainz.org/release/10621503-056c-43ac-bd30-f8c6996d389d",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Does The Soul Stand?",
+     "date de sortie": "2024-03-10",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/0c5f1466-8b88-4c80-ac7f-e2eb3e83ca9d",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Poliorcétique",
+     "date de sortie": "2024-03-11",
+     "nombre de pistes": "4",
+     "url": "https://musicbrainz.org/release/7076481d-27ec-4b72-8f7b-e619c06f1640",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Marseille",
+     "date de sortie": "2024-03-13",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/026aae28-51a1-4fa4-8325-417b14a49469",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "عائشة Polar",
+     "date de sortie": "2024-03-14",
+     "nombre de pistes": "7",
+     "url": "https://musicbrainz.org/release/7643b2fe-9972-429d-b342-3a154ac9fd29",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "SpineCam 5",
+     "date de sortie": "2024-03-20",
+     "nombre de pistes": "6",
+     "url": "https://musicbrainz.org/release/1588f627-3e00-4ca0-a570-188d39cd2618",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Waitin'",
+     "date de sortie": "2024-04-02",
+     "nombre de pistes": "5",
+     "url": "https://musicbrainz.org/release/38ead72e-580f-464f-90d2-fc746f3f7992",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Stable of Korhogo",
+     "date de sortie": "2024-06-10",
+     "nombre de pistes": "15",
+     "url": "https://musicbrainz.org/release/b6cb6a08-ce01-4f14-a5e2-c34d9bd3a8b1",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "SpineCam 6",
+     "date de sortie": "2024-06-20",
+     "nombre de pistes": "4",
+     "url": "https://musicbrainz.org/release/7f0f4d7a-2c3c-4bcc-8d67-2c81ad0fc4ad",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "More",
+     "date de sortie": "2024-07-23",
+     "nombre de pistes": "7",
+     "url": "https://musicbrainz.org/release/ff9d9493-5b6d-4b65-8d79-218ef6b5e4ec",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Honey Buzzard",
+     "date de sortie": "2024-10-12",
+     "nombre de pistes": "10",
+     "url": "https://musicbrainz.org/release/dbb4032f-4b7e-40a9-ba95-4c1d194dabda",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f"
+    },
+    {
+     "album": "SpineCam 7",
+     "date de sortie": "2024-10-14",
+     "nombre de pistes": "7",
+     "url": "https://musicbrainz.org/release/9ee3be75-5cbf-46fe-85d0-4602016c9126",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Esztergom",
+     "date de sortie": "2024-10-29",
+     "nombre de pistes": "5",
+     "url": "https://musicbrainz.org/release/a81f2d37-bd4c-40cd-8783-90e329ba5714",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Seven Sisters",
+     "date de sortie": "2024-11-30",
+     "nombre de pistes": "7",
+     "url": "https://musicbrainz.org/release/e4d08717-711e-44e8-9781-4b0c96bc8db1",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "The Fauna",
+     "date de sortie": "2025-01-10",
+     "nombre de pistes": "12",
+     "url": "https://musicbrainz.org/release/09b53d03-6dea-46a7-b61f-becaf12f9023",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Malika",
+     "date de sortie": "2025-02-01",
+     "nombre de pistes": "8",
+     "url": "https://musicbrainz.org/release/3c81d4d5-1771-45eb-a0e1-b43220d03833",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "The Cube - Tribute to Clive Barker",
+     "date de sortie": "2025-09-12",
+     "nombre de pistes": "12",
+     "url": "https://musicbrainz.org/release/8c1132d4-9c9e-449c-b77c-24353638e2bc",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Conapt / Erosion Jaune",
+     "date de sortie": "2025-12-30",
+     "nombre de pistes": "10",
+     "url": "https://musicbrainz.org/release/f3eeb646-a4bb-493d-a246-22447222f9e8",
+     "sources": "https://musicbrainz.org/artist/701a6795-f583-4567-b8f4-0d05f961d63f"
+    },
+    {
+     "album": "Chrême (ft. Mauk Tenieb) - Conapt / Erosion Jaune (album)",
+     "date de sortie": "30 Dec 2025",
+     "nombre de pistes": "10",
+     "url": "https://mauktenieb.bandcamp.com/album/chr-me-ft-mauk-tenieb-conapt-erosion-jaune-album",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Chrême - Blanc (album)",
+     "date de sortie": "18 Jun 2025",
+     "nombre de pistes": "8",
+     "url": "https://mauktenieb.bandcamp.com/album/chr-me-blanc-album",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "dogXim - ReggaetHarsh (album)",
+     "date de sortie": "01 Jun 2025",
+     "nombre de pistes": "8",
+     "url": "https://mauktenieb.bandcamp.com/album/dogxim-reggaetharsh-album",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Auvergne - Masques (album)",
+     "date de sortie": "01 Feb 2025",
+     "nombre de pistes": "8",
+     "url": "https://mauktenieb.bandcamp.com/album/auvergne-masques-album",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "C7H5N3O6 - Naphta (EP)",
+     "date de sortie": "20 Jan 2025",
+     "nombre de pistes": "7",
+     "url": "https://mauktenieb.bandcamp.com/album/c7h5n3o6-naphta-ep",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "C7H5N3O6 - RealLear (EP)",
+     "date de sortie": "15 Jan 2025",
+     "nombre de pistes": "8",
+     "url": "https://mauktenieb.bandcamp.com/album/c7h5n3o6-reallear-ep",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Croisière Noire - La Croisière noire (EP)",
+     "date de sortie": "22 Nov 2024",
+     "nombre de pistes": "6",
+     "url": "https://mauktenieb.bandcamp.com/album/croisi-re-noire-la-croisi-re-noire-ep",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "dogXim - Sand Siberine (album)",
+     "date de sortie": "15 Nov 2024",
+     "nombre de pistes": "9",
+     "url": "https://mauktenieb.bandcamp.com/album/dogxim-sand-siberine-album",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "Chrême (ft. Mauk Tenieb) - Honey Buzzard (album)",
+     "date de sortie": "12 Oct 2024",
+     "nombre de pistes": "10",
+     "url": "https://mauktenieb.bandcamp.com/album/chr-me-ft-mauk-tenieb-honey-buzzard-album",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    },
+    {
+     "album": "dogXim - Colloquial (EP)",
+     "date de sortie": "04 Jun 2024",
+     "nombre de pistes": "4",
+     "url": "https://mauktenieb.bandcamp.com/album/dogxim-colloquial-ep",
+     "sources": "https://mauktenieb.bandcamp.com/music"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Mauk Tenieb",
+    "site": "",
+    "columns": [
+     "album",
+     "date de sortie",
+     "nombre de pistes"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: list, subject « Mauk Tenieb », columns album, date de sortie, nombre de pistes",
+    "  5.0 s  reads 19 pages that may hold the list, and MusicBrainz",
+    " 74.8 s  202 rows in https://mauktenieb.bandcamp.com/music",
+    " 74.8 s  11 rows in https://mauktenieb.bandcamp.com/album/the-fauna-album",
+    " 81.6 s  rejects 11 rows of https://mauktenieb.bandcamp.com/album/the-fauna-album#The_Fauna_(album)_/_Share_/_Embed: wrong",
+    " 81.6 s  opens 25 pages, one per item, for the missing fields",
+    "104.7 s  sets aside 149 singles of one to three tracks",
+    "104.7 s  done"
+   ],
+   "text": "Obtenu\n\n- Esiön · 2021-03-15 · 8\n- Yellow Dragon over Qin · 2021-04-16 · 4\n- SpineCam 1 · 2021-09-29 · 11\n- Fire-ALPA the air · 2021-10-20 · 6\n- SpineCam 2 · 2021-12-08 · 13\n- Rituális · 2021-12-09 · 6\n- Chärckoal · 2022-01-10 · 6\n- Trachinians · 2022-01-29 · 6\n- Mauk Tenieb · 2022-04-01 · 4\n- Opalistan · 2022-04-07 · 5\n- First Anniversary of Olive Oatman · 2022-04-13 · 6\n- Wisdom · 2022-05-21 · 5\n- Time is an Unknown Species · 2022-05-31 · 7\n- Bosphore Bomba · 2022-07-08 · 8\n- Radical Extra · 2022-07-19 · 8\n- SpineCam 3 · 2022-09-01 · 4\n- Race de vipères ! [Brood of Vipers!] · 2023-01-10 · 12\n- Ritual Jazz in Interzone · 2023-02-08 · 11\n- Does The Soul Stand? · 2024-03-10 · 6\n- Poliorcétique · 2024-03-11 · 4\n- Marseille · 2024-03-13 · 6\n- عائشة Polar · 2024-03-14 · 7\n- SpineCam 5 · 2024-03-20 · 6\n- Waitin' · 2024-04-02 · 5\n- Stable of Korhogo · 2024-06-10 · 15\n- SpineCam 6 · 2024-06-20 · 4\n- More · 2024-07-23 · 7\n- Honey Buzzard · 2024-10-12 · 10\n- SpineCam 7 · 2024-10-14 · 7\n- Esztergom · 2024-10-29 · 5\n- Seven Sisters · 2024-11-30 · 7\n- The Fauna · 2025-01-10 · 12\n- Malika · 2025-02-01 · 8\n- The Cube - Tribute to Clive Barker · 2025-09-12 · 12\n- Conapt / Erosion Jaune · 2025-12-30 · 10\n- Chrême (ft. Mauk Tenieb) - Conapt / Erosion Jaune (album) · 30 Dec 2025 · 10\n- Chrême - Blanc (album) · 18 Jun 2025 · 8\n- dogXim - ReggaetHarsh (album) · 01 Jun 2025 · 8\n- Auvergne - Masques (album) · 01 Feb 2025 · 8\n- C7H5N3O6 - Naphta (EP) · 20 Jan 2025 · 7\n- C7H5N3O6 - RealLear (EP) · 15 Jan 2025 · 8\n- Croisière Noire - La Croisière noire (EP) · 22 Nov 2024 · 6\n- dogXim - Sand Siberine (album) · 15 Nov 2024 · 9\n- Chrême (ft. Mauk Tenieb) - Honey Buzzard (album) · 12 Oct 2024 · 10\n- dogXim - Colloquial (EP) · 04 Jun 2024 · 4\n\nManque: rien",
+   "seconds": 104.65,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "seconds": 86.03,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Sur Letterboxd, liste les films réalisés par Andrei Tarkovsky avec titre et année",
+   "title": "Sur Letterboxd, liste les films réalisés par Andrei Tarkovsky avec titre et année",
+   "ok": true,
+   "records": [
+    {
+     "titre": "The Killers",
+     "année": "1956",
+     "url": "https://en.wikipedia.org/wiki/The_Killers_(1956_film)",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "There Will Be No Leave Today",
+     "année": "1959",
+     "url": "https://en.wikipedia.org/wiki/There_Will_Be_No_Leave_Today",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "The Steamroller and the Violin",
+     "année": "1960",
+     "url": "https://en.wikipedia.org/wiki/The_Steamroller_and_the_Violin",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Ivan's Childhood",
+     "année": "1962",
+     "url": "https://en.wikipedia.org/wiki/Ivan's_Childhood",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Andrei Rublev",
+     "année": "1966",
+     "url": "https://en.wikipedia.org/wiki/Andrei_Rublev_(film)",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Sergey Lazo",
+     "année": "1968",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "One Chance in One Thousand",
+     "année": "1969",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "The End of Ataman",
+     "année": "1970",
+     "url": "https://en.wikipedia.org/wiki/Andrei_Konchalovsky",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Solaris",
+     "année": "1972",
+     "url": "https://en.wikipedia.org/wiki/Solaris_(1972_film)",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "The Ferocious One",
+     "année": "1973",
+     "url": "https://en.wikipedia.org/wiki/The_Ferocious_One",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Sour Grape",
+     "année": "1974",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Mirror",
+     "année": "1975",
+     "url": "https://en.wikipedia.org/wiki/Mirror_(1975_film)",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Stalker",
+     "année": "1979",
+     "url": "https://en.wikipedia.org/wiki/Stalker_(1979_film)",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Look Out, Snake!",
+     "année": "1979",
+     "url": "",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Nostalghia",
+     "année": "1983",
+     "url": "https://en.wikipedia.org/wiki/Nostalghia",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "Voyage in Time",
+     "année": "1983",
+     "url": "https://en.wikipedia.org/wiki/Voyage_in_Time",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "The Sacrifice",
+     "année": "1986",
+     "url": "https://en.wikipedia.org/wiki/The_Sacrifice_(1986_film)",
+     "sources": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography"
+    },
+    {
+     "titre": "L'Enfance d'Ivan",
+     "année": "1962",
+     "url": "https://fr.wikipedia.org/wiki/1962_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages"
+    },
+    {
+     "titre": "Andreï Roublev",
+     "année": "1969",
+     "url": "https://fr.wikipedia.org/wiki/1969_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages"
+    },
+    {
+     "titre": "Le Miroir",
+     "année": "1975",
+     "url": "https://fr.wikipedia.org/wiki/1975_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages"
+    },
+    {
+     "titre": "Tempo di viaggio",
+     "année": "1983",
+     "url": "https://fr.wikipedia.org/wiki/1983_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages"
+    },
+    {
+     "titre": "Le Sacrifice",
+     "année": "1986",
+     "url": "https://fr.wikipedia.org/wiki/1986_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages"
+    },
+    {
+     "titre": "Sergueï Lazo",
+     "année": "1967",
+     "url": "https://fr.wikipedia.org/wiki/1967_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    },
+    {
+     "titre": "Une chance sur mille",
+     "année": "1968",
+     "url": "https://fr.wikipedia.org/wiki/1968_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    },
+    {
+     "titre": "Tachkent, ville du pain",
+     "année": "1968",
+     "url": "https://fr.wikipedia.org/wiki/1968_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    },
+    {
+     "titre": "La Fin de l'ataman",
+     "année": "1971",
+     "url": "https://fr.wikipedia.org/wiki/1971_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    },
+    {
+     "titre": "Le Féroce",
+     "année": "1973",
+     "url": "https://fr.wikipedia.org/wiki/1973_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    },
+    {
+     "titre": "Le Raisin vert",
+     "année": "1973",
+     "url": "https://fr.wikipedia.org/wiki/1973_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    },
+    {
+     "titre": "Bereguis, zmeï",
+     "année": "1979",
+     "url": "https://fr.wikipedia.org/wiki/1979_au_cinéma",
+     "sources": "https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Andrei Tarkovsky",
+    "site": "letterboxd.com",
+    "columns": [
+     "titre",
+     "année"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "letterboxd.com receives people only: its data come from copies and other bases"
+   ],
+   "steps": [
+    "  0.0 s  understands: list, subject « Andrei Tarkovsky », site letterboxd.com, columns titre, année",
+    " 23.7 s  reads 18 pages that may hold the list",
+    " 44.8 s  8 rows in https://en.wikipedia.org/wiki/Andrei_Tarkovsky",
+    " 44.8 s  17 rows in https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography",
+    " 44.8 s  10 rows in https://fr.wikipedia.org/wiki/Andrei_Tarkovsky",
+    " 44.8 s  12 rows in https://letterboxd.com/film/andrei-rublev/",
+    " 44.8 s  12 rows in https://letterboxd.com/film/solaris/",
+    " 44.8 s  12 rows in https://letterboxd.com/film/ivans-childhood/",
+    " 44.8 s  17 rows in https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky",
+    " 44.8 s  18 rows in https://www.theguardian.com/film/andrei-tarkovsky",
+    " 44.8 s  5 rows in https://andrei-tarkovsky.com/films.html",
+    " 44.8 s  12 rows in https://fr.wikipedia.org/wiki/Andre%C3%AF_Roublev_%28film%29",
+    " 51.2 s  keeps 17 rows of https://en.wikipedia.org/wiki/Andrei_Tarkovsky_filmography#Filmography: items",
+    " 55.2 s  keeps 17 rows of https://en.wikipedia.org/wiki/Works_by_Andrei_Tarkovsky#Filmography: items",
+    " 60.6 s  keeps 12 rows of https://fr.wikipedia.org/wiki/Andre%C3%AF_Roublev_%28film%29: items",
+    " 64.8 s  keeps 8 rows of https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Films_about_Tarkovsky: rows",
+    " 68.9 s  keeps 8 rows of https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Longs-métrages: items",
+    " 72.6 s  keeps 7 rows of https://en.wikipedia.org/wiki/Andrei_Tarkovsky#Filmography: items",
+    " 76.5 s  keeps 7 rows of https://fr.wikipedia.org/wiki/Andrei_Tarkovsky#Filmographie_/_Scénariste: items",
+    " 81.5 s  keeps 5 rows of https://andrei-tarkovsky.com/films.html: rows_are_items_of_the_kind_the_job_asks",
+    " 85.8 s  keeps 5 rows of https://andrei-tarkovsky.com/films.html#Films: items",
+    " 85.8 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- The Killers · 1956\n- There Will Be No Leave Today · 1959\n- The Steamroller and the Violin · 1960\n- Ivan's Childhood · 1962\n- Andrei Rublev · 1966\n- Sergey Lazo · 1968\n- One Chance in One Thousand · 1969\n- The End of Ataman · 1970\n- Solaris · 1972\n- The Ferocious One · 1973\n- Sour Grape · 1974\n- Mirror · 1975\n- Stalker · 1979\n- Look Out, Snake! · 1979\n- Nostalghia · 1983\n- Voyage in Time · 1983\n- The Sacrifice · 1986\n- L'Enfance d'Ivan · 1962\n- Andreï Roublev · 1969\n- Le Miroir · 1975\n- Tempo di viaggio · 1983\n- Le Sacrifice · 1986\n- Sergueï Lazo · 1967\n- Une chance sur mille · 1968\n- Tachkent, ville du pain · 1968\n- La Fin de l'ataman · 1971\n- Le Féroce · 1973\n- Le Raisin vert · 1973\n- Bereguis, zmeï · 1979\n\nManque: letterboxd.com receives people only: its data come from copies and other bases",
+   "seconds": 85.77,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

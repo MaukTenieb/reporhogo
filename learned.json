@@ -1,0 +1,45 @@
+[
+ {
+  "site": "www.sport-histoire.fr",
+  "url": "https://www.sport-histoire.fr/Geographie/Listes/pays-membres-otan.php",
+  "routes": [],
+  "seen": {
+   "repositories": 0,
+   "threads": 5,
+   "addresses": 0
+  },
+  "forges": {
+   "Hugging Face": 0,
+   "try.gogs.io": 0,
+   "PyPI sport-histoire-client": "HTTP 404",
+   "PyPI sport-histoire-scraper": "HTTP 404",
+   "PyPI sport-histoire": "HTTP 404",
+   "PyPI sport-histoire-api": "HTTP 404",
+   "npm": 8,
+   "Pagure": "HTTP 404",
+   "PyPI pysport-histoire": "HTTP 404",
+   "PyPI sport-histoirepy": "HTTP 404",
+   "opendev.org": "JSONDecodeError",
+   "gitgud.io": 0,
+   "gitea.com": "HTTP 429",
+   "codeberg.org": "HTTP 429",
+   "code.forgejo.org": "HTTP 202",
+   "Software Heritage": "JSONDecodeError",
+   "foss.heptapod.net": "JSONDecodeError",
+   "framagit.org": 0,
+   "notabug.org": "HTTP 404",
+   "git.disroot.org": "JSONDecodeError",
+   "Launchpad": 0,
+   "GitHub": 11,
+   "gitlab.com": 0,
+   "Gitee": "HTTP 403",
+   "Radicle": 0,
+   "Docker Hub": 10,
+   "open engines": 22
+  },
+  "tried": [],
+  "seconds": 20.09,
+  "error": null,
+  "programs": []
+ }
+]

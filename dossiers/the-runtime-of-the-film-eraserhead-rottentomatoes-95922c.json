@@ -1,0 +1,26 @@
+{
+ "question": "the runtime of the film Eraserhead rottentomatoes.com",
+ "asked": [
+  "the runtime of the film Eraserhead rottentomatoes.com",
+  "runtime film Eraserhead rottentomatoes.com",
+  "Eraserhead rottentomatoes.com",
+  "Eraserhead rottentomatoes.com wikipedia",
+  "Eraserhead rottentomatoes.com history",
+  "Eraserhead rottentomatoes.com interview",
+  "Eraserhead rottentomatoes.com discogs",
+  "Eraserhead rottentomatoes.com histoire"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Eraserhead_rottentomatoes.com": "empty",
+  "https://fr.wikipedia.org/wiki/Eraserhead_rottentomatoes.com": "empty",
+  "https://www.rottentomatoes.com/m/eraserhead": "http",
+  "https://www.rottentomatoes.com/m/eraserhead/cast-and-crew": "http",
+  "http://www.sensesofcinema.com/2006/cteq/eraserhead": "search extract",
+  "https://editorial.rottentomatoes.com/article/classic-film-catch-up-madness": "search extract",
+  "https://en.wikipedia.org/wiki/Judith_Roberts_%28actress%29": "http",
+  "https://editorial.rottentomatoes.com/article/five-favorite-films-with-saoirse-ronan": "search extract"
+ },
+ "claims": [],
+ "visits": 1,
+ "form": 3
+}

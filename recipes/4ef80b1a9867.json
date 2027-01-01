@@ -1,0 +1,9 @@
+{
+ "url": "https://www.gutenberg.org/",
+ "goal": "the release date of the ebook Frankenstein by Mary Shelley",
+ "answer": "1818",
+ "steps": [
+  "go https://www.gutenberg.org/ebooks/84",
+  "text #download > div:nth-child(1)"
+ ]
+}

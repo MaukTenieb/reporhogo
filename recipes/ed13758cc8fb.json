@@ -1,0 +1,9 @@
+{
+ "url": "https://books.toscrape.com/",
+ "goal": "the price of the book Tipping the Velvet",
+ "answer": "£53.74",
+ "steps": [
+  "go https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html",
+  "text #content_inner > article:nth-child(1) > div:nth-child(1)"
+ ]
+}

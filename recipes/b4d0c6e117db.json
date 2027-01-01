@@ -1,0 +1,9 @@
+{
+ "url": "https://fr.wikipedia.org/",
+ "goal": "le lieu de naissance de Jean-Marc Reiser",
+ "answer": "Réhon",
+ "steps": [
+  "go https://fr.wikipedia.org/wiki/Jean-Marc_Reiser",
+  "text #mwBA"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "url": "https://store.steampowered.com/",
+ "goal": "the release date of the game Disco Elysium",
+ "answer": "23 déc. 2019",
+ "steps": [
+  "go https://store.steampowered.com/app/1173140/Disco_Elysium_Soundtrack_and_Artbooklet/",
+  "text #genresAndManufacturer"
+ ]
+}

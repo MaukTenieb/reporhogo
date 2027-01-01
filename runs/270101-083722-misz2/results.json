@@ -1,0 +1,367 @@
+{
+ "seconds": 104.93,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les romans de Philip K. Dick avec titre et année",
+   "title": "Liste les romans de Philip K. Dick avec titre et année",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Gather Yourselves Together",
+     "année": "1994",
+     "url": "https://en.wikipedia.org/wiki/Gather_Yourselves_Together",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Voices from the Street",
+     "année": "2007",
+     "url": "https://en.wikipedia.org/wiki/Voices_from_the_Street",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Vulcan's Hammer",
+     "année": "1960",
+     "url": "https://en.wikipedia.org/wiki/Vulcan's_Hammer",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Dr. Futurity",
+     "année": "1960",
+     "url": "https://en.wikipedia.org/wiki/Dr._Futurity",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Cosmic Puppets",
+     "année": "1957",
+     "url": "https://en.wikipedia.org/wiki/The_Cosmic_Puppets",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Solar Lottery",
+     "année": "1955",
+     "url": "https://en.wikipedia.org/wiki/Solar_Lottery",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Mary and the Giant",
+     "année": "1987",
+     "url": "https://en.wikipedia.org/wiki/Mary_and_the_Giant",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The World Jones Made",
+     "année": "1956",
+     "url": "https://en.wikipedia.org/wiki/The_World_Jones_Made",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Eye in the Sky",
+     "année": "1957",
+     "url": "https://en.wikipedia.org/wiki/Eye_in_the_Sky_(novel)",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Man Who Japed",
+     "année": "1956",
+     "url": "https://en.wikipedia.org/wiki/The_Man_Who_Japed",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "A Time for George Stavros",
+     "année": "1956",
+     "url": "https://en.wikipedia.org/wiki/A_Time_for_George_Stavros",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition"
+    },
+    {
+     "titre": "Pilgrim on the Hill",
+     "année": "1956",
+     "url": "https://en.wikipedia.org/wiki/Pilgrim_on_the_Hill",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition"
+    },
+    {
+     "titre": "The Broken Bubble",
+     "année": "1988",
+     "url": "https://en.wikipedia.org/wiki/The_Broken_Bubble",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Puttering About in a Small Land",
+     "année": "1985",
+     "url": "https://en.wikipedia.org/wiki/Puttering_About_in_a_Small_Land",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Nicholas and the Higs",
+     "année": "1958",
+     "url": "https://en.wikipedia.org/wiki/Nicholas_and_the_Higs",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition"
+    },
+    {
+     "titre": "Time Out of Joint",
+     "année": "1959",
+     "url": "https://en.wikipedia.org/wiki/Time_Out_of_Joint",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "In Milton Lumky Territory",
+     "année": "1985",
+     "url": "https://en.wikipedia.org/wiki/In_Milton_Lumky_Territory",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Confessions of a Crap Artist",
+     "année": "1975",
+     "url": "https://en.wikipedia.org/wiki/Confessions_of_a_Crap_Artist",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Man Whose Teeth Were All Exactly Alike",
+     "année": "1984",
+     "url": "https://en.wikipedia.org/wiki/The_Man_Whose_Teeth_Were_All_Exactly_Alike",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Humpty Dumpty in Oakland",
+     "année": "1986",
+     "url": "https://en.wikipedia.org/wiki/Humpty_Dumpty_in_Oakland",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Man in the High Castle",
+     "année": "1962",
+     "url": "https://en.wikipedia.org/wiki/The_Man_in_the_High_Castle",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "We Can Build You",
+     "année": "1972",
+     "url": "https://en.wikipedia.org/wiki/We_Can_Build_You",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Martian Time-Slip",
+     "année": "1964",
+     "url": "https://en.wikipedia.org/wiki/Martian_Time-Slip",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Dr. Bloodmoney, or How We Got Along After the Bomb",
+     "année": "1965",
+     "url": "https://en.wikipedia.org/wiki/Dr._Bloodmoney,_or_How_We_Got_Along_After_the_Bomb",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition"
+    },
+    {
+     "titre": "The Game-Players of Titan",
+     "année": "1963",
+     "url": "https://en.wikipedia.org/wiki/The_Game-Players_of_Titan",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Simulacra",
+     "année": "1964",
+     "url": "https://en.wikipedia.org/wiki/The_Simulacra",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Crack in Space",
+     "année": "1966",
+     "url": "https://en.wikipedia.org/wiki/The_Crack_in_Space",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Now Wait for Last Year",
+     "année": "1966",
+     "url": "https://en.wikipedia.org/wiki/Now_Wait_for_Last_Year",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Clans of the Alphane Moon",
+     "année": "1964",
+     "url": "https://en.wikipedia.org/wiki/Clans_of_the_Alphane_Moon",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Three Stigmata of Palmer Eldritch",
+     "année": "1965",
+     "url": "https://en.wikipedia.org/wiki/The_Three_Stigmata_of_Palmer_Eldritch",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Zap Gun",
+     "année": "1967",
+     "url": "https://en.wikipedia.org/wiki/The_Zap_Gun",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Penultimate Truth",
+     "année": "1964",
+     "url": "https://en.wikipedia.org/wiki/The_Penultimate_Truth",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Deus Irae",
+     "année": "1976",
+     "url": "https://en.wikipedia.org/wiki/Deus_Irae",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Unteleported Man",
+     "année": "1966",
+     "url": "https://en.wikipedia.org/wiki/The_Unteleported_Man",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Ganymede Takeover",
+     "année": "1967",
+     "url": "https://en.wikipedia.org/wiki/The_Ganymede_Takeover",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Counter-Clock World",
+     "année": "1967",
+     "url": "https://en.wikipedia.org/wiki/Counter-Clock_World",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Do Androids Dream of Electric Sheep?",
+     "année": "1968",
+     "url": "https://en.wikipedia.org/wiki/Do_Androids_Dream_of_Electric_Sheep%3F",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Nick and the Glimmung",
+     "année": "1988",
+     "url": "https://en.wikipedia.org/wiki/Nick_and_the_Glimmung",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition"
+    },
+    {
+     "titre": "Ubik",
+     "année": "1969",
+     "url": "https://en.wikipedia.org/wiki/Ubik",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Galactic Pot-Healer",
+     "année": "1969",
+     "url": "https://en.wikipedia.org/wiki/Galactic_Pot-Healer",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "A Maze of Death",
+     "année": "1970",
+     "url": "https://en.wikipedia.org/wiki/A_Maze_of_Death",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Our Friends from Frolix 8",
+     "année": "1970",
+     "url": "https://en.wikipedia.org/wiki/Our_Friends_from_Frolix_8",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Flow My Tears, the Policeman Said",
+     "année": "1974",
+     "url": "https://en.wikipedia.org/wiki/Flow_My_Tears,_the_Policeman_Said",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "A Scanner Darkly",
+     "année": "1977",
+     "url": "https://en.wikipedia.org/wiki/A_Scanner_Darkly",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "Radio Free Albemuth",
+     "année": "1985",
+     "url": "https://en.wikipedia.org/wiki/Radio_Free_Albemuth",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "VALIS",
+     "année": "1981",
+     "url": "https://en.wikipedia.org/wiki/VALIS",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Divine Invasion",
+     "année": "1981",
+     "url": "https://en.wikipedia.org/wiki/The_Divine_Invasion",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Transmigration of Timothy Archer",
+     "année": "1982",
+     "url": "https://en.wikipedia.org/wiki/The_Transmigration_of_Timothy_Archer",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Owl in Daylight",
+     "année": "1982",
+     "url": "https://en.wikipedia.org/wiki/The_Owl_in_Daylight",
+     "sources": "https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year_of_composition"
+    },
+    {
+     "titre": "Dr. Bloodmoney",
+     "année": "1965",
+     "url": "",
+     "sources": "https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    },
+    {
+     "titre": "The Exegesis of Philip K. Dick",
+     "année": "2011",
+     "url": "",
+     "sources": "https://rehnwriter.com/books-and-media/literature/philip-k-dick-books https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books_in_Order"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Philip K Dick",
+    "site": "",
+    "columns": [
+     "titre",
+     "année"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: list, subject « Philip K Dick », columns titre, année",
+    "  5.1 s  reads 18 pages that may hold the list",
+    " 23.6 s  5 rows in https://en.wikipedia.org/wiki/Philip_K_Dick",
+    " 23.6 s  26 rows in https://fr.wikipedia.org/wiki/Philip_K_Dick",
+    " 23.6 s  35 rows in https://fr.wikipedia.org/wiki/Liste_des_%C5%93uvres_de_Philip_K._Dick",
+    " 23.6 s  5 rows in https://en.wikipedia.org/wiki/Philip_K._Dick",
+    " 23.6 s  49 rows in https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography",
+    " 23.6 s  24 rows in https://fr.wikipedia.org/wiki/Philip_K._Dick",
+    " 23.6 s  53 rows in https://dickien.fr/bibliographie/roman/roman.php",
+    " 23.7 s  30 rows in https://www.senscritique.com/liste/romans_et_nouvelles_de_philip_k_dick/1049874",
+    " 23.7 s  45 rows in https://rehnwriter.com/books-and-media/literature/philip-k-dick-books",
+    " 23.7 s  13 rows in https://www.xn--crivain-9xa.es/auteurs/philip-k-dick",
+    " 23.7 s  59 rows in https://philipdick.com/biography/bibliography-novels-by-publication-dates/",
+    " 23.7 s  5 rows in https://www.relit.fr/blog/trouver-sa-prochaine-lecture/dans-quel-ordre-lire-philip-k-dick",
+    " 23.7 s  59 rows in https://philipdick.com/biography/bibliography/",
+    " 23.7 s  10 rows in https://www.lisanneswart.com/authors/philip-k-dick",
+    " 34.7 s  rejects 59 rows of https://philipdick.com/biography/bibliography-novels-by-publication-dates/#One_thought_on_: rows",
+    " 43.3 s  rejects 59 rows of https://philipdick.com/biography/bibliography/#10_thoughts_on_“Bibliography”_/_Archives: wrong",
+    " 50.0 s  keeps 49 rows of https://en.wikipedia.org/wiki/Philip_K._Dick_bibliography#Published_works_/_Novels_by_year: rows",
+    " 56.4 s  keeps 45 rows of https://rehnwriter.com/books-and-media/literature/philip-k-dick-books: rows",
+    " 62.4 s  keeps 45 rows of https://rehnwriter.com/books-and-media/literature/philip-k-dick-books#Philip_K._Dick_Books: rows",
+    " 70.6 s  keeps 35 rows of https://fr.wikipedia.org/wiki/Liste_des_%C5%93uvres_de_Philip_K._Dick#Romans_/_Romans_publ: Oui",
+    " 80.6 s  keeps 30 rows of https://www.senscritique.com/liste/romans_et_nouvelles_de_philip_k_dick/1049874: Les rows sont des éléments de la page",
+    " 88.1 s  keeps 53 rows of https://dickien.fr/bibliographie/roman/roman.php: Les romans de Philip K. Dick avec titre和",
+    " 96.3 s  keeps 26 rows of https://fr.wikipedia.org/wiki/Philip_K_Dick#Adaptations_/_Adaptations_au_cinéma_et_à_la_té: items",
+    "104.2 s  keeps 24 rows of https://fr.wikipedia.org/wiki/Philip_K._Dick#Adaptations_/_Adaptations_au_cinéma_et_à_la_t: rows",
+    "104.2 s  done"
+   ],
+   "text": "Obtenu\n\n- Gather Yourselves Together · 1994\n- Voices from the Street · 2007\n- Vulcan's Hammer · 1960\n- Dr. Futurity · 1960\n- The Cosmic Puppets · 1957\n- Solar Lottery · 1955\n- Mary and the Giant · 1987\n- The World Jones Made · 1956\n- Eye in the Sky · 1957\n- The Man Who Japed · 1956\n- A Time for George Stavros · 1956\n- Pilgrim on the Hill · 1956\n- The Broken Bubble · 1988\n- Puttering About in a Small Land · 1985\n- Nicholas and the Higs · 1958\n- Time Out of Joint · 1959\n- In Milton Lumky Territory · 1985\n- Confessions of a Crap Artist · 1975\n- The Man Whose Teeth Were All Exactly Alike · 1984\n- Humpty Dumpty in Oakland · 1986\n- The Man in the High Castle · 1962\n- We Can Build You · 1972\n- Martian Time-Slip · 1964\n- Dr. Bloodmoney, or How We Got Along After the Bomb · 1965\n- The Game-Players of Titan · 1963\n- The Simulacra · 1964\n- The Crack in Space · 1966\n- Now Wait for Last Year · 1966\n- Clans of the Alphane Moon · 1964\n- The Three Stigmata of Palmer Eldritch · 1965\n- The Zap Gun · 1967\n- The Penultimate Truth · 1964\n- Deus Irae · 1976\n- The Unteleported Man · 1966\n- The Ganymede Takeover · 1967\n- Counter-Clock World · 1967\n- Do Androids Dream of Electric Sheep? · 1968\n- Nick and the Glimmung · 1988\n- Ubik · 1969\n- Galactic Pot-Healer · 1969\n- A Maze of Death · 1970\n- Our Friends from Frolix 8 · 1970\n- Flow My Tears, the Policeman Said · 1974\n- A Scanner Darkly · 1977\n- Radio Free Albemuth · 1985\n- VALIS · 1981\n- The Divine Invasion · 1981\n- The Transmigration of Timothy Archer · 1982\n- The Owl in Daylight · 1982\n- Dr. Bloodmoney · 1965\n- The Exegesis of Philip K. Dick · 2011\n\nManque: rien",
+   "seconds": 104.24,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

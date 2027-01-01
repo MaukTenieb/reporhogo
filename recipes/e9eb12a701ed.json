@@ -1,0 +1,9 @@
+{
+ "url": "https://www.senscritique.com/",
+ "goal": "la date de sortie du film Eraserhead",
+ "answer": "1978-02-03",
+ "steps": [
+  "go https://www.senscritique.com/film/eraserhead/362236",
+  "text body"
+ ]
+}

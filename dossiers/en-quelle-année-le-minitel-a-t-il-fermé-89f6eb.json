@@ -1,0 +1,65 @@
+{
+ "question": "En quelle année le Minitel a-t-il fermé ?",
+ "asked": [
+  "En quelle année le Minitel a-t-il fermé ?",
+  "En Minitel a-t-il fermé",
+  "Minitel",
+  "Minitel wikipedia",
+  "Quand a été arrêté le service Minitel ?",
+  "À quel moment le Minitel a-t-il été désactivé ?",
+  "Lors de quelle année a eu lieu la fermeture du Minitel ?",
+  "Minitel history"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Minitel": "http",
+  "https://fr.wikipedia.org/wiki/Minitel": "http",
+  "https://pypi.org/project/minitel": "http",
+  "https://www.npmjs.com/package/minitel": "public API",
+  "https://www.mediapart.fr/journal/france/300612/cest-la-fin-du-minitel": "http",
+  "https://lepointdujour.fr/nostalgie/7440-minitel-apogee-declin-arret": "http",
+  "https://www.rfi.fr/fr/france/20110722-le-minitel-disparaitra-decembre-2012-apres-30-ans-services": "http",
+  "https://online-collection.historia.europa.eu/en/collection/item/7826/": "http",
+  "https://www.universalis.fr/encyclopedie/minitel-et-annuaire-electronique/": "http",
+  "https://spectrum.ieee.org/minitel-the-online-world-france-built-before-the-web": "http",
+  "https://direct.mit.edu/books/monograph/3544/MinitelWelcome-to-the-Internet": "search extract",
+  "https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE119752": "search extract",
+  "https://www.bbc.com/news/magazine-18610692": "http",
+  "https://www.theatlantic.com/technology/archive/2017/06/minitel/530646/": "public index, Exa",
+  "https://www.google.com/search?as_eq=wikipedia&q=%22Minitel%22": "human check",
+  "https://web.archive.org/web/20120702051125/http://www.minitel.fr/": "http",
+  "https://blogs.mediapart.fr/michel-puech/blog/200610/le-monde-du-minitel-se-paye-le-monde": "http",
+  "https://www.bbc.co.uk/news/magazine-18610692": "http",
+  "https://fr.wikinews.org/wiki/Télécommunications%20:%20fin%20de%20service%20en%202012%20pour%20le%20minitel%20en%20France": "http",
+  "https://fr.wikipedia.org/wiki/Minitel_2.0": "http",
+  "https://www.techno-science.net/definition/3781.html": "http",
+  "http://www.minitel.fr/": "public index, Exa",
+  "https://www.universalis.fr/classification/techniques/telecommunications/moyens-et-services-de-telecommunications/videotex/minitel/": "http",
+  "https://www.universalis.fr/index/minitel/": "http",
+  "https://spectrum.ieee.org/tag/minitel": "http",
+  "https://spectrum.ieee.org/from-trash-to-treasure-how-to-resurrect-a-minitel-terminal": "http",
+  "https://minitel.us/": "http",
+  "https://www.numerama.com/tech/19374-le-minitel-disparaitra-en-2012-apres-30-ans-d-existence.html": "http"
+ },
+ "claims": [
+  {
+   "answer": "2012",
+   "quote": "The Minitel was a videotext online computer terminal created in France in 1980 and used until 2012.",
+   "source": "https://online-collection.historia.europa.eu/en/collection/item/7826/",
+   "way": "http"
+  },
+  {
+   "answer": "2012",
+   "quote": "Le Minitel cessera de fonctionner l’année prochaine. France Télécom a annoncé que ce réseau, baptisé X25 par les ingénieurs, sera arrêté techniquement le 30 juin 2012, après 30 ans de bons et loyaux services.",
+   "source": "https://www.numerama.com/tech/19374-le-minitel-disparaitra-en-2012-apres-30-ans-d-existence.html",
+   "way": "http"
+  },
+  {
+   "answer": "2012",
+   "quote": "L’opérateur historique a en effet repoussé la date fatidique, prévue initialement le 30 septembre 2011, en lui accordant un répit de neuf mois. C’est finalement le 30 juin 2012 que le Minitel cessera d’exister.",
+   "source": "https://www.numerama.com/tech/19374-le-minitel-disparaitra-en-2012-apres-30-ans-d-existence.html",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 2
+}

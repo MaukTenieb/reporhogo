@@ -1,0 +1,252 @@
+{
+ "seconds": 256.59,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Qui dirige le musée du Louvre ?",
+   "title": "Qui dirige le musée du Louvre ?",
+   "ok": true,
+   "answer": "Christophe Leribault",
+   "state": "established",
+   "others": [
+    {
+     "answer": "Pierre-Emmanuel Lecerf",
+     "source": "https://presse.louvre.fr/pierre-emmanuel-lecerf-nomme-administrateur-general-du-musee-du-louvre?lang=fr",
+     "quote": "Pierre-Emmanuel Lecerf nommé administrateur général du musée du Louvre - Espace presse du musée du Louvre .",
+     "way": "press"
+    },
+    {
+     "answer": "Démission de Laurence des Cars",
+     "source": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOdHZZb2N1WVFUMkl1clpxTWxhRWpYaTM4d05tbUYwZy1FbmpwX0YzbWFwQzRXRHFpQ2N6eUpyN2xBM0lUSElPbC0yV3VOYTFPR1FXQVVTLTFVQjR1SkRrQ1lKejdzX3FDMzZjY3BwM1V2QlNDa0FkelBwSTdYNWZjLXRDM0s0RHFrQTRWWk1CcWNlUVFZMjRvZFN1S0JkOHVNVVVXTjJWMTIxU0dRMHozb0ZiSUV3RUI4QVdmS1YwcGxjcjlLaWxyVnFQLUlyNThhTVhIZml5SnRweGZkNjR5R29COWxpTjRrZWM5ekxLdUpFdWxicFE0YWtFejBVdVg2a2EyZl9nLWVDVl9mSnhPYnZrZDhOMHV3?oc=5",
+     "quote": "Démission de Laurence des Cars au Louvre : Christophe Leribault, ex-président de Versailles, lui succède après 6 mois de crises - Connaissance des Arts .",
+     "way": "press"
+    }
+   ],
+   "proof": [
+    {
+     "answer": "Christophe Leribault",
+     "source": "https://www.france24.com/fr/culture/20260225-christophe-leribault-un-nouveau-patron-du-louvre-face-%C3%A0-de-nombreux-d%C3%A9fis",
+     "quote": "Christophe Leribault, un nouveau patron du Louvre face à de nombreux défis - France 24 .",
+     "way": "press"
+    },
+    {
+     "answer": "Christophe Leribault",
+     "source": "https://www.franceinfo.fr/culture/arts-expos/louvre/emmanuel-macron-prevoit-de-nommer-le-president-du-chateau-de-versailles-christophe-leribault-a-la-tete-du-louvre_7828601.html",
+     "quote": "Christophe Leribault officiellement nommé à la tête du musée du Louvre",
+     "way": "press"
+    },
+    {
+     "answer": "Christophe LERIBAULT",
+     "source": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053580960",
+     "quote": "Christophe LERIBAULT, conservateur général du patrimoine de la Ville de Paris, est nommé président de l'Etablissement public du musée du Louvre.",
+     "way": "press"
+    },
+    {
+     "answer": "Christophe Leribault",
+     "source": "https://fr.wikipedia.org/wiki/Cambriolage_du_mus%C3%A9e_du_Louvre_en_2025",
+     "quote": "Christophe Leribault, nouveau président - directeur du musée du Louvre », Point de vue,‎ 25 février 2026 (lire en ligne).",
+     "way": "press"
+    },
+    {
+     "answer": "Christophe Leribault",
+     "source": "https://www.lemonde.fr/culture/article/2026/02/25/christophe-leribault-sera-nomme-a-la-presidence-du-musee-du-louvre-apres-la-demission-de-laurence-des-cars_6668178_3246.html",
+     "quote": "Christophe Leribault nommé à la présidence du Musée du Louvre, après la démission de Laurence des Cars .",
+     "way": "press"
+    },
+    {
+     "answer": "Christophe Leribault",
+     "source": "https://www.artnewspaper.fr/2026/02/25/christophe-leribault-nouveau-president-directeur-du-musee-du-louvre",
+     "quote": "Christophe Leribault, nouveau président-directeur du musée du Louvre - The Art Newspaper .",
+     "way": "press"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Louvre",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Louvre »",
+    " 16.2 s  the press votes",
+    " 16.2 s  done"
+   ],
+   "text": "Obtenu\n\nChristophe Leribault\n\n- https://www.france24.com/fr/culture/20260225-christophe-leribault-un-nouveau-patron-du-louvre-face-%C3%A0-de-nombreux-d%C3%A9fis « Christophe Leribault, un nouveau patron du Louvre face à de nombreux défis - France 24 . »\n- https://www.franceinfo.fr/culture/arts-expos/louvre/emmanuel-macron-prevoit-de-nommer-le-president-du-chateau-de-versailles-christophe-leribault-a-la-tete-du-louvre_7828601.html « Christophe Leribault officiellement nommé à la tête du musée du Louvre »\n- https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053580960 « Christophe LERIBAULT, conservateur général du patrimoine de la Ville de Paris, est nommé président de l'Etablissement public du musée du Louvre. »\n- https://fr.wikipedia.org/wiki/Cambriolage_du_mus%C3%A9e_du_Louvre_en_2025 « Christophe Leribault, nouveau président - directeur du musée du Louvre », Point de vue,‎ 25 février 2026 (lire en ligne). »\n- https://www.lemonde.fr/culture/article/2026/02/25/christophe-leribault-sera-nomme-a-la-presidence-du-musee-du-louvre-apres-la-demission-de-laurence-des-cars_6668178_3246.html « Christophe Leribault nommé à la présidence du Musée du Louvre, après la démission de Laurence des Cars . »\n- https://www.artnewspaper.fr/2026/02/25/christophe-leribault-nouveau-president-directeur-du-musee-du-louvre « Christophe Leribault, nouveau président-directeur du musée du Louvre - The Art Newspaper . »\n\nManque: rien",
+   "seconds": 16.25,
+   "file": "001.md"
+  },
+  {
+   "n": 2,
+   "order": "do",
+   "url": "Qui dirige Radio France ?",
+   "title": "Qui dirige Radio France ?",
+   "ok": true,
+   "answer": "Sibyle Veil",
+   "state": "established",
+   "others": [
+    {
+     "answer": "Céline Pigalle",
+     "source": "https://www.franceinfo.fr/economie/medias/adele-van-reeth-quitte-la-direction-de-france-inter-radio-france-procede-a-une-serie-de-nominations_7785731.html",
+     "quote": "# Adèle Van Reeth quitte la direction de France Inter, Radio France procède à une série de nominations Céline Pigalle devient directrice de France Inter.",
+     "way": "press"
+    },
+    {
+     "answer": "Agnès Vahramian",
+     "source": "https://www.franceinfo.fr/economie/medias/adele-van-reeth-quitte-la-direction-de-france-inter-radio-france-procede-a-une-serie-de-nominations_7785731.html",
+     "quote": "Agnès Vahramian, directrice de franceinfo, devient directrice de l’information de Radio France.",
+     "way": "press"
+    }
+   ],
+   "proof": [
+    {
+     "answer": "Sibyle VEIL",
+     "source": "https://www.radiofrance.com/sites/default/files/fichiers_radiofrance/organigramme_general_aout_2026_2.pdf?l",
+     "quote": "Présidente Directrice générale Sibyle VEIL - Radio France .",
+     "way": "press"
+    },
+    {
+     "answer": "Mme Sibyle Veil",
+     "source": "https://www.arcom.fr/presse/larcom-nomme-mme-sibyle-veil-la-presidence-de-radio-france",
+     "quote": "L’Arcom nomme Mme Sibyle Veil à la présidence de Radio France",
+     "way": "press"
+    },
+    {
+     "answer": "Sibyle Veil",
+     "source": "https://www.ebu.ch/news/2022/12/sibyle-veil-as-president-and-ceo-of-radio-france-for-a-second-term",
+     "quote": "Sibyle Veil appointed as President and CEO of Radio France for a second term",
+     "way": "press"
+    },
+    {
+     "answer": "Sibyle Veil",
+     "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZUtmUC1CQVRrcVlYSENaOXQ1U0liclVaQXpZdHBIcEZnYS1wUUNnaDI3R0FGZnM3a0h1ckE4WXFabVdhR2VrLXdGY3RXNk1wNF94UllINkxNUU1HT1k0S0N2ZUU0VDhoZS1QcVBPY19rZG5rbm5UREwzdHJxWHNES1RSdU5ld1JxYk9OMXVSc29TZ9IBlwFBVV95cUxNYXI3RlFVZzZuM1RxTUE2ZTJhbzRHMlJyN0wweGtJRjRVX2xCdUNNN1BBWldDQi15ZEFMUHlkYVFMc29rQnFQdVRuQk1hYk5CckowYlZ3ZzhLNVFFTml6SGpodVRWUkhGSGQ3Y3N0dURKR0NzSEh6M0NHWkduSEJSc2VkY0JNMlgyNU4tX2s0VU5ibW1JRWww?oc=5",
+     "quote": "Sibyle Veil nommée présidente de Radio France - Europe 1 .",
+     "way": "press"
+    },
+    {
+     "answer": "Sibyle Veil",
+     "source": "https://www.lesechos.fr/tech-medias/medias/on-vit-une-vraie-bascule-budget-ia-polemiques-les-alertes-de-sibyle-veil-patronne-de-radio-france-a-lapproche-de-lelection-presidentielle-2264099",
+     "quote": "Les alertes de Sibyle Veil, patronne de Radio France, à l'approche de l'élection présidentielle - Les Echos .",
+     "way": "press"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Radio France",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Radio France »",
+    " 15.6 s  the press votes",
+    " 15.6 s  done"
+   ],
+   "text": "Obtenu\n\nSibyle Veil\n\n- https://www.radiofrance.com/sites/default/files/fichiers_radiofrance/organigramme_general_aout_2026_2.pdf?l « Présidente Directrice générale Sibyle VEIL - Radio France . »\n- https://www.arcom.fr/presse/larcom-nomme-mme-sibyle-veil-la-presidence-de-radio-france « L’Arcom nomme Mme Sibyle Veil à la présidence de Radio France »\n- https://www.ebu.ch/news/2022/12/sibyle-veil-as-president-and-ceo-of-radio-france-for-a-second-term « Sibyle Veil appointed as President and CEO of Radio France for a second term »\n- https://news.google.com/rss/articles/CBMikgFBVV95cUxOZUtmUC1CQVRrcVlYSENaOXQ1U0liclVaQXpZdHBIcEZnYS1wUUNnaDI3R0FGZnM3a0h1ckE4WXFabVdhR2VrLXdGY3RXNk1wNF94UllINkxNUU1HT1k0S0N2ZUU0VDhoZS1QcVBPY19rZG5rbm5UREwzdHJxWHNES1RSdU5ld1JxYk9OMXVSc29TZ9IBlwFBVV95cUxNYXI3RlFVZzZuM1RxTUE2ZTJhbzRHMlJyN0wweGtJRjRVX2xCdUNNN1BBWldDQi15ZEFMUHlkYVFMc29rQnFQdVRuQk1hYk5CckowYlZ3ZzhLNVFFTml6SGpodVRWUkhGSGQ3Y3N0dURKR0NzSEh6M0NHWkduSEJSc2VkY0JNMlgyNU4tX2s0VU5ibW1JRWww?oc=5 « Sibyle Veil nommée présidente de Radio France - Europe 1 . »\n- https://www.lesechos.fr/tech-medias/medias/on-vit-une-vraie-bascule-budget-ia-polemiques-les-alertes-de-sibyle-veil-patronne-de-radio-france-a-lapproche-de-lelection-presidentielle-2264099 « Les alertes de Sibyle Veil, patronne de Radio France, à l'approche de l'élection présidentielle - Les Echos . »\n\nManque: rien",
+   "seconds": 15.57,
+   "file": "002.md"
+  },
+  {
+   "n": 3,
+   "order": "do",
+   "url": "Qui dirige l'Opéra de Paris ?",
+   "title": "Qui dirige l'Opéra de Paris ?",
+   "ok": true,
+   "answer": "Alexander Neef",
+   "proof": [
+    {
+     "answer": "Alexander Neef",
+     "quote": "Alexander Neef présente la prochaine saison de l'Opéra de Paris qu'il dirige depuis six ans",
+     "source": "https://www.radiofrance.fr/francemusique/podcasts/l-invite-e-du-jour/alexander-neef-a-l-opera-de-paris-nous-sommes-le-theatre-du-monde-5810581",
+     "way": "http"
+    },
+    {
+     "answer": "Alexander Neef",
+     "quote": "À la tête de l'Opéra de Paris depuis 2020, Alexander Neef entamera un second mandat qui s'étendra jusqu'en 2032.",
+     "source": "https://mesinfos.fr/75000-paris/culture-macron-reconduit-les-dirigeants-du-centre-pompidou-et-de-l-opera-de-paris-335938.html",
+     "way": "Wayback Machine, copy of 20260807"
+    }
+   ],
+   "state": "established",
+   "others": [],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Opéra",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Opéra »",
+    " 10.8 s  asks the engines and bases, round after round, until two sites agree",
+    "187.3 s  done"
+   ],
+   "text": "Obtenu\n\nAlexander Neef\n\nestablished\n- https://www.radiofrance.fr/francemusique/podcasts/l-invite-e-du-jour/alexander-neef-a-l-opera-de-paris-nous-sommes-le-theatre-du-monde-5810581 « Alexander Neef présente la prochaine saison de l'Opéra de Paris qu'il dirige depuis six ans »\n- https://mesinfos.fr/75000-paris/culture-macron-reconduit-les-dirigeants-du-centre-pompidou-et-de-l-opera-de-paris-335938.html « À la tête de l'Opéra de Paris depuis 2020, Alexander Neef entamera un second mandat qui s'étendra jusqu'en 2032. »\n\nManque: rien",
+   "seconds": 187.31,
+   "file": "003.md"
+  },
+  {
+   "n": 4,
+   "order": "do",
+   "url": "Compare Bitwig Studio et Ardour : licence, année",
+   "title": "Compare Bitwig Studio et Ardour : licence, année",
+   "ok": true,
+   "records": [
+    {
+     "item": "Bitwig Studio",
+     "licence": "",
+     "année": "",
+     "sources": ""
+    },
+    {
+     "item": "Ardour",
+     "licence": "free and open-source",
+     "année": "",
+     "sources": "licence: https://ardour.org/"
+    }
+   ],
+   "way": "do, compare",
+   "understood": {
+    "kind": "compare",
+    "subject": "Bitwig Studio",
+    "site": "",
+    "columns": [
+     "licence",
+     "année"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "Bitwig Studio: licence, année",
+    "Ardour: année"
+   ],
+   "steps": [
+    "  0.0 s  understands: compare, subject « Bitwig Studio »",
+    "  0.0 s  compares Bitwig Studio, Ardour on licence, année",
+    "  1.0 s  Wikidata fills 0 cells of 4",
+    " 17.9 s  Bitwig Studio: 9 pages read",
+    "226.0 s  Ardour: 9 pages read",
+    "256.3 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Bitwig Studio: licence ? · année ?\n  \n- Ardour: licence free and open-source · année ?\n  licence: https://ardour.org/\n\nManque: Bitwig Studio: licence, année; Ardour: année",
+   "seconds": 256.32,
+   "file": "004.md",
+   "csv": "004.csv"
+  }
+ ]
+}

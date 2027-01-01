@@ -1,0 +1,717 @@
+{
+ "seconds": 123.93,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Étudie la présence Internet du label WordSound",
+   "title": "Étudie la présence Internet du label WordSound",
+   "ok": true,
+   "engines_seen": {
+    "wikipedia en": 48,
+    "wikipedia fr": 47,
+    "internet archive": 18,
+    "musicbrainz": 0,
+    "bluesky": 22,
+    "bing": 41,
+    "bing news": 0,
+    "itunes": 12,
+    "exa": 59,
+    "deezer": 12,
+    "google news": 2,
+    "mwmbl": 38,
+    "lemmy": 0,
+    "parallel": 60,
+    "marginalia": 0
+   },
+   "records": [
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Prince Paul (producer) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Prince_Paul_%28producer%29",
+     "date": "",
+     "way": "http",
+     "length": 20247,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "qobuz.com",
+     "title": "WordSound Recordings Hi-Res discography on Qobuz",
+     "url": "https://www.qobuz.com/gb-en/label/wordsound-recordings/download-streaming-albums/72865",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 7300,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "deezer.com",
+     "title": "Dungeon Of Dub - Wordsound I Powa - Deezer",
+     "url": "https://www.deezer.com/track/30909851",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 1388,
+     "engines": "deezer"
+    },
+    {
+     "whose": "other",
+     "site": "archive.org",
+     "title": "Teledubgnosis - Magnetic Learning Center : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/magneticlearningcenter",
+     "date": "",
+     "way": "http",
+     "length": 4289,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "other",
+     "site": "archive.org",
+     "title": "Regrooves Hiphop Electronica 2022 Saioak.clip : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/regrooves-hiphop-electronica-2022-saioak.clip",
+     "date": "",
+     "way": "http",
+     "length": 5932,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "account",
+     "site": "wordsoundrecordings.bandcamp.com",
+     "title": "Music | WordSound",
+     "url": "https://wordsoundrecordings.bandcamp.com/",
+     "date": "",
+     "way": "obscura",
+     "length": 2458,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "daily.bandcamp.com",
+     "title": "The Roots of Dubstep Echo in the Haunting Sound of ’90s Label WordSound | Bandcamp Daily",
+     "url": "https://daily.bandcamp.com/label-profile/wordsound-label-dub-brooklyn",
+     "date": "2017-01-12",
+     "way": "chrome",
+     "length": 7473,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsoundrecordings.bandcamp.com",
+     "title": "Merch | WordSound",
+     "url": "https://wordsoundrecordings.bandcamp.com/merch",
+     "date": "",
+     "way": "obscura",
+     "length": 4363,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Skiz Fernando - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Skiz_Fernando",
+     "date": "",
+     "way": "http",
+     "length": 32145,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "discogs.com",
+     "title": "WordSound",
+     "url": "https://www.discogs.com/label/1052-WordSound",
+     "date": "",
+     "way": "public API",
+     "length": 15531,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsound.com",
+     "title": "Wordsound Recordings",
+     "url": "http://www.wordsound.com/",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 0,
+     "engines": "exa, mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Illbient - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 16103,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "wordsoundrecordings.bandcamp.com",
+     "title": "Sensational Meets Kouhei | WordSound",
+     "url": "https://wordsoundrecordings.bandcamp.com/album/sensational-meets-kouhei",
+     "date": "",
+     "way": "obscura",
+     "length": 2114,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "other",
+     "site": "daily.redbullmusicacademy.com",
+     "title": "Industry Rule #4085: S.H. Fernando Jr. on Running An Independent Label | Red Bull Music Academy Daily",
+     "url": "https://daily.redbullmusicacademy.com/2014/06/industry-rule-skiz-fernando",
+     "date": "",
+     "way": "http",
+     "length": 10083,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Sensational (musician) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sensational_%28musician%29",
+     "date": "",
+     "way": "http",
+     "length": 7388,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "account",
+     "site": "wordsound.com",
+     "title": "Wordsound Store",
+     "url": "http://www.wordsound.com/store",
+     "date": "",
+     "way": "http",
+     "length": 8144,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsound.com",
+     "title": "Wordsound Digital",
+     "url": "http://www.wordsound.com/catalog/digital.html",
+     "date": "",
+     "way": "http",
+     "length": 2326,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsound.com",
+     "title": "Skiz Bio",
+     "url": "http://www.wordsound.com/skza.html",
+     "date": "",
+     "way": "http",
+     "length": 2013,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsoundrecordings.bandcamp.com",
+     "title": "Artistes | WordSound",
+     "url": "https://wordsoundrecordings.bandcamp.com/artists",
+     "date": "",
+     "way": "chrome",
+     "length": 428,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @unborn-linoleum.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/unborn-linoleum.bsky.social/post/3my3w3gyzlc27",
+     "date": "",
+     "way": "chrome + public API",
+     "length": 2549,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @unborn-linoleum.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/unborn-linoleum.bsky.social/post/3my3vqu44hs27",
+     "date": "",
+     "way": "chrome + public API",
+     "length": 2531,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "silent-watcher.net",
+     "title": "Bill Laswell Discography",
+     "url": "http://www.silent-watcher.net/billlaswell/discography/uvw/wscd050.html",
+     "date": "",
+     "way": "http",
+     "length": 6500,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsound.com",
+     "title": "Wordsound Records: : WS50: The Video Album",
+     "url": "http://www.wordsound.com/catalog/WSCD050.html",
+     "date": "",
+     "way": "http",
+     "length": 4943,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "lenouvelespritduvandalisme.com",
+     "title": "Ruff Kutz: back to the subterranean beats of Wordsound – le nouvel esprit du vandalisme / the new spirit of vandalism",
+     "url": "https://lenouvelespritduvandalisme.com/2015/04/17/ruff-kutz-back-to-the-subterranean-beats-of-wordsound",
+     "date": "2015-04-17",
+     "way": "http",
+     "length": 5288,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsound.com",
+     "title": "Wordsound Records: Wordsound Catalog",
+     "url": "http://www.wordsound.com/catalog/wordsound.html",
+     "date": "",
+     "way": "http",
+     "length": 15241,
+     "engines": "parallel"
+    },
+    {
+     "whose": "account",
+     "site": "wordsoundrecordings.bandcamp.com",
+     "title": "Acid & Bass/Sensational & Spectre | WordSound",
+     "url": "https://wordsoundrecordings.bandcamp.com/album/acid-bass-sensational-spectre",
+     "date": "",
+     "way": "chrome",
+     "length": 2647,
+     "engines": "exa, parallel"
+    },
+    {
+     "whose": "account",
+     "site": "myspace.com",
+     "title": "WordSound | Listen and Stream Free Music, Albums, New Releases, Photos, Videos",
+     "url": "http://myspace.com/wordsound",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 2680,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Dub Meltdown - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dub_Meltdown",
+     "date": "",
+     "way": "http",
+     "length": 4920,
+     "engines": "wikipedia en"
+    },
+    {
+     "whose": "other",
+     "site": "exclaim.ca",
+     "title": "Wordsound │ Exclaim!",
+     "url": "https://exclaim.ca/music/article/wordsound-ws50_video_album",
+     "date": "",
+     "way": "public index, Exa",
+     "length": 1939,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "undefined",
+     "url": "https://bsky.app/profile/imgarysuarez.bsky.social/post/3mstqmcpphk2p",
+     "date": "2026-08-11",
+     "way": "obscura",
+     "length": 449,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "cratealmanac.com",
+     "title": "WordSound: label history, artists and records | Crate Almanac",
+     "url": "https://cratealmanac.com/labels/wordsound/",
+     "date": "",
+     "way": "http",
+     "length": 5417,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Spectre (musicien) — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Spectre_%28musicien%29",
+     "date": "",
+     "way": "http",
+     "length": 3210,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "other",
+     "site": "nts.live",
+     "title": "NODE - WordSound Special 27th September 2017 | Listen on NTS",
+     "url": "http://www.nts.live/shows/node/episodes/node-28th-september-2017",
+     "date": "",
+     "way": "http",
+     "length": 3473,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎Dub-Hop Anthem – Morceau avec paroles par Wordsound – Apple Music",
+     "url": "https://music.apple.com/fr/album/dub-hop-anthem/268281973?i=268283873&uo=4",
+     "date": "1994-12-12",
+     "way": "extract of an engine",
+     "length": 2989,
+     "engines": "itunes"
+    },
+    {
+     "whose": "account",
+     "site": "deezer.com",
+     "title": "Puro Malo - Wordsound I Powa Feat. Likkle Jer & Rankin' Boopsman - Deezer",
+     "url": "https://www.deezer.com/track/30909861",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 1388,
+     "engines": "deezer"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @ireallylovemusic.co.uk — Bluesky",
+     "url": "https://bsky.app/profile/ireallylovemusic.co.uk/post/3myxglqfskc2q",
+     "date": "",
+     "way": "chrome + public API",
+     "length": 2548,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "kfjc.org",
+     "title": "The World of WordSound Recordings - KFJC 89.7FM",
+     "url": "https://kfjc.org/listen/program-event-info?eventId=2242",
+     "date": "",
+     "way": "http",
+     "length": 549,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "freq.org.uk",
+     "title": "Archived reviews – Various Artists – Freq",
+     "url": "https://freq.org.uk/reviews/archived-reviews-various-artists/",
+     "date": "",
+     "way": "http",
+     "length": 269007,
+     "engines": "exa"
+    },
+    {
+     "whose": "other",
+     "site": "allmusic.com",
+     "title": "Various Artists: Shake the Na... Tracks & Reviews | AllMusic",
+     "url": "https://www.allmusic.com/album/shake-the-nations-mw0000031284",
+     "date": "",
+     "way": "Wayback Machine, copy of 20260920",
+     "length": 4136,
+     "engines": "parallel"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Prince Paul — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Prince_Paul",
+     "date": "",
+     "way": "http",
+     "length": 2910,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎Pablo's Theme – Morceau avec paroles par Wordsound I Powa & WordSound I-Powa – Apple Music",
+     "url": "https://music.apple.com/fr/album/pablos-theme/75911758?i=75911716&uo=4",
+     "date": "1994-11-28",
+     "way": "http",
+     "length": 2539,
+     "engines": "itunes"
+    },
+    {
+     "whose": "account",
+     "site": "deezer.com",
+     "title": "Bury Dem - Wordsound I Powa Feat. Likkle Jer - Deezer",
+     "url": "https://www.deezer.com/track/30909911",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 1388,
+     "engines": "deezer"
+    },
+    {
+     "whose": "other",
+     "site": "archive.org",
+     "title": "Coast2Coast radio show #68 by Menaures & Junktion : Coast2Coast radio show [jnktn] : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/coast-2-coast-2006-11-22-nr-68",
+     "date": "",
+     "way": "http",
+     "length": 4986,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Illbient — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Illbient",
+     "date": "",
+     "way": "http",
+     "length": 11857,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "other",
+     "site": "en.wikipedia.org",
+     "title": "Iyaric - Wikipedia",
+     "url": "http://en.wikipedia.org/wiki/Wordsound",
+     "date": "",
+     "way": "http",
+     "length": 18134,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "other",
+     "site": "archive.org",
+     "title": "Coast2Coast radio show #60 by Junktion ft. Ahmet Dilki (96 Records) : Coast2Coast radio show [jnktn] : Free Download, Borrow, and Streaming : Internet Archive",
+     "url": "https://archive.org/details/coast-2-coast-2006-08-02-nr-60",
+     "date": "",
+     "way": "http",
+     "length": 4968,
+     "engines": "internet archive"
+    },
+    {
+     "whose": "account",
+     "site": "deezer.com",
+     "title": "Twilight Circus Meets WordSound Inna Crooklyn 2003 Style - Crooklyn Dub Outernational - Deezer",
+     "url": "https://www.deezer.com/track/30914561",
+     "date": "",
+     "way": "extract of an engine",
+     "length": 1388,
+     "engines": "deezer"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "Max Turner — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/Max_Turner",
+     "date": "",
+     "way": "http",
+     "length": 7198,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "other",
+     "site": "beatport.com",
+     "title": "WordSound Recordings artists & music download - Beatport",
+     "url": "https://www.beatport.com/label/wordsound-recordings/11316",
+     "date": "",
+     "way": "Wayback Machine, copy of 20210316",
+     "length": 4175,
+     "engines": "exa"
+    },
+    {
+     "whose": "account",
+     "site": "music.apple.com",
+     "title": "‎Dungeon of Dub – Morceau avec paroles par WordSound I-Powa – Apple Music",
+     "url": "https://music.apple.com/fr/album/dungeon-of-dub/279405587?i=279405589&uo=4",
+     "date": "1996-03-19",
+     "way": "http",
+     "length": 2881,
+     "engines": "itunes"
+    },
+    {
+     "whose": "other",
+     "site": "bsky.app",
+     "title": "Post de @kuma23.bsky.social — Bluesky",
+     "url": "https://bsky.app/profile/kuma23.bsky.social/post/3mwcwnac4t22i",
+     "date": "2026-09-25",
+     "way": "chrome",
+     "length": 432,
+     "engines": "bluesky"
+    },
+    {
+     "whose": "other",
+     "site": "fr.wikipedia.org",
+     "title": "OuterSpace — Wikipédia",
+     "url": "https://fr.wikipedia.org/wiki/OuterSpace",
+     "date": "",
+     "way": "http",
+     "length": 7231,
+     "engines": "wikipedia fr"
+    },
+    {
+     "whose": "other",
+     "site": "browardpalmbeach.com",
+     "title": "Crooklyn Dub Outernational | Broward Palm Beach New Times",
+     "url": "https://www.browardpalmbeach.com/music/crooklyn-dub-outernational-6329234/",
+     "date": "2004-01-22",
+     "way": "http",
+     "length": 2221,
+     "engines": "mwmbl"
+    },
+    {
+     "whose": "account",
+     "site": "discogs.com",
+     "title": "WordSound - CDs and Vinyl at Discogs",
+     "url": "https://www.discogs.com/label/WordSound",
+     "date": "",
+     "way": "Wayback Machine, copy of 20130615",
+     "length": 9094,
+     "engines": "parallel"
+    }
+   ],
+   "platforms": [
+    {
+     "platform": "YouTube",
+     "address": "https://www.youtube.com/@wordsound",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "Bandcamp",
+     "address": "https://wordsound.bandcamp.com/music",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "SoundCloud",
+     "address": "https://soundcloud.com/wordsound",
+     "state": "read, bears the name",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Substack",
+     "address": "https://wordsound.substack.com/archive",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Medium",
+     "address": "https://medium.com/@wordsound",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "GitHub",
+     "address": "https://github.com/wordsound",
+     "state": "read, bears the name",
+     "way": "http",
+     "last": ""
+    },
+    {
+     "platform": "Bluesky",
+     "address": "https://bsky.app/profile/wordsound.bsky.social",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "Instagram",
+     "address": "https://www.instagram.com/wordsound/",
+     "state": "shut (sign-in)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "TikTok",
+     "address": "https://www.tiktok.com/@wordsound",
+     "state": "read, bears the name",
+     "way": "chrome",
+     "last": ""
+    },
+    {
+     "platform": "X",
+     "address": "https://x.com/wordsound",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Facebook",
+     "address": "https://www.facebook.com/wordsound",
+     "state": "nothing under this address",
+     "way": "obscura",
+     "last": ""
+    },
+    {
+     "platform": "Vimeo",
+     "address": "https://vimeo.com/wordsound",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Last.fm",
+     "address": "https://www.last.fm/music/WordSound",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Rate Your Music",
+     "address": "https://rateyourmusic.com/artist/wordsound",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Genius",
+     "address": "https://genius.com/artists/Wordsound",
+     "state": "shut (human check)",
+     "way": "",
+     "last": ""
+    },
+    {
+     "platform": "Linktree",
+     "address": "https://linktr.ee/wordsound",
+     "state": "nothing under this address",
+     "way": "chrome",
+     "last": ""
+    }
+   ],
+   "way": "do, situation",
+   "understood": {
+    "kind": "situation",
+    "subject": "WordSound",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "the ranks of Google, the traffic, the answers of ChatGPT and Gemini: outside the reach of an anonymous visitor",
+    "Substack: shut (human check)",
+    "Medium: shut (human check)",
+    "Instagram: shut (sign-in)",
+    "X: shut (human check)",
+    "Vimeo: shut (human check)",
+    "Last.fm: shut (human check)",
+    "Rate Your Music: shut (human check)",
+    "Genius: shut (human check)"
+   ],
+   "steps": [
+    "  0.0 s  understands: situation, subject « WordSound »",
+    "  0.0 s  asks the engines and the bases, reads what speaks of the name",
+    "  0.0 s  knocks at 16 platforms",
+    " 55.4 s  audits http://www.wordsound.com/",
+    "123.7 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n## To do, by weight\n\n1. wordsound.com: h1 absent or multiple, 24 pages of 25\n2. wordsound.com: canonical absent, 24 pages of 25\n3. wordsound.com: lang absent, 24 pages of 25\n4. wordsound.com: JSON-LD absent, 24 pages of 25\n5. wordsound.com: description absent, 22 pages of 25\n6. wordsound.com: zero sitemap declared\n7. wordsound.com: n of n images without alt, 20 pages of 25\n8. wordsound.com: zero robots.txt\n9. wordsound.com: under n characters without script, 13 pages of 25\n10. wordsound.com: zero llms.txt\n11. zero page under the expected address on Facebook, Linktree (the account may bear another address)\n\n## Platforms\n\n- YouTube: read, bears the name · https://www.youtube.com/@wordsound · chrome\n- Bandcamp: read, bears the name · https://wordsound.bandcamp.com/music · chrome\n- SoundCloud: read, bears the name · https://soundcloud.com/wordsound · obscura\n- Substack: shut (human check) · https://wordsound.substack.com/archive\n- Medium: shut (human check) · https://medium.com/@wordsound\n- GitHub: read, bears the name · https://github.com/wordsound\n- Bluesky: read, bears the name · https://bsky.app/profile/wordsound.bsky.social · chrome\n- Instagram: shut (sign-in) · https://www.instagram.com/wordsound/\n- TikTok: read, bears the name · https://www.tiktok.com/@wordsound · chrome\n- X: shut (human check) · https://x.com/wordsound\n- Facebook: nothing under this address · https://www.facebook.com/wordsound · obscura\n- Vimeo: shut (human check) · https://vimeo.com/wordsound\n- Last.fm: shut (human check) · https://www.last.fm/music/WordSound\n- Rate Your Music: shut (human check) · https://rateyourmusic.com/artist/wordsound\n- Genius: shut (human check) · https://genius.com/artists/Wordsound\n- Linktree: nothing under this address · https://linktr.ee/wordsound · chrome\n\n## Ranks on the bare name\n\n- bing: zero of 10, 0 bear the name\n- bing news: silent (0)\n- google news: zero of 2, 0 bear the name\n- exa: zero of 10, 9 bear the name\n- internet archive: zero of 12, 5 bear the name\n- bluesky: zero of 15, 14 bear the name\n- wikipedia fr: zero of 8, 4 bear the name\n- wikipedia en: zero of 8, 8 bear the name\n- itunes: zero of 12, 12 bear the name\n- musicbrainz: silent (HTTP 503)\n- deezer: zero of 12, 2 bear the name\n- parallel: zero of 10, 9 bear the name\n- mwmbl: zero of 15, 15 bear the name\n- lemmy: silent (0)\n- marginalia: silent (TimeoutError)\n\n## Records in the bases\n\n- Wikidata Q3368839: Iyaric, created dialect of English used by the Rastafari movement\n- MusicBrainz: unread (KeyError)\n- Wikipedia: Illbient (en); Skiz Fernando (en); Dub Meltdown (en); Iyaric (en); Sensational (musician) (en)\n- Wikipédia: Spectre (musicien) (fr); Prince Paul (fr); Illbient (fr); Max Turner (fr); OuterSpace (fr)\n- Internet Archive: 63 items\n- OpenAlex: 91 works\n\n## What others say: 31 pages, 15 sites\n\n### Prince Paul (producer) - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Prince_Paul_%28producer%29 ·  · http\n\n> - 1996: *Psychoanalysis: What Is It?* (WordSound Records, later reissued by Tommy Boy/Warner Bros. Records in 1997 with bonus cuts)\n\n### Teledubgnosis - Magnetic Learning Center : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/magneticlearningcenter ·  · http\n\n> Format: CD - WordSound [WSCD046] - Europe 2003\n\n### Regrooves Hiphop Electronica 2022 Saioak.clip : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/regrooves-hiphop-electronica-2022-saioak.clip ·  · http\n\n> 1. Sensational – Thick Marker [WordSound, 1997]\n\n### Skiz Fernando - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Skiz_Fernando ·  · http\n\n> | Also known as | Spectre The Ill Saint Wordsound I-Powa Slotek Minister Fernando Skza The Eye |\n> …Spin*, and *Vibe*. Later, under the alias **Spectre**,<sup>\\[2\\]</sup> he became a record producer, rapper, and electronica artist. He is the founder and the head of his own label WordSound,<sup>\\[3\\]</sup> as well as the author of several books about hip-hop music.…\n> ### 1993–1994: Beginning of music career and launching WordSound\n> …nton of Parliament-Funkadelic and jazz drummer Tony Williams.<sup>\\[8\\]</sup> With a $1000 loan from Laswell, Fernando launched his own record label.<sup>\\[17\\]</sup> He called it WordSound, after a dub compilation album *Word Sound 'ave Power: Dub Poets And Dub*.<sup>\\[12\\]</sup> A warehouse in Williamsburg, Brooklyn was used as the label's headquarters.<sup>\\[18\\]</sup>…\n\n### Illbient - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Illbient ·  · http\n\n> Besides DJ Olive and DJ Spooky, other notable names and acts that were part of the original illbient scene included Raz Mesinai, We™, Byzar, Spectre and the artists that were released on his WordSound label around that time. Subsequent illbient artists have included Techno Animal, Sixtoo and Odd Nosdam.[1]\n> …Sarath \"Skiz\" Fernando, a hip-hop journalist who recorded as Spectre, founded WordSound Recordings in Williamsburg in 1994. Bill Laswell, whose Greenpoint studio stood five minutes from Fernando's home, gave him a thousand dollars to release the compilation *Crooklyn Dub Consortium: Certified Dope, Vol. 1*…\n> British producers linked to the scene through Laswell and through compilations included Kevin Martin, whose first album as The Bug, *Tapping the Conversation* (1997), appeared on WordSound.[8] Mick Harris of Scorn played with Laswell and John Zorn in Painkiller.[13] Bandcamp Daily traced elements of dubstep back to the WordSound catalogue.[8]\n\n### Industry Rule #4085: S.H. Fernando Jr. on Running An Independent Label | Red Bull Music Academy Daily\n\nhttps://daily.redbullmusicacademy.com/2014/06/industry-rule-skiz-fernando ·  · http\n\n> …ists about the rules that they’ve learned throughout their time in the business. Record deals, booking agents, getting your publishing sorted and more. Our latest edition features Wordsound owner Skiz Fernando.…\n> …The music industry (and the world for that matter) was a much different place when we started WordSound back in 1994. The internet was in its infancy, print media and the music press were still flourishing, and major labels predominantly controlled what people were listening to and buying. Compact discs were the preferred…\n> …digital dub, a retro movement that borrowed heavily from the Jamaican music it copied. When we released *Crooklyn Dub Consortium, Certified Dope Volume 1* (1995), it was the first WordSound release to gain traction and garner international attention because it was something different that stood out from the crowd. The media even came up with a new classification for what we were doing, calling it “illbient…\n\n### Sensational (musician) - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Sensational_%28musician%29 ·  · http\n\n> After taking time out from music-related activity, in 1997 he signed to Spectre's label Wordsound, changed his name to Sensational and released his debut album *Loaded With Power*.<sup>\\[1\\]</sup> A review in *The Wire* magazine described the release as \"...attenuated, fractured, spasmodic...perhaps the least conventional HipHop record you'll hear this year.\"<sup>\\[8\\]</sup>\n> *Loaded With Power* was followed by two further albums for Wordsound: *Corner The Market* in 1999 and *Heavyweighter* in the year 2000.<sup>\\[9\\]</sup>\n> In 2002, the Wordsound record label released the film *Crooked*, which starred Sensational as an underground rapper.<sup>\\[4\\]</sup>. Producer Skiz Fernando explained: \"I was just inspired by the life of Sensational, seeing how this guy lived, all the stuff he was into. The movie is partially based on his life, partly fictionalised.\"<sup>\\[3\\]</sup>\n> The early 2000s also saw a prolific release schedule, with several albums coming out on Mike Patton's Ipecac Recordings<sup>\\[11\\]</sup>, Belgian label Quatermass (a subsidiary of Sub Rosa)<sup>\\[12\\]</sup>, Tape Records and Wordsound.<sup>\\[9\\]</sup> Two singles were released on Matador Records<sup>\\[13\\]</sup>.\n\n### Post de @unborn-linoleum.bsky.social — Bluesky\n\nhttps://bsky.app/profile/unborn-linoleum.bsky.social/post/3my3w3gyzlc27 ·  · chrome + public API\n\n> - description: YouTube video by Wordsound I Powa - Topic\n> - text: wordsound i powa//dungeon of dub www.youtube.com/watch?v=7qQj...\n\n### Post de @unborn-linoleum.bsky.social — Bluesky\n\nhttps://bsky.app/profile/unborn-linoleum.bsky.social/post/3my3vqu44hs27 ·  · chrome + public API\n\n> - description: YouTube video by Wordsound I Powa - Topic\n> - text: wordsound i powa//bury dem www.youtube.com/watch?v=DB-X...\n\n### Bill Laswell Discography\n\nhttp://www.silent-watcher.net/billlaswell/discography/uvw/wscd050.html ·  · http\n\n> 1/ The Greatest Thing You Never Heard (A WordSound Dubumentary) 74.00\n> …ety to this psychedelic disc. When discussing how his now infamous 'Psychoanalysis: What is it?' LP and its humble, almost accidental origins, you begin to see a parallel with the WordSound experience as a whole: this label just puts out different stuff. Industry-respected hip-hop artists like Prince Paul and behind the scenes engineer Scotty Hard are able, and encouraged to put out their most off-the wall…\n> …tless hilarious episodes, moments and interviews that I have not mentioned (there's a whole 10 minute segment on Sensational for example... 'nuff said) this DVD, like the previous Wordsound feature-film Crooked, is ultimately a very uplifting and motivational work. At it's core is Skiz' apparent ambition to see others 'do what he's done' in terms of achieving success through love and hard work. That's some…\n> Fernando, WordSound's proud proprietor and one of its core musical figures (recording under the alias Spectre, the Ill Saint), it seems\n\n### Ruff Kutz: back to the subterranean beats of Wordsound – le nouvel esprit du vandalisme / the new spirit of vandalism\n\nhttps://lenouvelespritduvandalisme.com/2015/04/17/ruff-kutz-back-to-the-subterranean-beats-of-wordsound · 2015-04-17 · http\n\n> …To enter the *Ruff Kutz* compilation is to enter the mesmerizing and mystical univers of *Wordsound*, an independent label founded in 1994 by visionary and multiverse artist SH Fernando alias Spectre. Originally released on cassette in an edition of only 100 copies in 1998 – when *Wordsound* was the most subversive la…\n> WARNING : If you are liable to addiction, please don’t start to listen at the *Wordsound* productions.\n> Laura : When we listen to *Ruff Kutz* we find most of the elements which define the identity of *Wordsound* at this time : experimentation, hip hop and dub, independent or unknown artists, obscure beats, heavy bass, and the feeling that the music is inhabited by an external force. Can we define « Ruf Kutz » as the quintessence of *Wordsound* in the 90’s ?\n> …**Skiz : Well, all of the material on Ruff Kutz came from that very formative era of 1994-1998, when WordSound was just starting, so I think it does really establish our sound. Another thing to keep in mind is that most of these tracks were analog and produced in analog studios like Bill Laswell’s Greenpoint Studios, so they hav…\n\n### Dub Meltdown - Wikipedia\n\nhttps://en.wikipedia.org/wiki/Dub_Meltdown ·  · http\n\n> ***Dub Meltdown*** is a collaborative album by Bill Laswell and Style Scott, released on August 12, 1997, by WordSound.\n> | United States | 1997 | WordSound | CD, LP | WS021 |\n> 2. ↑ *Dub Meltdown* (booklet). Bill Laswell and Style Scott. Brooklyn, New York: WordSound Recordings. 1997.`{{cite AV media notes}}`: CS1 maint: others in cite AV media (notes) (link)\n\n### Wordsound │ Exclaim!\n\nhttps://exclaim.ca/music/article/wordsound-ws50_video_album ·  · public index, Exa\n\n> …Illbient hip-hop label Wordsound is celebrating ten years with their 50th release: The Greatest Thing You Never Heard is a 74-minute documentary on Wordsound written, directed and produced by label head Skiz Fernando. It suffers from poor editing and s…\n> - [Various │ Exclaim!](https://exclaim.ca/music/article/various_artists-wordsound_ws50_video) Various │ Exclaim! # Various WordSound: WS50: The Video Album BY Thomas Quinlan Published Nov 1, 2004 Illbient hip-hop label WordSound is celebrating ten years with their 50th release; \"The Greatest Thing You Never Heard\" is a 74-minute documentary on WordSound written, directed and produced by labe\n> - [Exclaim! | Canada's Authority on Music, Film and Entertainment](https://exclaim.ca/all/reviews/page/5143) | Canada's Authority on ... # reviews ... - ## Wordsound WS50: The Video Album PUBLISHED Jul 4, 2007 Illbient hip-hop label Wordsound is celebrating ten years with their 50th release: The Greatest Thing You Never Heard is a 74-minute docume... ---\n\n### undefined\n\nhttps://bsky.app/profile/imgarysuarez.bsky.social/post/3mstqmcpphk2p · 2026-08-11 · obscura\n\n> For many, Handsome Boy Modeling School was the beginning & end of their Sensational experience. But those who ventured further into his catalog at labels like Wordsound know there was no other rapper in his lane. He was operating on another plane of existence, sans pretense.\n\n### WordSound: label history, artists and records | Crate Almanac\n\nhttps://cratealmanac.com/labels/wordsound/ ·  · http\n\n> WordSound is credited on 46 records in the catalog, dated from 1994 to 2016, by 15 artists. The style tag found on them most often is Illbient (22 records). The artist with the most records on the label is Spectre.\n> Every record in the catalog that credits WordSound, in order of year. Titles link to the full entry on Discogs.\n> | 1994 | WordSound | The Red Shift | CD | 1 |\n> | 2001 | Various artists | Below The Radar : The Best Of Wordsound Dub | CD | 1 |\n\n### Spectre (musicien) — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Spectre_%28musicien%29 ·  · http\n\n> | Surnom | The Eye, The Ill Saint, Minister Fernando, Wordsound I-Powa, Slotek |\n> **Spectre**, de son vrai nom **Skiz Fernando**, est un musicien, rappeur et producteur de musique électronique américain. À la tête du label WordSound, sa musique réputée pour sa noirceur figure parmi les chefs de file de l'illbient.\n> …0<sup>\\[1\\]</sup>. En 2000 également, lors d'une visite en Sri Lanka, Fernando participe au script du film *Crooked*. Le film est tourné en 25 jours en . Il est distribué au label Wordsound comme bande-son et en coffret double-DVD en 2002<sup>\\[4\\]</sup>.…\n> 4. ↑ (en) Bret McCabe, « Wordsound and Vision », Baltimore CityPaper, .\n\n### NODE - WordSound Special 27th September 2017 | Listen on NTS\n\nhttp://www.nts.live/shows/node/episodes/node-28th-september-2017 ·  · http\n\n> # NODE - WordSound Special\n\n### Post de @ireallylovemusic.co.uk — Bluesky\n\nhttps://bsky.app/profile/ireallylovemusic.co.uk/post/3myxglqfskc2q ·  · chrome + public API\n\n> - text: wednesday session : a kind of mood has set in here at hq. been a long time since i heard this scotty hard 'solo' album. dirty bass-n-beats, vocals from the underground, and a very particular vibe. no wonder it was released on wordsound.\n\n### The World of WordSound Recordings - KFJC 89.7FM\n\nhttps://kfjc.org/listen/program-event-info?eventId=2242 ·  · http\n\n> # The World of WordSound Recordings\n> MSTIZA takes an in depth look at WordSound Recordings, a unique record label that has remained untainted by the music industry. Wordsound Recording's dub/hip hop/ experimental artists and their music will be highlighted. The special will include an exclusive interview with founder Skiz Fernando.\n\n### Archived reviews – Various Artists – Freq\n\nhttps://freq.org.uk/reviews/archived-reviews-various-artists/ ·  · http\n\n> …Subtitled *The Best Of Wordsound Dub*, this compilation provides a decent snapshot of the label which brougth the world DubHop and Illbient by the bucketload, and bass is quantities previously only available in small earthquakes. It is a truisim of Dub…\n> …ethought, contempating chest-excavations and heartbeat-slowing rhtyms aplenty. That Dub tendency towards time-suspension is evinced by masters of doomy nodding Illness including **Wordsound I-Powa**‘a terrifically miserable “Dungeon Of Dub”, **Dubadelic**‘s meandering “Operation Duppy Conqueror” and the similarly **Hammer**-haunted scat-Dub operatics of “High”. Both this track and **Slotek**‘s more than do…\n> …t on “Fall Of The Towers Of Convention”, whose flutes, gurgling samples and drums conjure images of **Lovecraft**ian rituals more than they do pleasant ambience. So it remains for Wordsound mainman **The Eye**‘s compilation exclusive “Stolen Moments” and **Bill laswell** and **Style Scott**‘s “Crooklyn Dub Syndicate” tracks to provide the relative return to lighter areas in more (relatively-speaking) upbea…\n\n### Various Artists: Shake the Na... Tracks & Reviews | AllMusic\n\nhttps://www.allmusic.com/album/shake-the-nations-mw0000031284 ·  · Wayback Machine, copy of 20260920\n\n> …gh it would be all too easy to attribute its development to the work of the ubiquitous Bill Laswell, it would probably be more accurate to give credit to the small but influential WordSound label, one which has singlehandedly stripped illbience to its black, naked essence while simultaneously producing challenging hip-hop and some of the very few truly essential American drum & bass recordings. This two-di…\n> | | 1997 LP | Shake the Nations WordSound Recordings - 23 |\n> | | 1997 CD | Shake the Nations WordSound Recordings - 23 |\n\n### Prince Paul — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Prince_Paul ·  · http\n\n> | Labels | Tommy Boy Records Warner Bros. Records Elektra Records WordSound Records Razor & Tie Records |\n> * 1996 : *Psychoanalysis: What is It?* (WordSound Records)\n\n### Coast2Coast radio show #68 by Menaures & Junktion : Coast2Coast radio show [jnktn] : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/coast-2-coast-2006-11-22-nr-68 ·  · http\n\n> 1. Spectre: Mind Over Matter [WordSound Digital]\n> 3. Spectre ft. Sensational: The Grind [WordSound Digital]\n> 5. Spectre: Boca De Fumo [WordSound Digital]\n\n### Illbient — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Illbient ·  · http\n\n> 4. 1 2 3 (en) « Electronic » Downtempo » Illbient » (consulté le 29 octobre 2014), The Asphodel and WordSound record labels provide the settings for most illbient scene projects; the former is home to the excellent introductory compilation Incursions in Illbient, which features DJ Spooky, We, Byzar, and Sub Dub..\n\n### Iyaric - Wikipedia\n\nhttp://en.wikipedia.org/wiki/Wordsound ·  · http\n\n> - *Iyaric* is the self-applied term for Rastafari language. It is formed by a combination of *Iya* (higher) and *Amharic,* the language spoken by Haile Selassie I. Other terms for Iyaric include *I-talk, Livalect,* and *Wordsound.*\n> - *Wordsound* is a name for Iyaric derived from the Rastafari principle of \"Word, Sound and Power\", which several scholars<sup>\\[*who?*\\]</sup> have compared to West African concepts regarding a power or essence being encapsulated within the pronounced sound of a name or word.<sup>\\[*citation needed* \\]</sup>\n\n### Coast2Coast radio show #60 by Junktion ft. Ahmet Dilki (96 Records) : Coast2Coast radio show [jnktn] : Free Download, Borrow, and Streaming : Internet Archive\n\nhttps://archive.org/details/coast-2-coast-2006-08-02-nr-60 ·  · http\n\n> 8. Sensational Meets Kouhei: What It Be? [WordSound]\n> 9. Sensational Meets Kouhei: Skrippin' [WordSound]\n\n### Max Turner — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/Max_Turner ·  · http\n\n> Une autre collaboration importante de son parcours le lie à l’artiste sonore japonais Kouhei Matsunaga. Turner prête sa voix à plusieurs sorties publiées notamment sur Important Records, Wordsound et Skam Records, parfois sous le pseudonyme *Google Premier*<sup>\\[19\\]</sup>.\n\n### WordSound Recordings artists & music download - Beatport\n\nhttps://www.beatport.com/label/wordsound-recordings/11316 ·  · Wayback Machine, copy of 20210316\n\n> ##### WordSound Recordings\n\n### Post de @kuma23.bsky.social — Bluesky\n\nhttps://bsky.app/profile/kuma23.bsky.social/post/3mwcwnac4t22i · 2026-09-25 · chrome\n\n> Gonna get well dubby tonight. Horace Andy, classic Wordsound..\n\n### OuterSpace — Wikipédia\n\nhttps://fr.wikipedia.org/wiki/OuterSpace ·  · http\n\n> …egular Recordings. En 1998, Superegular publie leur premier single *We Lyve*. OuterSpace participe à plusieurs chansons des Jedi Mind Trick et à l'EP *Illegaliens* publié au label Wordsound. Peu après, OuterSpace s'allie avec DJ SAT ONE et commence à enregistrer à la société de production de Jazzy Jeff A Touch of Jazz<sup>\\[1\\]</sup>.…\n\n### Crooklyn Dub Outernational | Broward Palm Beach New Times\n\nhttps://www.browardpalmbeach.com/music/crooklyn-dub-outernational-6329234/ · 2004-01-22 · http\n\n> Based in Baltimore and run by producer Skiz \"Spectre\" Fernando, Wordsound is one of the strongholds for the electronic/dub/hip-hop crossover that germinated in mid-'80s no-wave New York and has occasionally reared its head through sundry mutant genres like trip-hop and minimal techno. This latest volume by Crooklyn Dub Outernational isn't...\n> …Based in Baltimore and run by producer Skiz “Spectre” Fernando, Wordsound is one of the strongholds for the electronic/dub/hip-hop crossover that germinated in mid-’80s no-wave New York and has occasionally reared its head through sundry mutant genres like trip-hop and minimal techno. This la…\n\n## Accounts and releases under this name elsewhere: 23\n\n- WordSound Recordings Hi-Res discography on Qobuz · https://www.qobuz.com/gb-en/label/wordsound-recordings/download-streaming-albums/72865\n- Dungeon Of Dub - Wordsound I Powa - Deezer · https://www.deezer.com/track/30909851\n- Music | WordSound · https://wordsoundrecordings.bandcamp.com/\n- The Roots of Dubstep Echo in the Haunting Sound of ’90s Label WordSound | Bandcamp Daily · https://daily.bandcamp.com/label-profile/wordsound-label-dub-brooklyn\n- Merch | WordSound · https://wordsoundrecordings.bandcamp.com/merch\n- WordSound · https://www.discogs.com/label/1052-WordSound\n- Wordsound Recordings · http://www.wordsound.com/\n- Sensational Meets Kouhei | WordSound · https://wordsoundrecordings.bandcamp.com/album/sensational-meets-kouhei\n- Wordsound Store · http://www.wordsound.com/store\n- Wordsound Digital · http://www.wordsound.com/catalog/digital.html\n- Skiz Bio · http://www.wordsound.com/skza.html\n- Artistes | WordSound · https://wordsoundrecordings.bandcamp.com/artists\n- Wordsound Records: : WS50: The Video Album · http://www.wordsound.com/catalog/WSCD050.html\n- Wordsound Records: Wordsound Catalog · http://www.wordsound.com/catalog/wordsound.html\n- Acid & Bass/Sensational & Spectre | WordSound · https://wordsoundrecordings.bandcamp.com/album/acid-bass-sensational-spectre\n- WordSound | Listen and Stream Free Music, Albums, New Releases, Photos, Videos · http://myspace.com/wordsound\n- ‎Dub-Hop Anthem – Morceau avec paroles par Wordsound – Apple Music · https://music.apple.com/fr/album/dub-hop-anthem/268281973?i=268283873&uo=4\n- Puro Malo - Wordsound I Powa Feat. Likkle Jer & Rankin' Boopsman - Deezer · https://www.deezer.com/track/30909861\n- ‎Pablo's Theme – Morceau avec paroles par Wordsound I Powa & WordSound I-Powa – Apple Music · https://music.apple.com/fr/album/pablos-theme/75911758?i=75911716&uo=4\n- Bury Dem - Wordsound I Powa Feat. Likkle Jer - Deezer · https://www.deezer.com/track/30909911\n- Twilight Circus Meets WordSound Inna Crooklyn 2003 Style - Crooklyn Dub Outernational - Deezer · https://www.deezer.com/track/30914561\n- ‎Dungeon of Dub – Morceau avec paroles par WordSound I-Powa – Apple Music · https://music.apple.com/fr/album/dungeon-of-dub/279405587?i=279405589&uo=4\n- WordSound - CDs and Vinyl at Discogs · https://www.discogs.com/label/WordSound\n\n## Own pages: 0\n\n\n\n## Answers of the engines that speak of something else: 0\n\n\n## Site http://www.wordsound.com/\n\n25 pages read, 58 addresses known.\n\n- robots.txt: absent; sitemap declared: zero\n- llms.txt: absent\n- answer engines admitted: OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User, Googlebot, bingbot, Applebot\n- training robots admitted: GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended, Bytespider, meta-externalagent\n- titles used twice or more: Wordsound Recordings, Music, 411, wordsoundvision, Wordsound Records: New Releases, Wordsound Store\n\n### Faults, by number of pages\n\n- h1 absent or multiple: 24\n- canonical absent: 24\n- lang absent: 24\n- JSON-LD absent: 24\n- og:image absent: 24\n- description absent: 22\n- n of n images without alt: 20\n- under n characters without script: 13\n- description of n characters: 2\n\nManque: the ranks of Google, the traffic, the answers of ChatGPT and Gemini: outside the reach of an anonymous visitor; Substack: shut (human check); Medium: shut (human check); Instagram: shut (sign-in); X: shut (human check); Vimeo: shut (human check); Last.fm: shut (human check); Rate Your Music: shut (human check); Genius: shut (human check)",
+   "seconds": 123.68,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

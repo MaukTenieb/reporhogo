@@ -1,0 +1,40 @@
+{
+ "question": "the publication date of the book Neuromancer isfdb.org",
+ "asked": [
+  "the publication date of the book Neuromancer isfdb.org",
+  "publication book Neuromancer isfdb.org",
+  "Neuromancer isfdb.org",
+  "Neuromancer isfdb.org wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Neuromancer_isfdb.org": "empty",
+  "https://fr.wikipedia.org/wiki/Neuromancer_isfdb.org": "empty",
+  "https://isfdb.org/cgi-bin/title.cgi?1475": "public index, Exa",
+  "https://isfdb.org/cgi-bin/title.cgi?141237": "public index, Exa",
+  "https://ronutz.com/en/learn/neuromancer-editions-and-translations-from-ace-to-aleph": "public index, Exa",
+  "https://www.wikidata.org/wiki/Q662029": "http",
+  "https://isfdb.stoecker.eu/cgi-bin/pl.cgi?23643=": "http"
+ },
+ "claims": [
+  {
+   "answer": "1 July 1984",
+   "quote": "publication date\n1 July 1984",
+   "source": "https://www.wikidata.org/wiki/Q662029",
+   "way": "http"
+  },
+  {
+   "answer": "28 October 2013",
+   "quote": "publication date\n28 October 2013",
+   "source": "https://www.wikidata.org/wiki/Q662029",
+   "way": "http"
+  },
+  {
+   "answer": "1 July 1984",
+   "quote": "In New York, Ace published the paperback on 1 July 1984",
+   "source": "https://ronutz.com/en/learn/neuromancer-editions-and-translations-from-ace-to-aleph",
+   "way": "public index, Exa"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

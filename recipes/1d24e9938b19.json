@@ -1,0 +1,9 @@
+{
+ "url": "https://news.ycombinator.com/",
+ "goal": "the karma of the user tptacek",
+ "answer": "429762",
+ "steps": [
+  "go https://news.ycombinator.com/user?id=tptacek",
+  "text #bigbox > td:nth-child(1) > table:nth-child(1) > tbody:nth-child(1) > tr:nth-child(3)"
+ ]
+}

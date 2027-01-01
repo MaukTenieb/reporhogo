@@ -1,0 +1,9 @@
+{
+ "url": "https://www.allocine.fr/",
+ "goal": "la durée du film Eraserhead",
+ "answer": "01 h 29 min 00 s",
+ "steps": [
+  "go https://www.allocine.fr/film/fichefilm_gen_cfilm=183.html",
+  "text body"
+ ]
+}

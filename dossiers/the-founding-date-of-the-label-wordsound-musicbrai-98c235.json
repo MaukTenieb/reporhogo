@@ -1,0 +1,71 @@
+{
+ "question": "the founding date of the label WordSound musicbrainz.org",
+ "asked": [
+  "the founding date of the label WordSound musicbrainz.org",
+  "founding label WordSound musicbrainz.org",
+  "WordSound",
+  "WordSound wikipedia",
+  "when was the music label WordSound founded on musicbrainz.org",
+  "date de création de la label WordSound sur musicbrainz.org",
+  "founding date of WordSound music label according to musicbrainz.org",
+  "history of WordSound music label as listed on musicbrainz.org"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/WordSound": "empty",
+  "https://fr.wikipedia.org/wiki/WordSound": "empty",
+  "https://pypi.org/project/wordsound": "http",
+  "https://www.npmjs.com/package/wordsound": "public index, neighbouring pages",
+  "https://www.discogs.com/label/1052-WordSound": "public API",
+  "http://www.wordsound.com/skza.html": "http",
+  "https://daily.redbullmusicacademy.com/2014/06/industry-rule-skiz-fernando/": "http",
+  "https://musicbrainz.org/label/201b9f9e-4d75-4e8a-8cb8-fc0b28dc45b8": "chrome",
+  "https://daily.bandcamp.com/label-profile/wordsound-label-dub-brooklyn": "chrome",
+  "https://daily.bandcamp.com/label-profile/wordsound-label-dub-brooklyn?all-nav": "chrome",
+  "http://www.nts.live/shows/node/episodes/node-28th-september-2017": "http",
+  "https://rosteratlas.app/labels/wordsound": "http",
+  "https://lenouvelespritduvandalisme.com/2015/04/17/ruff-kutz-back-to-the-subterranean-beats-of-wordsound": "http",
+  "http://ralphborland.net/wordsound/": "http",
+  "https://www.wordsound.com/": "empty",
+  "https://musicbrainz.org/artist/dbb8063d-4c09-450c-9e29-0ccd5115ae17": "chrome",
+  "https://myspace.com/wordsound": "http",
+  "https://wordsoundrecordings.bandcamp.com/music": "chrome",
+  "https://wordsoundrecordings.bandcamp.com": "chrome",
+  "http://www.wordsound.com": "http",
+  "http://www.myspace.com/wordsound": "http",
+  "https://daily.redbullmusicacademy.com/2014/06/industry-rule-skiz-fernando": "http",
+  "https://ralphborland.net/wordsound": "http",
+  "https://www.discogs.com/label/WordSound": "public index, neighbouring pages",
+  "https://musicbrainz.org/artist/e5a82b63-9ec2-4660-8c2b-b873be526393": "chrome",
+  "https://www.compendium-musicum.com/post/spectre-dub-hip-hop-1": "http",
+  "https://en.wikipedia.org/wiki/Skiz_Fernando": "http",
+  "https://www.browardpalmbeach.com/music/crooklyn-dub-outernational-6329234/": "http"
+ },
+ "claims": [
+  {
+   "answer": "1994",
+   "quote": "date: 1994",
+   "source": "https://www.discogs.com/label/1052-WordSound",
+   "way": "public API"
+  },
+  {
+   "answer": "the early 1990s",
+   "quote": "In the early 1990s, without fanfare, a dark sound started seeping out of the sewers of then-desolate Williamsburg, Brooklyn.",
+   "source": "https://daily.bandcamp.com/label-profile/wordsound-label-dub-brooklyn",
+   "way": "chrome"
+  },
+  {
+   "answer": "1995",
+   "quote": "Wordsound Records has been a fiercely independent record label since 1995, when they released the first of their Crooklyn Dub Consortium: Certified Dope compilations, early players in what was then the ILLbient scene in New York City.",
+   "source": "https://ralphborland.net/wordsound",
+   "way": "http"
+  },
+  {
+   "answer": "1994",
+   "quote": "WordSound Label founded in 1994 by Serath \"Skiz\" Fernando",
+   "source": "https://www.discogs.com/label/WordSound",
+   "way": "public index, neighbouring pages"
+  }
+ ],
+ "visits": 1,
+ "form": 2
+}

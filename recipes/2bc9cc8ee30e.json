@@ -1,0 +1,9 @@
+{
+ "url": "https://quotes.toscrape.com/",
+ "goal": "the birth date of the author Jane Austen",
+ "answer": "December 16, 1775",
+ "steps": [
+  "go http://quotes.toscrape.com/author/Jane-Austen/",
+  "text body > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)"
+ ]
+}

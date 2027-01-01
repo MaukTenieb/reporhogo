@@ -1,0 +1,9 @@
+{
+ "url": "https://www.allocine.fr/",
+ "goal": "la durée du film La Jetée",
+ "answer": "01 h 34 min 00 s",
+ "steps": [
+  "go https://www.allocine.fr/film/fichefilm_gen_cfilm=230293.html",
+  "text body"
+ ]
+}

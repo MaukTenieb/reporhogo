@@ -1,0 +1,73 @@
+{
+ "seconds": 25.86,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "En quelle année meurt Michel Clouscard ?",
+   "title": "En quelle année meurt Michel Clouscard ?",
+   "ok": true,
+   "answer": "2009",
+   "state": "established",
+   "proof": [
+    {
+     "answer": "2009",
+     "source": "https://www.wikidata.org/wiki/Q3309295",
+     "quote": "Michel Clouscard, philosophe français",
+     "way": "record"
+    },
+    {
+     "answer": "2009",
+     "source": "https://en.wikipedia.org/wiki/Michel_Clouscard",
+     "quote": "**Michel Clouscard** (French: \\[kluskaʁ\\]; August 6, 1928 – February 21, 2009) was a French Marxist philosopher and sociologist. A critic of the evolution of ideas of progress confronted with the liberal mutations of the end of the 20th century, his work is li",
+     "way": "http"
+    },
+    {
+     "answer": "2009",
+     "source": "https://www.philomag.com/articles/michel-clouscard-un-marxiste-contre-la-societe-du-desir",
+     "quote": "Michel Clouscard est un penseur à contre-courant. Féroce critique de la société du désir et de la révolution culturelle entraînée par Mai-68, il détonne dans le paysage intellectuel de la seconde moitié du XX<sup>e</sup> siècle. Philosophe marxiste anti-stalin",
+     "way": "public index, Exa"
+    },
+    {
+     "answer": "2009",
+     "source": "https://editionsdelga.fr/portfolio/michel-clouscard",
+     "quote": "",
+     "way": "http"
+    }
+   ],
+   "others": [
+    {
+     "answer": "1968",
+     "source": "https://de.wikipedia.org/wiki/Michel_Clouscard",
+     "quote": "Michel Clouscard war das zweite Kind des Schreiners Jules Clouscard (1896–1968) und der Lehrerin Myrène Clouscard (1897–1988), geborene Gaston, die sich 1932 trennten, ohne sich scheiden zu lassen. Nachdem er in der Grundschule mit Schwierigkeiten zu kämpfen g",
+     "way": "http"
+    },
+    {
+     "answer": "2023",
+     "source": "https://en.wikipedia.org/wiki/Michel_Houellebecq",
+     "quote": "",
+     "way": "http"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Michel Clouscard",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Michel Clouscard »",
+    " 25.6 s  reads 12 pages: 2009 on 4 sites, 2023 on 1 sites, 1968 on 1 sites",
+    " 25.6 s  done"
+   ],
+   "text": "Obtenu\n\n2009\n\n- https://www.wikidata.org/wiki/Q3309295 « Michel Clouscard, philosophe français »\n- https://en.wikipedia.org/wiki/Michel_Clouscard « **Michel Clouscard** (French: \\[kluskaʁ\\]; August 6, 1928 – February 21, 2009) was a French Marxist philosopher and sociologist. A critic of the evolution of ideas of progress confronted with the liberal mutations of the end of the 20th century, his work is li »\n- https://www.philomag.com/articles/michel-clouscard-un-marxiste-contre-la-societe-du-desir « Michel Clouscard est un penseur à contre-courant. Féroce critique de la société du désir et de la révolution culturelle entraînée par Mai-68, il détonne dans le paysage intellectuel de la seconde moitié du XX<sup>e</sup> siècle. Philosophe marxiste anti-stalin »\n- https://editionsdelga.fr/portfolio/michel-clouscard «  »\n\nManque: rien",
+   "seconds": 25.56,
+   "file": "001.md"
+  }
+ ]
+}

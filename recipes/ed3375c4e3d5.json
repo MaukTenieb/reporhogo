@@ -1,0 +1,9 @@
+{
+ "url": "https://fr.wikipedia.org/",
+ "goal": "la date de sortie du film La Planète sauvage",
+ "answer": "2003-07",
+ "steps": [
+  "go https://fr.wikipedia.org/wiki/La_Plan%C3%A8te_sauvage",
+  "text body"
+ ]
+}

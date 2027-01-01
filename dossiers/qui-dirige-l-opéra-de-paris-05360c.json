@@ -1,0 +1,41 @@
+{
+ "question": "Qui dirige l'Opéra de Paris ?",
+ "asked": [
+  "Qui dirige l'Opéra de Paris ?",
+  "dirige l'Opéra Paris",
+  "Opéra de Paris",
+  "Opéra de Paris wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Opéra_de_Paris": "http",
+  "https://fr.wikipedia.org/wiki/Opéra_de_Paris": "http",
+  "https://www.operadeparis.fr/apropos/institution": "http",
+  "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054458074": "public index, Exa",
+  "https://www.culture.gouv.fr/presse/communiques-de-presse/catherine-pegard-ministre-de-la-culture-salue-la-reconduction-d-alexander-neef-a-la-direction-generale-de-l-opera-national-de-paris": "http",
+  "https://www.operadeparis.fr/artistes/alexander-neef": "http",
+  "https://mesinfos.fr/75000-paris/culture-macron-reconduit-les-dirigeants-du-centre-pompidou-et-de-l-opera-de-paris-335938.html": "Wayback Machine, copy of 20260807",
+  "https://linkedin.com/in/alexander-neef-75330934": "search extract",
+  "https://www.radiofrance.fr/francemusique/podcasts/l-invite-e-du-jour/alexander-neef-a-l-opera-de-paris-nous-sommes-le-theatre-du-monde-5810581": "http",
+  "https://thetvdb.com/series/lopera": "http",
+  "https://www.diapasonmag.fr/a-la-une/alexander-neef-reconduit-a-la-direction-generale-de-lopera-national-de-paris-65975.html": "http",
+  "https://www.christies.com/en/lot/lot-4478973": "http",
+  "https://www.centrepompidou.fr/fr/ressources/oeuvre/cnkn9L": "http",
+  "https://www.justwatch.com/ch/Serie/LOpera": "http"
+ },
+ "claims": [
+  {
+   "answer": "Alexander Neef",
+   "quote": "Alexander Neef présente la prochaine saison de l'Opéra de Paris qu'il dirige depuis six ans",
+   "source": "https://www.radiofrance.fr/francemusique/podcasts/l-invite-e-du-jour/alexander-neef-a-l-opera-de-paris-nous-sommes-le-theatre-du-monde-5810581",
+   "way": "http"
+  },
+  {
+   "answer": "Alexander Neef",
+   "quote": "À la tête de l'Opéra de Paris depuis 2020, Alexander Neef entamera un second mandat qui s'étendra jusqu'en 2032.",
+   "source": "https://mesinfos.fr/75000-paris/culture-macron-reconduit-les-dirigeants-du-centre-pompidou-et-de-l-opera-de-paris-335938.html",
+   "way": "Wayback Machine, copy of 20260807"
+  }
+ ],
+ "visits": 1,
+ "form": 6
+}

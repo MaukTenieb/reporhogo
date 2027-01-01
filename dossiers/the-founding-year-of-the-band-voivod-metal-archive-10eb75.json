@@ -1,0 +1,41 @@
+{
+ "question": "the founding year of the band Voivod metal-archives.com",
+ "asked": [
+  "the founding year of the band Voivod metal-archives.com",
+  "founding band Voivod metal-archives.com",
+  "Voivod",
+  "Voivod wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Voivod": "http",
+  "https://fr.wikipedia.org/wiki/Voivod": "http",
+  "https://pypi.org/project/voivod": "http",
+  "https://www.npmjs.com/package/voivod": "human check",
+  "https://www.voivod.com/en/bio": "http",
+  "https://www.metal-archives.com/bands/Voivod/115": "public index, Exa",
+  "http://voivod.net/": "public index, Parallel",
+  "https://thequietus.com/interviews/voivod-interview-away": "search extract",
+  "https://www.allmusic.com/artist/voivod-mn0000186096": "public index, Exa",
+  "https://voivod.net/2018/01/07/voivod-celebrates-35-years/": "search extract",
+  "https://pitchfork.com/artists/23607-voivod/": "http",
+  "https://voivod.com/": "http",
+  "https://exclaim.ca/music/article/voivod_40th_anniversary_interview_michel_away_langevin_morgoth_tales": "search extract",
+  "https://davidfonseca.substack.com/p/voivod-is-not-unlike-every-other": "search extract"
+ },
+ "claims": [
+  {
+   "answer": "1982",
+   "quote": "Michel \"Away\" Langevin is a founding member and drummer of Voivod. He has been a constant member of the band since its formation in 1982.",
+   "source": "https://www.voivod.com/en/bio",
+   "way": "http"
+  },
+  {
+   "answer": "1982",
+   "quote": "Formé en 1982",
+   "source": "https://fr.wikipedia.org/wiki/Voivod",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

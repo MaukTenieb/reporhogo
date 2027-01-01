@@ -1,0 +1,89 @@
+{
+ "question": "the founding date of the label Mille Plateaux",
+ "asked": [
+  "the founding date of the label Mille Plateaux",
+  "founding label Mille Plateaux",
+  "Mille Plateaux",
+  "Mille Plateaux wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Mille_Plateaux": "http",
+  "https://fr.wikipedia.org/wiki/Mille_Plateaux": "http",
+  "https://becoming.press/mille-plateaux-interview-with-achim-szepanski": "http",
+  "https://www.discogs.com/label/270-Mille-Plateaux": "public API",
+  "http://www.soundohm.com/label/mille-plateaux": "http",
+  "https://mixmag.net/read/mille-plateaux-founder-achim-szepanski-died-aged-67-news": "public index, Exa",
+  "https://www.trebuchet-magazine.com/art-music-remembering-mille-plateaux-on-the-eve-of-its-relaunch/": "http",
+  "https://www.roughtrade.com/en-us/label/mille-plateaux": "public index, Exa",
+  "https://pitchfork.com/news/achim-szepanski-founder-of-influential-electronic-labels-mille-plateaux-and-force-inc-dies-at-67/": "http",
+  "https://ra.co/news/81353": "http",
+  "https://forumstadtpark.at/de/aktuelles/mille-plateaux-ultrablack-nonference": "http",
+  "https://ra.co/labels/1732": "http",
+  "https://www.mille-plateaux.com/label-mille-plateaux": "http",
+  "https://rateyourmusic.com/label/mille-plateaux": "public index, Exa"
+ },
+ "claims": [
+  {
+   "answer": "1994",
+   "quote": "31a3-bee5-0e5cb1f51dad - id: 559345c8-ba39-405b-8466-76d64ac1b226 - life-span: - begin: 1994 - ended: False - name: Mille Plateaux",
+   "source": "https://www.discogs.com/label/270-Mille-Plateaux",
+   "way": "public API"
+  },
+  {
+   "answer": "1993",
+   "quote": "UBE: http://www.youtube.com/user/wwwverticalfm \\* Influential electronica label since 1993 \\* Raised artists like Kid 606, Oval, Gas (Wolfgang Voigt), Alv",
+   "source": "https://ra.co/labels/1732",
+   "way": "http"
+  },
+  {
+   "answer": "1993",
+   "quote": "ic # Mille Plateaux Glitch, Ambient, IDM, Minimal Techno, Ambient Techno | Founded | 1993 by Achim Szepanski Frankfurt am Main, Hessen, Germany | | --- | -",
+   "source": "https://rateyourmusic.com/label/mille-plateaux",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "1994",
+   "quote": "hiphouse act Deskee, which was a huge success in the U.S. Mille Plateaux was founded in 1994, as I recognised that Force Inc. as a label for all kinds for inn",
+   "source": "https://becoming.press/mille-plateaux-interview-with-achim-szepanski",
+   "way": "http"
+  },
+  {
+   "answer": "1993",
+   "quote": "r 24, 2024 Achim Szepanski founded the influential German record label Mille Plateaux in 1993 as a sub-label of Force Inc. before it became defunct, with a foc",
+   "source": "https://mixmag.net/read/mille-plateaux-founder-achim-szepanski-died-aged-67-news",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "1993",
+   "quote": "nski. Achim Szepanski, a writer and philosopher began the label in Frankfurt, Germany in 1993 and named the label after Mille Plateaux by theorists Gilles Dele",
+   "source": "https://www.trebuchet-magazine.com/art-music-remembering-mille-plateaux-on-the-eve-of-its-relaunch/",
+   "way": "http"
+  },
+  {
+   "answer": "1993",
+   "quote": "Deleuze and Felix Guattari, French psychoanalyst and philosopher respectively. Founded in 1993 by Achim Szepanski, the label was initially a sublabel of Force I",
+   "source": "https://www.roughtrade.com/en-us/label/mille-plateaux",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "1991",
+   "quote": "re releasing techno records in the 1980s on his Blackout label. He founded Force Inc., in 1991, to explore more forward techno and hardcore sounds, including ea",
+   "source": "https://pitchfork.com/news/achim-szepanski-founder-of-influential-electronic-labels-mille-plateaux-and-force-inc-dies-at-67/",
+   "way": "http"
+  },
+  {
+   "answer": "1993",
+   "quote": "ame. This cold world just became a little more cold.\" Szepanski founded Mille Plateaux in 1993, as an imprint of Force Inc. The sub-label soon proved to be an i",
+   "source": "https://ra.co/news/81353",
+   "way": "http"
+  },
+  {
+   "answer": "May 2021",
+   "quote": "ies and substance. I failed to communicate this at the time, though... Since as of now (May 2021) we are still working on recovering our technical infrastruct",
+   "source": "https://www.mille-plateaux.com/label-mille-plateaux",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

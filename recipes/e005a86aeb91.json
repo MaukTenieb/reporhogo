@@ -1,0 +1,9 @@
+{
+ "url": "https://rubygems.org/",
+ "goal": "the latest version of the package rails",
+ "answer": "8.1.4.1",
+ "steps": [
+  "go https://rubygems.org/gems/rails",
+  "text body > div:nth-child(1) > header:nth-child(1) > div:nth-child(2)"
+ ]
+}

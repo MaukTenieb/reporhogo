@@ -1,0 +1,65 @@
+{
+ "question": "la date de naissance de Moebius fr.wikipedia.org",
+ "asked": [
+  "la date de naissance de Moebius fr.wikipedia.org",
+  "naissance Moebius fr.wikipedia.org",
+  "Moebius",
+  "Moebius wikipedia",
+  "date de naissance de Moebius wikipedia",
+  "naissance de Moebius en français",
+  "Moebius date de naissance site web",
+  "Moebius history"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Moebius": "http",
+  "https://fr.wikipedia.org/wiki/Moebius": "http",
+  "https://pypi.org/project/moebius": "http + public API",
+  "https://www.npmjs.com/package/moebius": "public API",
+  "https://www.cut-the-knot.org/Curriculum/Geometry/Moebius.shtml": "Wayback Machine, copy of 20260419",
+  "https://catalogue.bnf.fr/ark:/12148/cb17041199c": "http",
+  "https://sf-encyclopedia.com/entry/giraud_jean": "http",
+  "https://gitlab.com/x/moebius-web": "chrome",
+  "https://www.thecollector.com/moebius-artist-pushed-boundaries-our-imagination/": "http",
+  "https://www.upress.state.ms.us/Books/M/Moebius": "http",
+  "https://www.vulture.com/tags/moebius/": "http",
+  "https://my.clevelandclinic.org/health/diseases/6064-moebius-syndrome": "http",
+  "https://zoolemag.com/auteurs/351-moebius/biographie": "http",
+  "https://www.larousse.fr/encyclopedie/personnage/Jean_Giraud/121500": "http",
+  "https://en.wikipedia.org/wiki/Dieter_Moebius": "http",
+  "https://en.wikipedia.org/wiki/Moebius_(Stargate_SG-1)": "http",
+  "https://www.discogs.com/fr/artist/105273-Dieter-Moebius": "public API",
+  "https://sf-encyclopedia.com/sfeshop.php?field-keywords=Heavy+Metal+Presents+Moebius&field-author=Giraud+Jean": "http",
+  "https://sf-encyclopedia.com/sfeshop.php?field-keywords=Moebius&field-author=Giraud+Jean": "http",
+  "https://blocktronics.github.io/moebius": "http",
+  "https://github.com/blocktronics/moebius": "http",
+  "https://github.com/hlotvonen/moebiusXBIN/": "http",
+  "https://www.sci-fi-o-rama.com/2020/05/15/voyage-dhermes-a-moebius-masterwork/": "http",
+  "https://my.clevelandclinic.org/pediatrics/services/moebius-syndrome-treatment": "http",
+  "https://zoolemag.com/auteurs/351-moebius": "http",
+  "https://zoolemag.com/auteurs/351-moebius/auteurs/28397-jean-claude-gal-silvio-cad-moebius--": "http",
+  "https://www.centrepompidou.fr/fr/ressources/personne/cMgpapA": "http",
+  "https://www.universalis.fr/encyclopedie/moebius": "http"
+ },
+ "claims": [
+  {
+   "answer": "1944",
+   "quote": "Dieter Moebius (1944–2015), Swiss-born German musician",
+   "source": "https://en.wikipedia.org/wiki/Moebius",
+   "way": "http"
+  },
+  {
+   "answer": "1938",
+   "quote": "(1938-2012) French artist, best known by his pseudonym Moebius, who also drew as Gir and for a period lived in the United States.",
+   "source": "https://sf-encyclopedia.com/entry/giraud_jean",
+   "way": "http"
+  },
+  {
+   "answer": "8 mai 1938",
+   "quote": "Naissance : **8 mai 1938**",
+   "source": "https://zoolemag.com/auteurs/351-moebius",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

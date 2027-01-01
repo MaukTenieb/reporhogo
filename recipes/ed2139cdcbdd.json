@@ -1,0 +1,9 @@
+{
+ "url": "https://musicbrainz.org/",
+ "goal": "the founding date of the label WordSound",
+ "answer": "1994-12",
+ "steps": [
+  "go https://musicbrainz.org/label/201b9f9e-4d75-4e8a-8cb8-fc0b28dc45b8",
+  "text #sidebar > dl:nth-child(2)"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "url": "https://books.toscrape.com/",
+ "goal": "the number of copies in stock of the book Olio",
+ "answer": "19",
+ "steps": [
+  "go https://books.toscrape.com/catalogue/olio_984/index.html",
+  "text #content_inner > article:nth-child(1) > table:nth-child(5) > tbody:nth-child(1) > tr:nth-child(6)"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "question": "the runtime of the film Eraserhead imdb.com",
+ "asked": [
+  "the runtime of the film Eraserhead imdb.com",
+  "runtime film Eraserhead imdb.com",
+  "Eraserhead imdb.com",
+  "Eraserhead imdb.com wikipedia",
+  "what is the runtime of Eraserhead on IMDb",
+  "runtime of Eraserhead film IMDb",
+  "how long is Eraserhead movie IMDb",
+  "duration of Eraserhead film IMDb"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Eraserhead_imdb.com": "empty",
+  "https://fr.wikipedia.org/wiki/Eraserhead_imdb.com": "empty",
+  "https://www.imdb.com/title/tt0074486?mobile-app=true&theme=false": "search extract",
+  "https://www.imdb.com/title/tt0074486": "search extract",
+  "https://www.boxofficemojo.com/title/tt0074486": "search extract",
+  "https://en.wikipedia.org/wiki/Eraserhead": "http",
+  "https://www.imdb.com/title/tt0074486/technical": "public index, Exa"
+ },
+ "claims": [
+  {
+   "answer": "1h 29m",
+   "quote": "# Details - Release date - February 3, 1978 (United States) ... ## Tech specs - Runtime - 1h 29m(89 min) - Color - Black and White - Sound mix - Mono(original r",
+   "source": "https://www.imdb.com/title/tt0074486/technical",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "29 min",
+   "quote": "Mojo Summary Details Earliest Release Date November 23, 2007 (Portugal) Running Time 1 hr 29 min Genres Fantasy Horror IMDbPro [See more details at IMDbPro](htt",
+   "source": "https://www.boxofficemojo.com/title/tt0074486",
+   "way": "search extract"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

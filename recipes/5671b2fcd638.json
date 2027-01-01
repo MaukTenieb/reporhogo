@@ -1,0 +1,9 @@
+{
+ "url": "https://musicbrainz.org/",
+ "goal": "the founding date of the label Asphodel",
+ "answer": "2012",
+ "steps": [
+  "go https://musicbrainz.org/artist/63dd961f-33c5-4cc7-b87a-9f439e005f23",
+  "text #sidebar > dl:nth-child(3)"
+ ]
+}

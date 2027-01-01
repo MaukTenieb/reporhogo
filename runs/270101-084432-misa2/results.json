@@ -1,0 +1,224 @@
+{
+ "seconds": 62.15,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les albums de Scorn avec titre, année et label",
+   "title": "Liste les albums de Scorn avec titre, année et label",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Vae Solis",
+     "année": "1992",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/297804f7-3fc6-3a6e-9ddb-f5e8eaec0793",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Deliverance",
+     "année": "1992",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/60a2647a-cabb-3983-bf36-4526493f9458",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album"
+    },
+    {
+     "titre": "Colossus",
+     "année": "1993",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/5e356cdd-0323-30dc-9465-dc40b1cb2e65",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Evanescence",
+     "année": "1994",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/a4d4cb7b-5fdb-3ed7-b799-217536a6fa5b",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Gyral",
+     "année": "1995",
+     "label": "Scorn Recordings",
+     "url": "https://musicbrainz.org/release-group/01bae41c-4407-3863-94a5-267021c2a6ac",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio https://musicbrainz.org/label/24dec304-1a5f-40bd-bd8f-d7740a30d3e9"
+    },
+    {
+     "titre": "Logghi Barogghi",
+     "année": "1996",
+     "label": "Scorn Recordings",
+     "url": "https://musicbrainz.org/release-group/395fde1a-4d44-38c2-94bb-73b9a1b4384c",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio https://musicbrainz.org/label/24dec304-1a5f-40bd-bd8f-d7740a30d3e9"
+    },
+    {
+     "titre": "Zander",
+     "année": "1997",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/7f5f33fd-022c-32cb-9fc6-65f886de8f87",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Greetings From Birmingham",
+     "année": "2000",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/a17e1ff6-02e1-3f0f-82d4-e06faef05e42",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Plan B",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/cbedf7bc-5df8-308d-aedb-ee1b94c35ba1",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Stealth",
+     "année": "2007",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/6abb18a5-449d-3bec-bdff-1b8363acd252",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://ohmresistance.bandcamp.com/music https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Refuse; Start Fires",
+     "année": "2010",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/57722a49-99be-4691-9607-4f03f5062674",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://ohmresistance.bandcamp.com/music https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Café Mor",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/005a727e-1468-4551-a4d7-bb3b5c89e062",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "The Only Place",
+     "année": "2021",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/50a3ff6f-747b-417d-a70f-c19770477caa",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_Album https://ohmresistance.bandcamp.com/music https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio"
+    },
+    {
+     "titre": "Leave It Out",
+     "année": "1996",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/dd226b90-2534-3632-b44f-b0e2d32a98b8",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP"
+    },
+    {
+     "titre": "Imaginaria Award EP",
+     "année": "2000",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/6e0c7958-9389-42b6-b123-5f6f6220fd79",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP"
+    },
+    {
+     "titre": "Governor",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/896e7418-4c54-3c28-8149-38aaf945d68d",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP"
+    },
+    {
+     "titre": "Whistle for It",
+     "année": "2007",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/2030d595-5612-40cc-9d62-ef994d4e1d10",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP"
+    },
+    {
+     "titre": "In the Margins",
+     "année": "2009",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/5d01b7e0-5c48-470f-b73b-0b3c76546956",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP"
+    },
+    {
+     "titre": "Gravel Bed",
+     "année": "2009",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/092d318b-8776-470b-8565-f500f03b8cee",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP"
+    },
+    {
+     "titre": "Yozza",
+     "année": "2011",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/6f24bb87-c3dd-45d1-bccd-38033926f41e",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP https://ohmresistance.bandcamp.com/music"
+    },
+    {
+     "titre": "Feather",
+     "année": "2016",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/f65d1c2a-f338-45ac-9f24-5ed158b9705d",
+     "sources": "https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9#Discography_/_EP https://ohmresistance.bandcamp.com/music"
+    },
+    {
+     "titre": "Cafe Mor",
+     "année": "15 Nov 2019",
+     "label": "Ohm Resistance",
+     "url": "https://ohmresistance.bandcamp.com/album/cafe-mor",
+     "sources": "https://ohmresistance.bandcamp.com/music"
+    },
+    {
+     "titre": "Distortion",
+     "année": "16 Apr 2021",
+     "label": "Ohm Resistance",
+     "url": "https://ohmresistance.bandcamp.com/album/distortion",
+     "sources": "https://ohmresistance.bandcamp.com/music"
+    },
+    {
+     "titre": "Ellipsis",
+     "année": "1995",
+     "label": "Scorn Recordings",
+     "url": "https://musicbrainz.org/release/777fce8e-1106-47e1-a44f-b48733640042",
+     "sources": "https://musicbrainz.org/label/24dec304-1a5f-40bd-bd8f-d7740a30d3e9"
+    },
+    {
+     "titre": "Iluminando el sombrío sendero de la existencia",
+     "année": "2016-04-15",
+     "label": "Scorn Recordings",
+     "url": "https://musicbrainz.org/release/ba69f812-b081-4dba-b568-3d304f812dbd",
+     "sources": "https://musicbrainz.org/label/24dec304-1a5f-40bd-bd8f-d7740a30d3e9"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Scorn",
+    "site": "",
+    "columns": [
+     "titre",
+     "année",
+     "label"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "label: 19 of 25 rows empty"
+   ],
+   "steps": [
+    "  0.0 s  understands: list, subject « Scorn », columns titre, année, label",
+    "  5.1 s  reads 19 pages that may hold the list, and MusicBrainz",
+    " 18.2 s  14 rows in https://ohmresistance.bandcamp.com/music",
+    " 18.2 s  12 rows in https://fr.wikipedia.org/wiki/Scorn",
+    " 18.2 s  20 rows in https://en.wikipedia.org/wiki/Scorn_(band)",
+    " 18.2 s  13 rows in https://musicbrainz.org/artist/b55479cc-e078-49e2-9ff5-52ace46802d9",
+    " 18.2 s  20 rows in https://www.albumoftheyear.org/artist/42142-scorn",
+    " 26.8 s  rejects 13 rows of https://en.wikipedia.org/wiki/Scorn_(band)#Discography_/_Albums: rows",
+    " 33.6 s  keeps 12 rows of https://fr.wikipedia.org/wiki/Scorn#Discographie_/_Albums_studio: items",
+    " 40.3 s  rejects 12 rows of https://en.wikipedia.org/wiki/Scorn_(band)#Members_/_Former_session/touring_musicians: wrong",
+    " 40.3 s  opens 21 pages, one per item, for the missing fields",
+    " 61.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Vae Solis · 1992 · ?\n- Deliverance · 1992 · ?\n- Colossus · 1993 · ?\n- Evanescence · 1994 · ?\n- Gyral · 1995 · Scorn Recordings\n- Logghi Barogghi · 1996 · Scorn Recordings\n- Zander · 1997 · ?\n- Greetings From Birmingham · 2000 · ?\n- Plan B · 2002 · ?\n- Stealth · 2007 · ?\n- Refuse; Start Fires · 2010 · ?\n- Café Mor · 2019 · ?\n- The Only Place · 2021 · ?\n- Leave It Out · 1996 · ?\n- Imaginaria Award EP · 2000 · ?\n- Governor · 2002 · ?\n- Whistle for It · 2007 · ?\n- In the Margins · 2009 · ?\n- Gravel Bed · 2009 · ?\n- Yozza · 2011 · ?\n- Feather · 2016 · ?\n- Cafe Mor · 15 Nov 2019 · Ohm Resistance\n- Distortion · 16 Apr 2021 · Ohm Resistance\n- Ellipsis · 1995 · Scorn Recordings\n- Iluminando el sombrío sendero de la existencia · 2016-04-15 · Scorn Recordings\n\nManque: label: 19 of 25 rows empty",
+   "seconds": 61.92,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

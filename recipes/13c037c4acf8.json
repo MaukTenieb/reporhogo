@@ -1,0 +1,9 @@
+{
+ "url": "https://en.wikipedia.org/",
+ "goal": "the birth date of H. P. Lovecraft",
+ "answer": "August 20, 1890",
+ "steps": [
+  "go https://en.wikipedia.org/wiki/H._P._Lovecraft",
+  "text #mwAQ > table:nth-child(7) > tbody:nth-child(1) > tr:nth-child(3)"
+ ]
+}

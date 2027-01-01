@@ -1,0 +1,53 @@
+{
+ "question": "the founding date of the label Asphodel",
+ "asked": [
+  "the founding date of the label Asphodel",
+  "founding label Asphodel",
+  "Asphodel",
+  "Asphodel wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Asphodel": "http",
+  "https://fr.wikipedia.org/wiki/Asphodel": "empty",
+  "https://pypi.org/project/asphodel": "http + public API",
+  "https://www.npmjs.com/package/asphodel": "public API",
+  "https://www.factmag.com/2015/10/20/asphodel-records": "http",
+  "https://www.britannica.com/plant/asphodel-plant": "search extract",
+  "https://www.soundohm.com/label/asphodel": "http",
+  "https://musicbrainz.org/label/c1daac89-9b64-4d35-8a41-1f6cae8e0519": "chrome",
+  "https://medium.com/dancing-about-architecture/escape-velocity-naut-humon-and-asphodel-records-b1bd3f4fbb7e": "public index, Exa",
+  "https://brand.com/brandpedia/asphodel-records": "http",
+  "https://disquiet.com/1997/04/30/asphodel-erik-gilbert": "http",
+  "https://record.club/labels/asphodel": "public index, Exa",
+  "https://www.discogs.com/label/685-Asphodel": "public API",
+  "https://dictionary.cambridge.org/dictionary/english/asphodel": "chrome"
+ },
+ "claims": [
+  {
+   "answer": "1992",
+   "quote": "ection: forward - name: Asphodel - life-span: - end: 2011-01 - ended: True - begin: 1992 - country: US - id: c1daac89-9b64-4d35-8a41-1f6cae8e0519 - releas",
+   "source": "https://www.discogs.com/label/685-Asphodel",
+   "way": "public API"
+  },
+  {
+   "answer": "2008",
+   "quote": "Asphodel throughout its 12-year run, he’s in between California and the North West. Since 2008, Humon has lived a nomadic life. Today, he helms the Recombinant",
+   "source": "https://www.factmag.com/2015/10/20/asphodel-records",
+   "way": "http"
+  },
+  {
+   "answer": "1992",
+   "quote": "to as Asphodel Ltd, was an independent record label based in San Francisco and founded in 1992 by musician Mitzi Johnson and Naut Humon. The label took its name",
+   "source": "https://brand.com/brandpedia/asphodel-records",
+   "way": "http"
+  },
+  {
+   "answer": "1992",
+   "quote": "ncisco-based independent record label founded by musician Mitzi Johnson and Naut Humon in 1992. The label is named after the mythological flower that grows alon",
+   "source": "https://record.club/labels/asphodel",
+   "way": "public index, Exa"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

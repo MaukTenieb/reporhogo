@@ -1,0 +1,95 @@
+{
+ "question": "the runtime of the film Stalker",
+ "asked": [
+  "the runtime of the film Stalker",
+  "runtime film Stalker",
+  "Stalker",
+  "Stalker wikipedia",
+  "Durée du film Stalker (francais)",
+  "Runtime of the movie Stalker (anglais)",
+  "Stalker film duration (source de critique cinematographique)",
+  "How long is the movie Stalker (source de bande-annonce)"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Stalker": "http",
+  "https://fr.wikipedia.org/wiki/Stalker": "http",
+  "https://pypi.org/project/stalker": "http + public API",
+  "https://www.npmjs.com/package/stalker": "public API",
+  "https://www.criterion.com/films/28150-stalker": "public index, Exa",
+  "https://www.bfi.org.uk/film/0ee193c2-080e-5ff8-9d4b-842cffd8e53a/stalker": "http",
+  "https://www.imdb.com/title/tt0079944/": "public index, Exa",
+  "https://www.themoviedb.org/movie/1398": "public index, Exa",
+  "http://letterboxd.com/film/stalker/": "http",
+  "https://www.tcm.com/tcmdb/title/344200/stalker": "search extract",
+  "https://cinema.cornell.edu/stalker": "http",
+  "https://www.stalker-game.com/": "search extract",
+  "https://www.criterionchannel.com/films/jTjYeSXB/stalker": "http",
+  "https://www.merriam-webster.com/dictionary/stalker": "search extract",
+  "https://en.wikipedia.org/w/index.php?title=Stalker&redirect=no": "http",
+  "https://en.wikipedia.org/wiki/Stalker_(disambiguation)": "http",
+  "https://fr.wiktionary.org/wiki/stalker": "http",
+  "https://www.allocine.fr/film/fichefilm_gen_cfilm=702.html": "http",
+  "https://www.cinematheque.fr/film/stalker-54844": "http",
+  "https://www.allocine.fr/video/player_gen_cmedia=19425358&cfilm=702.html": "http",
+  "https://www.fandango.com/stalker-1982-20044/movie-overview": "http",
+  "https://www.timeout.com/fr/cinema/stalker-1": "http",
+  "https://www.janusfilms.com/films/1844": "http",
+  "https://www.dvdclassik.com/critique/stalker-tarkovski": "public index, Exa",
+  "https://www.grignoux.be/fr/film/364/stalker": "http",
+  "https://tv.apple.com/ca/movie/stalker/umc.cmc.6tlak228cs2e9rrcwkffz5kq1?l=fr": "http",
+  "https://www.imdb.com/fr/title/tt0079944/": "public index, neighbouring pages",
+  "https://www.bdfci.info/film/4756/stalker": "http"
+ },
+ "claims": [
+  {
+   "answer": "2h 42m",
+   "quote": "nada - $11,537 - Sep 15, 2002 - Gross worldwide - $466,179 ## Tech specs - Runtime - 2h 42m(162 min) - Color - Color - Black and White - Sound mix - Mono",
+   "source": "https://www.imdb.com/title/tt0079944/",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "161 minutes",
+   "quote": "Featuring : Aleksandr Kaidanovsky, Anatoli Solonitsyn, Nikolai Grinko Running time : 161 minutes ## Ranked in The Greatest Films of All Time poll =43 20",
+   "source": "https://www.bfi.org.uk/film/0ee193c2-080e-5ff8-9d4b-842cffd8e53a/stalker",
+   "way": "http"
+  },
+  {
+   "answer": "2h 41m",
+   "quote": "# Stalker * * * 2h 41m 1979",
+   "source": "https://www.tcm.com/tcmdb/title/344200/stalker",
+   "way": "search extract"
+  },
+  {
+   "answer": "2 h 43 min",
+   "quote": "| 46 | ### Informations Studio : The Criterion Collection Sortie : 1979 Durée : 2 h 43 min Classé : Unrated Région d’origine : Russie : © Kino",
+   "source": "https://tv.apple.com/ca/movie/stalker/umc.cmc.6tlak228cs2e9rrcwkffz5kq1?l=fr",
+   "way": "http"
+  },
+  {
+   "answer": "161 mins",
+   "quote": "ilms de science-fiction de tous les temps.** ### Détails de la sortie * Noté:PG * Durée:161 mins ### Crédits * Réalisateur:Andrei Tarkovsky * Scénariste:Ark",
+   "source": "https://www.timeout.com/fr/cinema/stalker-1",
+   "way": "http"
+  },
+  {
+   "answer": "163 min",
+   "quote": "Studios de production : Gambaroff-Chemier Interallianz, Mosfilm ## Technique Durée : 163 min Format d'image : 1.37:1 Couleur : Couleur, Noir et blanc ##",
+   "source": "https://www.dvdclassik.com/critique/stalker-tarkovski",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "2h43",
+   "quote": "*Distributeur** - **Langue** russe - **Pays d'origine** URSS - **Année** 1979 - **Durée** 2h43 - **Version** Version originale sous-titrée en français - **Date",
+   "source": "https://www.grignoux.be/fr/film/364/stalker",
+   "way": "http"
+  },
+  {
+   "answer": "163 minutes",
+   "quote": "** *Films Sans Frontières* - **Distributeur international :** non renseigné - **Durée :** 163 minutes - **Origine(s) :** Russie (Russie) - **Genre(s) :** Drame",
+   "source": "https://www.bdfci.info/film/4756/stalker",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

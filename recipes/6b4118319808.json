@@ -1,0 +1,7 @@
+{
+ "url": "https://quotes.toscrape.com/",
+ "goal": "the birth date of the author Jane Austen",
+ "steps": [
+  "text body > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)"
+ ]
+}

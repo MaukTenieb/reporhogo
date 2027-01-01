@@ -1,0 +1,596 @@
+{
+ "seconds": 194.56,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les pays de l'Union européenne avec capitale et population",
+   "title": "Liste les pays de l'Union européenne avec capitale et population",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Allemagne",
+     "capitale": "Berlin, Berlin",
+     "population": "83467117",
+     "url": "https://www.wikidata.org/wiki/Q183",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Autriche",
+     "capitale": "Vienne",
+     "population": "8979894",
+     "url": "https://www.wikidata.org/wiki/Q40",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Belgique",
+     "capitale": "Bruxelles",
+     "population": "11825551",
+     "url": "https://www.wikidata.org/wiki/Q31",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Bulgarie",
+     "capitale": "Sofia",
+     "population": "6423207",
+     "url": "https://www.wikidata.org/wiki/Q219",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Chypre",
+     "capitale": "Nicosie",
+     "population": "1344976",
+     "url": "https://www.wikidata.org/wiki/Q229",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Croatie",
+     "capitale": "Zagreb",
+     "population": "3871833",
+     "url": "https://www.wikidata.org/wiki/Q224",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Danemark",
+     "capitale": "Copenhague",
+     "population": "5822863",
+     "url": "https://www.wikidata.org/wiki/Q35",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Espagne",
+     "capitale": "Madrid",
+     "population": "48592909",
+     "url": "https://www.wikidata.org/wiki/Q29",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Estonie",
+     "capitale": "Tallinn",
+     "population": "1369995",
+     "url": "https://www.wikidata.org/wiki/Q191",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Finlande",
+     "capitale": "Helsinki",
+     "population": "5652881",
+     "url": "https://www.wikidata.org/wiki/Q33",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "France",
+     "capitale": "Paris",
+     "population": "68605616",
+     "url": "https://www.wikidata.org/wiki/Q142",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Grèce",
+     "capitale": "Athènes",
+     "population": "10482487",
+     "url": "https://www.wikidata.org/wiki/Q41",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Hongrie",
+     "capitale": "Budapest",
+     "population": "9603634",
+     "url": "https://www.wikidata.org/wiki/Q28",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Irlande",
+     "capitale": "Dublin",
+     "population": "5149139",
+     "url": "https://www.wikidata.org/wiki/Q27",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Italie",
+     "capitale": "Rome",
+     "population": "58850717",
+     "url": "https://www.wikidata.org/wiki/Q38",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Lettonie",
+     "capitale": "Riga",
+     "population": "1845096",
+     "url": "https://www.wikidata.org/wiki/Q211",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Lituanie",
+     "capitale": "Vilnius",
+     "population": "2860002",
+     "url": "https://www.wikidata.org/wiki/Q37",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Luxembourg",
+     "capitale": "Luxembourg",
+     "population": "690959",
+     "url": "https://www.wikidata.org/wiki/Q32",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Classement_des_villes https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Malte",
+     "capitale": "La Valette",
+     "population": "553214",
+     "url": "https://www.wikidata.org/wiki/Q233",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Pays-Bas",
+     "capitale": "Amsterdam",
+     "population": "17942942",
+     "url": "https://www.wikidata.org/wiki/Q55",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Pologne",
+     "capitale": "Varsovie",
+     "population": "37563071",
+     "url": "https://www.wikidata.org/wiki/Q36",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Portugal",
+     "capitale": "Lisbonne",
+     "population": "10347892",
+     "url": "https://www.wikidata.org/wiki/Q45",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Roumanie",
+     "capitale": "Bucarest",
+     "population": "19053815",
+     "url": "https://www.wikidata.org/wiki/Q218",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Slovaquie",
+     "capitale": "Bratislava",
+     "population": "5409407",
+     "url": "https://www.wikidata.org/wiki/Q214",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Slovénie",
+     "capitale": "Ljubljana",
+     "population": "2066880",
+     "url": "https://www.wikidata.org/wiki/Q215",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Suède",
+     "capitale": "Stockholm",
+     "population": "10609460",
+     "url": "https://www.wikidata.org/wiki/Q34",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde#Listes_/_Liste_principale https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne https://eguens.com/capitales-union-europeenne#Les_27_capitales_de_l’UE_par_ordre_alphabétique"
+    },
+    {
+     "titre": "Tchéquie",
+     "capitale": "Prague",
+     "population": "10909500",
+     "url": "https://www.wikidata.org/wiki/Q213",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=Union https://www.geographie.com/dossiers/pays-union-europeenne#27_États_dans_le_tableau https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population#Nombre_de_villes_et_communes_de_plus_de_100_000_habitants_par_pays https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete#La_liste_des_27_pays_de_l'Union_européenne"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Union",
+    "site": "",
+    "columns": [
+     "titre",
+     "capitale",
+     "population"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: list, subject « Union », columns titre, capitale, population",
+    "  5.1 s  reads 18 pages that may hold the list",
+    " 75.2 s  396 rows in https://fr.wikipedia.org/wiki/Liste_des_villes_de_l%27Union_europ%C3%A9enne_par_population",
+    " 75.2 s  27 rows in https://www.geographie.com/dossiers/pays-union-europeenne",
+    " 75.2 s  27 rows in https://actudujour.fr/international/etats-membres-l-union-europeenne-liste-complete",
+    " 75.2 s  214 rows in https://fr.wikipedia.org/wiki/Liste_des_capitales_du_monde",
+    " 75.2 s  27 rows in https://eguens.com/capitales-union-europeenne",
+    " 75.2 s  wikidata.org gives 27 works; the lists that share their titles confirm them",
+    " 75.2 s  done"
+   ],
+   "text": "Obtenu\n\n- Allemagne · Berlin, Berlin · 83467117\n- Autriche · Vienne · 8979894\n- Belgique · Bruxelles · 11825551\n- Bulgarie · Sofia · 6423207\n- Chypre · Nicosie · 1344976\n- Croatie · Zagreb · 3871833\n- Danemark · Copenhague · 5822863\n- Espagne · Madrid · 48592909\n- Estonie · Tallinn · 1369995\n- Finlande · Helsinki · 5652881\n- France · Paris · 68605616\n- Grèce · Athènes · 10482487\n- Hongrie · Budapest · 9603634\n- Irlande · Dublin · 5149139\n- Italie · Rome · 58850717\n- Lettonie · Riga · 1845096\n- Lituanie · Vilnius · 2860002\n- Luxembourg · Luxembourg · 690959\n- Malte · La Valette · 553214\n- Pays-Bas · Amsterdam · 17942942\n- Pologne · Varsovie · 37563071\n- Portugal · Lisbonne · 10347892\n- Roumanie · Bucarest · 19053815\n- Slovaquie · Bratislava · 5409407\n- Slovénie · Ljubljana · 2066880\n- Suède · Stockholm · 10609460\n- Tchéquie · Prague · 10909500\n\nManque: rien",
+   "seconds": 75.23,
+   "file": "001.md",
+   "csv": "001.csv"
+  },
+  {
+   "n": 2,
+   "order": "do",
+   "url": "Liste les pays de l'OTAN avec capitale et monnaie",
+   "title": "Liste les pays de l'OTAN avec capitale et monnaie",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Albanie",
+     "capitale": "Tirana",
+     "monnaie": "lek",
+     "url": "https://www.wikidata.org/wiki/Q222",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Allemagne",
+     "capitale": "Berlin, Berlin",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q183",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Belgique",
+     "capitale": "Bruxelles",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q31",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Bulgarie",
+     "capitale": "Sofia",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q219",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Canada",
+     "capitale": "Ottawa",
+     "monnaie": "dollar canadien",
+     "url": "https://www.wikidata.org/wiki/Q16",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Croatie",
+     "capitale": "Zagreb",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q224",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Espagne",
+     "capitale": "Madrid",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q29",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Estonie",
+     "capitale": "Tallinn",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q191",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Finlande",
+     "capitale": "Helsinki",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q33",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "France",
+     "capitale": "Paris",
+     "monnaie": "euro, franc Pacifique",
+     "url": "https://www.wikidata.org/wiki/Q142",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Grèce",
+     "capitale": "Athènes",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q41",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Hongrie",
+     "capitale": "Budapest",
+     "monnaie": "forint",
+     "url": "https://www.wikidata.org/wiki/Q28",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Islande",
+     "capitale": "Reykjavik",
+     "monnaie": "couronne islandaise",
+     "url": "https://www.wikidata.org/wiki/Q189",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Italie",
+     "capitale": "Rome",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q38",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Lettonie",
+     "capitale": "Riga",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q211",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Lituanie",
+     "capitale": "Vilnius",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q37",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Luxembourg",
+     "capitale": "Luxembourg",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q32",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Macédoine du Nord",
+     "capitale": "Skopje",
+     "monnaie": "denar macédonien",
+     "url": "https://www.wikidata.org/wiki/Q221",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Monténégro",
+     "capitale": "Podgorica",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q236",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Norvège",
+     "capitale": "Oslo",
+     "monnaie": "couronne norvégienne",
+     "url": "https://www.wikidata.org/wiki/Q20",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Pays-Bas",
+     "capitale": "Amsterdam",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q55",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Pologne",
+     "capitale": "Varsovie",
+     "monnaie": "złoty",
+     "url": "https://www.wikidata.org/wiki/Q36",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Portugal",
+     "capitale": "Lisbonne",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q45",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Roumanie",
+     "capitale": "Bucarest",
+     "monnaie": "leu roumain",
+     "url": "https://www.wikidata.org/wiki/Q218",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Royaume-Uni",
+     "capitale": "Londres",
+     "monnaie": "livre sterling",
+     "url": "https://www.wikidata.org/wiki/Q145",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Slovaquie",
+     "capitale": "Bratislava",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q214",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Slovénie",
+     "capitale": "Ljubljana",
+     "monnaie": "euro",
+     "url": "https://www.wikidata.org/wiki/Q215",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Suède",
+     "capitale": "Stockholm",
+     "monnaie": "couronne suédoise",
+     "url": "https://www.wikidata.org/wiki/Q34",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Tchéquie",
+     "capitale": "Prague",
+     "monnaie": "couronne tchèque",
+     "url": "https://www.wikidata.org/wiki/Q213",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "Turquie",
+     "capitale": "Ankara",
+     "monnaie": "livre turque",
+     "url": "https://www.wikidata.org/wiki/Q43",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    },
+    {
+     "titre": "royaume de Danemark",
+     "capitale": "Copenhague",
+     "monnaie": "couronne danoise, couronne féroïenne",
+     "url": "https://www.wikidata.org/wiki/Q756617",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN"
+    },
+    {
+     "titre": "États-Unis",
+     "capitale": "Washington",
+     "monnaie": "dollar",
+     "url": "https://www.wikidata.org/wiki/Q30",
+     "sources": "https://www.wikidata.org/wiki/Special:Search?search=OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN#Liste_des_États_membres"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "OTAN",
+    "site": "",
+    "columns": [
+     "titre",
+     "capitale",
+     "monnaie"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: list, subject « OTAN », columns titre, capitale, monnaie",
+    "  5.1 s  reads 18 pages that may hold the list",
+    " 33.5 s  32 rows in https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27OTAN",
+    " 33.6 s  wikidata.org gives 32 works; the lists that share their titles confirm them",
+    " 33.6 s  done"
+   ],
+   "text": "Obtenu\n\n- Albanie · Tirana · lek\n- Allemagne · Berlin, Berlin · euro\n- Belgique · Bruxelles · euro\n- Bulgarie · Sofia · euro\n- Canada · Ottawa · dollar canadien\n- Croatie · Zagreb · euro\n- Espagne · Madrid · euro\n- Estonie · Tallinn · euro\n- Finlande · Helsinki · euro\n- France · Paris · euro, franc Pacifique\n- Grèce · Athènes · euro\n- Hongrie · Budapest · forint\n- Islande · Reykjavik · couronne islandaise\n- Italie · Rome · euro\n- Lettonie · Riga · euro\n- Lituanie · Vilnius · euro\n- Luxembourg · Luxembourg · euro\n- Macédoine du Nord · Skopje · denar macédonien\n- Monténégro · Podgorica · euro\n- Norvège · Oslo · couronne norvégienne\n- Pays-Bas · Amsterdam · euro\n- Pologne · Varsovie · złoty\n- Portugal · Lisbonne · euro\n- Roumanie · Bucarest · leu roumain\n- Royaume-Uni · Londres · livre sterling\n- Slovaquie · Bratislava · euro\n- Slovénie · Ljubljana · euro\n- Suède · Stockholm · couronne suédoise\n- Tchéquie · Prague · couronne tchèque\n- Turquie · Ankara · livre turque\n- royaume de Danemark · Copenhague · couronne danoise, couronne féroïenne\n- États-Unis · Washington · dollar\n\nManque: rien",
+   "seconds": 33.61,
+   "file": "002.md",
+   "csv": "002.csv"
+  },
+  {
+   "n": 3,
+   "order": "do",
+   "url": "Qui dirige le musée du Louvre ?",
+   "title": "Qui dirige le musée du Louvre ?",
+   "ok": true,
+   "answer": "Laurence des Cars",
+   "state": "established",
+   "others": [],
+   "proof": [
+    {
+     "answer": "Laurence des Cars",
+     "source": "https://www.wikidata.org/wiki/Q19675#P1037",
+     "quote": "Musée du Louvre, art and archeology museum in Paris, France: Laurence des Cars",
+     "way": "record"
+    },
+    {
+     "answer": "Laurence des Cars",
+     "source": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre",
+     "quote": "Le musée du Louvre est dirigé, de 2021 à février 2026, par Laurence des Cars. Elle succède alors à Jean-Luc Martinez qui avait lui-même pris la succession d Henri Loyrette (dont l action avait été ma",
+     "way": "http"
+    }
+   ],
+   "way": "do, fact",
+   "understood": {
+    "kind": "fact",
+    "subject": "Louvre",
+    "site": "",
+    "columns": [],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: fact, subject « Louvre »",
+    "  1.2 s  Wikidata answers, Wikipedia confirms",
+    "  1.2 s  done"
+   ],
+   "text": "Obtenu\n\nLaurence des Cars\n\n- https://www.wikidata.org/wiki/Q19675#P1037 « Musée du Louvre, art and archeology museum in Paris, France: Laurence des Cars »\n- https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre « Le musée du Louvre est dirigé, de 2021 à février 2026, par Laurence des Cars. Elle succède alors à Jean-Luc Martinez qui avait lui-même pris la succession d Henri Loyrette (dont l action avait été ma »\n\nManque: rien",
+   "seconds": 1.18,
+   "file": "003.md"
+  },
+  {
+   "n": 4,
+   "order": "do",
+   "url": "Compare Ableton Live, Bitwig Studio et Ardour : licence, année, créateur",
+   "title": "Compare Ableton Live, Bitwig Studio et Ardour : licence, année, créateur",
+   "ok": true,
+   "records": [
+    {
+     "item": "Ableton Live",
+     "licence": "licence propriétaire",
+     "année": "",
+     "créateur": "Ableton",
+     "sources": "licence: https://www.wikidata.org/wiki/Q322400#P275 ; créateur: https://www.wikidata.org/wiki/Q322400#P178 + https://en.wikipedia.org/wiki/Ableton_Live"
+    },
+    {
+     "item": "Bitwig Studio",
+     "licence": "",
+     "année": "2026",
+     "créateur": "Bitwig",
+     "sources": "créateur: https://www.bitwig.com/download/ ; année: https://downloads.bitwig.com/6.0/Release-Notes-6.0.html"
+    },
+    {
+     "item": "Ardour",
+     "licence": "licence publique générale GNU version 2 ou ultérieure",
+     "année": "2005-09-23",
+     "créateur": "Paul Davis",
+     "sources": "licence: https://www.wikidata.org/wiki/Q640004#P275 ; année: https://www.wikidata.org/wiki/Q640004#P571 ; créateur: https://www.wikidata.org/wiki/Q640004#P170 + https://en.wikipedia.org/wiki/Ardour_%28software%29"
+    }
+   ],
+   "way": "do, compare",
+   "understood": {
+    "kind": "compare",
+    "subject": "Ableton Live",
+    "site": "",
+    "columns": [
+     "licence",
+     "année",
+     "créateur"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "Ableton Live: année",
+    "Bitwig Studio: licence"
+   ],
+   "steps": [
+    "  0.0 s  understands: compare, subject « Ableton Live »",
+    "  0.0 s  compares Ableton Live, Bitwig Studio, Ardour on licence, année, créateur",
+    "  0.7 s  Wikidata fills 5 cells of 9",
+    " 18.6 s  Ableton Live: 9 pages read",
+    "112.6 s  Bitwig Studio: 9 pages read",
+    "194.3 s  Ardour: 0 pages read",
+    "194.3 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Ableton Live: licence licence propriétaire · année ? · créateur Ableton\n  licence: https://www.wikidata.org/wiki/Q322400#P275 ; créateur: https://www.wikidata.org/wiki/Q322400#P178 + https://en.wikipedia.org/wiki/Ableton_Live\n- Bitwig Studio: licence ? · année 2026 · créateur Bitwig\n  créateur: https://www.bitwig.com/download/ ; année: https://downloads.bitwig.com/6.0/Release-Notes-6.0.html\n- Ardour: licence licence publique générale GNU version 2 ou ultérieure · année 2005-09-23 · créateur Paul Davis\n  licence: https://www.wikidata.org/wiki/Q640004#P275 ; année: https://www.wikidata.org/wiki/Q640004#P571 ; créateur: https://www.wikidata.org/wiki/Q640004#P170 + https://en.wikipedia.org/wiki/Ardour_%28software%29\n\nManque: Ableton Live: année; Bitwig Studio: licence",
+   "seconds": 194.32,
+   "file": "004.md",
+   "csv": "004.csv"
+  }
+ ]
+}

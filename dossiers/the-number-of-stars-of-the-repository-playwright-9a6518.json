@@ -1,0 +1,71 @@
+{
+ "question": "the number of stars of the repository playwright",
+ "asked": [
+  "the number of stars of the repository playwright",
+  "stars repository playwright",
+  "playwright",
+  "playwright wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Playwright": "http",
+  "https://fr.wikipedia.org/wiki/Playwright": "empty",
+  "https://pypi.org/project/playwright": "http + public API",
+  "https://www.npmjs.com/package/playwright": "public API",
+  "https://www.curveindex.com/tools/playwright": "http",
+  "https://gitrank.cc/en/repo/microsoft/playwright": "http",
+  "https://playwright.dev/docs/intro": "http",
+  "https://gitstars.io/repo/github/microsoft/playwright": "http",
+  "https://playwright.dev/": "http",
+  "https://tallycatalog.com/c/playwright/github-stars": "http",
+  "https://repoworthy.com/playwright": "http",
+  "https://www.gitgenius.co/repos/microsoft/playwright": "http",
+  "https://github.com/microsoft/playwright": "http",
+  "https://archestack.com/best-of-vibe-coding/projects/playwright": "http"
+ },
+ "claims": [
+  {
+   "answer": "7k",
+   "quote": "microsoft/playwright: 103k+ stars, 7k+ forks | GitGenius Playwright is a framework for Web Testing and Au",
+   "source": "https://www.gitgenius.co/repos/microsoft/playwright",
+   "way": "http"
+  },
+  {
+   "answer": "19",
+   "quote": "category name for the comparison table. ## Datasets featuring this tool - GitHub stars#19 of 132 - npm downloads#10 of 59",
+   "source": "https://www.curveindex.com/tools/playwright",
+   "way": "http"
+  },
+  {
+   "answer": "12",
+   "quote": "nd in this date range ## Inspect recent observations | Date | Stars | |---|---| | 2026-12-02 | 101,607 | | 2026-12-03 | 101,685 | | 2026-12-04 | 101,779 |",
+   "source": "https://gitrank.cc/en/repo/microsoft/playwright",
+   "way": "http"
+  },
+  {
+   "answer": "103,861",
+   "quote": "| web.archive.org copy · archived copy of the source page | Playwright · GitHub stars: 103,861 stars, as of December 30, 2026. Source: github.com, via Tally,",
+   "source": "https://tallycatalog.com/c/playwright/github-stars",
+   "way": "http"
+  },
+  {
+   "answer": "119",
+   "quote": "Monorepo build system with task caching, affected-only runs and CI integration29.5k stars+119 (+0.4%) in 30 daysMIT | **95** out of 100score | | 3 | alibaba/ope",
+   "source": "https://archestack.com/best-of-vibe-coding/projects/playwright",
+   "way": "http"
+  },
+  {
+   "answer": "7,404",
+   "quote": "ing, web, chrome, electron, javascript Latest data point: Dec 31, 2026 · 104,010 stars · 7,404 forks Open on GitHub Browser testing framework ## What is pla",
+   "source": "https://gitstars.io/repo/github/microsoft/playwright",
+   "way": "http"
+  },
+  {
+   "answer": "7,388",
+   "quote": "is mainly written in TypeScript. As of 30 Dec 2026, Playwright has 103,917 GitHub stars, 7,388 forks and 469 contributors. Other Testing projects on Repoworth",
+   "source": "https://repoworthy.com/playwright",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

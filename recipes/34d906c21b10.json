@@ -1,0 +1,9 @@
+{
+ "url": "https://en.wikipedia.org/",
+ "goal": "the birth date of Kevin Martin",
+ "answer": "1983",
+ "steps": [
+  "go https://en.wikipedia.org/wiki/Kevin_Martin",
+  "text #mwBw"
+ ]
+}

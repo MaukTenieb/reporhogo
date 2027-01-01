@@ -1,0 +1,9 @@
+{
+ "url": "https://www.senscritique.com/",
+ "goal": "la date de sortie du film Stalker",
+ "answer": "1980-05-19",
+ "steps": [
+  "go https://www.senscritique.com/film/stalker/719994",
+  "text body"
+ ]
+}

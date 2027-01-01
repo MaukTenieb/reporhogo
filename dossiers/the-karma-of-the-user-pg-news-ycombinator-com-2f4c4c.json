@@ -1,0 +1,70 @@
+{
+ "question": "the karma of the user pg news.ycombinator.com",
+ "asked": [
+  "the karma of the user pg news.ycombinator.com",
+  "karma user pg news.ycombinator.com",
+  "news.ycombinator.com",
+  "news.ycombinator.com wikipedia",
+  "karma utilisateur pg news.ycombinator.com",
+  "user karma pg ycombinator news",
+  "karma del usuario pg news.ycombinator.com",
+  "news.ycombinator.com history"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/News.ycombinator.com": "http",
+  "https://fr.wikipedia.org/wiki/News.ycombinator.com": "empty",
+  "https://pypi.org/project/news.ycombinator.com": "http",
+  "https://www.npmjs.com/package/news.ycombinator.com": "public index, neighbouring pages",
+  "https://news.ycombinator.com/user?id=pg": "http",
+  "https://scrollport.com/tools/providers/hacker-news/user-profile": "http",
+  "https://crawl4ai.com/tools/hackernews-user": "http",
+  "https://news.ycombinator.com/newsfaq.html": "http",
+  "https://www.omkar.cloud/tools/hacker-news-scraper/user-details": "http",
+  "https://www.sandbase.ai/apis/news-ycombinator/get-user": "http",
+  "https://www.fetchdata.me/a/hacker-news-scraper/": "http",
+  "https://github.com/sandbaseai/sandbase/blob/main/catalog/models/news-ycombinator/get-user.json": "http",
+  "http://9front.org/news.ycombinator.com/": "search extract",
+  "https://rss2json.com/feeds/hacker-news": "http",
+  "https://en.wikipedia.org/w/index.php?title=News.ycombinator.com&redirect=no": "http",
+  "https://news.ycombinator.com": "http",
+  "https://news.ycombinator.com/newsguidelines.html": "http",
+  "https://www.sandbase.ai/apis/news-ycombinator/get-item": "http",
+  "https://www.sandbase.ai/apis/news-ycombinator/search": "http",
+  "https://github.com/sandbaseai/sandbase/tree/main/catalog/models/news-ycombinator": "http",
+  "https://api.rss2json.com/v1/api.json?rss_url=https://news.ycombinator.com/rss": "http, JSON",
+  "https://api.rss2json.com/v1/api.json?format=csv&rss_url=https://news.ycombinator.com/rss": "http, text",
+  "https://en.wikipedia.org/wiki/Hacker_News": "http",
+  "https://arcsin.ai/sites/news-ycombinator-com": "search extract",
+  "https://vale.rocks/posts/hacker-news": "http",
+  "https://blog.imranghory.org/what-happened-to-hacker-news": "http",
+  "http://venturebeat.com/business/y-combinator-spins-out-hacker-news-to-give-it-full-editorial-independence": "search extract"
+ },
+ "claims": [
+  {
+   "answer": "Karma points are calculated as the number of upvotes a given user's content has received minus the number of downvotes.",
+   "quote": "Karma points are calculated as the number of upvotes a given user's content has received minus the number of downvotes.",
+   "source": "https://en.wikipedia.org/wiki/News.ycombinator.com",
+   "way": "http"
+  },
+  {
+   "answer": "Look up the Hacker News user pg.",
+   "quote": "Look up the Hacker News user pg.",
+   "source": "https://scrollport.com/tools/providers/hacker-news/user-profile",
+   "way": "http"
+  },
+  {
+   "answer": "To retrieve an entire conversation tree in a single query rather than walking kids recursively, use news-ycombinator/get",
+   "quote": "To retrieve an entire conversation tree in a single query rather than walking kids recursively, use news-ycombinator/get-comments.",
+   "source": "https://www.sandbase.ai/apis/news-ycombinator/get-item",
+   "way": "http"
+  },
+  {
+   "answer": "Send a POST request to https://api.sandbase.ai/v1/api/news-ycombinator/search with your SandBase API key in the Authoriz",
+   "quote": "Send a POST request to https://api.sandbase.ai/v1/api/news-ycombinator/search with your SandBase API key in the Authorization header (Bearer) and the parameters as a JSON body. You can also try it in the Playground on this page without writing code.",
+   "source": "https://www.sandbase.ai/apis/news-ycombinator/search",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 2
+}

@@ -1,0 +1,51 @@
+{
+ "question": "the karma of the user tptacek",
+ "asked": [
+  "the karma of the user tptacek",
+  "karma user tptacek",
+  "tptacek",
+  "tptacek wikipedia",
+  "karma de l'utilisateur tptacek",
+  "karma user tptacek en anglais",
+  "informations sur tptacek sur wikipedia",
+  "réputation de l'utilisateur tptacek"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Tptacek": "empty",
+  "https://fr.wikipedia.org/wiki/Tptacek": "empty",
+  "https://pypi.org/project/tptacek": "http",
+  "https://www.npmjs.com/package/tptacek": "public index, neighbouring pages",
+  "https://news.ycombinator.com/user?id=tptacek": "http",
+  "https://www.hacker-news.news/profile/tptacek": "chrome",
+  "https://www.hacolyte.com/user/tptacek": "search extract",
+  "https://news.ycombinator.com/item?id=4352290": "http",
+  "https://hn.liveviews.cc/user?id=tptacek": "search extract",
+  "http://lobste.rs/~tptacek": "public index, neighbouring pages",
+  "https://hacker-news.penportal.net/user/tptacek": "http",
+  "https://hackerneue.com/item?id=21613987": "search extract",
+  "https://vsupalov.com/first-10-years-hn-data/": "http",
+  "https://hn.algolia.com/?dateRange=all&page=0&prefix&query=tptacek%20negotiation&sort=byDate&type=comment": "chrome"
+ },
+ "claims": [
+  {
+   "answer": "429762",
+   "quote": "tacek | Hacker News # tptacek | Created: | 11/1/2007, 2:52:43 PM | |---|---| | Karma: | 429762 | | About: | Having said thus much by way of introduction, I c",
+   "source": "https://hacker-news.penportal.net/user/tptacek",
+   "way": "http"
+  },
+  {
+   "answer": "11",
+   "quote": "xt HN # Hacker News * Profile * * Logout # tptacek ### **429762** Karma ### **2007-11-01** Created ## About Me Having said thus much by way of introdu",
+   "source": "https://www.hacker-news.news/profile/tptacek",
+   "way": "chrome"
+  },
+  {
+   "answer": "429724",
+   "quote": "ws | user: | tptacek | | --- | --- | | created: | Thu, Nov 1, 2007, 02:52 PM | | karma: | 429724 | | about: | submissions (76810) HN Profile | ---",
+   "source": "https://hn.liveviews.cc/user?id=tptacek",
+   "way": "search extract"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

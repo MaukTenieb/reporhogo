@@ -1,0 +1,9 @@
+{
+ "url": "https://openlibrary.org/",
+ "goal": "the publication date of the book House of Leaves",
+ "answer": "1998",
+ "steps": [
+  "go https://openlibrary.org/search?q=House%20of%20Leaves",
+  "text #searchResults > ul:nth-child(1) > li:nth-child(1) > div:nth-child(1) > div:nth-child(2)"
+ ]
+}

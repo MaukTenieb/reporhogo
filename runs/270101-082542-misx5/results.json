@@ -1,0 +1,560 @@
+{
+ "seconds": 70.31,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les albums de Coil avec titre, année et label",
+   "title": "Liste les albums de Coil avec titre, année et label",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Music For Death From Circles To Square",
+     "année": "2013",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Why Be Blake When You Can Be Bleak?",
+     "année": "2010",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Songs For A Child - A Tribute To Pier Paolo Pasolini",
+     "année": "2009",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Sleepwalk: A Selection By Optimo (Espacio)",
+     "année": "2008",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Brainwaves",
+     "année": "2006",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Not Alone",
+     "année": "2006",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "X-Rated: The Dark Files",
+     "année": "2006",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Black Sun Productions: OperettAmorale",
+     "année": "2005",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Rough Trade Shops: Counter Culture 04",
+     "année": "2005",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Lactamase: The Closure",
+     "année": "2003",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "England's Hidden Reverse",
+     "année": "2003",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Mutek 03",
+     "année": "2003",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Wire 20: 1982-2002",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "X-Rated: The Electronic Files",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "CoH: Москве",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Beta-Beat 01",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Brain NOT In The Wire",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Rough Trade Shops: Electronic 01",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Light + Kraft",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Lichttaufe",
+     "année": "2001",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "sR:Ample",
+     "année": "2001",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Rough Trade Shops: 25 Years",
+     "année": "2001",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Computer Music Journal Sound Anthology Volume 24",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Emre (Dark Matter)",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Wire Tapper 6 Special Edition",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Cornucopea",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Torture Garden",
+     "année": "1999",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Alternative Press Presents Industrial Strength Music",
+     "année": "1999",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Interiors",
+     "année": "1998",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Foxtrot",
+     "année": "1998",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Narcosis",
+     "année": "1997",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Terra Serpentes",
+     "année": "1997",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Treat the Gods As If They Exist",
+     "année": "1996",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Succour",
+     "année": "1996",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Macro Dub Infection Vol. 1",
+     "année": "1995",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "El Mondo Ambiente",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Out There: A Thread Through Time",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Space Daze",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Black Box - Wax Tax! Records: The First 13 Years",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Chaos In Expansion",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Cash Cow: The Best of Giorno Poetry Systems 1965-1993",
+     "année": "1993",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Electrocity Vol. 3",
+     "année": "1993",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Order to the Galaxy",
+     "année": "1991",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Wax Trax! Sampler #2",
+     "année": "1991",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Portable Altamont",
+     "année": "1991",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Total Volume 1",
+     "année": "1990",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Pathological Compilation",
+     "année": "1989",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Myths 4 - Sinople Twilight In Catal H�y�k",
+     "année": "1989",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Core: A Conspiracy International Project",
+     "année": "1988",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Less Than Angels",
+     "année": "1987",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Raw Like Sewage",
+     "année": "1987",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Product Korps",
+     "année": "1987",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Ohrensausen",
+     "année": "1986",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Peyrere",
+     "année": "1986",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "A Diamond Hidden in the Mouth of a Corpse",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "U.K. Buzz #006",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "If You Can't Please Yourself, You Can't Please Your Soul",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Fight Is On",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Devastate to Liberate",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Life at the Top",
+     "année": "1984",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Bethel",
+     "année": "1984",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Elephant Table Album",
+     "année": "1983",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Beast 666",
+     "année": "1983",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Deleted Funtime - Various Tunes By Various Loons",
+     "année": "1980",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Standard Response",
+     "année": "1979",
+     "label": "",
+     "url": "",
+     "sources": "https://brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Shadow Dance (The Best of)",
+     "année": "2008",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/e2e6be3e-b762-4512-9bee-306a679dbd7a",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Sharda",
+     "année": "2018-05-04",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/10f23e8f-c5b6-4e5a-a20a-139454ed1665",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Dolos",
+     "année": "2019-02-22",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/141244ed-34f2-469f-9315-7d1201c086b1",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "End of the Road (Sinjin Hawke & Zora Jones' Flashback)",
+     "année": "2019-11-08",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/5dbea27e-2a18-4c92-982d-e61735e90041",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Primed for Primal",
+     "année": "2020-08-14",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/77d61293-90c8-4131-bf19-bf0619f91af9",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Unreality",
+     "année": "2022-04-20",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/12882a65-1ba9-4a55-84af-e8547f202fcf",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Solstice",
+     "année": "2023-08-02",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/6c8fb896-4d0e-444e-8a03-81b01e0e7d96",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Puckle",
+     "année": "2023-08-11",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/e5bfc92e-951e-47f6-a447-e0c9383a8933",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Coil",
+    "site": "",
+    "columns": [
+     "titre",
+     "année",
+     "label"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "label: 65 of 73 rows empty"
+   ],
+   "steps": [
+    "  0.0 s  understands: list, subject « Coil », columns titre, année, label",
+    " 18.5 s  reads 18 pages that may hold the list, and MusicBrainz",
+    " 58.7 s  69 rows in https://en.wikipedia.org/wiki/Coil_discography",
+    " 58.7 s  64 rows in https://brainwashed.com/coil/music.php",
+    " 58.7 s  16 rows in https://fr.wikipedia.org/wiki/Manifesto_of_Lacuna_Coil",
+    " 58.7 s  52 rows in https://www.albumoftheyear.org/artist/3503-coil/",
+    " 58.7 s  8 rows in https://starlingdb.org/music/coil.htm",
+    " 58.7 s  18 rows in https://en.m.wikipedia.org/wiki/Coil_(band)",
+    " 62.9 s  keeps 74 rows of https://brainwashed.com/coil/music.php: items",
+    " 66.4 s  keeps 34 rows of https://en.wikipedia.org/wiki/Coil_discography#Other_releases_/_New_material_released_afte: items",
+    " 69.9 s  keeps 18 rows of https://en.m.wikipedia.org/wiki/Coil_(band)#Discography: items",
+    " 69.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Music For Death From Circles To Square · 2013 · ?\n- Why Be Blake When You Can Be Bleak? · 2010 · ?\n- Songs For A Child - A Tribute To Pier Paolo Pasolini · 2009 · ?\n- Sleepwalk: A Selection By Optimo (Espacio) · 2008 · ?\n- Brainwaves · 2006 · ?\n- Not Alone · 2006 · ?\n- X-Rated: The Dark Files · 2006 · ?\n- Black Sun Productions: OperettAmorale · 2005 · ?\n- Rough Trade Shops: Counter Culture 04 · 2005 · ?\n- Lactamase: The Closure · 2003 · ?\n- England's Hidden Reverse · 2003 · ?\n- Mutek 03 · 2003 · ?\n- The Wire 20: 1982-2002 · 2002 · ?\n- X-Rated: The Electronic Files · 2002 · ?\n- CoH: Москве · 2002 · ?\n- Beta-Beat 01 · 2002 · ?\n- Brain NOT In The Wire · 2002 · ?\n- Rough Trade Shops: Electronic 01 · 2002 · ?\n- Light + Kraft · 2002 · ?\n- Lichttaufe · 2001 · ?\n- sR:Ample · 2001 · ?\n- Rough Trade Shops: 25 Years · 2001 · ?\n- Computer Music Journal Sound Anthology Volume 24 · 2000 · ?\n- Emre (Dark Matter) · 2000 · ?\n- The Wire Tapper 6 Special Edition · 2000 · ?\n- Cornucopea · 2000 · ?\n- The Torture Garden · 1999 · ?\n- Alternative Press Presents Industrial Strength Music · 1999 · ?\n- Interiors · 1998 · ?\n- Foxtrot · 1998 · ?\n- Narcosis · 1997 · ?\n- Terra Serpentes · 1997 · ?\n- Treat the Gods As If They Exist · 1996 · ?\n- Succour · 1996 · ?\n- Macro Dub Infection Vol. 1 · 1995 · ?\n- El Mondo Ambiente · 1994 · ?\n- Out There: A Thread Through Time · 1994 · ?\n- Space Daze · 1994 · ?\n- Black Box - Wax Tax! Records: The First 13 Years · 1994 · ?\n- Chaos In Expansion · 1994 · ?\n- Cash Cow: The Best of Giorno Poetry Systems 1965-1993 · 1993 · ?\n- Electrocity Vol. 3 · 1993 · ?\n- Order to the Galaxy · 1991 · ?\n- Wax Trax! Sampler #2 · 1991 · ?\n- The Portable Altamont · 1991 · ?\n- Total Volume 1 · 1990 · ?\n- Pathological Compilation · 1989 · ?\n- Myths 4 - Sinople Twilight In Catal H�y�k · 1989 · ?\n- Core: A Conspiracy International Project · 1988 · ?\n- Less Than Angels · 1987 · ?\n- Raw Like Sewage · 1987 · ?\n- Product Korps · 1987 · ?\n- Ohrensausen · 1986 · ?\n- Peyrere · 1986 · ?\n- A Diamond Hidden in the Mouth of a Corpse · 1985 · ?\n- U.K. Buzz #006 · 1985 · ?\n- If You Can't Please Yourself, You Can't Please Your Soul · 1985 · ?\n- The Fight Is On · 1985 · ?\n- Devastate to Liberate · 1985 · ?\n- Life at the Top · 1984 · ?\n- Bethel · 1984 · ?\n- The Elephant Table Album · 1983 · ?\n- The Beast 666 · 1983 · ?\n- Deleted Funtime - Various Tunes By Various Loons · 1980 · ?\n- Standard Response · 1979 · ?\n- Shadow Dance (The Best of) · 2008 · Coil Records\n- Sharda · 2018-05-04 · Coil Records\n- Dolos · 2019-02-22 · Coil Records\n- End of the Road (Sinjin Hawke & Zora Jones' Flashback) · 2019-11-08 · Coil Records\n- Primed for Primal · 2020-08-14 · Coil Records\n- Unreality · 2022-04-20 · Coil Records\n- Solstice · 2023-08-02 · Coil Records\n- Puckle · 2023-08-11 · Coil Records\n\nManque: label: 65 of 73 rows empty",
+   "seconds": 69.91,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

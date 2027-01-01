@@ -1,0 +1,1539 @@
+{
+ "seconds": 21.32,
+ "orders": [
+  {
+   "n": 1,
+   "order": "read",
+   "url": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/",
+   "ok": true,
+   "way": "http",
+   "status": 200,
+   "title": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to ListenBrainz - portalZINE.DE",
+   "text": "On 1 December, an API key will require a Last.fm Pro subscription. That one sentence changes a lot of things at once. If you own a key, it stops working until you pay. If you use an app somebody else built, it keeps working only for as long as that developer keeps paying. And if your website has been showing your listening history through the Last.fm API for the last decade, that little widget is about to go dark.\n\nI have run Last.fm on my own website for years, so this landed in my inbox like a bill I did not order. The good news is that there is a free, open, keyless way out — and it is not a hack. ListenBrainz has been quietly building a fully open alternative for years, it can import your Last.fm history, it accepts scrobbles from your existing players, and — the part that matters most for a website — it lets you read public listening data without an API key at all.\n\nThis guide covers what actually changed, who it really affects, the wider pattern of APIs going paid, and then a complete migration: replacing a Last.fm now-playing widget with ListenBrainz, moving your scrobbles over, and the smaller self-hosted options if you would rather own the whole stack.\n\n## What Actually Changed\n\n**Quick Answer:** From 1 December, holding a Last.fm API key requires a Last.fm Pro subscription (€4.99/month or €49.99/year). Existing keys stop working until the owner subscribes; accounts, history and app users are unaffected.\n\nLast.fm announced the change to API users directly, and the wording is worth reading twice because it separates two very different groups. “This applies to whoever owns the key in the app or service,” the notice says. “If you use an app someone else built, you don’t need Pro, and the app keeps working while its developer is subscribed.”\n\nSo there are two outcomes. If you own the key, you either subscribe or your key stops on 1 December. If you only use an app, nothing breaks today — but the app now depends on its developer deciding to keep paying, and if they stop, the app stops too. The notice is also explicit that your Last.fm account and listening history are untouched either way. You are not losing data; you are losing programmatic access.\n\nLast.fm frames the decision as sustainability: “our motivation for making this change is to ensure the long term sustainability of both Last.fm and the services we provide through the public API.” That is a legitimate funding problem. It is also a problem that the open alternatives do not have, which is the whole reason this article exists.\n\nPricing is **€4.99 a month** or **€49.99 a year**, which works out to roughly 16% off for the annual plan. For a hobby project that used to cost nothing, that is the entire decision in one line. There is also a small contradiction worth noting: the public Last.fm API page still opens with “Our API is available to anyone” and makes no mention of the requirement. The announcement email and the support forum post are where the real terms live.\n\n## Who This Actually Hits\n\n**Quick Answer:** Four groups are affected differently — developers who own keys, users of apps built by others, self-hosters who can simply leave, and everyone running a blog or portfolio that scraped the API for a widget.\n\nThe change is easy to misread as “Last.fm is charging users”. It is not. It is charging whoever holds the key, and that splits the internet into four groups with four different answers.\n\n- **Developers and key owners** — the hardest hit. Every script, bot, browser extension, mobile app, dashboard and website widget you built against the Last.fm API needs a key, and every one of those keys now needs Pro. Pay once for your account and all your keys keep working, but the free tier for developers is gone.\n- **Users of somebody else’s app** — safe for now, exposed later. The app works while its developer is subscribed. If they are not, or if they decide the maths does not work, the app starts failing and there is nothing you can do about it except switch clients. This is the group with the least control.\n- **Self-hosters and homelabbers** — the least affected, because you can leave the most easily. Scrobbling is a solved problem; there are free hosted alternatives and self-hosted servers that keep everything on your own box.\n- **Bloggers, portfolios and personal sites** — anyone who embedded a “now playing” or “recently played” panel. This is usually the smallest amount of code and the easiest thing to replace, and it is the one I will walk through in full, because it is the one I run myself.\n\n## The Wider Pattern: APIs Going Paid\n\n**Quick Answer:** Free public APIs have been closing or going paid for years — X, Reddit and Spotify all did it first. The lesson is the same every time: if you build on someone else’s key, you are building on their pricing page.\n\nIt is tempting to read the Last.fm change as a Last.fm problem. It is not. This is the fourth or fifth time a platform the developer community relied on has decided that the open API was a cost centre, and the pattern is now familiar enough to plan around.\n\n- **X (Twitter)** — ended free API access in **February 2023** and replaced it with paid tiers, with the entry-level plan starting around $100 a month. A generation of bots, clients and research tools died within weeks.\n- **Reddit** — announced API pricing in **April 2023**, effective **1 July 2023**, pricing most third-party clients out of existence and triggering the largest moderator protest the site had seen.\n- **Spotify** — deprecated and removed a batch of Web API endpoints (audio features, audio analysis, related artists, recommendations, preview URLs) on **27 November 2024**, breaking a long list of hobby projects overnight.\n- **Last.fm** — from **1 December** an API key requires a Pro subscription. Same story, smaller scale, and this time there is a genuinely open door to walk through.\n\nThe lesson is not “never use an API”. It is that the terms of a free API are not a contract, and a widget on your own website is the least defensible place to depend on one. The pattern also tells you what to look for in a replacement: **no key for reads**, **open source server**, **open data you can export**, and a foundation or community behind it rather than a single company’s product team. ListenBrainz ticks all four, which is why it is the answer for almost everyone in this situation.\n\n## Why ListenBrainz Is the Default Answer\n\n**Quick Answer:** ListenBrainz is a free, open-source listening-history service run by the MetaBrainz Foundation. Submitting listens needs a free user token, but reading public listening data needs no key at all — and the API is CORS-enabled, so your website can call it straight from the browser.\n\nListenBrainz is the listening-history project from the MetaBrainz Foundation, the non-profit behind MusicBrainz. It has been running since 2017, it is open source end to end, and everything it stores is released as open data under a public-domain-style licence. Nothing about it requires a paid account, and nothing about the read side requires an API key.\n\nThat last point is the whole reason it fits a website widget. The public endpoints — a user’s recent listens, their currently-playing track, their listen count — answer to an ordinary HTTP GET with no authentication:\n\n- `GET https://api.listenbrainz.org/1/user/USERNAME/listens?count=10` — the most recent listens\n- `GET https://api.listenbrainz.org/1/user/USERNAME/playing-now` — what the user is playing right now\n- `GET https://api.listenbrainz.org/1/user/USERNAME/listen-count` — total listens\n\nI checked all three as an anonymous caller and each returned `200` with `access-control-allow-origin: *`, which means a plain `fetch()` from a web page works. No server, no proxy, no key, no secret to leak in your source. Compare that with the Last.fm widget you are replacing, which needed an API key just to read your own public data.\n\nWriting is different, and correctly so: submitting listens requires a **user token** tied to your account, sent as an `Authorization: Token <token>` header. You generate or reset it on your ListenBrainz settings page. A token is a private secret that authorises writes to your account; it is not an app-wide key, so it costs nobody anything and it does not expire on a payment date.\n\nThree house rules keep you welcome on the public API, and they are worth respecting because they are the reason it stays free: no more than **one request per second** per client, a sensible **User-Agent** that identifies the application, and no paginating through a user’s entire history (use the export/dump tools for that). For a website widget refreshing once a minute, you are nowhere near the limit.\n\n## Replacing the Website Now-Playing Widget\n\n**Quick Answer:** ListenBrainz gives you three ways to show listening data on your site — a ready-made iframe widget with no code, a keyless JavaScript widget that calls the public API from the browser, and a server-side version if you would rather cache it yourself.\n\nThis is the part I actually care about, because it is the part I have been running for years: a small panel on my site that shows what is playing right now. The old version talked to Last.fm with an API key. The ListenBrainz version needs no key, and — as a bonus — it refreshes itself every minute without a cron job or a background process. Pick whichever of the three options matches how much control you want.\n\n### Option A: The Zero-Code Embed\n\nListenBrainz ships two ready-made widgets you can drop into any page. They are iframes, so they work in WordPress, Hugo, plain HTML, anywhere. The “playing now” widget shows your current track and refreshes every 60 seconds; the “pin” widget shows your pinned track. Set the width to whatever fits your layout and keep the height as given so nothing clips.\n\n| 1 | \\<iframe src=\"https://listenbrainz.org/user/YOUR\\_USERNAME/embed/playing-now\" frameborder=\"0\" width=\"650\" height=\"80\" title=\"Now playing on ListenBrainz\">\\</iframe> | \n\nThe pinned-track variant is the same pattern with a different path and height:\n\n| 1 | \\<iframe src=\"https://listenbrainz.org/user/YOUR\\_USERNAME/embed/pin\" frameborder=\"0\" width=\"650\" height=\"155\" title=\"Pinned track on ListenBrainz\">\\</iframe> | \n\nSwap `YOUR_USERNAME` for your ListenBrainz username and you are done. If you want the widget to match your site’s look rather than the ListenBrainz styling, skip to Option B.\n\n### Option B: Your Own Widget, No Key, No Server\n\nBecause the read endpoints are public and CORS-enabled, a few lines of vanilla JavaScript are enough to build your own now-playing box. This is what I use so the panel inherits my site’s typography instead of an iframe’s. It tries the “playing now” endpoint first and falls back to the most recent listen when nothing is playing, refreshing once a minute.\n\n| 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 | // ListenBrainz now-playing widget — no API key required const LB\\_USER = 'YOUR\\_USERNAME'; const LB\\_API  = 'https://api.listenbrainz.org/1'; const TARGET  = document.getElementById('now-playing'); async function lbGet(path) { const res = await fetch(\\`${LB\\_API}${path}\\`, { headers: { Accept: 'application/json' } }); if (!res.ok) throw new Error(\\`ListenBrainz returned ${res.status}\\`); return res.json(); } async function refreshNowPlaying() { try { let listen = (await lbGet(\\`/user/${LB\\_USER}/playing-now\\`)).payload.listens\\[0\\]; if (!listen) { listen = (await lbGet(\\`/user/${LB\\_USER}/listens?count=1\\`)).payload.listens\\[0\\]; } if (!listen) { TARGET.textContent = 'Nothing playing right now'; return; } const m = listen.track\\_metadata; const album = m.release\\_name ? \\` — ${m.release\\_name}\\` : ''; TARGET.textContent = \\`${m.artist\\_name} — ${m.track\\_name}${album}\\`; } catch (err) { TARGET.textContent = 'Now playing unavailable'; console.error(err); } } refreshNowPlaying(); setInterval(refreshNowPlaying, 60000);  // once a minute, well inside the 1 req/s limit | \n\nGive the page a container to fill — `<div id=\"now-playing\">Loading…</div>` — and load the script after it. That is the entire widget. No key to store, nothing to leak in your page source, and nothing that stops working when a payment lapses.\n\n### Option C: Server-Side, If You Prefer to Cache\n\nIf you would rather not hit the API from every visitor’s browser, the same two endpoints work fine from a tiny PHP file that caches the response for a minute and serves it from your own domain:\n\n| 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 | \\<?php // now-playing.php — cache ListenBrainz for 60 seconds, no API key needed $user  = 'YOUR\\_USERNAME'; $cache = sys\\_get\\_temp\\_dir() . '/lb-' . md5($user) . '.json'; if (!file\\_exists($cache) \\|\\| time() - filemtime($cache) > 60) { $options = \\[ 'http' => \\[ 'timeout' => 5, 'header'  => \"User-Agent: portalZINE/1.0 (https://example.com)\\r\\n\" . \"Accept: application/json\\r\\n\", \\], \\]; $context = stream\\_context\\_create($options); $url     = \"https://api.listenbrainz.org/1/user/{$user}/playing-now\"; $json    = @file\\_get\\_contents($url, false, $context); if ($json !== false) { file\\_put\\_contents($cache, $json); } } header('Content-Type: application/json'); echo file\\_exists($cache) ? file\\_get\\_contents($cache) : '{\"error\":\"unavailable\"}'; | \n\nThe cache is doing two useful jobs at once: it keeps your page fast, and it keeps you comfortably inside the API’s rate limit no matter how much traffic you get. Whichever option you pick, keep the refresh at a minute or slower and everything stays friendly.\n\n## Keep Scrobbling — and Bring Your History With You\n\n**Quick Answer:** Create a ListenBrainz account, copy your user token, import your Last.fm history, then keep scrobbling with any client that supports ListenBrainz — or point your existing Last.fm client at ListenBrainz’s compatibility proxy and change nothing else.\n\nA widget is only half the story. The other half is making sure your listening still gets recorded somewhere, and that the years of history you already have come with you. ListenBrainz handles both, and the migration is genuinely a ten-minute job.\n\n### Step 1: Account and Token\n\nSign up at listenbrainz.org — one account covers MusicBrainz, ListenBrainz and the rest of the MetaBrainz family. Then open your settings page and copy the **user token**. That token is what authorises scrobbling to your account; keep it private, and reset it from the same page if it ever leaks. Unlike a Last.fm API key, it never expires and costs nothing.\n\n### Step 2: Import Your Last.fm History\n\nListenBrainz has an importer at listenbrainz.org/import that pulls your scrobble history straight from Last.fm by username, as well as accepting file exports from other services. Run it once and your old scrobbles appear in ListenBrainz; after that you can re-run it whenever you like to top up. If you would rather work from a file, a Last.fm CSV export works too.\n\n### Step 3: Point Your Players at ListenBrainz\n\nMost scrobblers support ListenBrainz directly these days. In the browser, Web Scrobbler handles Spotify, YouTube Music, Bandcamp, SoundCloud, Deezer and dozens more. On Android, Pano Scrobbler is the polished choice. Desktop players from VLC to Rhythmbox to Audacious have support as well, and for anything that does not, there is a compatibility layer.\n\nThat compatibility layer is the clever part: ListenBrainz runs a Last.fm-compatible endpoint so that clients which only know how to talk to Last.fm can be redirected without modification. Point the client at `http://proxy.listenbrainz.org` and use your **MusicBrainz ID** as the username and your **ListenBrainz token** as the password. Some apps hardcode the Last.fm servers, so for those you redirect the hostname at the machine level:\n\n| 1 2 3 | # /etc/hosts — redirect Last.fm's scrobble endpoints to ListenBrainz 138.201.169.196 post.audioscrobbler.com 138.201.169.196 post2.audioscrobbler.com | \n\nFlush your DNS cache and restart the app, and it scrobbles to ListenBrainz instead. It is a blunt instrument, but for a client you cannot reconfigure it is the difference between keeping it and losing it.\n\n### Step 4: Scrobble From Your Own Code (Optional)\n\nIf you wrote your own scrobbler or a bot, the write side is a single authenticated POST. The payload takes a `listen_type` of `single`, `playing_now` or `import`, and a list of listens under `payload`:\n\n| 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 | TOKEN=\"YOUR\\_LISTENBRAINZ\\_TOKEN\" curl -X POST https://api.listenbrainz.org/1/submit-listens \\ -H \"Authorization: Token ${TOKEN}\" \\ -H \"Content-Type: application/json\" \\ --data '{ \"listen\\_type\": \"single\", \"payload\": \\[ { \"track\\_metadata\": { \"artist\\_name\": \"Mdou Moctar\", \"track\\_name\": \"Inizgam\", \"release\\_name\": \"Ilana (The Creator)\" } } \\] }' | \n\nSwap `\"listen_type\"` to `\"playing_now\"` to push a track that is playing (it appears in the widget immediately), or keep batching with `\"import\"` when you are backfilling a backlog. Everything else about the payload stays the same.\n\n## The Alternatives Compared\n\n**Quick Answer:** ListenBrainz is the best all-round replacement for free hosted scrobbling; Libre.fm is the long-running independent option; Maloja and Koito are for people who want to self-host; Multi-Scrobbler mirrors your listens to several places at once; and Last.fm Pro is there if you would rather just pay.\n\nRead this table as a map rather than a ranking. Everything except Last.fm Pro costs nothing; the differences are in who runs the server, where your data lives, and how much you have to build yourself.\n\n| Option | Cost | Self-hosted | Key needed to read | Import Last.fm history | Best for | \n|---|---|---|---|---|---|\n| **ListenBrainz** | Free | No (hosted) | No — reads are public | Yes, built-in importer | Almost everyone leaving Last.fm | \n| **Libre.fm** | Free | Yes (GNU FM) | Account only | Yes | Independent, long-running hosted option | \n| **Maloja** | Free | Yes (Docker) | Your own instance | Yes (from Last.fm export) | Self-hosters who want their own charts | \n| **Koito** | Free | Yes (Docker) | Your own instance | Yes (ListenBrainz-compatible) | Self-hosters who want a modern UI and relays | \n| **Multi-Scrobbler** | Free | Yes | Keys for each target | Not its job | Keeping several services in sync | \n| **Last.fm Pro** | €4.99/mo or €49.99/yr | No | Yes (Pro subscription) | Not applicable | Keeping the Last.fm social graph | \n\n## The Other Options, in Detail\n\n### Libre.fm\n\nLibre.fm has been running since 2009 and has tracked hundreds of millions of listens for around 390,000 people. It is built on **GNU FM**, which means the server software is free and you can run your own instance instead of using theirs. It is hosted in the UK by Bytemark, works without JavaScript, blocks scrapers aggressively, and its clients page leans on the same Web Scrobbler ecosystem ListenBrainz does. It is smaller and quieter than the alternatives, but it is a genuine, independent, long-lived home for your data.\n\n### Maloja\n\nMaloja is a self-hosted scrobble database and charting front end: you run it in Docker, scrobble to it through any client that supports a custom GNU FM or ListenBrainz URL, and you get the listening statistics of a small Last.fm on your own box. It imports Last.fm, Spotify and ListenBrainz exports, so your history comes with you. One honest caveat: its README states that Maloja is **only receiving security updates** while the author works on a successor, so treat it as stable-but-frozen rather than actively developed. It also depends on Last.fm and Spotify API keys for cover art — a reminder that even self-hosted tools can lean on the APIs we are trying to leave.\n\n### Koito\n\nKoito is the newer self-hosted scrobbler, and its party trick is compatibility: it accepts scrobbles from any client that lets you set a custom ListenBrainz URL, then relays what it receives onward to other ListenBrainz-compatible servers. So you can point your clients at your own Koito instance, keep the data on your hardware, and still mirror everything to ListenBrainz. It ships with a dozen themes, pulls artwork from Deezer and the Cover Art Archive, and installs with Docker in a few minutes.\n\n### Multi-Scrobbler\n\nMulti-Scrobbler solves a different problem: it is a relay, not a home. You feed it one source — a music server, a player, another scrobbler — and it mirrors listens to every target you configure, Last.fm and ListenBrainz included. If your plan is “keep Last.fm for the social side, add ListenBrainz for the open side, and never manually manage two accounts again”, this is the tool that does it.\n\n### Staying on Last.fm Pro\n\nThere is no shame in paying. If Last.fm’s social graph, groups and recommendations are the reason you use it, €4.99 a month is a fair price for a service you clearly value, and it directly addresses the funding problem Last.fm described. Just go into it with open eyes: you are renting access to an API whose terms can change again, and the open alternatives will still be there if they do.\n\n## Which Route Is Yours?\n\n**Quick Answer:** Match the move to who you are — developers port to ListenBrainz, app users check whether their client supports it, self-hosters run Koito or Maloja, and casual listeners can start with the free ListenBrainz account and keep Last.fm in parallel.\n\n- **You own an API key:** move it to ListenBrainz. Reading is keyless, writing uses a free token, and the Last.fm compatibility proxy means most clients need only a settings change.\n- **You use an app someone else built:** check its settings for a ListenBrainz or custom-server option. If it has one, switch now rather than waiting for the developer’s subscription to lapse. If it does not, ask them.\n- **You self-host everything anyway:** run Koito or Maloja, point your clients at your own instance, and relay to ListenBrainz if you want a public profile.\n- **You want the smallest possible change:** create a ListenBrainz account, drop in the iframe widget, and keep scrobbling with Web Scrobbler or Pano Scrobbler. Ten minutes, no key, no cost.\n- **You cannot give up the social graph:** pay for Last.fm Pro and add ListenBrainz alongside it with Multi-Scrobbler, so you are never locked in again.\n\n## Glossary\n\n- **Scrobble**\n  A single play report — one track, one artist, one timestamp — sent to a listening-history service. The word comes from Last.fm’s original Audioscrobbler project.\n- **Listen**\n  ListenBrainz’s name for the same thing. Same idea, different vocabulary: a scrobble to Last.fm is a listen to ListenBrainz.\n- **API key**\n  A single key that identifies an entire application, shared by all of its users. Last.fm API keys now need a Pro subscription from the key owner.\n- **User token**\n  A private credential tied to one user account, used to authorise writes. ListenBrainz uses user tokens for submitting listens; they are free and do not expire.\n- **MBID (MusicBrainz ID)**\n  A stable, permanent identifier for an artist, release or recording in the MusicBrainz database — the opposite of a name that changes spelling between releases.\n- **MusicBrainz**\n  An open, community-maintained music encyclopedia and database. It is the metadata backbone ListenBrainz builds on.\n- **ListenBrainz**\n  The MetaBrainz Foundation’s open listening-history service. Free, open source, with open data dumps and a public read API that needs no key.\n- **MetaBrainz Foundation**\n  The non-profit that runs MusicBrainz, ListenBrainz, CritiqueBrainz, BookBrainz and the Cover Art Archive.\n- **AudioScrobbler API**\n  The old Last.fm scrobbling protocol, still spoken by a long tail of clients. ListenBrainz understands it, which is what makes the compatibility proxy work.\n- **GNU FM**\n  The free software behind Libre.fm. You can run your own instance; Libre.fm is the best-known public one.\n- **CORS**\n  Cross-Origin Resource Sharing — the browser rule that decides whether a web page may call an API on another domain. ListenBrainz sends `access-control-allow-origin: *`, which is why a plain JavaScript widget works.\n\n## Sources\n\n### Last.fm — the API change\n\n- Last.fm support forum — API keys require Last.fm Pro from 1 December\n- Last.fm Pro — pricing and features\n- Last.fm API — developer documentation\n\n### ListenBrainz and MetaBrainz\n\n### Alternatives and clients\n\n### The wider pattern — APIs going paid\n\n- Spotify — changes to the Web API, 27 November 2024\n- Reddit — an update regarding Reddit’s API, April 2023\n- X — developer platform and access tiers\n\n## FAQ\n\n### Do the apps I already use stop working on 1 December?\n\nNot automatically. The requirement falls on whoever owns the API key, so an app keeps working while its developer is subscribed to Last.fm Pro. The risk is the future: if that developer decides the subscription is not worth it, the app stops and you cannot do anything about it except switch. Check the app’s settings for a ListenBrainz or custom server option.\n\n### Do I lose my Last.fm history if I stop paying?\n\nNo. Last.fm says your account and listening history are completely unaffected by the API change. You lose programmatic access, not your data. You can also import that history into ListenBrainz so it is not stranded on one service.\n\n### Is ListenBrainz really free, and how is it funded?\n\nYes, it is free and there is no paid tier. It is run by the MetaBrainz Foundation, the non-profit behind MusicBrainz, which is funded by donations, sponsorship and paid commercial support for its data. Reading public data needs no key and no account at all.\n\n### Can I use Last.fm and ListenBrainz at the same time?\n\nYes, and it is the safest way to switch. Point your scrobblers at ListenBrainz, keep your Last.fm account as it is, and use a relay such as Multi-Scrobbler if you want every listen sent to both. Nothing is lost and you are never locked in again.\n\n### Do I need a server or an API key to show my now-playing track on my website?\n\nNo. ListenBrainz exposes public read endpoints for playing-now and recent listens, they need no key, and they send CORS headers, so a few lines of JavaScript in the page are enough. If you prefer not to call the API from the browser, a small PHP file with a 60-second cache does the same job.\n\n### Can I self-host my scrobbles?\n\nYes. Maloja and Koito are self-hosted scrobble servers you run with Docker, and Libre.fm is built on GNU FM, which you can also run yourself. You point clients that support a custom ListenBrainz or GNU FM URL at your own instance, and you can relay to ListenBrainz if you still want a public profile.\n\n### Will my existing Last.fm scrobbles import into ListenBrainz?\n\nYes. ListenBrainz has an importer that pulls your history from Last.fm by username, and it also accepts file exports from other services. Run it once to bring the past across, then re-run it any time you want to top up.\n\n### What happens to a third-party app if its developer does not pay for Pro?\n\nIts key stops working on 1 December and the app breaks. Users cannot fix this themselves, because the subscription belongs to the key owner. If the app supports a custom server URL you can point it at ListenBrainz; otherwise the only option is to ask the developer or move to a different client.\n\n### Are there limits on the ListenBrainz API?\n\nYes, and they are generous. Keep each client to at most one request per second, send a User-Agent that identifies your application, and do not paginate through a user’s entire history, which is what the export and dump tools are for. A widget refreshing once a minute is nowhere near the limit.\n\n### What if I want to keep using Last.fm?\n\nThen subscribe to Last.fm Pro at 4.99 euros a month or 49.99 euros a year. It keeps your keys alive and directly funds the service. Just be aware that you are renting access to an API whose terms can change again, which is exactly what happened this time.\n\n### How long does switching take?\n\nAbout ten minutes for the essentials. Create a ListenBrainz account, set scrobblers to submit there, import your history, and drop the playing-now widget into your site. Most of that time is spent waiting for the import to finish, not configuring anything.\n\n### Can I take my data out of ListenBrainz later?\n\nYes, and that is the point. ListenBrainz publishes regular open data dumps and offers export endpoints, so your listens are never trapped. If you move on again, you can take the whole history with you and drop it into another service.",
+   "closed": "",
+   "final": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/",
+   "links": [
+    [
+     ".Contact",
+     "https://portalzine.de/contact"
+    ],
+    [
+     "",
+     "https://portalzine.de/de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/"
+    ],
+    [
+     "",
+     "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz"
+    ],
+    [
+     "",
+     "https://portalzine.de/"
+    ],
+    [
+     "HOME / BLOG",
+     "https://portalzine.de/blog"
+    ],
+    [
+     "Design",
+     "https://portalzine.de/category/design/"
+    ],
+    [
+     "Development",
+     "https://portalzine.de/category/development/"
+    ],
+    [
+     "API",
+     "https://portalzine.de/category/development/api/"
+    ],
+    [
+     "Video & Audio",
+     "https://portalzine.de/category/communication/video-audio/"
+    ],
+    [
+     "Social Media",
+     "https://portalzine.de/category/communication/social-media/"
+    ],
+    [
+     "Search",
+     "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/?cflos_open=cflos-1"
+    ],
+    [
+     "Last.fm Pro",
+     "https://www.last.fm/pro"
+    ],
+    [
+     "ListenBrainz",
+     "https://listenbrainz.org/"
+    ],
+    [
+     "Last.fm API page",
+     "https://www.last.fm/api"
+    ],
+    [
+     "support forum post",
+     "https://support.last.fm/t/121030"
+    ],
+    [
+     "MetaBrainz Foundation",
+     "https://metabrainz.org/"
+    ],
+    [
+     "MusicBrainz",
+     "https://musicbrainz.org/"
+    ],
+    [
+     "open data",
+     "https://listenbrainz.org/data/"
+    ],
+    [
+     "ListenBrainz settings page",
+     "https://listenbrainz.org/settings/"
+    ],
+    [
+     "listenbrainz.org/import",
+     "https://listenbrainz.org/import/"
+    ],
+    [
+     "Web Scrobbler",
+     "https://github.com/web-scrobbler/web-scrobbler"
+    ],
+    [
+     "Pano Scrobbler",
+     "https://github.com/kawaiiDango/pano-scrobbler"
+    ],
+    [
+     "Libre.fm",
+     "https://libre.fm/"
+    ],
+    [
+     "Maloja",
+     "https://github.com/krateng/maloja"
+    ],
+    [
+     "Koito",
+     "https://koito.io/"
+    ],
+    [
+     "Multi-Scrobbler",
+     "https://github.com/FoxxMD/multi-scrobbler"
+    ],
+    [
+     "ListenBrainz API — authentication and reference",
+     "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html"
+    ],
+    [
+     "ListenBrainz API — usage examples and endpoints",
+     "https://listenbrainz.readthedocs.io/en/latest/users/api-usage.html"
+    ],
+    [
+     "ListenBrainz — embeddable Playing Now and Pin widgets",
+     "https://listenbrainz.readthedocs.io/en/latest/users/widgets.html"
+    ],
+    [
+     "ListenBrainz — Last.fm-compatible API and proxy",
+     "https://listenbrainz.readthedocs.io/en/latest/users/api-compat.html"
+    ],
+    [
+     "ListenBrainz — listen JSON documentation",
+     "https://listenbrainz.readthedocs.io/en/latest/users/json.html"
+    ],
+    [
+     "Spotify — changes to the Web API, 27 November 2024",
+     "https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api"
+    ],
+    [
+     "Reddit — an update regarding Reddit’s API, April 2023",
+     "https://www.reddit.com/r/reddit/comments/12qwagm/an_update_regarding_reddits_api/"
+    ],
+    [
+     "X — developer platform and access tiers",
+     "https://developer.x.com/"
+    ],
+    [
+     "READ ABOUT IT",
+     "https://portalzine.de/day-58-vikunja-your-own-task-manager-and-project-board-7-days-of-docker/"
+    ],
+    [
+     "SERIES: 7 Days of Docker",
+     "https://portalzine.de/series/7-days-of-docker/"
+    ],
+    [
+     "Deployment",
+     "https://portalzine.de/category/development/deployment/"
+    ],
+    [
+     "Docker",
+     "https://portalzine.de/category/development/deployment/docker/"
+    ],
+    [
+     "READ ABOUT IT",
+     "https://portalzine.de/day-57-audiobookshelf-your-own-audiobook-and-podcast-server-7-days-of-docker/"
+    ],
+    [
+     "READ ABOUT IT",
+     "https://portalzine.de/jobposting-structured-data-getting-your-jobs-into-googles-job-search-experience/"
+    ],
+    [
+     "SERIES: Development Essentials",
+     "https://portalzine.de/series/essentials/"
+    ],
+    [
+     "SEO",
+     "https://portalzine.de/category/development/seo/"
+    ],
+    [
+     "Automation",
+     "https://portalzine.de/category/development/automation/"
+    ],
+    [
+     "AI",
+     "https://portalzine.de/category/development/automation/ai/"
+    ],
+    [
+     "Search Engines",
+     "https://portalzine.de/category/search-engines/"
+    ],
+    [
+     "Debugging",
+     "https://portalzine.de/category/development/debugging/"
+    ],
+    [
+     "Content Creation",
+     "https://portalzine.de/category/development/content-creation/"
+    ],
+    [
+     ".Services",
+     "https://portalzine.de/services"
+    ],
+    [
+     ".Portfolio",
+     "https://portalzine.de/services/portfolio/"
+    ],
+    [
+     ".About me",
+     "https://portalzine.de/services/about-alex/"
+    ],
+    [
+     ".Changelog",
+     "https://portalzine.de/category/changelog/"
+    ],
+    [
+     ".Book Me",
+     "https://portalzine.de/services/book-me/"
+    ],
+    [
+     ".Healthy Projects",
+     "https://portalzine.de/services/book-me/steps/"
+    ],
+    [
+     ".LinkedIN",
+     "https://linkedin.portalzine.de/"
+    ],
+    [
+     ".Xing",
+     "https://xing.portalzine.de/"
+    ],
+    [
+     ".TWITTER / X",
+     "https://twitter.com/portalzine"
+    ],
+    [
+     ".Facebook",
+     "https://www.facebook.com/portalZINE"
+    ],
+    [
+     ".Data Privacy",
+     "https://portalzine.de/data-privacy/"
+    ],
+    [
+     ".AGB",
+     "https://portalzine.de/agb/"
+    ],
+    [
+     "SERIES",
+     "https://portalzine.de/series"
+    ],
+    [
+     "7 DAYS OF DOCKER",
+     "https://portalzine.de/tag/series-docker/"
+    ],
+    [
+     "PROJECTS",
+     "https://portalzine.de/service/projects"
+    ],
+    [
+     "REALFUSION",
+     "https://realfusion.de"
+    ],
+    [
+     "Archaeology Travel",
+     "https://archaeology-travel.com"
+    ],
+    [
+     "THINGS I LOVE",
+     "https://portalzine.de/highlights"
+    ],
+    [
+     "PODCAST",
+     "https://portalzine.de/media"
+    ],
+    [
+     "WPML DEV",
+     "https://wpml.org/de/contractors/alexander-graf/"
+    ],
+    [
+     "WPML DEV",
+     "https://wpml.org/"
+    ],
+    [
+     "TEAMS",
+     "https://pzfind.me/vitualofficehours"
+    ],
+    [
+     "DEMO",
+     "https://demo.portalzine.net"
+    ],
+    [
+     "Imprint",
+     "https://portalzine.de/contact/"
+    ]
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Place",
+       "@id": "https://portalzine.de/#place",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Stettiner Str. Nord 20",
+        "addressLocality": "Löningen",
+        "addressRegion": "Lower Saxony",
+        "postalCode": "49624",
+        "addressCountry": "Germany"
+       }
+      },
+      {
+       "@type": "Organization",
+       "@id": "https://portalzine.de/#organization",
+       "name": "portalZINE NMN",
+       "url": "https://portalzine.de",
+       "sameAs": [
+        "https://www.facebook.com/portalZINE/",
+        "https://twitter.com/portalzine",
+        "https://twitter.com/portalzine",
+        "https://www.facebook.com/portalZINE",
+        "https://www.linkedin.com/in/portalzine/",
+        "https://www.xing.com/profile/Alexander_Graef13",
+        "https://www.instagram.com/pztv/"
+       ],
+       "email": "ideas@portalzine.de",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Stettiner Str. Nord 20",
+        "addressLocality": "Löningen",
+        "addressRegion": "Lower Saxony",
+        "postalCode": "49624",
+        "addressCountry": "Germany"
+       },
+       "logo": {
+        "@type": "ImageObject",
+        "@id": "https://portalzine.de/#logo",
+        "url": "https://portalzine.de/wp-content/uploads/2025/02/logo_trans_slogan.png",
+        "contentUrl": "https://portalzine.de/wp-content/uploads/2025/02/logo_trans_slogan.png",
+        "caption": "portalZINE NMN | Development meets Creativity",
+        "inLanguage": "en-US",
+        "width": "584",
+        "height": "530"
+       },
+       "description": "At portalZINE®, I specialize in web consulting and development, proving that even projects with smaller budgets can compete with industry giants.\nMy approach is built on secure, flexible, and fast solutions, ensuring adaptability to new challenges and evolving needs.",
+       "legalName": "portalZINE NMN - Alexander Gräf",
+       "location": {
+        "@id": "https://portalzine.de/#place"
+       }
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://portalzine.de/#website",
+       "url": "https://portalzine.de",
+       "name": "portalZINE NMN | Development meets Creativity",
+       "alternateName": "portalZINE NMN",
+       "publisher": {
+        "@id": "https://portalzine.de/#organization"
+       },
+       "inLanguage": "en-US"
+      },
+      {
+       "@type": "ImageObject",
+       "@id": "https://portalzine.de/wp-content/uploads/blog_portalzine_2026-25.jpg",
+       "url": "https://portalzine.de/wp-content/uploads/blog_portalzine_2026-25.jpg",
+       "width": "1440",
+       "height": "960",
+       "caption": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to ListenBrainz",
+       "inLanguage": "en-US"
+      },
+      {
+       "@type": "BreadcrumbList",
+       "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#breadcrumb",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": "1",
+         "item": {
+          "@id": "https://portalzine.de",
+          "name": "HOME"
+         }
+        },
+        {
+         "@type": "ListItem",
+         "position": "2",
+         "item": {
+          "@id": "https://portalzine.de/category/design/",
+          "name": "Design"
+         }
+        },
+        {
+         "@type": "ListItem",
+         "position": "3",
+         "item": {
+          "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/",
+          "name": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to ListenBrainz"
+         }
+        }
+       ]
+      },
+      {
+       "@type": "WebPage",
+       "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#webpage",
+       "url": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/",
+       "name": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to ListenBrainz - portalZINE.DE",
+       "datePublished": "2026-11-18T17:48:40+01:00",
+       "dateModified": "2026-11-18T17:48:44+01:00",
+       "isPartOf": {
+        "@id": "https://portalzine.de/#website"
+       },
+       "primaryImageOfPage": {
+        "@id": "https://portalzine.de/wp-content/uploads/blog_portalzine_2026-25.jpg"
+       },
+       "inLanguage": "en-US",
+       "breadcrumb": {
+        "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#breadcrumb"
+       }
+      },
+      {
+       "@type": "Person",
+       "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#author",
+       "name": "Alexander Gräf",
+       "image": {
+        "@type": "ImageObject",
+        "@id": "https://secure.gravatar.com/avatar/ef7eae195708f0cf9a94aa448fd9f7cc781d9099478c82480bc49f21ef661a95?s=96&amp;d=mm&amp;r=g",
+        "url": "https://secure.gravatar.com/avatar/ef7eae195708f0cf9a94aa448fd9f7cc781d9099478c82480bc49f21ef661a95?s=96&amp;d=mm&amp;r=g",
+        "caption": "Alexander Gräf",
+        "inLanguage": "en-US"
+       },
+       "sameAs": [
+        "https://portalzine.de"
+       ],
+       "worksFor": {
+        "@id": "https://portalzine.de/#organization"
+       }
+      },
+      {
+       "@type": "BlogPosting",
+       "headline": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to",
+       "datePublished": "2026-11-18T17:48:40+01:00",
+       "dateModified": "2026-11-18T17:48:44+01:00",
+       "articleSection": "Design, Development, API, Video &amp; Audio, Social Media",
+       "author": {
+        "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#author",
+        "name": "Alexander Gräf"
+       },
+       "publisher": {
+        "@id": "https://portalzine.de/#organization"
+       },
+       "description": "On 1 December, an API key will require a Last.fm Pro subscription. That one sentence changes a lot of things at once. If you own a key, it stops working until",
+       "name": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to",
+       "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#richSnippet",
+       "isPartOf": {
+        "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#webpage"
+       },
+       "image": {
+        "@id": "https://portalzine.de/wp-content/uploads/blog_portalzine_2026-25.jpg"
+       },
+       "inLanguage": "en-US",
+       "mainEntityOfPage": {
+        "@id": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/#webpage"
+       }
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "description": "On 1 December, an API key will require a Last.fm Pro subscription. That one sentence changes a lot of things at once. If you own a key, it stops working until",
+    "og:locale": "en_US",
+    "og:type": "article",
+    "og:title": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to ListenBrainz - portalZINE.DE",
+    "og:description": "On 1 December, an API key will require a Last.fm Pro subscription. That one sentence changes a lot of things at once. If you own a key, it stops working until",
+    "og:url": "https://portalzine.de/last-fm-api-keys-now-require-pro-what-it-means-for-developers-apps-and-users-and-how-to-switch-to-listenbrainz/",
+    "og:site_name": "portalZINE NMN | Development meets Creativity",
+    "article:publisher": "https://www.facebook.com/portalZINE/",
+    "article:section": "Design",
+    "og:updated_time": "2026-11-18T17:48:44+01:00",
+    "og:image": "https://portalzine.de/wp-content/uploads/blog_portalzine_2026-25.jpg",
+    "og:image:secure_url": "https://portalzine.de/wp-content/uploads/blog_portalzine_2026-25.jpg",
+    "og:image:width": "1440",
+    "og:image:height": "960",
+    "og:image:alt": "Last.fm API Keys Now Require Pro: What It Means for Developers, Apps and Users — and How to Switch to ListenBrainz",
+    "og:image:type": "image/jpeg",
+    "article:published_time": "2026-11-18T17:48:40+01:00",
+    "article:modified_time": "2026-11-18T17:48:44+01:00"
+   },
+   "shell": false,
+   "kind": "page",
+   "seconds": 1.17,
+   "file": "001.md"
+  },
+  {
+   "n": 2,
+   "order": "search",
+   "query": "last.fm API key Pro subscription required 2026",
+   "ok": true,
+   "engines": {
+    "bing": 10,
+    "exa": 10,
+    "google news": 0,
+    "wikipedia fr": 0,
+    "bing news": 0,
+    "wikipedia en": 8,
+    "parallel": 10,
+    "mwmbl": 0,
+    "marginalia": "TimeoutError"
+   },
+   "results": [
+    {
+     "field": "web",
+     "title": "Last.fm Backs Down: Scrobbling Still Works Without a Pro Subscription – Linux und Ich",
+     "url": "https://linuxundich.de/en/lastfm-scrobbling-without-pro-api/",
+     "text": "Published November 26, 2026 # Last.fm Backs Down: Scrobbling Still Works Without a Pro Subscription Last.fm is exempting scrobbling from the Pro requirement for API keys. Existing keys keep scrobbling after December 1 without a subscription, everything else still needs Pro. Christoph Langner Nov 26, 2026 2 min read Key points - Scrobbling needs no Pro subscription, existing API keys keep working -",
+     "by": [
+      "exa",
+      "parallel"
+     ],
+     "ranks": {
+      "exa": 1,
+      "parallel": 2
+     },
+     "score": 0.10808
+    },
+    {
+     "field": "web",
+     "title": "Last.fm API Requires Pro: What Breaks and What to Do | Masoko",
+     "url": "https://blog.masoko.net/lastfm-api-pro-required-alternatives/",
+     "text": "# Last.fm API Now Needs Pro: What Still Works on 1 December, and How to Move to ListenBrainz 28 Nov 2026 7 min read Self-Hosting On 18 November 2026 Last.fm announced that from 1 December its API would need a paid Pro subscription. After a week of complaints from people running scrobblers, it walked part of that back on 26 November: scrobbling stays free, and almost everything else doesn’t. ... He",
+     "by": [
+      "exa",
+      "parallel"
+     ],
+     "ranks": {
+      "exa": 3,
+      "parallel": 1
+     },
+     "score": 0.10568
+    },
+    {
+     "field": "web",
+     "title": "Last.fm: API Keys Now Require Pro – What That Means for Navidrome – Linux und Ich",
+     "url": "https://linuxundich.de/en/lastfm-api-pro-navidrome-scrobbling/",
+     "text": "// Update, November 26, 2026 Last.fm has since softened its plans: from December 1 you won’t need a Pro subscription for scrobbling after all, and existing API keys keep scrobbling without any action on your part. Last.fm now only requires Pro for new keys and all other API methods, such as metadata. ---",
+     "by": [
+      "exa",
+      "parallel"
+     ],
+     "ranks": {
+      "exa": 6,
+      "parallel": 7
+     },
+     "score": 0.08687
+    },
+    {
+     "field": "web",
+     "title": "Last.FM API no longer free starting December 1st",
+     "url": "https://github.com/public-apis/public-apis/issues/9351",
+     "text": "- State: open - - Created: 2026-11-22T16:32:27Z - Updated: 2026-11-28T10:41:33Z - Repository: public-apis/public-apis - Number: #9351 --- Heads up for anyone still monitoring the Public API repo, Last.FM will no longer offer free API usage starting December 1st. ... **yashagarwal6** commented on 2026-11-28T10:41:33Z: > Hi @gavndev and the maintainers, > > I’ve reviewed the current **Last.fm** entr",
+     "by": [
+      "exa",
+      "parallel"
+     ],
+     "ranks": {
+      "exa": 5,
+      "parallel": 9
+     },
+     "score": 0.05251
+    },
+    {
+     "field": "web",
+     "title": "Last.fm API keys will require a Pro subscription from 1 December",
+     "url": "https://newscrawler.org/en/e/last-fm-api-keys-will-require-pro-1",
+     "text": "# Last.fm API keys will require a Pro subscription from 1 December Last.fm Support Community support.last.fm Nov 18, 2026, 17:01 UTC From 1 December, holding a Last.fm API key will require a Pro subscription. Creating a new key will require a Pro account, and existing keys without one will stop working until the owner subscribes. The change applies to the owner of the key. People who use an app bu",
+     "by": [
+      "parallel"
+     ],
+     "ranks": {
+      "parallel": 5
+     },
+     "score": 0.04613
+    },
+    {
+     "field": "web",
+     "title": "What to do now that Last.fm is going to charge for API access • Cory Dransfeldt",
+     "url": "https://www.coryd.dev/posts/2026/what-to-do-now-that-lastfm-is-going-to-charge-for-api-access",
+     "text": "November 18, 2026 ... The other thing to ... > This applies to whoever owns the key in the app or service. If you're using an app someone else built, you don't need a Pro account, and the app will keep working as long as its developer is subscribed. ---",
+     "by": [
+      "exa"
+     ],
+     "ranks": {
+      "exa": 4
+     },
+     "score": 0.04193
+    },
+    {
+     "field": "web",
+     "title": "last.fm API key will soon require a Pro account - Lyrion : Community : Forums",
+     "url": "https://forums.lyrion.org/forum/user-forums/general-discussion/1842918-last-fm-api-key-will-soon-require-a-pro-account",
+     "text": "[\\#12](https://forums.lyrion.org/forum/user-forums/general-discussion/1842918-last-fm-api-key-will-soon-require-a-pro-account?p=1843962#post1843962) 2026-11-26, 14:11 Update - they have listened ”With this in mind, we are making changes to ensure that all API keys can keep sending scrobbles without a Pro subscription. This means that from 1st December, all existing API keys will keep scrobbling wi",
+     "by": [
+      "parallel"
+     ],
+     "ranks": {
+      "parallel": 8
+     },
+     "score": 0.04101
+    },
+    {
+     "field": "web",
+     "title": "Navidrome album covers, artist photos and the Last.fm Pro change — Lagu",
+     "url": "https://lagu.fm/guides/navidrome-album-covers/",
+     "text": "Checked December 2026, against Navidrome 0.64.2, the 0.65.0 release notes, Last.fm's posts of November 18 and 26, and our test server since December 1 ... | What | Deezer, no key | ListenBrainz, no key | Last.fm, key with Pro | | --- | --- | --- | --- | | Artist biographies | Yes | No | Yes | | Artist photos | Yes | No | Yes | | Similar artists | Yes | Yes | Yes | | Top songs | Yes | Yes | Yes | |",
+     "by": [
+      "exa"
+     ],
+     "ranks": {
+      "exa": 2
+     },
+     "score": 0.03912
+    },
+    {
+     "field": "web",
+     "title": "API keys will require Pro from 1st December : r/lastfm",
+     "url": "https://www.reddit.com/r/lastfm/comments/1xzkxxc/api_keys_will_require_pro_from_1st_december/",
+     "text": "**Official Announcement:** From the 1st December, holding a Last.fm API key will require a Last.fm Pro subscription. Creating a new key will require a Pro account, and existing keys without it will stop working until you subscribe. This applies to whoever owns the key in the app or service. If you’re using an app someone else built, you don't need a Pro account, and the app will keep working as lo",
+     "by": [
+      "parallel"
+     ],
+     "ranks": {
+      "parallel": 6
+     },
+     "score": 0.03857
+    },
+    {
+     "field": "web",
+     "title": "Last.fm API keys will require Pro from first December",
+     "url": "https://www.hacker-news.news/post/50548026",
+     "text": "Last.fm API keys will require Pro from first December Last.fm API keys will require Pro from first December 2026-11-18 11:08 19 7 support.last.fm From the 1st December, holding a Last.fm API key will require a Last.fm Pro subscription. Creating a new key will require a Pro account, and existing keys without it will stop working until you… From the 1st December, holding a Last.fm API key will requi",
+     "by": [
+      "exa"
+     ],
+     "ranks": {
+      "exa": 10
+     },
+     "score": 0.03818
+    },
+    {
+     "field": "web",
+     "title": "API Terms of Service | Last.fm",
+     "url": "https://www.last.fm/api/tos",
+     "text": "# API Terms of Service If you wish to access and use the API and Last.fm Data, other than for scrobbling, then you are required to have an active Pro account. Please ensure that you have an active Pro account before and during your use of the API. Use of the API under these terms is specific to small, non-commercial, personal projects only. **Commercial / Academic use:** If you wish to use the API",
+     "by": [
+      "parallel"
+     ],
+     "ranks": {
+      "parallel": 3
+     },
+     "score": 0.03734
+    },
+    {
+     "field": "web",
+     "title": "Reddit, Strava, Last.fm and the cost of scraping",
+     "url": "https://scottmallinson.com/reddit-strava-last-fm-and-the-cost-of-scraping/",
+     "text": "On 18 November, Last.fm announced that from 1 December an API key will only work if its owner has a Pro subscription, which is $4.99 a month. This covers existing keys as well as new ones, with 13 days' notice. If you're only using an app that someone else ---",
+     "by": [
+      "exa"
+     ],
+     "ranks": {
+      "exa": 8
+     },
+     "score": 0.03571
+    },
+    {
+     "field": "web",
+     "title": "Self-hosted license and paywall changes tracker | SafeToUpdate",
+     "url": "https://safetoupdate.dev/license-changes",
+     "text": "Entries are summaries of primary sources (vendor announcements, release notes, docs and code), last checked December 2, 2026. Terms change, so read the linked source before you decide. This is not legal advice. Apps we track show the same badge on their [app and release pages](https://safetoupdate.dev/apps/) . [🔌 API access change](https://safetoupdate.dev/license-changes/#lastfm-api-pro) December",
+     "by": [
+      "parallel"
+     ],
+     "ranks": {
+      "parallel": 4
+     },
+     "score": 0.03571
+    },
+    {
+     "field": "web",
+     "title": "Last.fm | Multi-Scrobbler",
+     "url": "https://docs.multi-scrobbler.app/configuration/clients/lastfm/",
+     "text": "# Last.fm Starting December 1st 2026 Last.fm will restrict API Keys for free (non-Pro, paid) Last.fm Accounts. This applies to all new and existing keys. Free (non-Pro) keys can still scrobble and update Now Playing, but cannot read your scrobble history. Multi-Scrobbler detects a free API key automatically when the Client authenticates. Feature availability: | Feature | Free | Pro | API Method | ",
+     "by": [
+      "exa"
+     ],
+     "ranks": {
+      "exa": 9
+     },
+     "score": 0.03444
+    },
+    {
+     "field": "web",
+     "title": "What Last.fm's API allows and requires · Issue #178 · dorianclay/OpenTransorma · GitHub",
+     "url": "https://github.com/dorianclay/OpenTransorma/issues/178",
+     "text": "**Answer.** Findings: [What Last.fm's API allows and requires](https://github.com/dorianclay/OpenTransorma/blob/research/lastfm-api/docs/research/lastfm-api.md) . + **Creating an API key needs a paid Last.fm Pro account since 2026-12-01.** Once made, a key keeps scrobbling after Pro ends, and the sign-in and scrobbling methods don't need Pro. ( [Last.fm's post](https://support.last.fm/t/api-update",
+     "by": [
+      "parallel"
+     ],
+     "ranks": {
+      "parallel": 10
+     },
+     "score": 0.03325
+    },
+    {
+     "field": "web",
+     "title": "Windows Media Center",
+     "url": "https://en.wikipedia.org/wiki/Windows_Media_Center",
+     "text": "using a purchased Windows 8.1 product key will result in the system subsequently identifying itself as \"Windows 8.1 Pro with Media Center\", along with a warning",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 1
+     },
+     "score": 0.02679
+    },
+    {
+     "field": "web",
+     "title": "API Docs | Last.fm",
+     "url": "https://www.last.fm/api",
+     "text": "# # Last.fm Music Discovery API The Last.fm API allows anyone to build their own programs using Last.fm data. Find out more about how you can plug directly into our vast database or browse the list of methods on the left. ## # Getting started Our API is available to anyone. Here's what you need to get going: 1. Get an API account 2. Read the Documentation 3. Join the Support Forums (opens new wind",
+     "by": [
+      "exa"
+     ],
+     "ranks": {
+      "exa": 7
+     },
+     "score": 0.0261
+    },
+    {
+     "field": "web",
+     "title": "Spotify",
+     "url": "https://en.wikipedia.org/wiki/Spotify",
+     "text": "Lyrics API — synced lyrics as JSON, LRC or SRT\". Spotify API by CheckLeaked. Retrieved 18 October 2026 . Airaudo, Eduardo. \"Spotify Lyrics API — synced",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 2
+     },
+     "score": 0.02551
+    },
+    {
+     "field": "web",
+     "title": "Windows XP editions",
+     "url": "https://en.wikipedia.org/wiki/Windows_XP_editions",
+     "text": "computers. These editions, named Windows XP Home Edition for Subscription Computers, and Windows XP Pro Edition for Prepaid Computers respectively, are part of",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 3
+     },
+     "score": 0.02435
+    },
+    {
+     "field": "web",
+     "title": "Open access",
+     "url": "https://en.wikipedia.org/wiki/Open_access",
+     "text": "repositories propose a specific API , such as the arXiv API , the Dissemin API , the Unpaywall/oadoi API , or the base-search API . In 1998, several universities",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 5
+     },
+     "score": 0.02232
+    },
+    {
+     "field": "web",
+     "title": "Flickr",
+     "url": "https://en.wikipedia.org/wiki/Flickr",
+     "text": "files would not be relevant. Alternatively, users could upgrade to Pro subscription for US$60 per year. On March 17, 2022, Flickr revealed that it had",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 7
+     },
+     "score": 0.0206
+    },
+    {
+     "field": "web",
+     "title": "List of mergers and acquisitions by Apple",
+     "url": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Apple",
+     "text": "DPReview. Retrieved May 15, 2026 . Comments, Scott Hayden. \"https://roadtovr.com/apple-acquires-avatar-animato-vision- pro -personas/\". Road to VR. {{cite",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 8
+     },
+     "score": 0.01984
+    },
+    {
+     "field": "web",
+     "title": "Last.fm | Play music, find songs, and discover artists",
+     "url": "https://www.last.fm/",
+     "text": "Listen online, find out more about your favourite artists, and get music recommendations, only at Last.fm.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 1
+     },
+     "score": 0.01964
+    },
+    {
+     "field": "web",
+     "title": "LastPass - Sign In",
+     "url": "https://lastpass.com/login/",
+     "text": "Terms of service Privacy statement Support © 2026 LastPass, Inc. All rights reserved.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 9
+     },
+     "score": 0.01913
+    },
+    {
+     "field": "web",
+     "title": "LAST Definition & Meaning - Merriam-Webster",
+     "url": "https://www.merriam-webster.com/dictionary/last",
+     "text": "The meaning of LAST is to continue in time. How to use last in a sentence. Synonym Discussion of Last.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 2
+     },
+     "score": 0.01871
+    },
+    {
+     "field": "web",
+     "title": "LAST Synonyms: 204 Similar and Opposite Words - Merriam-Webster",
+     "url": "https://www.merriam-webster.com/thesaurus/last",
+     "text": "Some common synonyms of last are final, terminal, and ultimate. While all these words mean \"following all others (as in time, order, or importance),\" last applies to something that comes at the end of a series but does not always imply that the series is completed or stopped.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 3
+     },
+     "score": 0.01786
+    },
+    {
+     "field": "web",
+     "title": "Last - definition of last by The Free Dictionary",
+     "url": "https://www.thefreedictionary.com/last",
+     "text": "1. One that is at the end or last: the last to be chosen; on every page but the last. 2. The end: held out until the last. 3. The final mention or appearance: haven't seen the last of our troubles.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 4
+     },
+     "score": 0.01708
+    },
+    {
+     "field": "web",
+     "title": "Audible, Inc.",
+     "url": "https://en.wikipedia.org/wiki/Audible%2C_Inc.",
+     "text": "Newark, New Jersey. Its service can be purchased individually or under a subscription model in which the user receives \"credits\" that can be redeemed for content",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 4
+     },
+     "score": 0.01708
+    },
+    {
+     "field": "web",
+     "title": "LAST | English meaning - Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/dictionary/english/last",
+     "text": "LAST definition: 1. (the person or thing) after everyone or everything else: 2. finally: 3. the least expected or…. Learn more.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 5
+     },
+     "score": 0.01637
+    },
+    {
+     "field": "web",
+     "title": "LAST definition and meaning | Collins English Dictionary",
+     "url": "https://www.collinsdictionary.com/dictionary/english/last",
+     "text": "You can use last in expressions such as last the game, last the course, and last the week, to indicate that someone manages to take part in an event or situation right to the end, especially when this is very difficult for them.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 6
+     },
+     "score": 0.01571
+    },
+    {
+     "field": "web",
+     "title": "Internet of things",
+     "url": "https://en.wikipedia.org/wiki/Internet_of_things",
+     "text": "the original on 14 October 2019. Retrieved 2 June 2020. \"OGC SensorThings API standard specification\". OGC. Archived from the original on 11 June 2016",
+     "by": [
+      "wikipedia en"
+     ],
+     "ranks": {
+      "wikipedia en": 6
+     },
+     "score": 0.01571
+    },
+    {
+     "field": "web",
+     "title": "LAST Synonyms & Antonyms - 143 words | Thesaurus.com",
+     "url": "https://www.thesaurus.com/browse/last",
+     "text": "Find 143 different ways to say LAST, along with antonyms, related words, and example sentences at Thesaurus.com.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 7
+     },
+     "score": 0.01511
+    },
+    {
+     "field": "web",
+     "title": "last - Wiktionary, the free dictionary",
+     "url": "https://en.m.wiktionary.org/wiki/last",
+     "text": "He is the last person to be accused of theft. The last person I want to meet is Helen. More rain is the last thing we need right now.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 8
+     },
+     "score": 0.01455
+    },
+    {
+     "field": "web",
+     "title": "Last - Etymology, Origin & Meaning - Etymonline",
+     "url": "https://www.etymonline.com/word/last",
+     "text": "The meaning \"most recent, next before the present\" (as in last night, last September) is attested from late 14c.; latest would be more correct, but idiom rules and the last time I saw her might mean the most recent time this hour or the final time forever.",
+     "by": [
+      "bing"
+     ],
+     "ranks": {
+      "bing": 10
+     },
+     "score": 0.01355
+    }
+   ],
+   "seconds": 5.03
+  },
+  {
+   "n": 3,
+   "order": "read",
+   "url": "https://www.last.fm/api",
+   "ok": true,
+   "way": "obscura",
+   "status": 200,
+   "title": "API Docs | Last.fm",
+   "text": "* Last.fm API\n  + Getting started\n* API Guides\n\n  + Introduction\n  + Authentication \n    - Web How-To\n    - Mobile How-To\n    - Desktop How-To\n    - Auth Spec\n  + Scrobbling 2.0 Documentation\n  + Radio API\n  + Playlists API\n  + API Tools\n  + REST Requests\n  + XML-RPC\n  + Terms of Service\n* API Methods\n\n  + album\n\n    - album.addTags\n    - album.getInfo\n    - album.getTags\n    - album.getTopTags\n    - album.removeTag\n    - album.search\n  + artist\n\n    - artist.addTags\n    - artist.getCorrection\n    - artist.getInfo\n    - artist.getSimilar\n    - artist.getTags\n    - artist.getTopAlbums\n    - artist.getTopTags\n    - artist.getTopTracks\n    - artist.removeTag\n    - artist.search\n  + auth\n\n    - auth.getMobileSession\n    - auth.getSession\n    - auth.getToken\n  + chart\n\n    - chart.getTopArtists\n    - chart.getTopTags\n    - chart.getTopTracks\n  + geo\n\n    - geo.getTopArtists\n    - geo.getTopTracks\n  + library\n\n    - library.getArtists\n  + tag\n\n    - tag.getInfo\n    - tag.getSimilar\n    - tag.getTopAlbums\n    - tag.getTopArtists\n    - tag.getTopTags\n    - tag.getTopTracks\n    - tag.getWeeklyChartList\n  + track\n\n    - track.addTags\n    - track.getCorrection\n    - track.getInfo\n    - track.getSimilar\n    - track.getTags\n    - track.getTopTags\n    - track.love\n    - track.removeTag\n    - track.scrobble\n    - track.search\n    - track.unlove\n    - track.updateNowPlaying\n  + user\n\n    - user.getFriends\n    - user.getInfo\n    - user.getLovedTracks\n    - user.getPersonalTags\n    - user.getRecentTracks\n    - user.getTopAlbums\n    - user.getTopArtists\n    - user.getTopTags\n    - user.getTopTracks\n    - user.getWeeklyAlbumChart\n    - user.getWeeklyArtistChart\n    - user.getWeeklyChartList\n    - user.getWeeklyTrackChart\n\n# # Last.fm Music Discovery API\n\nThe Last.fm API allows anyone to build their own programs using Last.fm data. Find out more about how you can plug directly into our vast database or browse the list of methods on the left.\n\n## # Getting started\n\nYou must be a Last.fm Pro subscriber to get full access to our API. Here's what you need to get going:\n\n1. Get an API account\n2. Read the Documentation\n3. Join the Support Forums (opens new window)\n\nCommercial or Research Usage\n\nIf you are planning to use our API for commercial or research/academic purposes, please contact us prior to use via email at partners@last.fm.\n\nIntroduction\n→\n\n## API Calls\n\nClose\n\nClose\n\nPrevious\nNext\n\nPlay\n\nNext\n\nSettings\n\n* Open in Spotify Web Player\n* Open on YouTube website\n* Change playback source\n\n### Scrobble from Spotify?\n\nConnect your Spotify account to your Last.fm account and scrobble everything you listen to, from any Spotify app on any device or platform.\n\nConnect to Spotify\n\nDismiss",
+   "closed": "",
+   "links": [
+    [
+     "Last.fm",
+     "https://www.last.fm/"
+    ],
+    [
+     "Search",
+     "https://www.last.fm/search"
+    ],
+    [
+     "Upgrade to Pro",
+     "https://www.last.fm/pro"
+    ],
+    [
+     "Music",
+     "https://www.last.fm/music"
+    ],
+    [
+     "Events",
+     "https://www.last.fm/events"
+    ],
+    [
+     "Charts",
+     "https://www.last.fm/charts"
+    ],
+    [
+     "Log In",
+     "https://www.last.fm/login"
+    ],
+    [
+     "Sign Up",
+     "https://www.last.fm/join"
+    ],
+    [
+     "Last.fm API",
+     "https://www.last.fm/api"
+    ],
+    [
+     "Getting started",
+     "https://www.last.fm/api/"
+    ],
+    [
+     "Introduction",
+     "https://www.last.fm/api/intro"
+    ],
+    [
+     "Authentication",
+     "https://www.last.fm/api/authentication"
+    ],
+    [
+     "Web How-To",
+     "https://www.last.fm/api/webauth"
+    ],
+    [
+     "Mobile How-To",
+     "https://www.last.fm/api/mobileauth"
+    ],
+    [
+     "Desktop How-To",
+     "https://www.last.fm/api/desktopauth"
+    ],
+    [
+     "Auth Spec",
+     "https://www.last.fm/api/authspec"
+    ],
+    [
+     "Scrobbling 2.0 Documentation",
+     "https://www.last.fm/api/scrobbling"
+    ],
+    [
+     "Radio API",
+     "https://www.last.fm/api/radio"
+    ],
+    [
+     "Playlists API",
+     "https://www.last.fm/api/playlists"
+    ],
+    [
+     "API Tools",
+     "https://www.last.fm/api/downloads"
+    ],
+    [
+     "REST Requests",
+     "https://www.last.fm/api/rest"
+    ],
+    [
+     "XML-RPC",
+     "https://www.last.fm/api/xmlrpc"
+    ],
+    [
+     "Terms of Service",
+     "https://www.last.fm/api/tos"
+    ],
+    [
+     "album.addTags",
+     "https://www.last.fm/api/show/album.addTags"
+    ],
+    [
+     "album.getInfo",
+     "https://www.last.fm/api/show/album.getInfo"
+    ],
+    [
+     "album.getTags",
+     "https://www.last.fm/api/show/album.getTags"
+    ],
+    [
+     "album.getTopTags",
+     "https://www.last.fm/api/show/album.getTopTags"
+    ],
+    [
+     "album.removeTag",
+     "https://www.last.fm/api/show/album.removeTag"
+    ],
+    [
+     "album.search",
+     "https://www.last.fm/api/show/album.search"
+    ],
+    [
+     "artist.addTags",
+     "https://www.last.fm/api/show/artist.addTags"
+    ],
+    [
+     "artist.getCorrection",
+     "https://www.last.fm/api/show/artist.getCorrection"
+    ],
+    [
+     "artist.getInfo",
+     "https://www.last.fm/api/show/artist.getInfo"
+    ],
+    [
+     "artist.getSimilar",
+     "https://www.last.fm/api/show/artist.getSimilar"
+    ],
+    [
+     "artist.getTags",
+     "https://www.last.fm/api/show/artist.getTags"
+    ],
+    [
+     "artist.getTopAlbums",
+     "https://www.last.fm/api/show/artist.getTopAlbums"
+    ],
+    [
+     "artist.getTopTags",
+     "https://www.last.fm/api/show/artist.getTopTags"
+    ],
+    [
+     "artist.getTopTracks",
+     "https://www.last.fm/api/show/artist.getTopTracks"
+    ],
+    [
+     "artist.removeTag",
+     "https://www.last.fm/api/show/artist.removeTag"
+    ],
+    [
+     "artist.search",
+     "https://www.last.fm/api/show/artist.search"
+    ],
+    [
+     "auth.getMobileSession",
+     "https://www.last.fm/api/show/auth.getMobileSession"
+    ],
+    [
+     "auth.getSession",
+     "https://www.last.fm/api/show/auth.getSession"
+    ],
+    [
+     "auth.getToken",
+     "https://www.last.fm/api/show/auth.getToken"
+    ],
+    [
+     "chart.getTopArtists",
+     "https://www.last.fm/api/show/chart.getTopArtists"
+    ],
+    [
+     "chart.getTopTags",
+     "https://www.last.fm/api/show/chart.getTopTags"
+    ],
+    [
+     "chart.getTopTracks",
+     "https://www.last.fm/api/show/chart.getTopTracks"
+    ],
+    [
+     "geo.getTopArtists",
+     "https://www.last.fm/api/show/geo.getTopArtists"
+    ],
+    [
+     "geo.getTopTracks",
+     "https://www.last.fm/api/show/geo.getTopTracks"
+    ],
+    [
+     "library.getArtists",
+     "https://www.last.fm/api/show/library.getArtists"
+    ],
+    [
+     "tag.getInfo",
+     "https://www.last.fm/api/show/tag.getInfo"
+    ],
+    [
+     "tag.getSimilar",
+     "https://www.last.fm/api/show/tag.getSimilar"
+    ],
+    [
+     "tag.getTopAlbums",
+     "https://www.last.fm/api/show/tag.getTopAlbums"
+    ],
+    [
+     "tag.getTopArtists",
+     "https://www.last.fm/api/show/tag.getTopArtists"
+    ],
+    [
+     "tag.getTopTags",
+     "https://www.last.fm/api/show/tag.getTopTags"
+    ],
+    [
+     "tag.getTopTracks",
+     "https://www.last.fm/api/show/tag.getTopTracks"
+    ],
+    [
+     "tag.getWeeklyChartList",
+     "https://www.last.fm/api/show/tag.getWeeklyChartList"
+    ],
+    [
+     "track.addTags",
+     "https://www.last.fm/api/show/track.addTags"
+    ],
+    [
+     "track.getCorrection",
+     "https://www.last.fm/api/show/track.getCorrection"
+    ],
+    [
+     "track.getInfo",
+     "https://www.last.fm/api/show/track.getInfo"
+    ],
+    [
+     "track.getSimilar",
+     "https://www.last.fm/api/show/track.getSimilar"
+    ],
+    [
+     "track.getTags",
+     "https://www.last.fm/api/show/track.getTags"
+    ],
+    [
+     "track.getTopTags",
+     "https://www.last.fm/api/show/track.getTopTags"
+    ],
+    [
+     "track.love",
+     "https://www.last.fm/api/show/track.love"
+    ],
+    [
+     "track.removeTag",
+     "https://www.last.fm/api/show/track.removeTag"
+    ],
+    [
+     "track.scrobble",
+     "https://www.last.fm/api/show/track.scrobble"
+    ],
+    [
+     "track.search",
+     "https://www.last.fm/api/show/track.search"
+    ],
+    [
+     "track.unlove",
+     "https://www.last.fm/api/show/track.unlove"
+    ],
+    [
+     "track.updateNowPlaying",
+     "https://www.last.fm/api/show/track.updateNowPlaying"
+    ],
+    [
+     "user.getFriends",
+     "https://www.last.fm/api/show/user.getFriends"
+    ],
+    [
+     "user.getInfo",
+     "https://www.last.fm/api/show/user.getInfo"
+    ],
+    [
+     "user.getLovedTracks",
+     "https://www.last.fm/api/show/user.getLovedTracks"
+    ],
+    [
+     "user.getPersonalTags",
+     "https://www.last.fm/api/show/user.getPersonalTags"
+    ],
+    [
+     "user.getRecentTracks",
+     "https://www.last.fm/api/show/user.getRecentTracks"
+    ],
+    [
+     "user.getTopAlbums",
+     "https://www.last.fm/api/show/user.getTopAlbums"
+    ],
+    [
+     "user.getTopArtists",
+     "https://www.last.fm/api/show/user.getTopArtists"
+    ],
+    [
+     "user.getTopTags",
+     "https://www.last.fm/api/show/user.getTopTags"
+    ],
+    [
+     "user.getTopTracks",
+     "https://www.last.fm/api/show/user.getTopTracks"
+    ],
+    [
+     "user.getWeeklyAlbumChart",
+     "https://www.last.fm/api/show/user.getWeeklyAlbumChart"
+    ],
+    [
+     "user.getWeeklyArtistChart",
+     "https://www.last.fm/api/show/user.getWeeklyArtistChart"
+    ],
+    [
+     "user.getWeeklyChartList",
+     "https://www.last.fm/api/show/user.getWeeklyChartList"
+    ],
+    [
+     "user.getWeeklyTrackChart",
+     "https://www.last.fm/api/show/user.getWeeklyTrackChart"
+    ],
+    [
+     "Get an API account",
+     "https://www.last.fm/api/account/create"
+    ],
+    [
+     "Join the Support Forums (opens new window)",
+     "https://support.last.fm/c/support/api"
+    ],
+    [
+     "About Last.fm",
+     "https://www.last.fm/about"
+    ],
+    [
+     "Contact Us",
+     "https://www.last.fm/about/contact"
+    ],
+    [
+     "Jobs",
+     "https://www.last.fm/about/jobs"
+    ],
+    [
+     "Features",
+     "https://www.last.fm/features"
+    ],
+    [
+     "Track My Music",
+     "https://www.last.fm/about/trackmymusic"
+    ],
+    [
+     "Community Support",
+     "https://support.last.fm/"
+    ],
+    [
+     "Community Guidelines",
+     "https://www.last.fm/help/guidelines"
+    ],
+    [
+     "Help",
+     "https://www.last.fm/help/faq"
+    ],
+    [
+     "Free Music Downloads",
+     "https://www.last.fm/music/+free-music-downloads"
+    ],
+    [
+     "Merchandise",
+     "https://store.last.fm"
+    ],
+    [
+     "Facebook",
+     "https://www.facebook.com/lastfm"
+    ],
+    [
+     "X",
+     "https://x.com/lastfm"
+    ],
+    [
+     "Bluesky",
+     "https://bsky.app/profile/last.fm"
+    ],
+    [
+     "Instagram",
+     "https://www.instagram.com/last_fm"
+    ],
+    [
+     "YouTube",
+     "https://www.youtube.com/user/lastfm"
+    ],
+    [
+     "Terms of Use",
+     "https://www.last.fm/legal/terms"
+    ],
+    [
+     "Privacy Policy",
+     "https://www.last.fm/legal/privacy"
+    ],
+    [
+     "Legal Policies",
+     "https://www.last.fm/legal"
+    ],
+    [
+     "Last.fm Music",
+     "http://www.last.fm"
+    ],
+    [
+     "Change playback source",
+     "https://www.last.fm/login?next=/settings/website"
+    ],
+    [
+     "Connect to Spotify",
+     "https://www.last.fm/settings/applications"
+    ],
+    [
+     "Dismiss",
+     "https://www.last.fm/nagbar/dismiss/cta/spotify-scrobbling-prompt?period=permanent"
+    ]
+   ],
+   "jsonld": [],
+   "meta": {
+    "description": "The world's largest online music service. Listen online, find out more about your favourite artists, and get music recommendations, only at Last.fm",
+    "og:title": "API Docs | Last.fm",
+    "og:description": "The world's largest online music service. Listen online, find out more about your favourite artists, and get music recommendations, only at Last.fm",
+    "og:type": "website",
+    "og:site_name": "Last.fm",
+    "og:url": "https://www.last.fm/api",
+    "og:image": "https://www.last.fm/static/images/lastfm_logo_facebook.15d8133be114.png",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "shell": false,
+   "final": "https://www.last.fm/api",
+   "kind": "page",
+   "seconds": 7.73,
+   "file": "003.md"
+  },
+  {
+   "n": 4,
+   "order": "read",
+   "url": "https://docs.genius.com/",
+   "ok": true,
+   "way": "Wayback Machine, copy of 20261030",
+   "status": 403,
+   "title": "Genius API",
+   "text": "# Getting Started\n\nCommercial use of the Genius API is not allowed without a license. Please reach out to api-sales@genius.com to discuss commercial usage.\n\n> **Add Genius Annotations To Your Own Site**\n>\n> In addition to interacting with Genius annotations through the API, it's easy to make any page annotatable and display annotations you've created on it. Just add the script tag:\n>     \n>\n> ```\n>       \n> ```\n>     **\\<script src=\"https://genius.codes\">\\</script>**\n>     \n\n### Registering Your Application\n\nFirst, visit the Genius API Client management page and create an API client for your application. This will provide you with a **`client_id`** and a **`client_secret`** that you’ll use to identify your application to Genius. The **`redirect_uri`** is used for authenticating Genius users with your application. You can change it later. The API Client will belong to the user account signed in to Genius when it’s created.\n\n### Making Requests\n\nThe available endpoints are listed below in the resources section, along with embedded examples showing how they work and what they return.\n\nGenius uses OAuth2 for authentication. All API requests must be authenticated. There are plenty of libraries available to help with this part of your integration. There’s also a detailed guide below if you’re committed to implementing it yourself.\n\n- **Clojure**\n- **Cocoa & Cocoa Touch**\n- **Go**\n- **Haskell**\n- **Java**\n- **JavaScript**\n- **PHP**\n- **Python**\n- **.Net**\n- **Qt/C++**\n- **Ruby**\n- **Scala**\n\n# Resources\n\n## Annotations\n\nAn **annotation** is a piece of content about a part of a document. The document may be a *song* (hosted on Genius) or a *web page* (hosted anywhere). The part of a document that an annotation is attached to is called a *referent*.\n\nAnnotation data returned from the API includes both the substance of the annotation and the necessary information for displaying it in its original context.\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /annotations/:id\n\nData for a specific annotation.\n\n| **`id`** | ID of the annotation | \n| **`text_format`** | Format for text bodies related to the document. One or more of `dom`, `plain`, and `html`, separated by commas (defaults to `dom`). See details of each option here | \n\n#### POST /annotations\n\n**Requires scope: `create_annotation`**\n\nCreates a new annotation on a public web page. The returned value will be the new annotation object, in the same form as would be returned by `GET /annotation/:id` with the new annotation’s ID.\n\n```\nExample Payload:\n```\n```\n{\n  \"annotation\": {\n    \"body\": {\n      \"markdown\": \"hello **world!**\"\n    }\n  },\n  \"referent\": {\n    \"raw_annotatable_url\": \"http://seejohncode.com/2014/01/27/vim-commands-piping/\",\n    \"fragment\": \"execute commands\",\n    \"context_for_display\": {\n      \"before_html\": \"You may know that you can \",\n      \"after_html\": \" from inside of vim, with a vim command:\"\n    }\n  },\n  \"web_page\": {\n    \"canonical_url\": null,\n    \"og_url\": null,\n    \"title\": \"Secret of Mana\"\n  }\n}\n```\n|  |  | \n|  |  | \n|  |  | \n\n|  |  | \n\n| **`markdown`** Required | The text for the note, in markdown | \n\n| **`raw_annotatable_url`** Required | The original URL of the page | \n| **`fragment`** Required | The highlighted fragment | \n|  |  | \n\n| **`before_html`** | The HTML before the highlighted fragment (prefer up to 200 characters) | \n| **`after_html`** | The HTML after the highlighted fragment (prefer up to 200 characters) | \n\n| **`canonical_url`** | The `href` property of the `<link rel=\"canonical\">` tag on the page. Including it will help make sure newly created annotation appear on the correct page | \n| **`og_url`** | The `content` property of the `<meta property=\"og:url\">` tag on the page. Including it will help make sure newly created annotation appear on the correct page | \n| **`title`** | The title of the page | \n\n#### PUT /annotations/:id\n\n**Requires scope: `manage_annotation`**\n\nUpdates an annotation created by the authenticated user. Accepts the same parameters as `POST /annotation` above.\n\n#### DELETE /annotations/:id\n\n**Requires scope: `manage_annotation`**\n\nDeletes an annotation created by the authenticated user.\n\n#### PUT /annotations/:id/upvote\n\n**Requires scope: `vote`**\n\nVotes positively for the annotation on behalf of the authenticated user.\n\n#### PUT /annotations/:id/downvote\n\n**Requires scope: `vote`**\n\nVotes negatively for the annotation on behalf of the authenticated user.\n\n#### PUT /annotations/:id/unvote\n\n**Requires scope: `vote`**\n\nRemoves the authenticated user’s vote (up or down) for the annotation.\n\n## Referents\n\n**Referents** are the sections of a piece of content to which *annotations* are attached. Each referent is associated with a *web page* or a *song* and may have one or more annotations. Referents can be searched by the document they are attached to or by the user that created them.\n\nWhen a new annotation is created either a referent is created with it or that annotation is attached to an existing referent.\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /referents\n\nReferents by content item or user responsible for an included annotation.\n\nYou may pass only one of `song_id` and `web_page_id`, not both.\n\n| **`created_by_id`** | ID of a user to get referents for | \n| **`song_id`** | ID of a song to get referents for | \n| **`web_page_id`** | ID of a web page to get referents for | \n| **`text_format`** | Format for text bodies related to the document. One or more of `dom`, `plain`, and `html`, separated by commas (defaults to `dom`). See details of each option here | \n| **`per_page`** | Number of results to return per request | \n| **`page`** | Paginated offset, (e.g., `per_page=5&page=3` returns songs 11–15) | \n\n## Songs\n\nA **song** is a document hosted on Genius. It’s usually music lyrics.\n\nData for a song includes details about the document itself and information about all the *referents* that are attached to it, including the text to which they refer.\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /songs/:id\n\nData for a specific song.\n\n| **`id`** | ID of the song | \n| **`text_format`** | Format for text bodies related to the document. One or more of `dom`, `plain`, and `html`, separated by commas (defaults to `dom`). See details of each option here | \n\n## Artists\n\nAn **artist** is how Genius represents the creator of one or more *songs* (or other documents hosted on Genius). It’s usually a musician or group of musicians.\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /artists/:id\n\nData for a specific artist.\n\n| **`id`** | ID of the artist | \n| **`text_format`** | Format for text bodies related to the document. One or more of `dom`, `plain`, and `html`, separated by commas (defaults to `dom`). See details of each option here | \n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /artists/:id/songs\n\nDocuments (songs) for the artist specified. By default, 20 items are returned for each request.\n\n| **`id`** | ID of the artist. | \n| **`sort`** | `title` (default) or `popularity` | \n| **`per_page`** | Number of results to return per request | \n| **`page`** | Paginated offset, (e.g., `per_page=5&page=3` returns songs 11–15) | \n\n## Web Pages\n\nA **web page** is a single, publicly accessible page to which annotations may be attached. Web pages map 1-to-1 with unique, canonical URLs.\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /web\\_pages/lookup\n\nInformation about a web page retrieved by the page’s full URL (including protocol). The returned data includes Genius’s ID for the page, which may be used to look up associated referents with the `/referents` endpoint.\n\nData is only available for pages that already have at least one annotation.\n\nProvide as many of the following variants of the URL as possible:\n\n| **`raw_annotatable_url`** | The URL as it would appear in a browser | \n| **`canonical_url`** | The URL as specified by an appropriate `<link>` tag in a page's `<head>` | \n| **`og_url`** | The URL as specified by an `og:url` `<meta>` tag in a page's `<head>` | \n\n## Search\n\nThe **search** capability covers all content hosted on Genius (all *songs*).\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /search\n\nSearch documents hosted on Genius.\n\n| **`q`** | The term to search for | \n\n## Account\n\n**Account** information includes general contact information and Genius-specific details about a user.\n\n> api.genius.com/ Authorization: Bearer See details about using an access token in the authentication section below.\n\n#### GET /account\n\n**Requires scope: `me`**\n\nAccount information for the currently authenticated user.\n\n| **`text_format`** | Format for text bodies related to the document. One or more of `dom`, `plain`, and `html`, separated by commas (defaults to `dom`). See details of each option here | \n\n# Authentication\n\n> **Access for Apps Without Users**\n>\n> If your application doesn't include user-specific behaviors you can use the *client* access token associated with your API instead of tokens for authenticated users. These tokens are only valid for read-only endpoints that are not restricted by a required scope.\n>\n> You can get a client access token by clicking \"Generate Access Token\" on the API Client management page.\n\nGenius uses the OAuth2 standard for making API calls on behalf of individual users. Requests are authenticated with an **Access Token** sent in an HTTP header (or as a request parameter if you must).\n\nAll interaction with the API must be done over HTTPS.\n\n> An example request would look like this:\n\n> https://api.genius.com/oauth/authorize? client\\_id=YOUR\\_CLIENT\\_ID& redirect\\_uri=YOUR\\_REDIRECT\\_URI& scope=REQUESTED\\_SCOPE& state=SOME\\_STATE\\_VALUE& response\\_type=code\n\n### Getting an Access Token\n\nStart by directing a user of your application to Genius’s authentication page at `https://api.genius.com/oauth/authorize` with the following query parameters:\n\n- **`client_id`**: Your application’s Client ID, as listed on the API Client management page\n- **`redirect_uri`**: The URI Genius will redirect the user to after they’ve authorized your application; it must be the same as the one set for the API client on the management page\n- **`scope`**: The permissions your application is requesting as a space-separated list (see available scopes below)\n- **`state`**: A value that will be returned with the code redirect for maintaining arbitrary state through the authorization process\n- **`response_type`**: Always “code”\n\n> **More About State**\n>\n> One important use for this value is increased security—by including a unique, difficult to guess value (say, a hash of a user session value), potential attackers can be prevented from sending phony redirects to your app.\n\nOn the authentication page the user can choose to allow your application to access Genius on their behalf. They’ll be asked to sign in (or, if necessary, create an account) first. Then the user is redirected to `https://YOUR_REDIRECT_URI/?code=CODE&state=SOME_STATE_VALUE`.\n\nYour application can exchange the `code` query parameter from the redirect for an access token by making a `POST` request to `https://api.genius.com/oauth/token` with the following request body data:\n\n```\n{\n  \"code\": \"CODE_FROM_REDIRECT\",\n  \"client_id\": \"YOUR_CLIENT_ID\",\n  \"client_secret\": \"YOUR_CLIENT_SECRET\",\n  \"redirect_uri\": \"YOUR_REDIRECT_URI\",\n  \"response_type\": \"code\",\n  \"grant_type\": \"authorization_code\"\n}\n```\n- **`code`**: The `code` query parameter from the redirect to your `redirect_uri`\n- **`client_secret`**: Your application’s Client Secret, as listed on the API Client management page\n- **`grant_type`**: Aways “authorization\\_code”\n- **`client_id`**: As above\n- **`redirect_uri`**: As above\n- **`response_type`**: As above\n\nMost of these are the same values as used in the initial request.\n\n```\n{\n  \"access_token\": \"ACCESS_TOKEN\"\n}\n```\nThe response body will be an object with the token as the value for the `access_token` key. Save the token and use it to make requests on behalf of the authorizing user.\n\nAn alternative authentication flow is available for browser-based, client-only applications. *This mechanism is much less secure than the full code exchange process and should only be used by applications without a server or native platform to execute the full code flow.*\n\nWhere \"code\" is used as the `response_type` value in the instructions above, use `token`. Instead of being redirected with a code that your application exchanges for an access token, the user is redirected to `https://REDIRECT_URI/#access_token=ACCESS_TOKEN&state=STATE`. Extract the access token from the URL hash fragment and use it to make requests.\n\nWith the token response type, the user's access token is exposed in the browser, where it could be accessed by malicious JavaScript or otherwise intercepted much more easily than when it's only exchanged between servers. The client secret isn't used, so it's much easier for potential attackers to fake authorization requests. Don't use the token flow if you don't have to.\n\n### Available Scopes\n\nAccess tokens can only be used for resources that are covered by the scopes provided when they created. These are the available scopes and the endpoints they grant permission for:\n\n| Scope | Endpoints | \n|---|---|\n| `me` | `GET /account` | \n| `create_annotation` | `POST /annotations` | \n| `manage_annotation` | `PUT /annotations/:id` `DELETE /annotations/:id` | \n| `vote` | `PUT /annotations/:id/upvote` `PUT /annotations/:id/downvote` `PUT /annotations/:id/unvote` | \n\n### Using An Access Token\n\n```\nGET /some-endpoint HTTP/1.1\nUser-Agent: CompuServe Classic/1.22\nAccept: application/json\nHost: api.genius.com\nAuthorization: Bearer ACCESS_TOKEN\n```\nTo make authenticated requests with an access token, include it in an HTTP `Authorization` header preceded by the word “Bearer” and a space. For example, the value of the header could be `Bearer 1234tokentokentoken`.\n\nPassing the token in the authorization header is the preferred way to authenticate API requests. However, the API also supports providing the token as the `access_token` query parameter of a `GET` request or element of a `POST` body.\n\n# Response Format\n\n```\nGET https://api.genius.com/web_pages/lookup?canonical_url=http://example.com\n```\n```\n{\n  \"meta\": {\n    \"status\": 200\n  },\n  \"response\": {\n    \"web_page\": {\n      \"annotation_count\":7,\n      \"id\": 1480,\n      ...\n    }\n  }\n}\n```\nAll Genius API responses are JSON. Every JSON response has a `meta` field with a `status` value that is an integer representation of the HTTP status code for the response.\n\nFor successful requests, there is also a top-level `response` field which will be a nested object. For example, a request for details about annotations on a web page:\n\n### Errors\n\n```\nGET https://api.genius.com/apples\n```\n```\n{\n  \"meta\": {\n    \"status\": 404,\n    \"message\": \"Not found\"\n  }\n}\n```\nIf a request fails or errors (i.e. the `status` values is 4xx or 5xx). the `meta` field will also have a `message` value that is a string with details about the error. For example, a request to a non-existent API endpoint:\n\n### Text Formatting (`text_format` option)\n\n```\n{\n  \"plain\": \"A hilarious word!\",\n  \"html\": \"<p>A hilarious word!</p>\",\n  \"dom\": {\n    \"tag\": \"root\",\n    \"children\": [ {\n      \"tag\": \"p\",\n      \"children\": [ \"A hilarious word!\" ]\n    } ]\n  }\n}\n```\nMany API requests accept a `text_format` query parameter that can be used to specify how text content is formatted. The value for the parameter must be one or more of `plain`, `html`, and `dom`. The value returned will be an object with key-value pairs of formats and results:\n\n- **`plain`** is just plain text, no markup\n- **`html`** is a string of unescaped HTML suitable for rendering by a browser\n- **`dom`** is a nested object representing and HTML DOM hierarchy that can be used to programmatically present structured content",
+   "closed": "human check",
+   "final": "https://docs.genius.com/",
+   "links": [
+    [
+     "Manage Clients",
+     "http://genius.com/api-clients"
+    ],
+    [
+     "Support Forum",
+     "http://genius.com/api-support"
+    ],
+    [
+     "TOS",
+     "http://genius.com/static/terms"
+    ],
+    [
+     "clauth",
+     "https://github.com/pelle/clauth"
+    ],
+    [
+     "OAuth2Client",
+     "https://github.com/nxtbgthng/OAuth2Client"
+    ],
+    [
+     "OAuth2 for Go",
+     "https://github.com/golang/oauth2"
+    ],
+    [
+     "hoauth2",
+     "https://github.com/freizl/hoauth2"
+    ],
+    [
+     "Apache Oltu",
+     "http://oltu.apache.org/"
+    ],
+    [
+     "scribe-java",
+     "https://github.com/fernandezpablo85/scribe-java"
+    ],
+    [
+     "simple-oauth2",
+     "https://github.com/andreareginato/simple-oauth2"
+    ],
+    [
+     "Passport",
+     "http://passportjs.org/"
+    ],
+    [
+     "PHP-OAuth2",
+     "https://github.com/adoy/PHP-OAuth2"
+    ],
+    [
+     "rauth",
+     "https://github.com/litl/rauth"
+    ],
+    [
+     "sanction",
+     "https://github.com/demianbrecht/sanction"
+    ],
+    [
+     "Owin",
+     "http://www.nuget.org/packages/Microsoft.Owin.Security.OAuth"
+    ],
+    [
+     "O2",
+     "https://github.com/pipacs/o2"
+    ],
+    [
+     "OmniAuth",
+     "https://github.com/intridea/omniauth"
+    ],
+    [
+     "intridea/oauth2",
+     "https://github.com/intridea/oauth2"
+    ],
+    [
+     "Faraday + Faraday Middleware",
+     "https://github.com/lostisland/faraday_middleware"
+    ],
+    [
+     "play-silhouette",
+     "https://github.com/mohiva/play-silhouette"
+    ],
+    [
+     "markdown",
+     "https://help.github.com/articles/github-flavored-markdown/"
+    ]
+   ],
+   "jsonld": [],
+   "meta": {
+    "description": "Use our API and help build the world's greatest public knowledge project since Wikipedia",
+    "og:title": "Genius API Documentation",
+    "og:image": "https://assets.rapgenius.com/images/home_page/fb-logo-big.png",
+    "og:description": "Use our API and help build the world's greatest public knowledge project since Wikipedia",
+    "og:url": "https://docs.genius.com"
+   },
+   "shell": false,
+   "kind": "copy",
+   "seconds": 21.14,
+   "file": "004.md"
+  },
+  {
+   "n": 5,
+   "order": "read",
+   "url": "https://api.deezer.com/search/artist?q=Scorn&limit=3",
+   "ok": true,
+   "way": "http, JSON",
+   "status": 200,
+   "title": "",
+   "text": "{\"data\":[{\"id\":4268,\"name\":\"Scorn\",\"link\":\"https:\\/\\/www.deezer.com\\/artist\\/4268\",\"picture\":\"https:\\/\\/api.deezer.com\\/artist\\/4268\\/image\",\"picture_small\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/9e8e32a2bcb16e3e6b93c856541131bf\\/56x56-000000-80-0-0.jpg\",\"picture_medium\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/9e8e32a2bcb16e3e6b93c856541131bf\\/250x250-000000-80-0-0.jpg\",\"picture_big\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/9e8e32a2bcb16e3e6b93c856541131bf\\/500x500-000000-80-0-0.jpg\",\"picture_xl\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/9e8e32a2bcb16e3e6b93c856541131bf\\/1000x1000-000000-80-0-0.jpg\",\"nb_album\":37,\"nb_fan\":2688,\"radio\":true,\"tracklist\":\"https:\\/\\/api.deezer.com\\/artist\\/4268\\/top?limit=50\",\"type\":\"artist\"},{\"id\":369617632,\"name\":\"Scorn\",\"link\":\"https:\\/\\/www.deezer.com\\/artist\\/369617632\",\"picture\":\"https:\\/\\/api.deezer.com\\/artist\\/369617632\\/image\",\"picture_small\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/de406d70d82141e78482e8cd12587cf8\\/56x56-000000-80-0-0.jpg\",\"picture_medium\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/de406d70d82141e78482e8cd12587cf8\\/250x250-000000-80-0-0.jpg\",\"picture_big\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/de406d70d82141e78482e8cd12587cf8\\/500x500-000000-80-0-0.jpg\",\"picture_xl\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/de406d70d82141e78482e8cd12587cf8\\/1000x1000-000000-80-0-0.jpg\",\"nb_album\":19,\"nb_fan\":2,\"radio\":true,\"tracklist\":\"https:\\/\\/api.deezer.com\\/artist\\/369617632\\/top?limit=50\",\"type\":\"artist\"},{\"id\":369616852,\"name\":\"SCORN\",\"link\":\"https:\\/\\/www.deezer.com\\/artist\\/369616852\",\"picture\":\"https:\\/\\/api.deezer.com\\/artist\\/369616852\\/image\",\"picture_small\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/bcee4d334fc748d4bb546abbf6f6fb98\\/56x56-000000-80-0-0.jpg\",\"picture_medium\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/bcee4d334fc748d4bb546abbf6f6fb98\\/250x250-000000-80-0-0.jpg\",\"picture_big\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/bcee4d334fc748d4bb546abbf6f6fb98\\/500x500-000000-80-0-0.jpg\",\"picture_xl\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/artist\\/bcee4d334fc748d4bb546abbf6f6fb98\\/1000x1000-000000-80-0-0.jpg\",\"nb_album\":1,\"nb_fan\":9,\"radio\":true,\"tracklist\":\"https:\\/\\/api.deezer.com\\/artist\\/369616852\\/top?limit=50\",\"type\":\"artist\"}],\"total\":300,\"next\":\"https:\\/\\/api.deezer.com\\/search\\/artist?q=Scorn&limit=3&index=3\"}",
+   "closed": "",
+   "final": "https://api.deezer.com/search/artist?q=Scorn&limit=3",
+   "kind": "page",
+   "seconds": 0.34,
+   "file": "005.md"
+  }
+ ]
+}

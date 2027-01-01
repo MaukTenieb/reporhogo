@@ -1,0 +1,9 @@
+{
+ "url": "https://fr.wikipedia.org/",
+ "goal": "la date de naissance de Moebius",
+ "answer": "2012",
+ "steps": [
+  "go https://fr.wikipedia.org/wiki/Moebius",
+  "text #mwPw"
+ ]
+}

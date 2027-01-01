@@ -1,0 +1,53 @@
+{
+ "question": "l'année de parution du livre La Maison des feuilles babelio.com",
+ "asked": [
+  "l'année de parution du livre La Maison des feuilles babelio.com",
+  "l'année parution livre Maison feuilles babelio.com",
+  "Maison",
+  "Maison wikipedia",
+  "date de publication du livre Maison des feuilles sur babelio.com",
+  "année de sortie du livre Maison des feuilles sur babelio.com",
+  "quand est paru le livre Maison des feuilles sur babelio.com",
+  "date de parution de Maison des feuilles sur babelio.com"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Maison": "http",
+  "https://fr.wikipedia.org/wiki/Maison": "http",
+  "https://pypi.org/project/maison": "http + public API",
+  "https://www.npmjs.com/package/maison": "public index, neighbouring pages",
+  "https://www.babelio.com/livres/Danielewski-La-Maison-des-feuilles/12250": "Wayback Machine, copy of 20240304",
+  "https://www.babelio.com/livres/Danielewski-La-Maison-des-feuilles/12250/critiques": "Wayback Machine, copy of 20260106",
+  "https://www.furet.com/livres/la-maison-des-feuilles-9782757849101.html": "search extract",
+  "https://www.furet.com/livres/la-maison-des-feuilles-9782381960647.html": "search extract",
+  "https://www.denoel.fr/catalogue/la-maison-des-feuilles/9782207115367": "http",
+  "https://dictionary.cambridge.org/dictionary/french-english/maison": "chrome",
+  "https://www.senscritique.com/livre/la_maison_des_feuilles/367357/details": "http",
+  "https://www.letournepage.com/livre/la-maison-des-feuilles": "http",
+  "https://dictionnaire.lerobert.com/en/definition/maison": "http",
+  "https://www.eyrolles.com/Litterature/Livre/la-maison-des-feuilles-9782381960647": "http",
+  "https://en.wiktionary.org/wiki/Special:Search/maison": "http",
+  "https://en.wikipedia.org/wiki/Edna_Maison": "http",
+  "https://en.wikipedia.org/wiki/Jérémy_Maison": "http",
+  "https://www.babelio.com/livres-/maison-hantee/3915": "Wayback Machine, copy of 20251129",
+  "https://www.babelio.com/livres/Danielewski-La-maison-des-feuilles/12250": "Wayback Machine, copy of 20240304",
+  "https://www.denoel.fr/la-maison-d-edition": "http",
+  "https://dictionary.cambridge.org/dictionary/french-english/maison-close": "chrome",
+  "https://dictionary.cambridge.org/dictionary/french-english/maison-de-ferme": "chrome",
+  "https://dictionnaire.lerobert.com/en/definition/acheter-maison": "http",
+  "https://dictionnaire.lerobert.com/en/definition/acquerir-maison": "http",
+  "https://booknode.com/la_maison_des_feuilles_074080": "public index, Exa",
+  "https://mapassionleslivres.wordpress.com/2023/01/20/la-maison-des-feuilles-de-mark-z-danielewski": "http",
+  "https://labourseauxlivres.fr/products/9782757849101": "search extract",
+  "https://livrelecteur.wordpress.com/2019/08/31/la-maison-des-feuilles-mark-z-danielewski": "http"
+ },
+ "claims": [
+  {
+   "answer": "12/02/2015",
+   "quote": "Date de parution 12/02/2015",
+   "source": "https://www.furet.com/livres/la-maison-des-feuilles-9782757849101.html",
+   "way": "search extract"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

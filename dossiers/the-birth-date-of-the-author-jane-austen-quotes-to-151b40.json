@@ -1,0 +1,54 @@
+{
+ "question": "the birth date of the author Jane Austen quotes.toscrape.com",
+ "asked": [
+  "quand est né Jane Austen",
+  "birth date of Jane Austen author",
+  "fecha de nacimiento de Jane Austen",
+  "the birth date of the author Jane Austen",
+  "the birth date of the author Jane Austen quotes.toscrape.com",
+  "quand est la date de naissance de Jane Austen",
+  "date de naissance de Jane Austen en anglais",
+  "fecha de nacimiento de Jane Austen en español",
+  "birth date of the author Jane Austen",
+  "birth date of the author Jane Austen interview"
+ ],
+ "read": {
+  "https://id.loc.gov/rwo/agents/n79032879.html": "search extract",
+  "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article/579443516": "human check",
+  "https://amazon.com/wd/e/B000APWOKO": "http",
+  "https://www.bbc.com/news/business-23424289": "http",
+  "https://www.britannica.com/biography/Jane-Austen": "human check",
+  "https://en.wikipedia.org/wiki/Jane_Austen_in_popular_culture": "http",
+  "https://www.abc.net.au/news/2025-12-16/this-day-in-history-jane-austen-250th-birthday/106143026": "http",
+  "http://www.britannica.com/biography/When-and-where-was-Jane-Austen-born": "human check",
+  "https://www.biography.com/authors-writers/jane-austen": "http",
+  "https://www.npr.org/transcripts/nx-s1-5430394": "http",
+  "https://en.wikipedia.org/wiki/Persuasion_%28novel%29": "http",
+  "https://orlando.cambridge.org/profiles/austja": "public index, neighbouring pages",
+  "https://commonslibrary.parliament.uk/research-briefings/cdp-2025-0240": "human check",
+  "https://janeaustensociety.org.uk/jane-austen/biography": "Wayback Machine, copy of 20250719",
+  "https://fr.wikipedia.org/wiki/Jane_Austen": "http",
+  "https://fr.wikipedia.org/wiki/Raison_et_Sentiments": "http",
+  "https://www.nationalgeographicla.com/historia/2024/12/quien-fue-jane-austen-4-datos-esenciales-sobre-la-autora-de-orgullo-y-prejuicio": "http",
+  "https://www.bbc.co.uk/history/historic_figures/austen_jane.shtml": "http",
+  "https://www.bis-sorbonne.fr/mediabis-hub/les-250-ans-de-la-naissance-de-jane-austen-bibliographie": "http",
+  "https://fundacionhispanobritanica.org/jane-austen/": "http",
+  "https://janeausten.co.uk/": "http",
+  "https://catalogue.bnf.fr/ark:/12148/cb118896036.public": "Wayback Machine, copy of 20250924",
+  "https://janeausten.org.es/biografia": "http",
+  "https://www.latimes.com/health/la-he-jane-smiley-interview-20151017-story.html": "http",
+  "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/236491": "too many requests (429)",
+  "https://www.history.com/this-day-in-history/december-16/jane-austens-birthday": "http",
+  "http://janeausten.org.es/": "http",
+  "http://www.westminster-abbey.org/abbey-commemorations/commemorations/jane-austen": "http"
+ },
+ "claims": [
+  {
+   "answer": "December 16, 1775",
+   "quote": "Celebrated English novelist Jane Austen is born on December 16, 1775, the seventh of eight children of a clergyman in a country village in Hampshire, England.",
+   "source": "https://www.history.com/this-day-in-history/december-16/jane-austens-birthday",
+   "way": "http"
+  }
+ ],
+ "visits": 1
+}

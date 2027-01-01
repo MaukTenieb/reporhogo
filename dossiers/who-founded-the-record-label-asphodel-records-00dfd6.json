@@ -1,0 +1,41 @@
+{
+ "question": "Who founded the record label Asphodel Records?",
+ "asked": [
+  "Who founded the record label Asphodel Records?",
+  "founded record label Asphodel Records",
+  "Asphodel Records",
+  "Asphodel Records wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Asphodel_Records": "http",
+  "https://fr.wikipedia.org/wiki/Asphodel_Records": "empty",
+  "https://www.factmag.com/2015/10/20/asphodel-records": "http",
+  "https://m.famousfix.com/wiki/Asphodel_Records": "search extract",
+  "https://medium.com/dancing-about-architecture/escape-velocity-naut-humon-and-asphodel-records-b1bd3f4fbb7e": "search extract",
+  "https://brand.com/brandpedia/asphodel-records": "http",
+  "https://record.club/labels/asphodel": "public index, Exa",
+  "https://codexery.com/inventors-of-musical-instruments/e/inventors-of-musical-instruments/naut-humon": "http",
+  "https://disquiet.com/1997/04/30/asphodel-erik-gilbert": "http",
+  "https://www.factmag.com/2015/10/20/asphodel-records/": "http",
+  "https://www.wikidata.org/wiki/Q3625308": "http",
+  "https://musicbrainz.org/label/c1daac89-9b64-4d35-8a41-1f6cae8e0519": "search extract",
+  "https://www.latimes.com/archives/la-xpm-2002-mar-01-et-scratch1-story.html": "http",
+  "https://www.musicbusinessworldwide.com/essential-usa-launch-new-york": "http"
+ },
+ "claims": [
+  {
+   "answer": "Mitzi Johnson and Naut Humon",
+   "quote": "Asphodel Records, also referred to as Asphodel Ltd, was an independent record label based in San Francisco and founded in 1992 by musician Mitzi Johnson and Naut Humon.",
+   "source": "https://brand.com/brandpedia/asphodel-records",
+   "way": "http"
+  },
+  {
+   "answer": "Mitzi Johnson and Naut Humon",
+   "quote": "Asphodel Ltd (a.k.a. Asphodel Records) was a San Francisco-based independent record label founded by musician Mitzi Johnson and Naut Humon in 1992.",
+   "source": "https://record.club/labels/asphodel",
+   "way": "public index, Exa"
+  }
+ ],
+ "visits": 1,
+ "form": 2
+}

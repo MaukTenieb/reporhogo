@@ -1,0 +1,9 @@
+{
+ "url": "https://github.com/",
+ "goal": "the number of stars of the repository trafilatura",
+ "answer": "10",
+ "steps": [
+  "go https://github.com/nchapman/trafilatura-rs",
+  "text #repos-split-pane-content > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(6) > div:nth-child(2) > div:nth-child(2)"
+ ]
+}

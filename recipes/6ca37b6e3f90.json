@@ -1,0 +1,9 @@
+{
+ "url": "https://books.toscrape.com/",
+ "goal": "the number of copies in stock of the book Sharp Objects",
+ "answer": "20",
+ "steps": [
+  "go https://books.toscrape.com/catalogue/sharp-objects_997/index.html",
+  "text #content_inner > article:nth-child(1) > div:nth-child(1)"
+ ]
+}

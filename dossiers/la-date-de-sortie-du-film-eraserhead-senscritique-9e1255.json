@@ -1,0 +1,59 @@
+{
+ "question": "la date de sortie du film Eraserhead senscritique.com",
+ "asked": [
+  "la date de sortie du film Eraserhead senscritique.com",
+  "sortie film Eraserhead senscritique.com",
+  "Eraserhead",
+  "Eraserhead wikipedia",
+  "date de sortie du film Eraserhead sur senscritique.com",
+  "Eraserhead sortie film critique senscritique.com",
+  "date de sortie Eraserhead senscritique.com critique",
+  "informations sur la sortie du film Eraserhead sur senscritique.com"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Eraserhead": "http",
+  "https://fr.wikipedia.org/wiki/Eraserhead": "http",
+  "https://pypi.org/project/eraserhead": "http",
+  "https://www.npmjs.com/package/eraserhead": "public API",
+  "https://www.senscritique.com/liste/david_lynch_chronologique/4023959": "http",
+  "https://www.senscritique.com/liste/Body_Horror/733844": "http",
+  "https://www.criterion.com/films/28382-eraserhead": "public index, Exa",
+  "https://www.rottentomatoes.com/m/eraserhead": "http",
+  "https://www.imdb.com/title/tt0074486/": "search extract",
+  "https://www.youtube.com/watch?v=7GrFfkNvMU4": "chrome",
+  "https://catalog.afi.com/Catalog/moviedetails/56103": "search extract",
+  "https://catalog.afi.com/Film/56103-ERASERHEAD": "public index, Exa",
+  "https://filmcolossus.com/eraserhead-1977-explained": "http",
+  "https://news.google.com/rss/articles/CBMiakFVX3lxTFAxbWJ0M0U3cUJPWEdZR1JuTTNjMEJNbjJ0VzRhYUpyU21tVWFnMHRtQUR6aHY2TWJhRHEwUFNDbjJ4OV9PdkRKYkcwc2luLXlBcXVLd3VXV2ZNb2RlaDI4QktNQm1fRTRDb3c?oc=5": "chrome",
+  "https://en.wikipedia.org/wiki/Eraserheads": "http",
+  "https://web.archive.org/web/20160330100145/http://bbfc.co.uk/releases/eraserhead-1": "http",
+  "https://the-numbers.com/movies/1977/0ERHE.php": "Wayback Machine, copy of 20260112",
+  "https://www.criterion.com/current/posts/3295-i-see-myself-eraserhead": "public index, Exa",
+  "https://en.wikipedia.org/wiki/Eraserhead?oldid=1060520566": "http",
+  "https://cinedweller.com/movie/eraserhead-labyrinth-man-la-critique-du-film/": "http",
+  "https://www.the-numbers.com/movie/Eraserhead": "http",
+  "https://www.youtube.com/watch?v=SK1_ddafzVc": "chrome",
+  "https://www.youtube.com/watch?v=UC0a8rvStGE": "chrome",
+  "https://podcasts.apple.com/us/podcast/the-spectator-film-podcast/id1437108791?i=1000444250550": "empty",
+  "https://filmcolossus.com/tag/eraserhead-1977/": "http",
+  "https://www.senscritique.com/film/eraserhead/362236": "http",
+  "https://www.critique-film.fr/eraserhead": "http",
+  "https://www.senscritique.com/liste/Top_films_1977/373526": "http"
+ },
+ "claims": [
+  {
+   "answer": "3 February 1978",
+   "quote": "88 mins | [Experimental](https://catalog.afi.com/Search?searchField=Genre&searchText=Experimental) | [3 February 1978](https://catalog.afi.com/Search?searchField=ReleaseDate&searchText=3%20February%201978&SortType=sortByRelevance) #### Cast: ... Physical",
+   "source": "https://catalog.afi.com/Catalog/moviedetails/56103",
+   "way": "search extract"
+  },
+  {
+   "answer": "23 mai 2025",
+   "quote": "Sortie le 23 mai 2025",
+   "source": "https://www.youtube.com/watch?v=SK1_ddafzVc",
+   "way": "chrome"
+  }
+ ],
+ "visits": 1,
+ "form": 3
+}

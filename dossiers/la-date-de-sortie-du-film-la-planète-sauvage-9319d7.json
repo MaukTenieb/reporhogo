@@ -1,0 +1,89 @@
+{
+ "question": "la date de sortie du film La Planète sauvage",
+ "asked": [
+  "la date de sortie du film La Planète sauvage",
+  "sortie film Planète sauvage",
+  "La Planète sauvage",
+  "La Planète sauvage wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/La_Planète_sauvage": "http",
+  "https://fr.wikipedia.org/wiki/La_Planète_sauvage": "http",
+  "https://www.unifrance.org/film/10011/la-planete-sauvage": "search extract",
+  "http://www.cineanimation.fr/film/la-planete-sauvage": "http",
+  "https://www.pathe.fr/films/la-planete-sauvage-51724": "public index, neighbouring pages",
+  "https://www.allocine.fr/film/fichefilm_gen_cfilm=99637.html": "http",
+  "https://www.afca.asso.fr/ressources/repertoire-cinema-animation/534,La-Planete-sauvage": "http",
+  "http://www.metafilter.com/mefi/56910": "search extract",
+  "https://www.planetesauvage.com/cgv": "http",
+  "https://www.larousse.fr/encyclopedie/film/la_Plan%C3%A8te_sauvage/7769": "http",
+  "https://www.premiere.fr/film/La-planete-sauvage": "search extract",
+  "https://timepilot.co/film/la-planete-sauvage": "public index, Exa",
+  "https://www.radiofrance.fr/franceculture/la-planete-sauvage-comment-ce-film-de-science-fiction-francais-a-revolutionne-le-cinema-d-animation-2815329": "http",
+  "https://programmetv.ouest-france.fr/film/animation/la-planete-sauvage-c51123": "public index, Exa"
+ },
+ "claims": [
+  {
+   "answer": "1973",
+   "quote": "ie | | Genre | Animation Aventures Science-fiction | | Durée | 72 minutes | | Sortie | 1973 | Pour plus de détails, voir Fiche technique et Distribution.",
+   "source": "https://fr.wikipedia.org/wiki/La_Planète_sauvage",
+   "way": "http"
+  },
+  {
+   "answer": "6 décembre 1973",
+   "quote": "es ### Date de sortie en France 6 décembre 1973 ### Pays d'origine France : sortie le 6 décembre 1973 Tchéquie : sortie le 6 décembre 1973 ### Réalisation",
+   "source": "http://www.cineanimation.fr/film/la-planete-sauvage",
+   "way": "http"
+  },
+  {
+   "answer": "30/07/2021",
+   "quote": "Date de sortie Blu-ray 04/11/2009 Date de sortie VOD 30/07/2021 Type de film Long métrage Secrets de tournage",
+   "source": "https://www.allocine.fr/film/fichefilm_gen_cfilm=99637.html",
+   "way": "http"
+  },
+  {
+   "answer": "1973",
+   "quote": "Sylvie Lenoir, Jean Valmont - **Pays :** France et Tchécoslovaquie - **Date de sortie :** 1973 - **Son :** couleurs - **Durée :** 1 h 12 - **Prix :** Prix spéci",
+   "source": "https://www.larousse.fr/encyclopedie/film/la_Plan%C3%A8te_sauvage/7769",
+   "way": "http"
+  },
+  {
+   "answer": "6 décembre 1973",
+   "quote": "La planète sauvage (1973), un film de René Laloux # La planète sauvage |Date de sortie |6 décembre 1973 | | --- | --- | |Durée |72 mn | |Réalisé par |[René La",
+   "source": "https://www.premiere.fr/film/La-planete-sauvage",
+   "way": "search extract"
+  },
+  {
+   "answer": "06 Dec 1973",
+   "quote": "émas Pathé # La Planète sauvage 4 1h12 Animation / Drame / Science fiction Release date : 06 Dec 1973 With Jean Valmont, Jennifer Drake, Sylvie Lenoir by René L",
+   "source": "https://www.pathe.fr/films/la-planete-sauvage-51724",
+   "way": "public index, neighbouring pages"
+  },
+  {
+   "answer": "6 déc. 1973",
+   "quote": "Roland Topor - René Laloux - Stefan Wul ## Informations techniques Dates de sortie 1. 6 déc. 1973 🇫🇷 France Au cinéma 2. 1 mai 2024 🇫🇷 France Reprise Voi",
+   "source": "https://timepilot.co/film/la-planete-sauvage",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "06 décembre 1973",
+   "quote": "résumé La planète sauvage : résumé # La planète sauvage De René Laloux Date de sortie 06 décembre 1973 Année de production 1973 Les Draags vivent sur une",
+   "source": "https://programmetv.ouest-france.fr/film/animation/la-planete-sauvage-c51123",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "1973",
+   "quote": "ndtrack \\[edit\\] | La Planète Sauvage | | |---|---| | Film score by | | | Released | 1973 | | Genres | | | Length | 38:53 | | Label | DC Recordings |",
+   "source": "https://en.wikipedia.org/wiki/La_Planète_sauvage",
+   "way": "http"
+  },
+  {
+   "answer": "6 DECEMBRE 1973",
+   "quote": "La Planète sauvage # *La Planète sauvage* SORTIE LE 6 DECEMBRE 1973 RESSORTIE LE 1er MAI 2024 ## De : René Laloux **Tec",
+   "source": "https://www.afca.asso.fr/ressources/repertoire-cinema-animation/534,La-Planete-sauvage",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

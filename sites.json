@@ -1,0 +1,6577 @@
+{
+"20kbps.net": {
+"at": 1798798651,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"ableton.com": {
+"at": 1798806430,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"academic.oup.com": {
+"at": 1798623466,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"actudujour.fr": {
+"at": 1798806421,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"adroite.org": {
+"at": 1798792849,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"agentgid.com": {
+"at": 1798718100,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"way": "http"
+},
+"agentready.co": {
+"at": 1798806453,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"agier.blogspot.com": {
+"at": 1798793707,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"agorha.inha.fr": {
+"at": 1798719272,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"ahdictionary.com": {
+"at": 1798734403,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"alberteinstein.com": {
+"at": 1798717560,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"alchetron.com": {
+"at": 1798747950,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"allmedianetwork.helprace.com": {
+"at": 1798730349,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": ""
+},
+"allthatsinteresting.com": {
+"at": 1798622974,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"alpharetta.com": {
+"at": 1798624573,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"amazon.com": {
+"at": 1798623467,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"way": "http"
+},
+"amzn.to": {
+"at": 1798624789,
+"closed": "",
+"seconds": 2.8,
+"twins": {},
+"way": "http"
+},
+"andrei-tarkovsky.com": {
+"at": 1798792305,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"angular.dev": {
+"at": 1798768573,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"api-docs.letterboxd.com": {
+"at": 1798735065,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"api.deezer.com": {
+"at": 1798798370,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http, JSON"
+},
+"api.github.com": {
+"at": 1798626186,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http, JSON"
+},
+"api.listenbrainz.org": {
+"at": 1798798276,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"v": 2,
+"way": "http, JSON"
+},
+"api.marginalia.nu": {
+"at": 1798795784,
+"closed": "",
+"seconds": 40.5,
+"twins": {},
+"v": 2,
+"way": "same subject, mauktenieb.github.io, orcid.org, mauktenieb.bandcamp.com"
+},
+"api.market": {
+"at": 1798795756,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"api.pullpush.io": {
+"at": 1798626185,
+"closed": "human check",
+"seconds": 0.3,
+"twins": {},
+"way": ""
+},
+"api.rss2json.com": {
+"at": 1798717044,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http, text"
+},
+"api.sh": {
+"at": 1798795756,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"api.the-numbers.com": {
+"at": 1798624898,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"api2.marginalia-search.com": {
+"at": 1798795756,
+"closed": "",
+"seconds": 12.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"apify.com": {
+"at": 1798734394,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"apirank.dev": {
+"at": 1798734396,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"way": "http"
+},
+"apis.io": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"apiseekly.com": {
+"at": 1798793070,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"apnews.com": {
+"at": 1798772025,
+"closed": "human check",
+"learned": 1798772126,
+"lv": 5,
+"seconds": 21.9,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"app.anysite.io": {
+"at": 1798734393,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"app.postbox.so": {
+"at": 1798794028,
+"closed": "human check",
+"seconds": 33.0,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"appgradeo.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"apple.stackexchange.com": {
+"at": 1798623181,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"apps.apple.com": {
+"at": 1798806944,
+"closed": "",
+"seconds": 4.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"archive.is": {
+"at": 1798624899,
+"closed": "human check",
+"seconds": 1.7,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"archive.org": {
+"at": 1798806947,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"ardour.org": {
+"at": 1798807181,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"artsandculture.google.com": {
+"at": 1798800884,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"arxiv.org": {
+"at": 1798806946,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"ashvainfo.co.in": {
+"at": 1798795808,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"astralcodexten.substack.com": {
+"at": 1798770357,
+"closed": "",
+"learned": 1798771755,
+"lv": 5,
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"audio.com": {
+"at": 1798623086,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": "public index, Exa"
+},
+"aur.archlinux.org": {
+"at": 1798718228,
+"closed": "",
+"seconds": 2.3,
+"twins": {},
+"way": "http"
+},
+"babeliobaby.com": {
+"at": 1798730593,
+"closed": "",
+"seconds": 21.0,
+"twins": {},
+"way": "same subject, en.wikipedia.org, www.bbc.com, www.nature.com"
+},
+"baltimorebookfest.com": {
+"at": 1798793993,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"bandcamp.com": {
+"at": 1798730356,
+"closed": "",
+"hunted": 1798730570,
+"routes": [],
+"seconds": 12.9,
+"twins": {},
+"way": "http"
+},
+"becoming.press": {
+"at": 1798720765,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"beets.readthedocs.io": {
+"at": 1798626705,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"beta.dol.gov": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"bigeducationape.blogspot.com": {
+"at": 1798791624,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"billetterie.centrepompidou.fr": {
+"at": 1798800890,
+"closed": "",
+"seconds": 2.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"bitwig.com": {
+"at": 1798790497,
+"closed": "",
+"seconds": 1.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"bleep.com": {
+"at": 1798791463,
+"closed": "",
+"seconds": 29.2,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"blog.cryptographyengineering.com": {
+"at": 1798722448,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"blog.imranghory.org": {
+"at": 1798717044,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"blog.pypi.org": {
+"at": 1798718226,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"way": "http"
+},
+"blog.python.org": {
+"at": 1798718100,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"blog.urvilag.hu": {
+"at": 1798734758,
+"closed": "",
+"seconds": 4.4,
+"twins": {},
+"way": "http"
+},
+"blogs.msdn.com": {
+"at": 1798624573,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"board.it.metin2.gameforge.com": {
+"at": 1798722449,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"boardgamegeek.com": {
+"at": 1798768762,
+"closed": "human check",
+"learned": 1798772100,
+"lv": 5,
+"routes": [
+{
+"at": "2027-01-01",
+"proof": "https://boardgamegeek.com/boardgame/174430/gloomhaven",
+"route": "https://api.theboardgamedb.com/v1/search?q={1}",
+"source": "https://theboardgamedb.com/blog/boardgamegeek-api-alternatives"
+}
+],
+"seconds": 23.4,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"books.apple.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"books.google.com": {
+"at": 1798719273,
+"closed": "",
+"seconds": 2.7,
+"twins": {},
+"way": "http"
+},
+"books.toscrape.com": {
+"at": 1798769454,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"boomkat.com": {
+"learned": 1798791768,
+"lv": 5,
+"twins": {}
+},
+"boswellbooks.com": {
+"at": 1798623583,
+"closed": "",
+"seconds": 2.9,
+"twins": {},
+"way": "http"
+},
+"boutique.centrepompidou.fr": {
+"at": 1798800886,
+"closed": "",
+"seconds": 2.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"bpbhs.com": {
+"at": 1798624241,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"brainwashed.com": {
+"at": 1798794024,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"brand.com": {
+"at": 1798721965,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"brockhaus.de": {
+"at": 1798719272,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"browser-use.com": {
+"at": 1798730350,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"bsky.app": {
+"at": 1798806951,
+"closed": "",
+"seconds": 3.5,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"bugs.launchpad.net": {
+"at": 1798623183,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"way": "http"
+},
+"bytetools.bytevancer.com": {
+"at": 1798734398,
+"closed": "human check",
+"seconds": 8.5,
+"twins": {},
+"way": "public index, Exa"
+},
+"ca.finance.yahoo.com": {
+"at": 1798623025,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"ca.wikipedia.org": {
+"at": 1798792838,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"canon.whisper.security": {
+"at": 1798806453,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"careers.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 1.9,
+"twins": {},
+"way": ""
+},
+"catalog.afi.com": {
+"at": 1798717832,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"catalogue.bnf.fr": {
+"at": 1798792841,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"catalogue.bpi.fr": {
+"at": 1798719274,
+"closed": "",
+"seconds": 3.5,
+"twins": {},
+"way": "http"
+},
+"centrepompidou.fr": {
+"at": 1798800887,
+"closed": "",
+"seconds": 4.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"chaindlk.com": {
+"at": 1798794002,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"checkrss.com": {
+"at": 1798734393,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"chouxdesiam.hautetfort.com": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"chrome-stats.com": {
+"at": 1798791916,
+"closed": "human check",
+"seconds": 10.4,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"codeberg.org": {
+"at": 1798768744,
+"closed": "",
+"seconds": 5.8,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"codexery.com": {
+"at": 1798625126,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"collection.centrepompidou.fr": {
+"at": 1798800900,
+"closed": "",
+"seconds": 11.8,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"collections.louvre.fr": {
+"at": 1798806944,
+"closed": "",
+"seconds": 4.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"commons.wikimedia.org": {
+"at": 1798624241,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"commonslibrary.parliament.uk": {
+"at": 1798623466,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"community.ardour.org": {
+"at": 1798807181,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"community.metabrainz.org": {
+"at": 1798626705,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"comptoir.org": {
+"at": 1798792599,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"concordbookshop.com": {
+"at": 1798623581,
+"closed": "human check",
+"seconds": 0.4,
+"twins": {},
+"way": ""
+},
+"connect-api.veetal.app": {
+"at": 1798730351,
+"closed": "",
+"seconds": 2.4,
+"twins": {},
+"way": "http"
+},
+"context7.com": {
+"at": 1798627256,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http, text"
+},
+"copilot.com": {
+"at": 1798623024,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"cors.dev": {
+"at": 1798735064,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"cosine.club": {
+"at": 1798798651,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"cratealmanac.com": {
+"at": 1798791209,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"crates.io": {
+"at": 1798768575,
+"closed": "",
+"seconds": 2.6,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"crawl4ai.com": {
+"at": 1798722622,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"crawlora.net": {
+"at": 1798734381,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"crawlpilot.tech": {
+"at": 1798623581,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http, text"
+},
+"creativecommons.org": {
+"at": 1798624241,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"creditonline.hu": {
+"at": 1798734480,
+"closed": "human check",
+"seconds": 19.5,
+"twins": {},
+"way": ""
+},
+"cyclesaudio.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"daily.bandcamp.com": {
+"at": 1798794064,
+"closed": "",
+"seconds": 38.0,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"daily.redbullmusicacademy.com": {
+"at": 1798793996,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"data.census.gov": {
+"at": 1798624105,
+"closed": "",
+"seconds": 5.0,
+"twins": {},
+"way": "chrome"
+},
+"data.imdb.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"de.m.wikipedia.org": {
+"at": 1798800890,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"de.wikipedia.com": {
+"at": 1798721122,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"de.wikipedia.org": {
+"at": 1798794002,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"dedona.wordpress.com": {
+"at": 1798792729,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"deepwiki.com": {
+"at": 1798730351,
+"closed": "too many requests (429)",
+"seconds": 2.6,
+"twins": {},
+"way": ""
+},
+"demo.playwright.dev": {
+"at": 1798769249,
+"closed": "",
+"seconds": 23.8,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"deplog.dev": {
+"at": 1798718100,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"deps.dev": {
+"at": 1798718101,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"way": "chrome"
+},
+"dev.to": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"developer.mozilla.org": {
+"at": 1798768573,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"developer.nytimes.com": {
+"at": 1798730578,
+"closed": "",
+"seconds": 8.2,
+"twins": {},
+"way": "chrome"
+},
+"dictionary.cambridge.org": {
+"at": 1798734407,
+"closed": "",
+"seconds": 4.4,
+"twins": {},
+"way": "chrome"
+},
+"dictionnaire.lerobert.com": {
+"at": 1798623247,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"way": "http"
+},
+"digital.utsc.utoronto.ca": {
+"at": 1798734395,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"digitalintelligence.review": {
+"at": 1798721194,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"dipitylitmag.substack.com": {
+"at": 1798793702,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"discogs.com": {
+"learned": 1798791126,
+"lv": 5,
+"twins": {}
+},
+"discourse.ardour.org": {
+"at": 1798807181,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"disquiet.com": {
+"at": 1798721965,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"djolive.bandcamp.com": {
+"at": 1798794060,
+"closed": "",
+"seconds": 57.8,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"djolive.substack.com": {
+"at": 1798793992,
+"closed": "human check",
+"seconds": 19.2,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"doc.rust-lang.org": {
+"at": 1798768739,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"docs.djangoproject.com": {
+"at": 1798772327,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"docs.genius.com": {
+"at": 1798730349,
+"closed": "human check",
+"learned": 1798798445,
+"lv": 6,
+"seconds": 0.4,
+"twins": {},
+"way": ""
+},
+"docs.github.com": {
+"at": 1798768574,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"docs.paywithlocus.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"docs.piloterr.com": {
+"at": 1798768056,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"docs.pypi.org": {
+"at": 1798718100,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"docs.python.org": {
+"at": 1798768740,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"docs.qmk.fm": {
+"at": 1798795808,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"docs.webrouter.net": {
+"at": 1798627747,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"doi.org": {
+"at": 1798806954,
+"closed": "",
+"seconds": 4.8,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"downloads.bitwig.com": {
+"at": 1798807178,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"dvd.ign.com": {
+"at": 1798624901,
+"closed": "",
+"seconds": 3.5,
+"twins": {},
+"way": "chrome"
+},
+"earlymanhattan.tumblr.com": {
+"at": 1798624312,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"echanges.dila.gouv.fr": {
+"at": 1798626187,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"way": "http"
+},
+"ecosystempulse.dev": {
+"at": 1798718226,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"edgeservices.bing.com": {
+"at": 1798730580,
+"closed": "",
+"seconds": 3.4,
+"twins": {},
+"way": "chrome"
+},
+"editions.bnf.fr": {
+"at": 1798719159,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"editionsdelga.fr": {
+"at": 1798792848,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"editorial.rottentomatoes.com": {
+"at": 1798719877,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"eguens.com": {
+"at": 1798806421,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"einstein-website.de": {
+"at": 1798717561,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "http"
+},
+"einsteinpapers.press.princeton.edu": {
+"at": 1798717560,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"electronicmusic.fandom.com": {
+"at": 1798623246,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": ""
+},
+"embed.letterboxd.com": {
+"at": 1798730349,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": ""
+},
+"en.langenscheidt.com": {
+"at": 1798721194,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"en.m.wikipedia.org": {
+"at": 1798806942,
+"closed": "",
+"seconds": 3.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"en.wikipedia.org": {
+"at": 1798807183,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"en.wiktionary.org": {
+"at": 1798747950,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"way": "http"
+},
+"english.elpais.com": {
+"at": 1798717560,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": "public index, Exa"
+},
+"ephemeralnewyork.wordpress.com": {
+"at": 1798624311,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"es.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 2.3,
+"twins": {},
+"way": "public index, Parallel"
+},
+"es.wikipedia.org": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"everything2.com": {
+"at": 1798806964,
+"closed": "",
+"seconds": 18.1,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"exa.ai": {
+"at": 1798794032,
+"closed": "too many requests (429)",
+"seconds": 37.7,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"example.com": {
+"at": 1798800633,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"explore.band": {
+"at": 1798791880,
+"closed": "",
+"seconds": 2.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"extracto.cloud": {
+"at": 1798798847,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"ezfindhistory.com": {
+"at": 1798624311,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"faroutmagazine.co.uk": {
+"at": 1798792324,
+"closed": "human check",
+"learned": 1798791143,
+"lv": 5,
+"seconds": 19.6,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"feeder.co": {
+"at": 1798798632,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"fetchsmith.com": {
+"at": 1798734390,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"finance.yahoo.com": {
+"at": 1798722448,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"flamingpablum.com": {
+"at": 1798624573,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"fondamentaux.org": {
+"at": 1798627257,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"way": "http"
+},
+"formulae.brew.sh": {
+"at": 1798772328,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"forum.ableton.com": {
+"at": 1798806429,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"forumstadtpark.at": {
+"at": 1798720765,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"way": "http"
+},
+"fr.groovecollector.com": {
+"at": 1798791214,
+"closed": "",
+"seconds": 6.3,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"fr.gw2ru.com": {
+"at": 1798622975,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "http"
+},
+"fr.m.wikipedia.org": {
+"at": 1798806946,
+"closed": "",
+"seconds": 4.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"fr.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 1.8,
+"twins": {},
+"way": ""
+},
+"fr.wikipedia.org": {
+"at": 1798807184,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"fr.wikiquote.org": {
+"at": 1798792818,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"fr.wiktionary.org": {
+"at": 1798624311,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"francearchives.gouv.fr": {
+"at": 1798719184,
+"closed": "",
+"seconds": 26.7,
+"twins": {},
+"way": "http"
+},
+"fshy.ajam.dev": {
+"at": 1798768055,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"fundacionhispanobritanica.org": {
+"at": 1798623565,
+"closed": "",
+"seconds": 2.6,
+"twins": {},
+"way": "http"
+},
+"genius.com": {
+"at": 1798799133,
+"closed": "human check",
+"hunted": 1798730343,
+"learned": 1798797881,
+"live": {
+"at": "2027-01-01",
+"from": "MusicBrainz, ListenBrainz, Deezer"
+},
+"lv": 6,
+"seconds": 41.5,
+"twins": {},
+"v": 2,
+"way": "record of the same identifier, Wikidata Q304675"
+},
+"getmusic.fm": {
+"at": 1798730573,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"gist.github.com": {
+"at": 1798734381,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"git.tricoteuses.fr": {
+"at": 1798626187,
+"closed": "human check",
+"seconds": 1.8,
+"twins": {},
+"way": ""
+},
+"github.com": {
+"at": 1798806946,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"gitlab.com": {
+"at": 1798768769,
+"closed": "",
+"seconds": 30.6,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"glama.ai": {
+"at": 1798734394,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"go.dev": {
+"at": 1798772328,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"gologin.com": {
+"at": 1798734380,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"groove.de": {
+"at": 1798730575,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"way": "http"
+},
+"guides.lib.purdue.edu": {
+"at": 1798734395,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"guides.library.georgetown.edu": {
+"at": 1798734395,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"hacker-news.penportal.net": {
+"at": 1798721425,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"hackerneue.com": {
+"at": 1798721424,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": "public index, Exa"
+},
+"hashcat.net": {
+"at": 1798623182,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"help.ableton.com": {
+"at": 1798790517,
+"closed": "human check",
+"seconds": 15.1,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"help.imdb.com": {
+"at": 1798730350,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"help.researchgate.net": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"help.vimeo.com": {
+"at": 1798795756,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"historyofsound.com": {
+"at": 1798747953,
+"closed": "",
+"seconds": 4.0,
+"twins": {},
+"way": "http"
+},
+"hn.algolia.com": {
+"at": 1798721436,
+"closed": "",
+"seconds": 12.5,
+"twins": {},
+"way": "chrome"
+},
+"hordalek.substack.com": {
+"at": 1798734410,
+"closed": "human check",
+"hunted": 1798734379,
+"seconds": 50.3,
+"twins": {},
+"way": "same subject, en.wikipedia.org, www.oxfordlearnersdictionaries.com, dictionary.cambridge.org"
+},
+"hu.wikipedia.org": {
+"at": 1798772328,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"hub.docker.com": {
+"at": 1798768574,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"hublog.hubmed.org": {
+"at": 1798734388,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"way": "http"
+},
+"huggingface.co": {
+"at": 1798791626,
+"closed": "",
+"seconds": 3.4,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"hushread.com": {
+"at": 1798730570,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"hypebeast.com": {
+"at": 1798794021,
+"closed": "",
+"seconds": 28.9,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"hypermuse.net": {
+"at": 1798793116,
+"closed": "human check",
+"hunted": 1798793071,
+"learned": 1798793210,
+"lv": 5,
+"seconds": 69.7,
+"twins": {},
+"v": 2,
+"way": "public index, neighbouring pages"
+},
+"iboibo.net": {
+"at": 1798789877,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"id.loc.gov": {
+"at": 1798792826,
+"closed": "human check",
+"seconds": 9.1,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"id.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 2.3,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"igloomag.com": {
+"at": 1798794031,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"imgflip.com": {
+"at": 1798624898,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"incels.wiki": {
+"at": 1798792839,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"index.commoncrawl.org": {
+"at": 1798795744,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http, JSON"
+},
+"inosmi.ru": {
+"at": 1798806953,
+"closed": "",
+"seconds": 6.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"insheepsclothinghifi.com": {
+"at": 1798747955,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"isfdb.org": {
+"at": 1798730349,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": ""
+},
+"isni.org": {
+"at": 1798794017,
+"closed": "human check",
+"seconds": 24.9,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"it.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 2.4,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"ja.wikipedia.org": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"janeausten.co.uk": {
+"at": 1798623563,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"janeausten.org.es": {
+"at": 1798623563,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"javascript.info": {
+"at": 1798795809,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"jobspipe.dev": {
+"at": 1798798848,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"jp.itch.io": {
+"at": 1798730574,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"jp.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 2.4,
+"twins": {},
+"way": "public index, Parallel"
+},
+"kabine.be": {
+"at": 1798721194,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"kabine.dev": {
+"at": 1798721194,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"way": "http"
+},
+"kabine.net": {
+"at": 1798721194,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"kfjc.org": {
+"at": 1798623208,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"kontrekulture.com": {
+"at": 1798792818,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"koramusic.app": {
+"at": 1798791932,
+"closed": "human check",
+"hunted": 1798791895,
+"learned": 1798792234,
+"lv": 5,
+"seconds": 54.5,
+"twins": {},
+"v": 2,
+"way": "public index, neighbouring pages"
+},
+"korhogo.substack.com": {
+"at": 1798768596,
+"closed": "human check",
+"seconds": 24.0,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"kubernetes.io": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"labs.jstor.org": {
+"at": 1798734396,
+"closed": "",
+"seconds": 1.7,
+"twins": {},
+"way": "chrome"
+},
+"laut.de": {
+"at": 1798623085,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"learn.microsoft.com": {
+"at": 1798622961,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"leclaireur.fnac.com": {
+"at": 1798734389,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"legifrss.org": {
+"at": 1798627256,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"lemmy.world": {
+"at": 1798747861,
+"closed": "human check",
+"seconds": 5.9,
+"twins": {},
+"way": ""
+},
+"lenouvelespritduvandalisme.com": {
+"at": 1798622975,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"letterboxd.com": {
+"at": 1798799120,
+"closed": "",
+"learned": 1798792411,
+"lv": 5,
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"libraries.io": {
+"at": 1798623119,
+"closed": "refused (403)",
+"seconds": 2.4,
+"twins": {},
+"way": ""
+},
+"library.ethz.ch": {
+"at": 1798717560,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"libris.kb.se": {
+"learned": 1798791715,
+"lv": 5,
+"twins": {}
+},
+"librosml.blogspot.com": {
+"at": 1798792738,
+"closed": "",
+"seconds": 4.9,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"linkedin.com": {
+"at": 1798807189,
+"closed": "",
+"seconds": 6.1,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"linktr.ee": {
+"at": 1798794011,
+"closed": "",
+"seconds": 38.3,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"llm.dataforseo.com": {
+"at": 1798793086,
+"closed": "human check",
+"seconds": 10.1,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"lobste.rs": {
+"at": 1798768740,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"localmanhattan.net": {
+"at": 1798624242,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"logiover.com": {
+"at": 1798798291,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"luminaclippers.com": {
+"at": 1798622974,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"lwn.net": {
+"at": 1798718226,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"lyricsgenius.readthedocs.io": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"m.famousfix.com": {
+"at": 1798625127,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": ""
+},
+"mail.python.org": {
+"at": 1798718226,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"manual.ardour.org": {
+"at": 1798807181,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"mapcarta.com": {
+"at": 1798730567,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"mathoverflow.net": {
+"at": 1798623246,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"mauktenieb.bandcamp.com": {
+"at": 1798798655,
+"closed": "",
+"seconds": 4.7,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"mauktenieb.github.io": {
+"at": 1798798651,
+"closed": "",
+"hunted": 1798747881,
+"routes": [
+{
+"route": "https://api.github.com/users/{0}",
+"source": "https://stackoverflow.com/questions/56824610/am-i-misusing-the-github-api-if-so-whats-the-alternative"
+}
+],
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"mauktenieb.medium.com": {
+"at": 1798793417,
+"closed": "human check",
+"seconds": 9.7,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"mauktenieb.substack.com": {
+"at": 1798793686,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"mazodedemoliciones.wordpress.com": {
+"at": 1798792738,
+"closed": "",
+"seconds": 10.3,
+"twins": {},
+"v": 2,
+"way": "same subject, sociologiacritica.es, librosml.blogspot.com"
+},
+"mcptop.com": {
+"at": 1798806453,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"mdwiki.org": {
+"at": 1798747862,
+"closed": "human check",
+"seconds": 10.9,
+"twins": {},
+"way": ""
+},
+"media.bandthewest.com": {
+"at": 1798623925,
+"closed": "human check",
+"seconds": 0.3,
+"twins": {},
+"way": ""
+},
+"medium.com": {
+"at": 1798793414,
+"closed": "human check",
+"seconds": 25.4,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"metin2.fandom.com": {
+"at": 1798722449,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"metropole.toulouse.fr": {
+"at": 1798730579,
+"closed": "refused (403)",
+"seconds": 12.5,
+"twins": {},
+"way": "public index, Exa"
+},
+"mg.co.za": {
+"at": 1798800887,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"microgenremusic.com": {
+"at": 1798734394,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"way": "http"
+},
+"mixerno.space": {
+"at": 1798794012,
+"closed": "",
+"seconds": 6.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"mixi.jp": {
+"at": 1798794032,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"mixmag.asia": {
+"at": 1798747954,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"mixmag.net": {
+"at": 1798720764,
+"closed": "human check",
+"seconds": 0.3,
+"twins": {},
+"way": "public index, Exa"
+},
+"moma.org": {
+"at": 1798719158,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": "public index, Exa"
+},
+"mpython77.github.io": {
+"at": 1798798291,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"music.apple.com": {
+"at": 1798806950,
+"closed": "",
+"seconds": 2.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"music.youtube.com": {
+"at": 1798794058,
+"closed": "",
+"seconds": 55.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"musicbase.net": {
+"at": 1798623771,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"musicbrainz.org": {
+"at": 1798806959,
+"closed": "",
+"seconds": 8.7,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"musicproductionsuites.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"musictech.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"muslimgauze.bandcamp.com": {
+"at": 1798792196,
+"closed": "",
+"seconds": 44.9,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"mydataprovider.com": {
+"at": 1798623480,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"way": "http, text"
+},
+"mynewsla.com": {
+"at": 1798730584,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"myspace.com": {
+"at": 1798799139,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"newreleases.discogs.com": {
+"at": 1798730355,
+"closed": "human check",
+"seconds": 0.9,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"newreleases.io": {
+"at": 1798623117,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"news.google.com": {
+"at": 1798806964,
+"closed": "",
+"seconds": 14.5,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"news.microsoft.com": {
+"at": 1798623181,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"news.rapgenius.com": {
+"at": 1798791664,
+"closed": "refused (403)",
+"hunted": 1798791617,
+"learned": 1798791778,
+"lv": 5,
+"seconds": 62.9,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"news.ycombinator.com": {
+"at": 1798768573,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"nextjs.org": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"nofilmschool.com": {
+"at": 1798792305,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"noteatingoutinny.com": {
+"at": 1798794032,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"obnb.uk": {
+"learned": 1798791702,
+"lv": 5,
+"twins": {}
+},
+"observablehq.com": {
+"at": 1798768576,
+"closed": "too many requests (429)",
+"seconds": 3.8,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"oc.wikipedia.org": {
+"at": 1798792838,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"oldheadzhiphoppodcast.podbean.com": {
+"at": 1798794052,
+"closed": "",
+"seconds": 38.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"online-voice-recorder.com": {
+"at": 1798623086,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"open-platform.theguardian.com": {
+"at": 1798768063,
+"closed": "",
+"seconds": 7.8,
+"twins": {},
+"way": "chrome"
+},
+"open.spotify.com": {
+"at": 1798799149,
+"closed": "",
+"seconds": 9.9,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"openalex.org": {
+"at": 1798800890,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"openlibrary.org": {
+"at": 1798798831,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"openscraper.ai": {
+"at": 1798734381,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"orcid.org": {
+"at": 1798793071,
+"closed": "human check",
+"seconds": 18.3,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"orlando.cambridge.org": {
+"at": 1798623466,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"otan.org": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"otan.us": {
+"at": 1798806420,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"packages.booking.com": {
+"at": 1798730350,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"way": "http"
+},
+"packagetrack.dev": {
+"at": 1798718100,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"packagist.org": {
+"at": 1798768741,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"papers.nips.cc": {
+"at": 1798730575,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"way": "http, PDF"
+},
+"pares.cultura.gob.es": {
+"at": 1798623565,
+"closed": "too many requests (429)",
+"seconds": 3.0,
+"twins": {},
+"way": ""
+},
+"partner.booking.com": {
+"at": 1798730351,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"way": "http"
+},
+"pastebin.com": {
+"at": 1798623181,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"patria24.stvr.sk": {
+"at": 1798734755,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"phabricator.wikimedia.org": {
+"at": 1798623182,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"philoclouscard.free.fr": {
+"at": 1798792838,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"pitchfork.com": {
+"at": 1798772327,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"pkg.go.dev": {
+"at": 1798772330,
+"closed": "",
+"seconds": 4.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"play-track.com": {
+"at": 1798623925,
+"closed": "human check",
+"seconds": 0.3,
+"twins": {},
+"way": ""
+},
+"player.vimeo.com": {
+"at": 1798799140,
+"closed": "",
+"seconds": 16.5,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"pop.culture.gouv.fr": {
+"at": 1798806951,
+"closed": "",
+"seconds": 5.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"portalzine.de": {
+"at": 1798798371,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"postrss.com": {
+"at": 1798734395,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"predictionmarkets.tools": {
+"at": 1798798632,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"presse.louvre.fr": {
+"at": 1798806946,
+"closed": "",
+"seconds": 4.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"price.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"psychotroniccinema.com": {
+"at": 1798624579,
+"closed": "",
+"seconds": 7.1,
+"twins": {},
+"way": "chrome"
+},
+"pt.quora.com": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 1.9,
+"twins": {},
+"way": ""
+},
+"publicdomainreview.org": {
+"at": 1798806953,
+"closed": "",
+"seconds": 2.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"pypi.org": {
+"at": 1798730356,
+"closed": "",
+"hunted": 1798628131,
+"routes": [
+{
+"route": "https://pypi.org/pypi/{1}/json",
+"source": "https://dev.to/0012303/pypi-has-a-secret-json-api-analyze-any-python-package-without-installing-it-56io"
+}
+],
+"seconds": 13.4,
+"twins": {},
+"way": "http + public API"
+},
+"pypistats.org": {
+"at": 1798718100,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"pyrank.org": {
+"at": 1798623117,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"pythie.dev": {
+"at": 1798718102,
+"closed": "",
+"seconds": 3.2,
+"twins": {},
+"way": "http"
+},
+"pythoninsider.blogspot.com": {
+"at": 1798718226,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"query.wikidata.org": {
+"at": 1798806359,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http, JSON"
+},
+"quoteinvestigator.com": {
+"at": 1798771226,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"quotes.toscrape.com": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"ra.co": {
+"at": 1798720766,
+"closed": "",
+"hunted": 1798770096,
+"learned": 1798772126,
+"lv": 5,
+"routes": [],
+"seconds": 2.2,
+"twins": {},
+"way": "http"
+},
+"radiofrance.fr": {
+"at": 1798806950,
+"closed": "",
+"seconds": 7.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"ralphborland.net": {
+"at": 1798622974,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"rapgenius.com": {
+"learned": 1798791771,
+"lv": 5,
+"twins": {}
+},
+"rateyourmusic.com": {
+"at": 1798799151,
+"closed": "human check",
+"hunted": 1798730343,
+"learned": 1798797881,
+"live": {
+"at": "2027-01-01",
+"from": "open.spotify.com, musicbrainz.org, deezer.com"
+},
+"lv": 6,
+"seconds": 44.4,
+"twins": {
+"P1617": {
+"at": "2027-01-01",
+"host": "bbc.co.uk",
+"loss": 1
+},
+"P1902": {
+"at": "2027-01-01",
+"host": "open.spotify.com",
+"share": 15,
+"win": 1
+},
+"P214": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P227": {
+"at": "2027-01-01",
+"host": "d-nb.info",
+"loss": 1
+},
+"P268": {
+"at": "2027-01-01",
+"host": "catalogue.bnf.fr",
+"loss": 1
+},
+"P269": {
+"at": "2027-01-01",
+"host": "idref.fr",
+"share": 3,
+"win": 1
+},
+"P2722": {
+"at": "2027-01-01",
+"host": "deezer.com",
+"share": 10,
+"win": 1
+},
+"P3265": {
+"at": "2027-01-01",
+"host": "myspace.com",
+"loss": 1
+},
+"P3478": {
+"at": "2027-01-01",
+"host": "songkick.com",
+"share": 6,
+"win": 1
+},
+"P3846": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P434": {
+"at": "2027-01-01",
+"host": "musicbrainz.org",
+"share": 12,
+"win": 1
+},
+"P9965": {
+"at": "2027-01-01",
+"host": "musik-sammler.de",
+"share": 4,
+"win": 1
+}
+},
+"v": 2,
+"way": "public index, Exa"
+},
+"raw.githubusercontent.com": {
+"at": 1798793070,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http, text"
+},
+"raygum.com": {
+"at": 1798747888,
+"closed": "refused (403)",
+"seconds": 16.0,
+"twins": {},
+"way": "public index, Exa"
+},
+"react.dev": {
+"at": 1798768573,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"reactrouter.com": {
+"at": 1798772327,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"reaktionbooks.co.uk": {
+"at": 1798719272,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "http"
+},
+"reaper-pc.web.app": {
+"at": 1798790500,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"reaper.fm": {
+"at": 1798790992,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"recherche-entreprises.api.gouv.fr": {
+"at": 1798626186,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http, JSON"
+},
+"record.club": {
+"at": 1798793071,
+"closed": "human check",
+"learned": 1798793200,
+"lv": 5,
+"seconds": 24.7,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"recorder.google.com": {
+"at": 1798623088,
+"closed": "",
+"seconds": 2.9,
+"twins": {},
+"way": "http"
+},
+"redemmas.org": {
+"at": 1798794013,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"reelsmeals.com": {
+"at": 1798794019,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"reference.wolfram.com": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"releasealert.dev": {
+"at": 1798623117,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"research.google": {
+"at": 1798730574,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"retrocomputing.stackexchange.com": {
+"at": 1798623181,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"riceandcurry.wordpress.com": {
+"at": 1798793996,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"rivalivo.com": {
+"at": 1798789877,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"roadsandkingdoms.com": {
+"at": 1798794006,
+"closed": "",
+"seconds": 11.4,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"rss.app": {
+"at": 1798734394,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"rss2json.com": {
+"at": 1798730571,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"rubygems.org": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"scavio.dev": {
+"at": 1798734388,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"scispace.com": {
+"at": 1798730349,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": ""
+},
+"scrapegrounds.com": {
+"at": 1798623184,
+"closed": "",
+"seconds": 3.1,
+"twins": {},
+"way": "http"
+},
+"scraperly.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"scrapfly.io": {
+"at": 1798798848,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"scrapier.io": {
+"at": 1798798848,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"screenrec.com": {
+"at": 1798623086,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"way": "http"
+},
+"scrollport.com": {
+"at": 1798722622,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"search.marginalia.nu": {
+"at": 1798795745,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"searx.space": {
+"at": 1798795744,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http, JSON"
+},
+"sekin.in": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"sensitiveskinmagazine.com": {
+"at": 1798624787,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"serpapi.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"sf-encyclopedia.com": {
+"at": 1798771226,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"si.realtimesubcount.com": {
+"at": 1798794023,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"sifa.id": {
+"at": 1798806709,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"signin.shazam.com": {
+"at": 1798793072,
+"closed": "",
+"seconds": 2.3,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"skizfernando.bandcamp.com": {
+"at": 1798793985,
+"closed": "",
+"seconds": 13.2,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"skizfernando.substack.com": {
+"at": 1798793995,
+"closed": "human check",
+"seconds": 22.6,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"skizfernando.tumblr.com": {
+"at": 1798793994,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"slaps.com": {
+"at": 1798793707,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"sleepbot.com": {
+"at": 1798622953,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"snj-rf.fr": {
+"at": 1798806944,
+"closed": "",
+"seconds": 4.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"soatok.blog": {
+"at": 1798722448,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"way": "http"
+},
+"sociologiacritica.es": {
+"at": 1798792818,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"solipsisticnation.com": {
+"at": 1798794001,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"sonaa.ca": {
+"at": 1798747950,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"sonemic.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"sonovault.now": {
+"at": 1798627748,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"way": "http"
+},
+"soundcloud.com": {
+"at": 1798797812,
+"closed": "",
+"seconds": 6.8,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"sourceforge.net": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"spectrepan.bandcamp.com": {
+"at": 1798794024,
+"closed": "",
+"seconds": 28.3,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"sputnikmusic.com": {
+"at": 1798794056,
+"closed": "human check",
+"seconds": 35.5,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"sr.realtimesubcount.com": {
+"at": 1798794026,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"staalplaat.bandcamp.com": {
+"at": 1798791889,
+"closed": "",
+"seconds": 11.2,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"staalplaatlabel.bandcamp.com": {
+"at": 1798792155,
+"closed": "",
+"seconds": 3.6,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"stableaccount.com": {
+"at": 1798734407,
+"closed": "refused (403)",
+"seconds": 4.8,
+"twins": {},
+"way": "public index, Exa"
+},
+"stableprogram.org": {
+"at": 1798734405,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"way": "http"
+},
+"stackoverflow.com": {
+"at": 1798798302,
+"closed": "",
+"seconds": 10.6,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"stackshare.io": {
+"at": 1798623184,
+"closed": "too many requests (429)",
+"seconds": 2.8,
+"twins": {},
+"way": "public index, Exa"
+},
+"stadtkulturbremen.de": {
+"at": 1798721123,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "http"
+},
+"stash.reaper.fm": {
+"at": 1798791016,
+"closed": "",
+"seconds": 23.8,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"status.discogs.com": {
+"at": 1798730354,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"stockanalysis.com": {
+"at": 1798623024,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"stract.com": {
+"at": 1798795752,
+"closed": "",
+"seconds": 8.0,
+"twins": {},
+"v": 2,
+"way": "the pages of stract.com on this question, open engines"
+},
+"streema.com": {
+"at": 1798806956,
+"closed": "human check",
+"seconds": 16.4,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"studios.radiofrance.com": {
+"at": 1798806942,
+"closed": "",
+"seconds": 3.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"substack.com": {
+"at": 1798793735,
+"closed": "",
+"seconds": 24.6,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"suggestqueries.google.com": {
+"at": 1798795756,
+"closed": "",
+"seconds": 12.6,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"supabase.com": {
+"at": 1798772327,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"superuser.com": {
+"at": 1798772337,
+"closed": "",
+"seconds": 11.4,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"support.discogs.com": {
+"at": 1798730355,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"support.jstor.org": {
+"at": 1798734395,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"support.letterboxd.com": {
+"at": 1798730349,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": ""
+},
+"support.microsoft.com": {
+"at": 1798730577,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"sv.wikiital.com": {
+"at": 1798747954,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"sv.wikipedia.org": {
+"at": 1798792845,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"svelte.dev": {
+"at": 1798768573,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"swift.org": {
+"at": 1798768060,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"tailwindcss.com": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"tapiria.com": {
+"at": 1798806421,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"techcrunch.com": {
+"at": 1798623117,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"the-internet.herokuapp.com": {
+"at": 1798772326,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"thecoolerbarandgrille.com": {
+"at": 1798624688,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"way": "http"
+},
+"thecoolerkeg.com": {
+"at": 1798624687,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": "public index, Parallel"
+},
+"thecoolerkeg.com.au": {
+"at": 1798624573,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"thekabine.com": {
+"at": 1798721122,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"theknowledgeengineers.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"thequietus.com": {
+"at": 1798769104,
+"closed": "human check",
+"learned": 1798771789,
+"lv": 5,
+"seconds": 14.8,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"therealspectre.bandcamp.com": {
+"at": 1798791458,
+"closed": "",
+"seconds": 24.3,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"theshfl.com": {
+"at": 1798793995,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"thesoundatlas.org": {
+"at": 1798747862,
+"closed": "human check",
+"seconds": 12.4,
+"twins": {},
+"way": "public index, Exa"
+},
+"thetvdb.com": {
+"at": 1798807184,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"thomasmore.ai": {
+"at": 1798806453,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"thoughtmaybe.com": {
+"at": 1798717901,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"threejs.org": {
+"at": 1798772328,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"ticket.louvre.fr": {
+"at": 1798806950,
+"closed": "human check",
+"seconds": 10.1,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"tidal.com": {
+"at": 1798793055,
+"closed": "",
+"seconds": 7.9,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"tilde.guru": {
+"at": 1798626711,
+"closed": "",
+"seconds": 6.3,
+"twins": {},
+"way": "http"
+},
+"todaysdatenow.com": {
+"at": 1798623208,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"todomvc.com": {
+"at": 1798772332,
+"closed": "",
+"seconds": 6.0,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"tomasp.net": {
+"at": 1798800884,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"tools.ietf.org": {
+"at": 1798722448,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"trafilatura.readthedocs.org": {
+"at": 1798623117,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"tsimtsumrec.bandcamp.com": {
+"at": 1798772335,
+"closed": "",
+"seconds": 9.4,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"twitter.com": {
+"at": 1798624789,
+"closed": "refused (403)",
+"seconds": 2.3,
+"twins": {},
+"way": "public API"
+},
+"ujeebu.com": {
+"at": 1798734381,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"unsuckjs.com": {
+"at": 1798798848,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"us-west.serpapi.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"us.pg.com": {
+"at": 1798722448,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"vale.rocks": {
+"at": 1798717044,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"way": "http"
+},
+"venturebeat.com": {
+"at": 1798717046,
+"closed": "too many requests (429)",
+"seconds": 2.4,
+"twins": {},
+"way": "public index, Exa"
+},
+"viaf.org": {
+"at": 1798800829,
+"closed": "",
+"seconds": 2.5,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"vimeo.com": {
+"asked": 1798800672,
+"at": 1798799140,
+"catalogue": [
+[
+"//(?:www\\.|m\\.)?vimeo\\.com/([^?#]+?)/?(?:[?#].*)?$",
+"P4015"
+]
+],
+"closed": "human check",
+"hunted": 1798795744,
+"learned": 1798797887,
+"live": {
+"at": "2027-01-01",
+"from": "Vimeo, official player and oEmbed"
+},
+"lv": 6,
+"routes": [],
+"seconds": 23.8,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"vite.dev": {
+"at": 1798772326,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"viteresearch.com": {
+"at": 1798734395,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"vsupalov.com": {
+"at": 1798721424,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"vuejs.org": {
+"at": 1798768573,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"warehouse.readthedocs.io": {
+"at": 1798718228,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"way": "chrome"
+},
+"web.archive.org": {
+"at": 1798798921,
+"closed": "",
+"seconds": 3.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"webscraper.io": {
+"at": 1798768739,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"westernmininghistory.com": {
+"at": 1798624311,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"whatswrongwiththeworld.net": {
+"at": 1798792598,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"whitney.org": {
+"at": 1798794000,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"wikidata-externalid-url.toolforge.org": {
+"at": 1798719272,
+"closed": "human check",
+"seconds": 1.4,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"wikipedia.org": {
+"at": 1798794026,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"wordsound.bandcamp.com": {
+"at": 1798768753,
+"closed": "",
+"seconds": 14.7,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"wordsound.com": {
+"at": 1798623208,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"wordsound.narod.ru": {
+"at": 1798791209,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"wordsoundrecordings.bandcamp.com": {
+"at": 1798791478,
+"closed": "",
+"seconds": 43.9,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"worldmuseumguide.org": {
+"at": 1798806953,
+"closed": "",
+"seconds": 3.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.Louvre.fr": {
+"at": 1798806702,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.abc.net.au": {
+"at": 1798623467,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"way": "http"
+},
+"www.ableton.com": {
+"at": 1798806430,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.acronymfinder.com": {
+"at": 1798722622,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.agraroldal.hu": {
+"at": 1798734756,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"way": "http"
+},
+"www.albert-einstein.org": {
+"at": 1798717561,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"way": "http"
+},
+"www.alberteinstein.com": {
+"at": 1798717436,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"www.albin-michel.fr": {
+"at": 1798792842,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.albumoftheyear.org": {
+"learned": 1798792423,
+"lv": 5,
+"twins": {}
+},
+"www.aljazeera.com": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.allaboutjazz.com": {
+"at": 1798794033,
+"closed": "human check",
+"seconds": 32.8,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.allapi.io": {
+"at": 1798730349,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": ""
+},
+"www.allmovie.com": {
+"at": 1798799128,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.allmusic.com": {
+"at": 1798770404,
+"closed": "human check",
+"failed": [],
+"hunted": 1798730343,
+"learned": 1798798986,
+"lv": 6,
+"seconds": 48.2,
+"twins": {
+"P1617": {
+"at": "2027-01-01",
+"host": "bbc.co.uk",
+"loss": 1
+},
+"P1902": {
+"at": "2027-01-01",
+"host": "open.spotify.com",
+"loss": 1
+},
+"P214": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P227": {
+"at": "2027-01-01",
+"host": "d-nb.info",
+"loss": 1
+},
+"P268": {
+"at": "2027-01-01",
+"host": "catalogue.bnf.fr",
+"loss": 1
+},
+"P269": {
+"at": "2027-01-01",
+"host": "idref.fr",
+"share": 8,
+"win": 1
+},
+"P2722": {
+"at": "2027-01-01",
+"host": "deezer.com",
+"loss": 1
+},
+"P3265": {
+"at": "2027-01-01",
+"host": "myspace.com",
+"loss": 1
+},
+"P3478": {
+"at": "2027-01-01",
+"host": "songkick.com",
+"loss": 1
+},
+"P434": {
+"at": "2027-01-01",
+"host": "musicbrainz.org",
+"share": 68,
+"win": 1
+},
+"P9965": {
+"at": "2027-01-01",
+"host": "musik-sammler.de",
+"share": 43,
+"win": 1
+}
+},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.allocine.fr": {
+"at": 1798799131,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.amazon.com": {
+"at": 1798768061,
+"closed": "",
+"learned": 1798791137,
+"lv": 5,
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.amazon.fr": {
+"at": 1798621702,
+"closed": "unavailable (503)",
+"seconds": 2.8,
+"twins": {},
+"way": ""
+},
+"www.amctheatres.com": {
+"at": 1798717901,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": ""
+},
+"www.amoeba.com": {
+"at": 1798794029,
+"closed": "human check",
+"seconds": 29.5,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"www.andydetskas.com": {
+"at": 1798794005,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.arcanum.com": {
+"at": 1798734464,
+"closed": "human check",
+"seconds": 4.0,
+"twins": {},
+"way": ""
+},
+"www.arte.tv": {
+"at": 1798768575,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.artnewspaper.fr": {
+"at": 1798800816,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.artsatl.org": {
+"at": 1798794036,
+"closed": "",
+"seconds": 3.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.babelio.com": {
+"at": 1798771236,
+"closed": "",
+"hunted": 1798730567,
+"learned": 1798771868,
+"lv": 5,
+"seconds": 35.6,
+"twins": {},
+"v": 2,
+"way": "same subject, en.wikipedia.org, www.britannica.com, www.biography.com"
+},
+"www.bbc.co.uk": {
+"at": 1798623562,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.bbc.com": {
+"at": 1798768573,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.beatport.com": {
+"learned": 1798791781,
+"lv": 5,
+"twins": {}
+},
+"www.bfi.org.uk": {
+"at": 1798717901,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"www.biancahoegel.de": {
+"at": 1798721122,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.bing.com": {
+"at": 1798806963,
+"closed": "",
+"seconds": 23.9,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"www.biography.com": {
+"at": 1798771226,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.bis-sorbonne.fr": {
+"at": 1798623563,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"way": "http"
+},
+"www.bitwig.com": {
+"at": 1798807180,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.blurb.com": {
+"at": 1798794030,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.booking.cn": {
+"at": 1798730351,
+"closed": "human check",
+"seconds": 2.0,
+"twins": {},
+"way": ""
+},
+"www.booking.com": {
+"at": 1798621700,
+"closed": "human check",
+"hunted": 1798730343,
+"routes": [],
+"seconds": 0.6,
+"twins": {},
+"way": ""
+},
+"www.boursorama.com": {
+"at": 1798623025,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"www.boxofficemojo.com": {
+"at": 1798720464,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.britannica.com": {
+"asked": 1798800643,
+"at": 1798623466,
+"catalogue": [
+[
+"//(?:www\\.|m\\.)?wikidata\\-externalid\\-url\\.toolforge\\.org/\\?url=https%3A%2F%2Fwww\\.britannica\\.com%2Fdictionary%2F%251\\&exp=%28\\.%2A%29\\&id=([^?#]+?)/?(?:[?#].*)?$",
+"P11263"
+],
+[
+"//(?:www\\.|m\\.)?kids\\.britannica\\.com/students/article/([^?#]+?)/?(?:[?#].*)?$",
+"P11764"
+],
+[
+"//(?:www\\.|m\\.)?kids\\.britannica\\.com/scholars/article/([^?#]+?)/?(?:[?#].*)?$",
+"P11765"
+],
+[
+"//(?:www\\.|m\\.)?kids\\.britannica\\.com/kids/article/([^?#]+?)/?(?:[?#].*)?$",
+"P11762"
+],
+[
+"//(?:www\\.|m\\.)?britannica\\.com/contributor/wd/([^?#]+?)/?(?:[?#].*)?$",
+"P2450"
+],
+[
+"//(?:www\\.|m\\.)?britannica\\.com/([^?#]+?)/?(?:[?#].*)?$",
+"P1417"
+]
+],
+"closed": "human check",
+"learned": 1798791142,
+"lv": 5,
+"seconds": 0.6,
+"twins": {
+"P10689": {
+"at": "2027-01-01",
+"host": "openstreetmap.org",
+"loss": 1,
+"share": 11,
+"win": 1
+},
+"P2013": {
+"at": "2027-01-01",
+"host": "facebook.com",
+"share": 11,
+"win": 2
+},
+"P214": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P3206": {
+"at": "2027-01-01",
+"host": "data.gouv.fr",
+"loss": 1
+},
+"P3219": {
+"at": "2027-01-01",
+"host": "universalis.fr",
+"share": 8,
+"win": 2
+},
+"P3977": {
+"at": "2027-01-01",
+"host": "songkick.com",
+"loss": 1
+},
+"P6058": {
+"at": "2027-01-01",
+"host": "larousse.fr",
+"share": 26,
+"win": 2
+},
+"P6621": {
+"at": "2027-01-01",
+"host": "lefigaro.fr",
+"share": 6,
+"win": 1
+},
+"P7085": {
+"at": "2027-01-01",
+"host": "tiktok.com",
+"loss": 1
+},
+"P856": {
+"at": "2027-01-01",
+"host": "centrepompidou-metz.fr",
+"loss": 1,
+"share": 5,
+"win": 1
+}
+},
+"way": ""
+},
+"www.centrepompidou-metz.fr": {
+"at": 1798800884,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.centrepompidou.fr": {
+"at": 1798807185,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.christies.com": {
+"at": 1798807183,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.clongclongmoo.org": {
+"at": 1798793701,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.cloudspress.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.cnrtl.fr": {
+"at": 1798623246,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.cntraveler.com": {
+"at": 1798800890,
+"closed": "",
+"seconds": 6.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.compactmag.com": {
+"at": 1798792848,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.computerhope.com": {
+"at": 1798722622,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.constitutionofindia.net": {
+"at": 1798806483,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.core77.com": {
+"at": 1798721194,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.corriere.it": {
+"at": 1798772331,
+"closed": "",
+"seconds": 5.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.criterion.com": {
+"at": 1798717832,
+"closed": "human check",
+"seconds": 0.6,
+"twins": {},
+"way": ""
+},
+"www.criterionchannel.com": {
+"at": 1798717832,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.culture.gouv.fr": {
+"at": 1798807185,
+"closed": "",
+"seconds": 2.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.curbed.com": {
+"at": 1798800885,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.data.gouv.fr": {
+"at": 1798800828,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.deezer.com": {
+"at": 1798806953,
+"closed": "",
+"seconds": 3.8,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"www.diapasonmag.fr": {
+"at": 1798807183,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.dickssportinggoods.com": {
+"at": 1798624578,
+"closed": "refused (403)",
+"seconds": 6.4,
+"twins": {},
+"way": ""
+},
+"www.dictionary.com": {
+"at": 1798806482,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.diekabine.at": {
+"at": 1798721195,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"www.discogs.com": {
+"at": 1798768595,
+"closed": "human check",
+"hunted": 1798730349,
+"learned": 1798791122,
+"lv": 5,
+"seconds": 22.2,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"www.djolive.com": {
+"at": 1798794092,
+"closed": "",
+"seconds": 3.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.dominiquepagani.fr": {
+"at": 1798792818,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.dwitter.net": {
+"at": 1798717902,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "chrome"
+},
+"www.etsy.com": {
+"at": 1798769105,
+"closed": "human check",
+"hunted": 1798734380,
+"learned": 1798771823,
+"lv": 5,
+"seconds": 16.4,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.facebook.com": {
+"at": 1798806712,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http, data of the page"
+},
+"www.factmag.com": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.fetchdata.me": {
+"at": 1798716922,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.flickchart.com": {
+"at": 1798794057,
+"closed": "human check",
+"seconds": 32.9,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"www.fnac.com": {
+"at": 1798772017,
+"closed": "refused (403)",
+"hunted": 1798734379,
+"learned": 1798772082,
+"lv": 5,
+"seconds": 14.5,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"www.fordham.edu": {
+"at": 1798624163,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.foxbusiness.com": {
+"at": 1798622975,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"www.france24.com": {
+"at": 1798806702,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.franceinfo.fr": {
+"at": 1798806702,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.francetvinfo.fr": {
+"at": 1798768741,
+"closed": "",
+"seconds": 2.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.frenchlearner.com": {
+"at": 1798623246,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.geographie.com": {
+"at": 1798806421,
+"closed": "",
+"seconds": 2.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.glassdoor.com": {
+"asked": 1798798841,
+"at": 1798798884,
+"catalogue": [
+[
+"//(?:www\\.|m\\.)?glassdoor\\.com/Overview/\\-EI_IE([^?#]+?)\\.htm/?(?:[?#].*)?$",
+"P8060"
+]
+],
+"closed": "human check",
+"failed": [
+"https://github.com/macctown/node-glassdoor"
+],
+"hunted": 1798798842,
+"learned": 1798798946,
+"lv": 6,
+"seconds": 66.7,
+"twins": {},
+"v": 2,
+"way": "public index, neighbouring pages"
+},
+"www.goodreads.com": {
+"at": 1798799147,
+"closed": "refused (403)",
+"failed": [
+"https://github.com/havanagrawal/GoodreadsScraper",
+"https://github.com/Danw33/py-goodreads"
+],
+"learned": 1798798969,
+"live": {
+"at": "2027-01-01",
+"from": "allocine.fr, universalis.fr, spiegel.de"
+},
+"lv": 6,
+"seconds": 2.3,
+"twins": {
+"P10227": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P10234": {
+"at": "2027-01-01",
+"host": "spiegel.de",
+"share": 10,
+"win": 2
+},
+"P10883": {
+"at": "2027-01-01",
+"host": "sf-encyclopedia.com",
+"loss": 1
+},
+"P1266": {
+"at": "2027-01-01",
+"host": "allocine.fr",
+"share": 21,
+"win": 2
+},
+"P1309": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P1617": {
+"at": "2027-01-01",
+"host": "bbc.co.uk",
+"loss": 1
+},
+"P2002": {
+"at": "2027-01-01",
+"host": "x.com",
+"loss": 1,
+"share": 8,
+"win": 1
+},
+"P2019": {
+"at": "2027-01-01",
+"host": "allmovie.com",
+"loss": 1
+},
+"P214": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P268": {
+"at": "2027-01-01",
+"host": "catalogue.bnf.fr",
+"loss": 1
+},
+"P269": {
+"at": "2027-01-01",
+"host": "idref.fr",
+"loss": 1
+},
+"P3219": {
+"at": "2027-01-01",
+"host": "universalis.fr",
+"share": 12,
+"win": 3
+},
+"P3280": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P3360": {
+"at": "2027-01-01",
+"host": "nobelprize.org",
+"loss": 1
+},
+"P3630": {
+"at": "2027-01-01",
+"host": "babelio.com",
+"loss": 1
+},
+"P3847": {
+"at": "2027-01-01",
+"host": "openlibrary.org",
+"share": 10,
+"win": 1
+}
+},
+"v": 2,
+"way": "http"
+},
+"www.gutenberg.org": {
+"at": 1798768575,
+"closed": "",
+"seconds": 2.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.hacker-news.news": {
+"at": 1798721426,
+"closed": "",
+"seconds": 2.5,
+"twins": {},
+"way": "chrome"
+},
+"www.history.com": {
+"at": 1798623563,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.hulkshare.com": {
+"at": 1798730574,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"way": "http"
+},
+"www.humanite.fr": {
+"at": 1798792848,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.hypermuse.net": {
+"at": 1798793086,
+"closed": "human check",
+"seconds": 10.1,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"www.ibiblio.org": {
+"at": 1798730583,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.icrossing.com": {
+"at": 1798622962,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.idref.fr": {
+"at": 1798799140,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http, JSON"
+},
+"www.ign.com": {
+"at": 1798624790,
+"closed": "",
+"seconds": 3.4,
+"twins": {},
+"way": "chrome"
+},
+"www.imdb.com": {
+"at": 1798799144,
+"closed": "refused (403)",
+"failed": [
+"https://github.com/Ricoledan/imdb-api-client",
+"https://github.com/badman99dev/imdb-unofficial-api",
+"https://github.com/aharbii/imdbapi-client",
+"https://github.com/badman99dev/imdb-unofficial-api",
+"https://github.com/aharbii/imdbapi-client"
+],
+"hunted": 1798730343,
+"learned": 1798799192,
+"live": {
+"at": "2027-01-01",
+"from": "rottentomatoes.com, allocine.fr, idref.fr"
+},
+"lv": 6,
+"routes": [
+{
+"at": "2027-01-01",
+"proof": "https://www.imdb.com/title/tt0074486/",
+"route": "https://v3.sg.media-imdb.com/suggestion/x/{0}.json",
+"source": "https://cors.dev/guides/free-movie-api"
+}
+],
+"seconds": 25.3,
+"twins": {
+"P10883": {
+"at": "2027-01-01",
+"host": "sf-encyclopedia.com",
+"loss": 1
+},
+"P1258": {
+"at": "2027-01-01",
+"host": "rottentomatoes.com",
+"share": 75,
+"win": 1
+},
+"P1266": {
+"at": "2027-01-01",
+"host": "allocine.fr",
+"share": 39,
+"win": 1
+},
+"P1617": {
+"at": "2027-01-01",
+"host": "bbc.co.uk",
+"loss": 1
+},
+"P1902": {
+"at": "2027-01-01",
+"host": "open.spotify.com",
+"loss": 1
+},
+"P2002": {
+"at": "2027-01-01",
+"host": "x.com",
+"loss": 1
+},
+"P2013": {
+"at": "2027-01-01",
+"host": "facebook.com",
+"loss": 1
+},
+"P2019": {
+"at": "2027-01-01",
+"host": "allmovie.com",
+"share": 20,
+"win": 1
+},
+"P214": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P2397": {
+"at": "2027-01-01",
+"host": "youtube.com",
+"loss": 1
+},
+"P268": {
+"at": "2027-01-01",
+"host": "catalogue.bnf.fr",
+"loss": 1
+},
+"P269": {
+"at": "2027-01-01",
+"host": "idref.fr",
+"share": 22,
+"win": 1
+}
+},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.init.computer": {
+"at": 1798734389,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.insightsocial.app": {
+"at": 1798735065,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.instagram.com": {
+"at": 1798799124,
+"closed": "too many requests (429)",
+"hunted": 1798798282,
+"learned": 1798797882,
+"live": {
+"at": "2027-01-01",
+"from": "Threads, same account"
+},
+"lv": 6,
+"routes": [],
+"seconds": 3.1,
+"twins": {},
+"v": 2,
+"way": ""
+},
+"www.isfdb.org": {
+"at": 1798771700,
+"closed": "human check",
+"hunted": 1798730343,
+"learned": 1798771832,
+"lv": 5,
+"seconds": 16.8,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.janusfilms.com": {
+"at": 1798717900,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.jstor.org": {
+"at": 1798734407,
+"closed": "human check",
+"hunted": 1798734385,
+"seconds": 48.2,
+"twins": {},
+"way": "same subject, en.wikipedia.org, www.collinsdictionary.com, dictionary.cambridge.org"
+},
+"www.justwatch.com": {
+"at": 1798807184,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.kaspersky.com": {
+"at": 1798717437,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "http"
+},
+"www.kqed.org": {
+"at": 1798624898,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.la-croix.com": {
+"at": 1798800816,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.labyrinthbooks.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.lafabriquedunet.fr": {
+"at": 1798789887,
+"closed": "human check",
+"learned": 1798790445,
+"lv": 5,
+"seconds": 11.7,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.lalanguefrancaise.com": {
+"at": 1798623246,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.lambiek.net": {
+"at": 1798720536,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.laphamsquarterly.org": {
+"at": 1798770121,
+"closed": "",
+"learned": 1798791147,
+"lv": 5,
+"seconds": 2.5,
+"twins": {},
+"v": 2,
+"way": "chrome"
+},
+"www.larousse.fr": {
+"at": 1798806711,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.last.fm": {
+"at": 1798799133,
+"closed": "human check",
+"hunted": 1798798622,
+"learned": 1798797921,
+"live": {
+"at": "2027-01-01",
+"from": "MusicBrainz, ListenBrainz"
+},
+"lv": 6,
+"routes": [],
+"seconds": 7.7,
+"taught": [
+{
+"at": "2027-01-01",
+"text": "The free API key ended on 1 December 2026: a key requires a Last.fm Pro subscription. ListenBrainz gives listens and listeners without a key, with the MusicBrainz identifier of the artist."
+}
+],
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"www.latacora.com": {
+"at": 1798722622,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.latimes.com": {
+"at": 1798625127,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.learnthrupractice.com": {
+"at": 1798806482,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.leboncoin.fr": {
+"at": 1798621700,
+"closed": "human check",
+"hunted": 1798734366,
+"routes": [],
+"seconds": 0.9,
+"twins": {},
+"way": ""
+},
+"www.ledelarge.fr": {
+"at": 1798719271,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.lefigaro.fr": {
+"at": 1798800828,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.legacy.com": {
+"at": 1798772329,
+"closed": "",
+"seconds": 3.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.legifrance.gouv.fr": {
+"asked": 1798806711,
+"at": 1798806720,
+"catalogue": [
+[
+"//(?:www\\.|m\\.)?data\\.culture\\.gouv\\.fr/explore/dataset/liste\\-des\\-publications\\-de\\-presse/table/\\?q=([^?#]+?)/?(?:[?#].*)?$",
+"P5968"
+],
+[
+"//(?:www\\.|m\\.)?memoiredeshommes\\.defense\\.gouv\\.fr:443/ark:40699/([^?#]+?)\\.moteur=arko_default_66fa612acbc0d/?(?:[?#].*)?$",
+"P2071"
+],
+[
+"//(?:www\\.|m\\.)?culture\\.gouv\\.fr/public/mistral/autor_fr\\?ACTION=CHERCHER\\&FIELD_98=REF\\&VALUE_98=([^?#]+?)/?(?:[?#].*)?$",
+"P3960"
+],
+[
+"//(?:www\\.|m\\.)?culture\\.gouv\\.fr/public/mistral/arcade_fr\\?ACTION=CHERCHER\\&FIELD_1=REF\\&VALUE_1=([^?#]+?)/?(?:[?#].*)?$",
+"P4764"
+],
+[
+"//(?:www\\.|m\\.)?siv\\.archives\\-nationales\\.culture\\.gouv\\.fr/siv/UD/FRAN_IR_061027/hfmin19_([^?#]+?)/?(?:[?#].*)?$",
+"P13683"
+],
+[
+"//(?:www\\.|m\\.)?siv\\.archives\\-nationales\\.culture\\.gouv\\.fr/siv/UD/FRAN_IR_060133/pref3_([^?#]+?)/?(?:[?#].*)?$",
+"P11080"
+],
+[
+"//(?:www\\.|m\\.)?siv\\.archives\\-nationales\\.culture\\.gouv\\.fr/siv/UD/FRAN_IR_001504/([^?#]+?)/?(?:[?#].*)?$",
+"P6973"
+],
+[
+"//(?:www\\.|m\\.)?siv\\.archives\\-nationales\\.culture\\.gouv\\.fr/siv/UD/FRAN_IR_001514/([^?#]+?)/?(?:[?#].*)?$",
+"P4906"
+],
+[
+"//(?:www\\.|m\\.)?siv\\.archives\\-nationales\\.culture\\.gouv\\.fr/siv/UD/FRAN_IR_001513/([^?#]+?)/?(?:[?#].*)?$",
+"P4944"
+],
+[
+"//(?:www\\.|m\\.)?data\\.education\\.gouv\\.fr/pages/fiche\\-etablissement/\\?code_etab=([^?#]+?)/?(?:[?#].*)?$",
+"P3202"
+],
+[
+"//(?:www\\.|m\\.)?equipements\\.sports\\.gouv\\.fr/explore/dataset/data\\-es/table/\\?q=([^?#]+?)/?(?:[?#].*)?$",
+"P11840"
+],
+[
+"//(?:www\\.|m\\.)?gels\\-avoirs\\.dgtresor\\.gouv\\.fr/Gels/RegistreDetail\\?idRegistre=([^?#]+?)/?(?:[?#].*)?$",
+"P13265"
+],
+[
+"//(?:www\\.|m\\.)?choisirleservicepublic\\.gouv\\.fr/nos\\-offres/filtres/organisme/([^?#]+?)/?(?:[?#].*)?$",
+"P11876"
+],
+[
+"//(?:www\\.|m\\.)?adresse\\.data\\.gouv\\.fr/carte\\-base\\-adresse\\-nationale\\?id=([^?#]+?)/?(?:[?#].*)?$",
+"P12053"
+],
+[
+"//(?:www\\.|m\\.)?baignades\\.sante\\.gouv\\.fr/baignades/consultSite\\.do\\?site=([^?#]+?)/?(?:[?#].*)?$",
+"P12918"
+],
+[
+"//(?:www\\.|m\\.)?leonore\\.archives\\-nationales\\.culture\\.gouv\\.fr/ui/notice/([^?#]+?)/?(?:[?#].*)?$",
+"P11152"
+],
+[
+"//(?:www\\.|m\\.)?scanr\\.enseignementsup\\-recherche\\.gouv\\.fr/organizations/([^?#]+?)/?(?:[?#].*)?$",
+"P3016"
+],
+[
+"//(?:www\\.|m\\.)?siv\\.archives\\-nationales\\.culture\\.gouv\\.fr/siv/NP/([^?#]+?)/?(?:[?#].*)?$",
+"P3599"
+],
+[
+"//(?:www\\.|m\\.)?annuaire\\-entreprises\\.data\\.gouv\\.fr/etablissement/([^?#]+?)/?(?:[?#].*)?$",
+"P3215"
+],
+[
+"//(?:www\\.|m\\.)?annuaire\\-entreprises\\.data\\.gouv\\.fr/entreprise/([^?#]+?)/?(?:[?#].*)?$",
+"P1616"
+],
+[
+"//(?:www\\.|m\\.)?legifrance\\.gouv\\.fr/WAspad/UnTexteDeJorf\\?numjo=([^?#]+?)/?(?:[?#].*)?$",
+"P464"
+],
+[
+"//(?:www\\.|m\\.)?imagesdefense\\.gouv\\.fr/fr/author/index/index/id/([^?#]+?)/?(?:[?#].*)?$",
+"P10539"
+],
+[
+"//(?:www\\.|m\\.)?mnt\\.entreprises\\.gouv\\.fr/fr/qt/etablissement/([^?#]+?)/?(?:[?#].*)?$",
+"P5879"
+],
+[
+"//(?:www\\.|m\\.)?mnt\\.entreprises\\.gouv\\.fr/fr/th/etablissement/([^?#]+?)/?(?:[?#].*)?$",
+"P5883"
+],
+[
+"//(?:www\\.|m\\.)?entreprise\\.data\\.gouv\\.fr/etablissement/([^?#]+?)/?(?:[?#].*)?$",
+"P6309"
+],
+[
+"//(?:www\\.|m\\.)?pop\\.culture\\.gouv\\.fr/notice/joconde/([^?#]+?)/?(?:[?#].*)?$",
+"P347"
+],
+[
+"//(?:www\\.|m\\.)?pop\\.culture\\.gouv\\.fr/notice/merimee/([^?#]+?)/?(?:[?#].*)?$",
+"P380"
+],
+[
+"//(?:www\\.|m\\.)?pop\\.culture\\.gouv\\.fr/notice/palissy/([^?#]+?)/?(?:[?#].*)?$",
+"P481"
+],
+[
+"//(?:www\\.|m\\.)?pop\\.culture\\.gouv\\.fr/notice/memoire/([^?#]+?)/?(?:[?#].*)?$",
+"P3480"
+],
+[
+"//(?:www\\.|m\\.)?pop\\.culture\\.gouv\\.fr/notice/museo/([^?#]+?)/?(?:[?#].*)?$",
+"P539"
+],
+[
+"//(?:www\\.|m\\.)?code\\.gouv\\.fr/sill/fr/software\\?id=([^?#]+?)/?(?:[?#].*)?$",
+"P8209"
+],
+[
+"//(?:www\\.|m\\.)?francearchives\\.gouv\\.fr/fr/agent/([^?#]+?)/?(?:[?#].*)?$",
+"P9371"
+],
+[
+"//(?:www\\.|m\\.)?pop\\.culture\\.gouv\\.fr/notice/mnr/([^?#]+?)/?(?:[?#].*)?$",
+"P10039"
+],
+[
+"//(?:www\\.|m\\.)?cheminsdememoire\\.gouv\\.fr/fr/([^?#]+?)/?(?:[?#].*)?$",
+"P2382"
+],
+[
+"//(?:www\\.|m\\.)?data\\.gouv\\.fr/organizations/([^?#]+?)/?(?:[?#].*)?$",
+"P3206"
+],
+[
+"//(?:www\\.|m\\.)?data\\.datatourisme\\.gouv\\.fr/([^?#]+?)/?(?:[?#].*)?$",
+"P8486"
+],
+[
+"//(?:www\\.|m\\.)?data\\.gouv\\.fr/fr/datasets/([^?#]+?)/?(?:[?#].*)?$",
+"P6526"
+],
+[
+"//(?:www\\.|m\\.)?monmaster\\.gouv\\.fr/master/([^?#]+?)/?(?:[?#].*)?$",
+"P11927"
+],
+[
+"//(?:www\\.|m\\.)?inao\\.gouv\\.fr/produit/([^?#]+?)/?(?:[?#].*)?$",
+"P3895"
+]
+],
+"closed": "human check",
+"seconds": 12.0,
+"twins": {},
+"v": 2,
+"way": "public index, neighbouring pages"
+},
+"www.lejournaldesarts.fr": {
+"at": 1798800818,
+"closed": "",
+"seconds": 2.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.lemonde.fr": {
+"asked": 1798806709,
+"at": 1798768575,
+"catalogue": [
+[
+"//(?:www\\.|m\\.)?lemonde\\.fr/signataires/([^?#]+?)/?(?:[?#].*)?$",
+"P10571"
+],
+[
+"//(?:www\\.|m\\.)?lemonde\\.fr/([^?#]+?)/?(?:[?#].*)?$",
+"P5558"
+]
+],
+"closed": "",
+"hunted": 1798734378,
+"seconds": 2.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.librairie-gallimard.com": {
+"learned": 1798791138,
+"lv": 5,
+"twins": {}
+},
+"www.linkedin.com": {
+"at": 1798806702,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.louvre.fr": {
+"at": 1798806953,
+"closed": "",
+"seconds": 2.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.louvreinsider.com": {
+"at": 1798806950,
+"closed": "",
+"seconds": 4.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.manhattanbp.nyc.gov": {
+"at": 1798624241,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.marianne.net": {
+"at": 1798792729,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.marketwatch.com": {
+"at": 1798623025,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"www.marxisme.wikibis.com": {
+"at": 1798792729,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.mauk.org": {
+"at": 1798793713,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.mea.gov.in": {
+"at": 1798806427,
+"closed": "refused (403)",
+"seconds": 8.8,
+"twins": {},
+"v": 2,
+"way": "open program, gallery-dl"
+},
+"www.mediapart.fr": {
+"at": 1798772330,
+"closed": "",
+"seconds": 4.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.merriam-webster.com": {
+"at": 1798623086,
+"closed": "human check",
+"learned": 1798792411,
+"lv": 5,
+"seconds": 0.7,
+"twins": {},
+"way": ""
+},
+"www.metacritic.com": {
+"at": 1798798819,
+"closed": "",
+"seconds": 1.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.metal-archives.com": {
+"at": 1798768773,
+"closed": "human check",
+"learned": 1798771773,
+"lv": 5,
+"seconds": 34.4,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.metmuseum.org": {
+"at": 1798770473,
+"closed": "human check",
+"learned": 1798772113,
+"lv": 5,
+"routes": [
+{
+"at": "2027-01-01",
+"proof": "https://www.metmuseum.org/art/collection/search/437984",
+"route": "https://collectionapi.metmuseum.org/public/collection/v1/objects/{0}",
+"source": "https://freeapihub.com/apis/met-museum-api"
+}
+],
+"seconds": 42.3,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"www.microsoft.com": {
+"at": 1798768061,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.mille-plateaux.com": {
+"at": 1798720765,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"way": "http"
+},
+"www.mobileread.com": {
+"at": 1798730350,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"way": "http"
+},
+"www.mojeek.com": {
+"at": 1798795756,
+"closed": "refused (403)",
+"learned": 1798795886,
+"lv": 5,
+"seconds": 12.7,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"www.moma.org": {
+"at": 1798717832,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.musicbusinessworldwide.com": {
+"at": 1798625127,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.musik-sammler.de": {
+"at": 1798799140,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.musikexpress.de": {
+"at": 1798730575,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"way": "http"
+},
+"www.nationalgeographicla.com": {
+"at": 1798623562,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"www.nato.int": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.nature.com": {
+"at": 1798730580,
+"closed": "human check",
+"seconds": 3.5,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.neoscrape.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http, text"
+},
+"www.newsweek.com": {
+"at": 1798717900,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"www.newyorker.com": {
+"at": 1798624313,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"way": "http"
+},
+"www.nobelprize.org": {
+"at": 1798798831,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.npmjs.com": {
+"at": 1798768595,
+"closed": "human check",
+"seconds": 22.2,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"www.npr.org": {
+"at": 1798793994,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.nts.live": {
+"at": 1798794002,
+"closed": "",
+"seconds": 2.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.nyctourism.com": {
+"at": 1798624102,
+"closed": "",
+"seconds": 2.1,
+"twins": {},
+"way": "http"
+},
+"www.nypress.com": {
+"at": 1798624686,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.nytimes.com": {
+"at": 1798621700,
+"closed": "human check",
+"hunted": 1798730565,
+"routes": [],
+"seconds": 0.7,
+"twins": {},
+"way": "public index, Parallel"
+},
+"www.oembedproviders.com": {
+"at": 1798795756,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.omkar.cloud": {
+"at": 1798716922,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.openstreetmap.org": {
+"at": 1798800827,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.operadeparis.fr": {
+"at": 1798807184,
+"closed": "",
+"seconds": 1.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.oxfordlearnersdictionaries.com": {
+"at": 1798734406,
+"closed": "",
+"seconds": 3.3,
+"twins": {},
+"way": "chrome"
+},
+"www.paises.net": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.penguinrandomhouse.com": {
+"at": 1798623480,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"way": "http"
+},
+"www.perfectgame.org": {
+"at": 1798722622,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.persee.fr": {
+"at": 1798772328,
+"closed": "",
+"seconds": 2.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.pge.com": {
+"at": 1798722448,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.poetryfoundation.org": {
+"at": 1798719159,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.popmatters.com": {
+"at": 1798794024,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.positioniseverything.net": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.postgresql.org": {
+"at": 1798772328,
+"closed": "",
+"seconds": 2.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.postman.com": {
+"at": 1798798854,
+"closed": "",
+"seconds": 6.8,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"www.premiere.fr": {
+"at": 1798792324,
+"closed": "human check",
+"learned": 1798791155,
+"lv": 5,
+"seconds": 19.6,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.pressman.com": {
+"at": 1798624572,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.pricecharting.com": {
+"at": 1798623581,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.pricechopper.com": {
+"at": 1798623581,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.priceline.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.projet-voltaire.fr": {
+"at": 1798623247,
+"closed": "",
+"seconds": 1.7,
+"twins": {},
+"way": "http"
+},
+"www.python.org": {
+"at": 1798768060,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"www.qobuz.com": {
+"at": 1798791213,
+"closed": "refused (403)",
+"learned": 1798791782,
+"lv": 5,
+"seconds": 4.7,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.quora.com": {
+"at": 1798769103,
+"closed": "human check",
+"hunted": 1798730344,
+"learned": 1798772072,
+"lv": 5,
+"seconds": 14.5,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"www.radio-en-ligne.fr": {
+"at": 1798806953,
+"closed": "",
+"seconds": 3.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.radiofrance.com": {
+"at": 1798806946,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.radiofrance.fr": {
+"at": 1798807184,
+"closed": "",
+"seconds": 1.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.rapidevelopers.com": {
+"at": 1798795756,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.reaper.fm": {
+"at": 1798790993,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.redcoolmedia.net": {
+"at": 1798793710,
+"closed": "",
+"seconds": 0.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.reddit.com": {
+"at": 1798621701,
+"closed": "refused (403)",
+"seconds": 2.3,
+"twins": {},
+"way": ""
+},
+"www.researchgate.net": {
+"at": 1798730354,
+"closed": "human check",
+"hunted": 1798730343,
+"seconds": 11.0,
+"twins": {},
+"way": ""
+},
+"www.reuters.com": {
+"at": 1798772024,
+"closed": "human check",
+"learned": 1798772076,
+"lv": 5,
+"seconds": 21.7,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"www.rfi.fr": {
+"at": 1798806951,
+"closed": "",
+"seconds": 3.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.rijksmuseum.nl": {
+"at": 1798768741,
+"closed": "",
+"seconds": 2.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.rogerebert.com": {
+"at": 1798624579,
+"closed": "refused (403)",
+"seconds": 7.2,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.rottentomatoes.com": {
+"at": 1798799128,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.roughtrade.com": {
+"at": 1798720765,
+"closed": "refused (403)",
+"seconds": 1.1,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.saberespractico.com": {
+"at": 1798806422,
+"closed": "",
+"seconds": 3.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.salon.com": {
+"at": 1798717900,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"way": "http"
+},
+"www.sandbase.ai": {
+"at": 1798730350,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"www.scaruffi.com": {
+"at": 1798793995,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.scrapethissite.com": {
+"at": 1798772326,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.scrapingbee.com": {
+"at": 1798798848,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.semcoop.com": {
+"at": 1798623481,
+"closed": "",
+"seconds": 2.4,
+"twins": {},
+"way": "chrome"
+},
+"www.senscritique.com": {
+"at": 1798793048,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.sensesofcinema.com": {
+"at": 1798719849,
+"closed": "human check",
+"seconds": 0.3,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.sensitiveskinmagazine.com": {
+"at": 1798624898,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"way": "http"
+},
+"www.seroundtable.com": {
+"at": 1798622962,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.shadowsnake.com": {
+"at": 1798794024,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.shazam.com": {
+"at": 1798793113,
+"closed": "refused (403)",
+"hunted": 1798793064,
+"learned": 1798793187,
+"lv": 5,
+"seconds": 66.3,
+"twins": {},
+"v": 2,
+"way": "same subject, mauktenieb.github.io, mauktenieb.bandcamp.com, github.com"
+},
+"www.silent-watcher.net": {
+"at": 1798794023,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.silverseams.com": {
+"at": 1798734394,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.simonandschuster.com": {
+"at": 1798623581,
+"closed": "human check",
+"seconds": 0.5,
+"twins": {},
+"way": ""
+},
+"www.sitepoint.com": {
+"at": 1798795766,
+"closed": "human check",
+"seconds": 10.2,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.skeellz.com": {
+"at": 1798730349,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.skizsoriginal.com": {
+"at": 1798793993,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.sleepbot.com": {
+"at": 1798623771,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.sncf-connect.com": {
+"at": 1798621700,
+"closed": "human check",
+"seconds": 0.9,
+"twins": {},
+"way": ""
+},
+"www.socialfetch.dev": {
+"at": 1798798292,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.songkick.com": {
+"at": 1798800645,
+"closed": "",
+"seconds": 0.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.soundohm.com": {
+"at": 1798794002,
+"closed": "",
+"seconds": 2.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.soundverse.ai": {
+"at": 1798789876,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.spiegel.de": {
+"at": 1798799133,
+"closed": "",
+"seconds": 1.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.spin.com": {
+"at": 1798624787,
+"closed": "human check",
+"seconds": 0.7,
+"twins": {},
+"way": "public index, neighbouring pages"
+},
+"www.spinmagazine.com": {
+"at": 1798624102,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"way": "http"
+},
+"www.sport-histoire.fr": {
+"asked": 1798806434,
+"at": 1798806435,
+"closed": "human check",
+"failed": [],
+"learned": 1798806630,
+"lv": 6,
+"seconds": 16.1,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.surfacemag.com": {
+"at": 1798624101,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.ted.com": {
+"at": 1798768573,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.telerama.fr": {
+"at": 1798772330,
+"closed": "",
+"seconds": 3.7,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.the-numbers.com": {
+"at": 1798624687,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.theatlantic.com": {
+"at": 1798717436,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.thecloudcast.net": {
+"at": 1798623208,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.thecoolerkeg.co.uk": {
+"at": 1798624687,
+"closed": "human check",
+"seconds": 0.8,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.thedailybeast.com": {
+"at": 1798624686,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.thefreedictionary.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"way": "http"
+},
+"www.theguardian.com": {
+"at": 1798792306,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"www.themoviedb.org": {
+"asked": 1798798828,
+"at": 1798798829,
+"catalogue": [
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/tv/episode/([^?#]+?)/?(?:[?#].*)?$",
+"P12559"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/collection/([^?#]+?)/?(?:[?#].*)?$",
+"P11805"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/tv/season/([^?#]+?)/?(?:[?#].*)?$",
+"P12558"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/network/([^?#]+?)/?(?:[?#].*)?$",
+"P13128"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/company/([^?#]+?)/?(?:[?#].*)?$",
+"P11806"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/person/([^?#]+?)/?(?:[?#].*)?$",
+"P4985"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/movie/([^?#]+?)/?(?:[?#].*)?$",
+"P4947"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/award/([^?#]+?)/?(?:[?#].*)?$",
+"P14271"
+],
+[
+"//(?:www\\.|m\\.)?themoviedb\\.org/tv/([^?#]+?)/?(?:[?#].*)?$",
+"P4983"
+]
+],
+"closed": "human check",
+"failed": [],
+"learned": 1798798981,
+"lv": 6,
+"seconds": 11.1,
+"twins": {
+"P10883": {
+"at": "2027-01-01",
+"host": "sf-encyclopedia.com",
+"loss": 1
+},
+"P1258": {
+"at": "2027-01-01",
+"host": "rottentomatoes.com",
+"share": 100,
+"win": 1
+},
+"P1266": {
+"at": "2027-01-01",
+"host": "allocine.fr",
+"share": 40,
+"win": 1
+},
+"P1617": {
+"at": "2027-01-01",
+"host": "bbc.co.uk",
+"loss": 1
+},
+"P1902": {
+"at": "2027-01-01",
+"host": "open.spotify.com",
+"loss": 1
+},
+"P2002": {
+"at": "2027-01-01",
+"host": "x.com",
+"loss": 1
+},
+"P2013": {
+"at": "2027-01-01",
+"host": "facebook.com",
+"loss": 1
+},
+"P2019": {
+"at": "2027-01-01",
+"host": "allmovie.com",
+"share": 33,
+"win": 1
+},
+"P214": {
+"at": "2027-01-01",
+"host": "viaf.org",
+"loss": 1
+},
+"P2397": {
+"at": "2027-01-01",
+"host": "youtube.com",
+"share": 8,
+"win": 1
+}
+},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.thepitchkc.com": {
+"at": 1798793995,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.thevinylfactory.com": {
+"at": 1798791878,
+"closed": "",
+"seconds": 0.6,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.thewire.co.uk": {
+"at": 1798794030,
+"closed": "",
+"seconds": 1.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.threads.com": {
+"at": 1798799124,
+"closed": "",
+"seconds": 1.2,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.tiktok.com": {
+"at": 1798800827,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"v": 2,
+"way": "http, data of the page"
+},
+"www.timeout.com": {
+"at": 1798624101,
+"closed": "",
+"seconds": 1.1,
+"twins": {},
+"way": "http"
+},
+"www.toulouse-tourisme.com": {
+"at": 1798730567,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"way": "http"
+},
+"www.tradingview.com": {
+"at": 1798623024,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.trebuchet-magazine.com": {
+"at": 1798720766,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"way": "http"
+},
+"www.tripadvisor.fr": {
+"at": 1798735054,
+"closed": "human check",
+"seconds": 172.9,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.universalis.fr": {
+"at": 1798800827,
+"closed": "",
+"seconds": 0.9,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.valendata.com": {
+"at": 1798623479,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"way": "http"
+},
+"www.vice.com": {
+"at": 1798623209,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http"
+},
+"www.villagevoice.com": {
+"at": 1798624787,
+"closed": "",
+"seconds": 0.5,
+"twins": {},
+"way": "http"
+},
+"www.virageprepa.com": {
+"at": 1798806420,
+"closed": "",
+"seconds": 2.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.w3.org": {
+"at": 1798768740,
+"closed": "",
+"seconds": 1.8,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.westminster-abbey.org": {
+"at": 1798623563,
+"closed": "",
+"seconds": 0.7,
+"twins": {},
+"way": "http"
+},
+"www.whatdotheyknow.com": {
+"at": 1798722288,
+"closed": "human check",
+"seconds": 0.3,
+"twins": {},
+"way": ""
+},
+"www.whosampled.com": {
+"at": 1798769106,
+"closed": "human check",
+"learned": 1798771776,
+"lv": 5,
+"seconds": 17.6,
+"twins": {},
+"v": 2,
+"way": "public index, Parallel"
+},
+"www.wikidata.org": {
+"at": 1798806944,
+"closed": "",
+"seconds": 3.3,
+"twins": {},
+"v": 2,
+"way": "public API"
+},
+"www.wikiwand.com": {
+"at": 1798747857,
+"closed": "human check",
+"seconds": 5.6,
+"twins": {},
+"way": "public index, Exa"
+},
+"www.wordsound.com": {
+"at": 1798794028,
+"closed": "",
+"seconds": 0.4,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"www.youtube.com": {
+"at": 1798806420,
+"closed": "",
+"seconds": 1.9,
+"twins": {},
+"v": 2,
+"way": "http, data of the page"
+},
+"www.zeit.de": {
+"at": 1798772016,
+"closed": "refused (403)",
+"learned": 1798772076,
+"lv": 5,
+"seconds": 12.9,
+"twins": {},
+"v": 2,
+"way": "public index, Exa"
+},
+"www.zig-zag.fm": {
+"at": 1798791209,
+"closed": "",
+"seconds": 1.0,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"x.com": {
+"at": 1798798925,
+"closed": "",
+"seconds": 7.3,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"xpaling.com": {
+"at": 1798806453,
+"closed": "",
+"seconds": 0.3,
+"twins": {},
+"v": 2,
+"way": "http"
+},
+"youtube.com": {
+"at": 1798795784,
+"closed": "",
+"seconds": 6.2,
+"twins": {},
+"v": 2,
+"way": "obscura"
+},
+"zenodo.org": {
+"at": 1798623581,
+"closed": "",
+"seconds": 0.8,
+"twins": {},
+"way": "http, text"
+}
+}

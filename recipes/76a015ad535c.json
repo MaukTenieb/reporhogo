@@ -1,0 +1,9 @@
+{
+ "url": "https://books.toscrape.com/",
+ "goal": "the price of the book Set Me Free",
+ "answer": "£17.46",
+ "steps": [
+  "go https://books.toscrape.com/catalogue/set-me-free_988/index.html",
+  "text #content_inner > article:nth-child(1) > div:nth-child(1)"
+ ]
+}

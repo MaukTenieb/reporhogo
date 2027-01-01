@@ -1,0 +1,9 @@
+{
+ "url": "https://github.com/",
+ "goal": "the number of stars of the repository httpx",
+ "answer": "1.7",
+ "steps": [
+  "go https://github.com/hassio-addons/repository",
+  "text #repos-split-pane-content > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > div:nth-child(2)"
+ ]
+}

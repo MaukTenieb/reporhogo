@@ -1,0 +1,53 @@
+{
+ "question": "the birth date of the author Albert Einstein quotes.toscrape.com",
+ "asked": [
+  "the birth date of the author Albert Einstein quotes.toscrape.com",
+  "birth author Albert Einstein quotes.toscrape.com",
+  "Albert Einstein",
+  "Albert Einstein wikipedia",
+  "date de naissance d'Albert Einstein en français",
+  "birth date of Albert Einstein in English",
+  "Albert Einstein's birth date source",
+  "where is the birth date of Albert Einstein mentioned"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Albert_Einstein": "http",
+  "https://fr.wikipedia.org/wiki/Albert_Einstein": "http",
+  "https://www.theatlantic.com/author/albert-einstein/": "http",
+  "https://www.kaspersky.com/blog/author/albert/": "http",
+  "https://www.britannica.com/biography/Albert-Einstein": "search extract",
+  "https://www.nobelprize.org/prizes/physics/1921/einstein/facts": "http",
+  "http://quotes.toscrape.com/author/Albert-Einstein/": "http",
+  "http://quotes.toscrape.com/author/Albert-Einstein": "http",
+  "https://history.aip.org/phn/11507030.html": "Wayback Machine, copy of 20251011",
+  "https://alberteinstein.com/": "http",
+  "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/": "http",
+  "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein": "http",
+  "https://www.brainyquote.com/authors/albert-einstein-quotes": "public index, Exa",
+  "https://www.thefamousbirthdays.com/people/albert-einstein": "http",
+  "https://en.wikipedia.org/wiki/Albert_Einstein_(disambiguation)": "http",
+  "https://alberteinstein.com": "http",
+  "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/": "http",
+  "http://lbi.cjh.org/dbtw-wpd/exec/dbtwpub.dll?AC=GET_RECORD&BU=http%3A//lbi.cjh.org/MclbiInternetSQS.htm&TN=mclbi&SN=AUTO24842&SE=1156&RN=0&MR=10&RF=internet+brief&DF=internet+full&RL=0&DL=0&NP=3&ID=": "empty",
+  "http://archon.brandeis.edu/?p=collections/controlcard&id=41": "Wayback Machine, copy of 20140306",
+  "http://www.lib.utexas.edu/taro/uthrc/00524/hrc-00524.html": "human check",
+  "http://findingaids.princeton.edu/collections/C1022": "human check",
+  "http://www.albert-einstein.org/": "Wayback Machine, copy of 20261215",
+  "https://einsteinpapers.press.princeton.edu/": "http",
+  "https://www.nobelprize.org/nobel_prizes/physics/laureates/1921/einstein-faq.html": "http",
+  "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/quotations/": "http",
+  "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/poster/lived/": "http",
+  "http://www.britannica.com/biography/Albert-Einstein": "human check",
+  "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head.jpg": "http"
+ },
+ "claims": [
+  {
+   "answer": "March 14, 1879",
+   "quote": "Albert Einstein's birthday is on March 14, 1879.",
+   "source": "https://www.thefamousbirthdays.com/people/albert-einstein",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 2
+}

@@ -1,0 +1,71 @@
+{
+ "question": "la durée du film La Jetée",
+ "asked": [
+  "la durée du film La Jetée",
+  "durée film Jetée",
+  "La Jetée",
+  "La Jetée wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/La_Jetée": "http",
+  "https://fr.wikipedia.org/wiki/La_Jetée": "http",
+  "https://www.centrepompidou.fr/fr/ressources/oeuvre/cdqKAqk": "http",
+  "http://www.larousse.fr/encyclopedie/film/la_Jet%C3%A9e/5668": "http",
+  "https://www.unifrance.org/film/4149/la-jetee": "public index, Exa",
+  "https://www.bfi.org.uk/film/e6855ee9-c56d-5914-9f9b-69307cef5b18/la-jetee": "http",
+  "https://www.janusfilms.com/films/1049": "http",
+  "http://thetech.com/authors/ann-cowan": "http",
+  "https://lars.ingebrigtsen.no/2023/06/02/otb34-la-jetee/": "http",
+  "https://www.cinematheque.fr/film/la-jetee-49998": "http",
+  "https://ifcinema.institutfrancais.com/fr/movie?id=776dd0ca-0838-cabf-c28e-34d9f3a3b80a": "http",
+  "https://www.justwatch.com/fr/film/la-jetee": "http",
+  "https://www.imdb.com/title/tt0056119/": "public index, Exa",
+  "https://www.allocine.fr/film/fichefilm_gen_cfilm=4788.html": "http"
+ },
+ "claims": [
+  {
+   "answer": "28 minutes",
+   "quote": "Jacques Ledoux | | Pays de production | France | | Genre | science-fiction | | Durée | 28 minutes | | Sortie | 1962 | Pour plus de détails, voir Fiche tec",
+   "source": "https://fr.wikipedia.org/wiki/La_Jetée",
+   "way": "http"
+  },
+  {
+   "answer": "27 min",
+   "quote": "| | Domaine | Cinéma | Film | | Technique | Film 35 mm noir et blanc, sonore | | Durée | 27 min 50 s | | Acquisition | Achat en 1999 | | N° d'inventaire | AM 1",
+   "source": "https://www.centrepompidou.fr/fr/ressources/oeuvre/cdqKAqk",
+   "way": "http"
+  },
+  {
+   "answer": "29 min",
+   "quote": "s - **Pays :** France - **Date de sortie :** 1962 - **Son :** noir et blanc - **Durée :** 29 min - **Prix :** Prix Jean-Vigo 1963 ; Astronef d'or, Trieste 1963",
+   "source": "http://www.larousse.fr/encyclopedie/film/la_Jet%C3%A9e/5668",
+   "way": "http"
+  },
+  {
+   "answer": "27 min",
+   "quote": "Court-métrage de Chris Marker Produit par Argos Films Année de production 1962 Durée 27 min ## Synopsis La Troisième Guerre mondiale a envahi tout l'esp",
+   "source": "https://www.unifrance.org/film/4149/la-jetee",
+   "way": "public index, Exa"
+  },
+  {
+   "answer": "29min",
+   "quote": "édie Romantique, Science-Fiction, Réalisé en Europe, Drame de science-fiction ### Durée 29min ### Âge 12 ### Pays de production France ## Quelle est la p",
+   "source": "https://www.justwatch.com/fr/film/la-jetee",
+   "way": "http"
+  },
+  {
+   "answer": "28 minutes",
+   "quote": "ibuted by | Argos Films | | Release date | 16 February 1962 (France) | | Running time | 28 minutes | | Country | France | | Languages | French German | **",
+   "source": "https://en.wikipedia.org/wiki/La_Jetée",
+   "way": "http"
+  },
+  {
+   "answer": "28 minutes",
+   "quote": "hris Marker Featuring : Jean Négroni, Hélène Chatelain, Davos Hanich Running time : 28 minutes ## Ranked in The Greatest Films of All Time poll =67 202",
+   "source": "https://www.bfi.org.uk/film/e6855ee9-c56d-5914-9f9b-69307cef5b18/la-jetee",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 4
+}

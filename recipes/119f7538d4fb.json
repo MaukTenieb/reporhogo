@@ -1,0 +1,9 @@
+{
+ "url": "https://books.toscrape.com/",
+ "goal": "the price of the book Soumission",
+ "answer": "£50.10",
+ "steps": [
+  "go https://books.toscrape.com/catalogue/soumission_998/index.html",
+  "text #content_inner > article:nth-child(1) > div:nth-child(1)"
+ ]
+}

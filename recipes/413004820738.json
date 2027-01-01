@@ -1,0 +1,9 @@
+{
+ "url": "https://www.gutenberg.org/",
+ "goal": "the release date of the ebook The Time Machine by H. G. Wells",
+ "answer": "2 oct. 2004",
+ "steps": [
+  "go https://www.gutenberg.org/ebooks/35",
+  "text #about_book_table"
+ ]
+}

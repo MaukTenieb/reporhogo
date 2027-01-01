@@ -1,0 +1,41 @@
+{
+ "question": "the karma of the user pg",
+ "asked": [
+  "the karma of the user pg",
+  "karma user pg",
+  "pg",
+  "pg wikipedia"
+ ],
+ "read": {
+  "https://en.wikipedia.org/wiki/Pg": "http",
+  "https://fr.wikipedia.org/wiki/Pg": "http",
+  "https://pypi.org/project/pg": "http + public API",
+  "https://www.npmjs.com/package/pg": "public API",
+  "https://news.ycombinator.com/user?id=pg": "http",
+  "https://crawl4ai.com/tools/hackernews-user": "http",
+  "http://www.openstreetmap.org/user/_PG_": "http",
+  "https://dictionary.cambridge.org/dictionary/english/pg": "chrome",
+  "https://www.computerhope.com/jargon/p/pg.htm": "public index, Exa",
+  "https://www.acronymfinder.com/PG.html": "public index, Exa",
+  "https://scrollport.com/tools/providers/hacker-news/user-profile": "http",
+  "https://www.perfectgame.org/": "http",
+  "https://www.latacora.com/blog/2019/07/16/the-pgp-problem/": "http",
+  "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/h/hackerNews/universal-api/actions/get-user-karma.md": "http"
+ },
+ "claims": [
+  {
+   "answer": "157316",
+   "quote": "\"username\": \"pg\" } } ``` ``` { \"user\": { \"about\": \"Bug fixer.\", \"karma\": 157316, \"username\": \"pg\", \"source_url\": \"https://news.ycombina",
+   "source": "https://scrollport.com/tools/providers/hacker-news/user-profile",
+   "way": "http"
+  },
+  {
+   "answer": "157316",
+   "quote": "st | comments | ask | show | jobs | submit login user: pg created: October 9, 2006 karma: 157316 about: Bug fixer. submissions comments favorites",
+   "source": "https://news.ycombinator.com/user?id=pg",
+   "way": "http"
+  }
+ ],
+ "visits": 1,
+ "form": 6
+}

@@ -1,0 +1,109 @@
+{
+ "seconds": 46.22,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Comment extraire la piste audio d'une vidéo avec ffmpeg ?",
+   "title": "Comment extraire la piste audio d'une vidéo avec ffmpeg ?",
+   "ok": true,
+   "repos": [
+    {
+     "name": "XiaoHao560/EzConvert",
+     "url": "https://github.com/XiaoHao560/EzConvert",
+     "about": "An Android media file transcoding tool based on FFmpeg, which supports converting video/audio and image file formats, compressing video quality, extracting audio tracks, cropping video/audio, and video screenshot functions.基于FFmpeg的安卓媒体文件转码工具，支持转换视频/音频和图片文件格式，压缩视频质量，提取音轨，裁剪视频/音频，视频截图等功能",
+     "stars": 80,
+     "readme": "https://raw.githubusercontent.com/XiaoHao560/EzConvert/HEAD/README.md",
+     "fit": 6.0,
+     "command": "git clone https://github.com/XiaoHao560/EzConvert.git"
+    },
+    {
+     "name": "bhuvnesh123/FFmpeg-Video-Editor-Android",
+     "url": "https://github.com/bhuvnesh123/FFmpeg-Video-Editor-Android",
+     "about": "Sample android project using ffmpeg for cutting and compressing video,reversing video,extracting image frames from video,extracting audio from video,add fade in fade out effect,create fast and slow motion video",
+     "stars": 556,
+     "readme": "https://raw.githubusercontent.com/bhuvnesh123/FFmpeg-Video-Editor-Android/HEAD/README.md",
+     "fit": 6.0,
+     "command": ""
+    }
+   ],
+   "talks": [
+    {
+     "name": "How can I extract audio from video with ffmpeg?",
+     "url": "https://stackoverflow.com/questions/9913032/how-can-i-extract-audio-from-video-with-ffmpeg"
+    },
+    {
+     "name": "How to extract audio form video using ffmpeg in C++?",
+     "url": "https://stackoverflow.com/questions/30749566/how-to-extract-audio-form-video-using-ffmpeg-in-c"
+    },
+    {
+     "name": "How to extract audio/video clips using the libvlc API or FFmpeg API?",
+     "url": "https://stackoverflow.com/questions/6681855/how-to-extract-audio-video-clips-using-the-libvlc-api-or-ffmpeg-api"
+    },
+    {
+     "name": "Extract audio from video using autogen ffmpeg C# in Unity",
+     "url": "https://stackoverflow.com/questions/47483722/extract-audio-from-video-using-autogen-ffmpeg-c-in-unity"
+    },
+    {
+     "name": "How to Use FFmpeg to Extract Audio From Video | Cloudinary",
+     "url": "https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio"
+    },
+    {
+     "name": "Extracting Audio From Video Files Using FFmpeg | Baeldung on Linux",
+     "url": "https://www.baeldung.com/linux/ffmpeg-audio-from-video"
+    }
+   ],
+   "plan": [
+    {
+     "how": "git clone https://github.com/XiaoHao560/EzConvert.git",
+     "source": "https://github.com/XiaoHao560/EzConvert"
+    },
+    {
+     "how": "pip install ffmpeg-mcp-lite",
+     "source": "https://github.com/kevinwatt/ffmpeg-mcp-lite"
+    },
+    {
+     "how": "npm install",
+     "source": "https://github.com/Sandeepv68/EncodeX"
+    },
+    {
+     "how": "git clone https://github.com/user/ffmpeg-studio.git",
+     "source": "https://github.com/igo9go/ffmpeg-studio"
+    }
+   ],
+   "tried": [],
+   "wins": [],
+   "records": [
+    {
+     "tool": "ffmpeg/ffmpeg",
+     "url": "https://github.com/ffmpeg/ffmpeg",
+     "cited by": "baeldung.com, beule.fr, catonmat.net, cloudinary.com, dev.to, editframe.com, ffmpeg.org, ffmpeg.run, linuxfordevices.com, mediacoding.dev, pastebin.com, shotstack.io, stackoverflow.com",
+     "sites": 13
+    }
+   ],
+   "way": "do, howto",
+   "understood": {
+    "kind": "howto",
+    "subject": "extraire",
+    "site": "",
+    "columns": [
+     "ffmpeg"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [],
+   "steps": [
+    "  0.0 s  understands: howto, subject « extraire »",
+    "  0.0 s  asks the forges and the forums how others do it",
+    " 45.9 s  reads 20 pages of people who did it",
+    " 45.9 s  done"
+   ],
+   "text": "Obtenu\n\n- ffmpeg/ffmpeg, cited by 13 sites (baeldung.com, beule.fr, catonmat.net, cloudinary.com, dev.to, editframe.com, ffmpeg.org, ffmpeg.run, linuxfordevices.com, mediacoding.dev, pastebin.com, shotstack.io, stackoverflow.com)\n  https://github.com/ffmpeg/ffmpeg\n\n- `ffmpeg -i infile.mp4 -b 160k outfile.mp3` (https://stackoverflow.com/questions/30749566/how-to-extract-audio-form-video-using-ffmpeg-in-c)\n- `ffmpeg -i input-video.mp4 output-audio.mp3` (https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio)\n- `ffmpeg -i input-video.mp4 -map 0:a output.mp3` (https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio)\n- `ffmpeg -i input-video.mp4 -map 0:a:2 output.mp3` (https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio)\n- `ffmpeg -i input-video.mp4 -ss 00:01:30 -t 00:00:20 output.mp3` (https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio)\n- `ffmpeg -i input-video.mp4 -acodec copy output.mp3` (https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio)\n- `sudo apt install ffmpeg` (https://www.baeldung.com/linux/ffmpeg-audio-from-video)\n- `ffmpeg -version` (https://editframe.com/guides/extracting-audio-from-video-files-with-ffmpeg)\n\n### How to extract audio form video using ffmpeg in C++? - Stack Overflow\nhttps://stackoverflow.com/questions/30749566/how-to-extract-audio-form-video-using-ffmpeg-in-c\n\n* canvas\n* audio\n* random\n* model-view-controller\n* video\n* serialization\n* view\n* ffmpeg\n* foreach\nLearn more about Collectives\n# How to extract audio form video using ffmpeg in C++?\nAsk Question\nShow activity on this post.\nI'm developing a C++ app that uses FFmpeg to play audio/video. Now I want to enhance the application to allow the users to extract audio from video. How can FFmpeg can be used for this? I searched a lot about this but I was not able to find a tutorial regarding it.\n* c++\n* ffmpeg\n* libav\nJun 10, 2015 at 7:16\n* basically my problem is how to use ffmpeg lib to extract audio from video in c/c++\npatrick\nJun 10, 2015 at 7:20\n* See the official filtering\\_audio example. It passes the audio frames (after some filtering) to **stdout**. It's pretty easy to disable these fiters if you wish.\nAlex Cohn\n2. Get the stream information [ `avformat_find_stream_info` ]\n3. Get the audio stream:\n```\nif (packet.stream_index == inputAudioStream->index) {\n// packet.data will have encoded audio data.\n}\nuser2331977 Jun 11, 2015 at 10:13\nYou can save in any container format. Open the ouput format context using avformat\\_alloc\\_output(), open the file in write mode avio\\_open, Write the header using avformat\\_write\\_header(), write the data using av\\_interleaved\\_write\\_frame and write the tailer using av\\_write\\_trailer. You could also refer ffmpeg/muxing.c.\n2015-06-11T10:13:30.733Z+00:00\nThis seems like a simple scripting task... why do you want to use the heavy artillery (C/C++) to swat a fly?\nI use Applescript to build/run an ffmpeg command line via a Bash shell. The only reason I involve Applescript is so I can invoke it as a droplet (ie drag-and-drop the file(s) onto the app and have it run without interaction.)\nI get that you're probably on Windows, meaning no Applescript and no Bash. But surely something lighter than C can build/run an ffmpeg command line. It's really as simple as:\n```\nffmpeg -i infile.mp4 -b 160k outfile.mp3\n```\n* c++\n* ffmpeg\n* libav\n4\nExtract audio from video as wav\n1\nExtract sound from video\n3\nHow to extract audio/video clips using the libvlc API or FFmpeg API?\n31\nAudio output with video processing with opencv\n739\nHow can I extract audio from video with ffmpeg?\n8\nExtract audio to mp3 from mp4 using C++ (not executing ffmpeg with args)\n1\nAudio stream from a file using ffmpeg\n10\nFFMPEG audio transcoding using libav\\* libraries\n0\nExtract audio with ffmpeg, linux\n3\nEncoding audio data using ffmpeg\n#### Hot Network Questions\n* How fast does a random walk grow or spread out, under various assumptions on the displacement distribution?\n* Could you transcribe this video (Kiff, \"Bonjour\")?\n* circuitikz: I need a symbol for a monoflop\n\n### How can I extract audio from video with ffmpeg? - Stack Overflow\nhttps://stackoverflow.com/q/9913032\n\nLearn more about Collectives\n# How can I extract audio from video with ffmpeg?\nAsk Question\n```\nffmpeg -i input-video.avi -vn -acodec copy output-audio.aac\n```\nBlenderBender Aug 11, 2017 at 14:01\nIf you only extract audio from a video stream, the length of the audio may be shorter than the length of the video. To make sure this doesn't happen, extract both audio AND video with the same call to ffmpeg, e.g. \"ffmpeg -i vid.avi -map 0:a audio.wav -map 0:v onlyvideo.avi\n2017-08-11T14:01:32.74Z+00:00\nhsandt Sep 14, 2025 at 19:31\nI tried this with a m4v / aac video but got \"adts muxer does not support more than one stream of type audio\" ... \"Nothing was written into output file\" ... \"Conversion failed!\" I didn't observe any length issues on the audio output generated by the copy command in this answer, so I'll just stick to it.\n2025-09-14T19:31:15.237Z+00:00\nGras Double Jul 22, 2018 at 7:08\nFWIW, I have crafted a PHP script, so that I just specify the input video file, and it automatically determines the extension of the output audio file: ffmpeg how to determine output extension automatically ca copy\n2018-07-22T07:08:55.627Z+00:00\nShow activity on this post.\nTo encode a high quality MP3 or MP4 audio from a movie file (eg AVI, MP4, MOV, etc) or audio file (eg WAV), I find it's best to use `-q:a 0` for variable bit rate and it's good practice to specify `-map a` to exclude video/subtitles and only grab audio:\n```\n## What's the difference between `-map` and `-vn`?\n`ffmpeg` has a default stream selection behavior that will select 1 stream per stream type (1 video, 1 audio, 1 subtitle, 1 data).\n`-vn` is an old, legacy option. It excludes video from the default stream selection behavior. So audio, subtitles, and data are still automatically selected unless told not to with `-an`, `-sn`, or `-dn`.\nShow activity on this post.\n`ffmpeg -i sample.avi` will give you the audio/video format info for your file. Make sure you have the proper libraries configured to parse the input streams. Also, make sure that the file isn't corrupt.\nShare\nsmp Mar 29, 2012 at 21:00\nAVI or MKV refers to the container format which can hold lots of different audio/video formats. You are not looking to convert AVI audio, you are looking to convert the audio track within the AVI file, which you haven't specified as of yet. Use the command I listed above to see what kind of audio track is within the AVI file. If it is MP3 you'll need to compile FFMPEG with an MP3 library like LAME lame.sourceforge.net\n2012-03-29T21:00:07.167Z+00:00\n6\nCombine audio and video files with FFMPEG in C#\n4\n0\nHow to extract audio from video using ffmpeg-kit with flutter\n1\n1\nWhat is substitute for ffmpeg video filter \"between\" for audio filter\n1\n0\nffmpeg wave audio and avi video format merge\n4\n\n- XiaoHao560/EzConvert (80 stars): An Android media file transcoding tool based on FFmpeg, which supports converting video/audio and image file formats, compressing video quality, extracting audi\n  https://github.com/XiaoHao560/EzConvert\n  git clone https://github.com/XiaoHao560/EzConvert.git\n- bhuvnesh123/FFmpeg-Video-Editor-Android (556 stars): Sample android project using ffmpeg for cutting and compressing video,reversing video,extracting image frames from video,extracting audio from video,add fade in\n  https://github.com/bhuvnesh123/FFmpeg-Video-Editor-Android\n\nManque: rien",
+   "seconds": 45.95,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}

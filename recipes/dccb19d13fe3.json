@@ -1,0 +1,9 @@
+{
+ "url": "https://archive.org/",
+ "goal": "the runtime of the film Night of the Living Dead",
+ "answer": "263:39",
+ "steps": [
+  "go https://archive.org/details/office-of-film-and-literature-classification_1001528.000",
+  "text #descript > div:nth-child(3)"
+ ]
+}

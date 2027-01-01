@@ -1,0 +1,996 @@
+{
+ "seconds": 94.15,
+ "orders": [
+  {
+   "n": 1,
+   "order": "do",
+   "url": "Liste les albums de Coil avec titre, année et label",
+   "title": "Liste les albums de Coil avec titre, année et label",
+   "ok": true,
+   "records": [
+    {
+     "titre": "Music For Death From Circles To Square",
+     "année": "2013",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Why Be Blake When You Can Be Bleak?",
+     "année": "2010",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Songs For A Child - A Tribute To Pier Paolo Pasolini",
+     "année": "2009",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Sleepwalk: A Selection By Optimo (Espacio)",
+     "année": "2008",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Brainwaves",
+     "année": "2006",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Not Alone",
+     "année": "2006",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "X-Rated: The Dark Files",
+     "année": "2006",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Black Sun Productions: OperettAmorale",
+     "année": "2005",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Rough Trade Shops: Counter Culture 04",
+     "année": "2005",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Lactamase: The Closure",
+     "année": "2003",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "England's Hidden Reverse",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/9a5f8f96-03a0-3c22-8d13-1dc4ff249083",
+     "sources": "https://www.brainwashed.com/coil/music.php https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Mutek 03",
+     "année": "2003",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Wire 20: 1982-2002",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "X-Rated: The Electronic Files",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "CoH: Москве",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Beta-Beat 01",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Brain NOT In The Wire",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Rough Trade Shops: Electronic 01",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Light + Kraft",
+     "année": "2002",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Lichttaufe",
+     "année": "2001",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "sR:Ample",
+     "année": "2001",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Rough Trade Shops: 25 Years",
+     "année": "2001",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Computer Music Journal Sound Anthology Volume 24",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Emre (Dark Matter)",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Wire Tapper 6 Special Edition",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Cornucopea",
+     "année": "2000",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Torture Garden",
+     "année": "1999",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Alternative Press Presents Industrial Strength Music",
+     "année": "1999",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Interiors",
+     "année": "1998",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Foxtrot",
+     "année": "1998",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Narcosis",
+     "année": "1997",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Terra Serpentes",
+     "année": "1997",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Treat the Gods As If They Exist",
+     "année": "1996",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Succour",
+     "année": "1996",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Macro Dub Infection Vol. 1",
+     "année": "1995",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "El Mondo Ambiente",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Out There: A Thread Through Time",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Space Daze",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Black Box - Wax Tax! Records: The First 13 Years",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Chaos In Expansion",
+     "année": "1994",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Cash Cow: The Best of Giorno Poetry Systems 1965-1993",
+     "année": "1993",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Electrocity Vol. 3",
+     "année": "1993",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Order to the Galaxy",
+     "année": "1991",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Wax Trax! Sampler #2",
+     "année": "1991",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Portable Altamont",
+     "année": "1991",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Total Volume 1",
+     "année": "1990",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Pathological Compilation",
+     "année": "1989",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Myths 4 - Sinople Twilight In Catal H�y�k",
+     "année": "1989",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Core: A Conspiracy International Project",
+     "année": "1988",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Less Than Angels",
+     "année": "1987",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Raw Like Sewage",
+     "année": "1987",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Product Korps",
+     "année": "1987",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Ohrensausen",
+     "année": "1986",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Peyrere",
+     "année": "1986",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "A Diamond Hidden in the Mouth of a Corpse",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "U.K. Buzz #006",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "If You Can't Please Yourself, You Can't Please Your Soul",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Fight Is On",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Devastate to Liberate",
+     "année": "1985",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Life at the Top",
+     "année": "1984",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Bethel",
+     "année": "1984",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Elephant Table Album",
+     "année": "1983",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "The Beast 666",
+     "année": "1983",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Deleted Funtime - Various Tunes By Various Loons",
+     "année": "1980",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Standard Response",
+     "année": "1979",
+     "label": "",
+     "url": "",
+     "sources": "https://www.brainwashed.com/coil/music.php"
+    },
+    {
+     "titre": "Transparent",
+     "année": "1984",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/ee087f36-8fff-33c9-87d7-f09d418c22c2",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Scatology",
+     "année": "1984",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/5b168436-6f91-3187-b34c-556963964dfd",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "The Melancholy Mad Tenant",
+     "année": "1984",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/9b5a7ce5-34b4-3615-a754-c2d96c76cfa6",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Horse Rotorvator",
+     "année": "1986",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/5f97fb53-a2f4-35ec-83d8-6d990d94007b",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Gold Is the Metal (With the Broadest Shoulders)",
+     "année": "1987",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/bd5bd8e9-2dfe-359a-a5b3-f10feed91ff9",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Love's Secret Domain",
+     "année": "1991",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/abbeeaed-40dc-32ae-9c9f-2dfcc8eddfc3",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Stolen and Contaminated Songs",
+     "année": "1992",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/601f4f5c-d955-311c-8431-d950a5d0d0fe",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Worship the Glitch",
+     "année": "1995",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/11a7ae94-8576-341f-b5a9-3b88edd1a676",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "A Thousand Lights in a Darkened Room",
+     "année": "1996",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/92acb506-2d3a-3c87-9d8a-30a407047887",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Astral Disaster",
+     "année": "1999",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/4b224d12-0bf1-35ad-99a3-79a2d7136d46",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Musick to Play in the Dark, Vol 1",
+     "année": "1999",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/8798a82c-4601-31e8-a87a-33ddf98644ae",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Queens of the Circulating Library",
+     "année": "2000",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/5537a6ea-65ad-309b-abd4-3b115902faa4",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Constant Shallowness Leads to Evil",
+     "année": "2000",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/73b2fc9e-de80-3b66-be7c-36523e550fff",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Musick to Play in the Dark, Vol 2",
+     "année": "2000",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/d165fe05-993d-389e-8710-42a339dc08a9",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "The Remote Viewer",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/036a194e-b2fc-3926-b34c-7ba3f5b35fd8",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Copal",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/7a876cbb-2c49-4fff-95f5-3e4b9cbb8743",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "ANS",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/ff5f6309-2e80-3ab1-a381-088a1c644d3f",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Black Antlers",
+     "année": "2004",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/aa6b4bc4-efa8-3061-9445-754f96ed2b92",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "The Ape of Naples",
+     "année": "2005",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/994c7f15-416f-3f7e-b8bd-55127589c0fe",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Backwards",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/6a78d02a-f942-4f9b-9934-53428664838b",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Astral Disaster Sessions Un/Finished Musics",
+     "année": "2018",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/c9562a87-b0ef-47eb-829f-b45365fa92b0",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Swanyard",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/34f9b29a-5b69-4ae0-ad87-6eaf09ed26bc",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Astral Disaster Sessions Un/Finished Musics, Vol. 2",
+     "année": "2020",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/af2fc852-601b-46af-9675-196c4a3dd778",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album"
+    },
+    {
+     "titre": "Unnatural History: Compilation Tracks Compiled",
+     "année": "1990",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/9e5720b2-a6e2-36d0-be6d-f6cadca06162",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Unnatural History II: Smiling in the Face of Perversity",
+     "année": "1995",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/07243aa9-a625-3b5f-b7cc-10f394a0e72d",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Unnatural History III: Joyful Participation in the Sorrows of the World",
+     "année": "1997",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/77a39270-6039-328d-8031-0b1bcab49f50",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "A Guide for Beginners: The Voice of Silver (A Guide for Beginners: A Silver Voice)",
+     "année": "2001",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/f1460d60-1c59-3f9f-bc50-c14fd8750c07",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "A Guide for Finishers: A Golden Hair",
+     "année": "2001",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/a7ad2826-5d2b-3a4b-a3cd-6e4670f8ae10",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Moon’s Milk (In Four Phases)",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/f4f0fd46-f01d-336b-bf06-447e4f80454e",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "The Golden Hare With a Voice of Silver",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/c4f4b26b-cd0f-346b-ac22-4392758def0c",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "The Ape of Naples / The New Backwards",
+     "année": "2008",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/7d95803e-397e-4fc6-897c-83a1ab30f512",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Panic",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/3f00367a-dae4-411b-a4d4-5816ba40ee53",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "The Anal Staircase",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/76b02cde-64e7-4f91-93de-95211af03dcf",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "The Snow",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/877a5142-567d-4ab6-8769-0dd84cb1bd8b",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "The Wheel",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/50445894-f586-4046-8087-e3be72018ad1",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Windowpane",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/6287595f-d663-4fb0-95d4-04fae002f5b0",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Wrong Eye",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/12793377-b84c-4a53-916a-365b86daefb1",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "First Dark Ride",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/15256364-f673-42f7-9ac5-2d9f600aef7b",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Airborne Bells",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/8888e1ad-e6d2-41f5-ae23-ec7be8b5bf2d",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Heartworms",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/cf6157d3-4c55-405c-b3dd-c6363c9862d2",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "I Don’t Want to Be the One",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/4e951be8-c9fb-4d5d-b453-9cdb59674eb8",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Protection",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/796b32f1-a64b-4f9e-a90d-eec8cddb7f3e",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "The Restitution of Decayed Intelligence",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/2fc24b12-5c3d-4497-a1ff-fd819d99aab8",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Silence and Secrecy",
+     "année": "2026",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/ba6904e1-9910-4237-be8a-7da6d0fcf0c0",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Compilation"
+    },
+    {
+     "titre": "Coil Presents Time Machines",
+     "année": "2000",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/d303f413-880e-3ff4-ae5b-da170dbdbdd9",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Live Five",
+     "année": "2002",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/c3e576e2-c741-40d9-b914-eb9d5dd96236",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Live Four",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/8b6c9835-060e-38c7-8f5e-929bd33bd219",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Live Three",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/9f63d227-4627-37d5-838c-5e7725ce186b",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Live Two",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/2b2d08bb-765b-30ea-93de-024cf6cd6585",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Live One",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/53999eed-30b1-3fb7-8865-d66412ead251",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Megalithomania!",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/298fd1e5-f12e-39c0-b547-f53138e4912e",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "…And the Ambulance Died in His Arms",
+     "année": "2003",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/28fa5747-fa21-38cc-a398-493a222dfa19",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Selvaggina, Go Back Into the Woods",
+     "année": "2004",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/d4048c36-b734-3c36-ab22-1e367687580d",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Porto",
+     "année": "2006",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/fa9a10bf-c5fe-3d75-a38b-3667b71631f2",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Live in Moscow",
+     "année": "2015",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/2ceeab44-3793-4921-9220-f59777138526",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "How to Destroy Angels",
+     "année": "2018",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/27055772-cb73-41f0-a4ef-a6da69448d59",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Copenhagen 2002",
+     "année": "2019",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/98d80450-02a7-40ed-a657-6037fdf5f893",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Limoges 2002",
+     "année": "2022",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/e0aebb09-8f3b-48bc-a771-5329229364a6",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Lódz 2002",
+     "année": "2022",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/4799f9c4-ea76-4319-ab30-7a07e0bc078c",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Persistence Is All: Live at Royal Festival Hall",
+     "année": "2022",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/a221ce0f-e67b-4762-900e-d4859b6cda34",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "COIL LIVE - Barcelona 2000",
+     "année": "2025",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/2d708e76-5c5e-4bd2-b227-fe8816b6c33b",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Supersonic",
+     "année": "2026",
+     "label": "",
+     "url": "https://musicbrainz.org/release-group/8dae5f52-1d5c-4e85-ac59-42c1d1fd6b7a",
+     "sources": "https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765#Discography_/_Album_+_Live"
+    },
+    {
+     "titre": "Shadow Dance (The Best of)",
+     "année": "2008",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/e2e6be3e-b762-4512-9bee-306a679dbd7a",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Sharda",
+     "année": "2018-05-04",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/10f23e8f-c5b6-4e5a-a20a-139454ed1665",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Dolos",
+     "année": "2019-02-22",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/141244ed-34f2-469f-9315-7d1201c086b1",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "End of the Road (Sinjin Hawke & Zora Jones' Flashback)",
+     "année": "2019-11-08",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/5dbea27e-2a18-4c92-982d-e61735e90041",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Primed for Primal",
+     "année": "2020-08-14",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/77d61293-90c8-4131-bf19-bf0619f91af9",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Unreality",
+     "année": "2022-04-20",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/12882a65-1ba9-4a55-84af-e8547f202fcf",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Solstice",
+     "année": "2023-08-02",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/6c8fb896-4d0e-444e-8a03-81b01e0e7d96",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    },
+    {
+     "titre": "Puckle",
+     "année": "2023-08-11",
+     "label": "Coil Records",
+     "url": "https://musicbrainz.org/release/e5bfc92e-951e-47f6-a447-e0c9383a8933",
+     "sources": "https://musicbrainz.org/label/64273160-d765-4ca4-9f55-2fcb1c64a54c"
+    }
+   ],
+   "way": "do, list",
+   "understood": {
+    "kind": "list",
+    "subject": "Coil",
+    "site": "",
+    "columns": [
+     "titre",
+     "année",
+     "label"
+    ],
+    "count": 0,
+    "questions": [],
+    "model": "zero need"
+   },
+   "missing": [
+    "label: 127 of 135 rows empty"
+   ],
+   "steps": [
+    "  0.0 s  understands: list, subject « Coil », columns titre, année, label",
+    "  5.1 s  reads 18 pages that may hold the list, and MusicBrainz",
+    " 19.2 s  34 rows in https://en.wikipedia.org/wiki/Coil_discography",
+    " 19.2 s  64 rows in https://www.brainwashed.com/coil/music.php",
+    " 19.2 s  16 rows in https://fr.wikipedia.org/wiki/Manifesto_of_Lacuna_Coil",
+    " 19.2 s  10 rows in https://fr.wikipedia.org/wiki/Delirium_%28album_de_Lacuna_Coil%29",
+    " 19.2 s  52 rows in https://www.albumoftheyear.org/artist/3503-coil",
+    " 19.2 s  23 rows in https://musicbrainz.org/artist/c16fbb7e-57b1-462c-97c5-bd0e11248765",
+    " 19.2 s  8 rows in https://starlingdb.org/music/coil.htm",
+    " 32.4 s  keeps 74 rows of https://www.brainwashed.com/coil/music.php: items",
+    " 40.8 s  keeps 34 rows of https://en.wikipedia.org/wiki/Coil_discography#Other_releases_/_New_material_released_afte: items",
+    " 48.9 s  rejects 14 rows of https://en.wikipedia.org/wiki/Coil_discography: items",
+    " 48.9 s  opens 63 pages, one per item, for the missing fields",
+    " 93.9 s  done, with gaps"
+   ],
+   "text": "Obtenu\n\n- Music For Death From Circles To Square · 2013 · ?\n- Why Be Blake When You Can Be Bleak? · 2010 · ?\n- Songs For A Child - A Tribute To Pier Paolo Pasolini · 2009 · ?\n- Sleepwalk: A Selection By Optimo (Espacio) · 2008 · ?\n- Brainwaves · 2006 · ?\n- Not Alone · 2006 · ?\n- X-Rated: The Dark Files · 2006 · ?\n- Black Sun Productions: OperettAmorale · 2005 · ?\n- Rough Trade Shops: Counter Culture 04 · 2005 · ?\n- Lactamase: The Closure · 2003 · ?\n- England's Hidden Reverse · 2003 · ?\n- Mutek 03 · 2003 · ?\n- The Wire 20: 1982-2002 · 2002 · ?\n- X-Rated: The Electronic Files · 2002 · ?\n- CoH: Москве · 2002 · ?\n- Beta-Beat 01 · 2002 · ?\n- Brain NOT In The Wire · 2002 · ?\n- Rough Trade Shops: Electronic 01 · 2002 · ?\n- Light + Kraft · 2002 · ?\n- Lichttaufe · 2001 · ?\n- sR:Ample · 2001 · ?\n- Rough Trade Shops: 25 Years · 2001 · ?\n- Computer Music Journal Sound Anthology Volume 24 · 2000 · ?\n- Emre (Dark Matter) · 2000 · ?\n- The Wire Tapper 6 Special Edition · 2000 · ?\n- Cornucopea · 2000 · ?\n- The Torture Garden · 1999 · ?\n- Alternative Press Presents Industrial Strength Music · 1999 · ?\n- Interiors · 1998 · ?\n- Foxtrot · 1998 · ?\n- Narcosis · 1997 · ?\n- Terra Serpentes · 1997 · ?\n- Treat the Gods As If They Exist · 1996 · ?\n- Succour · 1996 · ?\n- Macro Dub Infection Vol. 1 · 1995 · ?\n- El Mondo Ambiente · 1994 · ?\n- Out There: A Thread Through Time · 1994 · ?\n- Space Daze · 1994 · ?\n- Black Box - Wax Tax! Records: The First 13 Years · 1994 · ?\n- Chaos In Expansion · 1994 · ?\n- Cash Cow: The Best of Giorno Poetry Systems 1965-1993 · 1993 · ?\n- Electrocity Vol. 3 · 1993 · ?\n- Order to the Galaxy · 1991 · ?\n- Wax Trax! Sampler #2 · 1991 · ?\n- The Portable Altamont · 1991 · ?\n- Total Volume 1 · 1990 · ?\n- Pathological Compilation · 1989 · ?\n- Myths 4 - Sinople Twilight In Catal H�y�k · 1989 · ?\n- Core: A Conspiracy International Project · 1988 · ?\n- Less Than Angels · 1987 · ?\n- Raw Like Sewage · 1987 · ?\n- Product Korps · 1987 · ?\n- Ohrensausen · 1986 · ?\n- Peyrere · 1986 · ?\n- A Diamond Hidden in the Mouth of a Corpse · 1985 · ?\n- U.K. Buzz #006 · 1985 · ?\n- If You Can't Please Yourself, You Can't Please Your Soul · 1985 · ?\n- The Fight Is On · 1985 · ?\n- Devastate to Liberate · 1985 · ?\n- Life at the Top · 1984 · ?\n- Bethel · 1984 · ?\n- The Elephant Table Album · 1983 · ?\n- The Beast 666 · 1983 · ?\n- Deleted Funtime - Various Tunes By Various Loons · 1980 · ?\n- Standard Response · 1979 · ?\n- Transparent · 1984 · ?\n- Scatology · 1984 · ?\n- The Melancholy Mad Tenant · 1984 · ?\n- Horse Rotorvator · 1986 · ?\n- Gold Is the Metal (With the Broadest Shoulders) · 1987 · ?\n- Love's Secret Domain · 1991 · ?\n- Stolen and Contaminated Songs · 1992 · ?\n- Worship the Glitch · 1995 · ?\n- A Thousand Lights in a Darkened Room · 1996 · ?\n- Astral Disaster · 1999 · ?\n- Musick to Play in the Dark, Vol 1 · 1999 · ?\n- Queens of the Circulating Library · 2000 · ?\n- Constant Shallowness Leads to Evil · 2000 · ?\n- Musick to Play in the Dark, Vol 2 · 2000 · ?\n- The Remote Viewer · 2002 · ?\n- Copal · 2002 · ?\n- ANS · 2003 · ?\n- Black Antlers · 2004 · ?\n- The Ape of Naples · 2005 · ?\n- Backwards · 2015 · ?\n- Astral Disaster Sessions Un/Finished Musics · 2018 · ?\n- Swanyard · 2019 · ?\n- Astral Disaster Sessions Un/Finished Musics, Vol. 2 · 2020 · ?\n- Unnatural History: Compilation Tracks Compiled · 1990 · ?\n- Unnatural History II: Smiling in the Face of Perversity · 1995 · ?\n- Unnatural History III: Joyful Participation in the Sorrows of the World · 1997 · ?\n- A Guide for Beginners: The Voice of Silver (A Guide for Beginners: A Silver Voice) · 2001 · ?\n- A Guide for Finishers: A Golden Hair · 2001 · ?\n- Moon’s Milk (In Four Phases) · 2002 · ?\n- The Golden Hare With a Voice of Silver · 2002 · ?\n- The Ape of Naples / The New Backwards · 2008 · ?\n- Panic · 2015 · ?\n- The Anal Staircase · 2015 · ?\n- The Snow · 2015 · ?\n- The Wheel · 2015 · ?\n- Windowpane · 2015 · ?\n- Wrong Eye · 2015 · ?\n- First Dark Ride · 2019 · ?\n- Airborne Bells · 2019 · ?\n- Heartworms · 2019 · ?\n- I Don’t Want to Be the One · 2019 · ?\n- Protection · 2019 · ?\n- The Restitution of Decayed Intelligence · 2019 · ?\n- Silence and Secrecy · 2026 · ?\n- Coil Presents Time Machines · 2000 · ?\n- Live Five · 2002 · ?\n- Live Four · 2003 · ?\n- Live Three · 2003 · ?\n- Live Two · 2003 · ?\n- Live One · 2003 · ?\n- Megalithomania! · 2003 · ?\n- …And the Ambulance Died in His Arms · 2003 · ?\n- Selvaggina, Go Back Into the Woods · 2004 · ?\n- Porto · 2006 · ?\n- Live in Moscow · 2015 · ?\n- How to Destroy Angels · 2018 · ?\n- Copenhagen 2002 · 2019 · ?\n- Limoges 2002 · 2022 · ?\n- Lódz 2002 · 2022 · ?\n- Persistence Is All: Live at Royal Festival Hall · 2022 · ?\n- COIL LIVE - Barcelona 2000 · 2025 · ?\n- Supersonic · 2026 · ?\n- Shadow Dance (The Best of) · 2008 · Coil Records\n- Sharda · 2018-05-04 · Coil Records\n- Dolos · 2019-02-22 · Coil Records\n- End of the Road (Sinjin Hawke & Zora Jones' Flashback) · 2019-11-08 · Coil Records\n- Primed for Primal · 2020-08-14 · Coil Records\n- Unreality · 2022-04-20 · Coil Records\n- Solstice · 2023-08-02 · Coil Records\n- Puckle · 2023-08-11 · Coil Records\n\nManque: label: 127 of 135 rows empty",
+   "seconds": 93.89,
+   "file": "001.md",
+   "csv": "001.csv"
+  }
+ ]
+}
