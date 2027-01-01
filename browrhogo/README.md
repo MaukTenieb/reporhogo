@@ -145,7 +145,28 @@ On 1 January 2027, over sixteen shut sites, the search finds two ways by itself:
 
 One plain page takes about 35 MB of memory, an article about 65 MB; Chrome, close to 350 MB, starts for the pages that need it. Plain HTTP comes first, then [Obscura](https://github.com/h4ckf0r0day/obscura) 0.3.0 (Apache-2.0, standard build, disguise left aside) for pages that scripts draw, then Chrome. In front of a human check, Chrome waits eight seconds and touches nothing; public copies load meanwhile. Set `BROW_OBSCURA` to the path of the binary to use it on your own computer.
 
-@@NEW@@
+## Measure of 1 January 2027, midday
+
+Two hundred pages (`versus/bench200.tsv`) cover human checks, refusals, limits, scripts, pictures, sign-ins, paid articles, lost pages, formats, Google, culture, shops and institutions. `versus/bench.py` applies one rule to all: the expected words stand in the text, outside the addresses. A neighbouring page, or the same subject elsewhere, counts as a failure.
+
+| 200 pages | pass A, 12:17 | pass B, 12:36 | pass C, 12:56 | TinyFish Fetch | Obscura 0.3.0, A / B / C |
+|---|---|---|---|---|---|
+| exact content | 192 | 193 | 194 | 147 | 89 / 89 / 90 |
+| median time | 4.1 s | 4.1 s | 4.2 s | 4.7 s | 5.1 / 4.6 / 4.3 s |
+| cost | zero | zero | zero | zero on this account, rate-limited | zero |
+
+Of the 194 answers of pass C, 94 come from the page itself, 80 from a public copy, 13 from a record of the official interface or of another base, 7 from open sources of the day joined to the copy. TinyFish reads its 147 on the live pages. BrowRhogo counts the time of each page from its turn, ten pages at once; a run adds fifteen to twenty seconds of start. TinyFish has one pass, its time covers the pages it answers.
+
+Fifty other pages (`versus/fresh50.tsv`), written before their first reading and left as they are, check that the engine answers beyond its own list: BrowRhogo 48, TinyFish 40, Obscura 19; medians 4.2 s, 4.9 s and 5.4 s.
+
+Memory, peak of one process: the first page of the web, BrowRhogo 36 MB, Obscura 36 to 39 MB; a Wikipedia article, BrowRhogo 66 MB, Obscura 166 MB; example.com, whose text a script draws, BrowRhogo 51 MB, with Obscura beside it.
+
+Thirty whole jobs (`versus/jobs30.tsv`): 28, 27 and 28 in passes A, B and C, then 29 after corrections, in 57 seconds at the median. The rule looks for a few key facts in each answer; a person still judges the whole.
+
+The first pass of the morning gives 161 pages, before the corrections. Seventeen addresses or expectations of the list were wrong and received a correction after that pass, for the three tools alike.
+
+Eight pages resist in at least one pass: a Google and a DuckDuckGo results page, an AllMusic album, a Gallica book, a lost MySpace profile, a Discogs label, a Semantic Scholar record and an IEEE article. To replay: Actions tab, Bench, Run workflow; the results go to the branch `bench`.
+
 ## Free keys, as an option
 
 BrowRhogo works without a key. Two free keys widen it, in https://github.com/MaukTenieb/reporhogo/settings/secrets/actions/new:

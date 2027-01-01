@@ -740,6 +740,9 @@ async def compare(b, aim, plan, say):
                 continue
             for c in need:
                 v = g.get(c, "").strip()
+                at = body.find(v) if v else -1
+                if sort_of(c) == "date" and not re.search(r"first|initial|launch|found|creat|inception|depuis|since|sorti|lanc[ée]|fond[ée]|cr[ée][ée]|premi[èe]re", body[max(0, at - 160):at + 160], re.I):
+                    continue        # a year on a page is no birth date
                 if v and mind.norm(v) in mind.norm(body) and mind.norm(v) != mind.norm(x) and (not shapes[c] or re.search(shapes[c][2], v, re.I)):
                     row[c] = v
                     src.append(f"{c}: {d['url']}")

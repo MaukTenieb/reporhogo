@@ -110,7 +110,7 @@ async def cells(b, items, cols):
         res = {}
         for c, (p, vs) in row.items():
             show = [names.get(v, v) for v in vs]
-            show = [v for v in show if v and not re.fullmatch(r"Q\d+", v)]
+            show = list(dict.fromkeys(v for v in show if v and not re.fullmatch(r"Q\d+", v)))
             if show:
                 seen = any((v[:4] if re.match(r"\d{4}(-|$)", v) else v).lower() in text.lower() for v in show)
                 res[c] = (", ".join(show), [f"https://www.wikidata.org/wiki/{e['id']}#{p}"] + ([link] if seen else []))
@@ -178,6 +178,12 @@ async def answer(b, aim, who):
     if not best:
         return await box(b, aim, exact[0] if exact and not rest else None)
     v, e, p, link, title, hit = best
+    if p in OFFICE:
+        # An office changes hands: the name has to stand as the holder of today in the article. Otherwise the press decides.
+        now = await box(b, aim, e)
+        if not now or not {w for w in re.findall(r"[^\W\d_]{4,}", now["answer"].lower())} & {w for w in re.findall(r"[^\W\d_]{4,}", v.lower())}:
+            return None
+        return {**now, "state": "established", "proof": now["proof"] + [{"answer": v, "source": f"https://www.wikidata.org/wiki/{e['id']}#{p}", "quote": f"{label(e)}: {v}", "way": "record"}]}
     if re.search(r"ann[ée]e|year", aim, re.I):
         v = v[:4]
     at = hit.lower().find(v[:4].lower())
@@ -248,7 +254,7 @@ async def members(b, aim, cols):
     raw = [(e, {c: values(e, pids(c))[1] for c in cols[1:] if pids(c)}) for e in ents.values()]
     need = list({v for _, row in raw for vs in row.values() for v in vs if re.fullmatch(r"Q\d+", v)})
     names = {k: label(x) for k, x in (await entities(b, need, "labels")).items()} if need else {}
-    return sorted(({cols[0]: label(e), **{c: ", ".join(names.get(v, v) for v in vs) for c, vs in row.items()}, "url": "https://www.wikidata.org/wiki/" + e["id"]} for e, row in raw), key=lambda r: r[cols[0]])
+    return sorted(({cols[0]: label(e), **{c: ", ".join(dict.fromkeys(names.get(v, v) for v in vs)) for c, vs in row.items()}, "url": "https://www.wikidata.org/wiki/" + e["id"]} for e, row in raw), key=lambda r: r[cols[0]])
 
 
 async def works(b, who, aim):
