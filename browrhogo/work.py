@@ -28,7 +28,7 @@ questions = for a study, 3 to 5 short questions. queries = 2 to 4 short search q
 SYN = {  # a column -> the words that name it, the keys of JSON-LD that hold it
     "title": (r"titre|title|album|nom|name|film|livre|book|release|œuvre|work|produit|product|logiciel|software|acteur|actor|disque", ("name", "headline")),
     "artist": (r"artist|groupe|band|interpr|by\b|credit", ("byArtist", "author", "creator")), "author": (r"auteur|author|writer|journalist", ("author", "creator")),
-    "date": (r"date|ann[ée]e|year|sortie|paru|released?\b|when", ("datePublished", "releaseDate", "dateCreated", "uploadDate")),
+    "date": (r"date|ann[ée]e|year|sortie|paru|released?\b|when|published|publication|publi[ée]|written|[ée]crit\b|r[ée]dig|completed|composed", ("datePublished", "releaseDate", "dateCreated", "uploadDate")),
     "tracks": (r"piste|track|morceau|titres\b", ("numTracks", "numberOfItems")), "price": (r"prix|price|cost|tarif|co[uû]t", ("price", "lowPrice")),
     "duration": (r"dur[ée]e|duration|length|runtime", ("duration",)), "role": (r"r[ôo]le|character|personnage|role", ("roleName", "characterName")),
     "label": (r"label|maison|publisher|[ée]diteur", ("recordLabel", "publisher")), "language": (r"langue|language", ("inLanguage",)), "genre": (r"genre|style|tags?", ("genre", "keywords")),
@@ -321,13 +321,24 @@ def tables(html, url):
                     hold[i] = (hold[i][0] - 1, hold[i][1])
                     i += 1
                 v = tx(c)
+                wide = min(int(re.sub(r"\D", "", c.get("colspan") or "1") or 1), 12)
                 n = int(re.sub(r"\D", "", c.get("rowspan") or "1") or 1)
                 if n > 1:
                     hold[i] = (min(n, 200) - 1, v)
-                line.append(v)
+                line += [v] * wide
+                for j in range(i + 1, i + wide):
+                    if n > 1:
+                        hold[j] = (min(n, 200) - 1, v)
+                i += wide
+            while hold.get(i, (0, ""))[0] > 0:
+                line.append(hold[i][1])
+                hold[i] = (hold[i][0] - 1, hold[i][1])
                 i += 1
             link = next((a.get("href") for a in r.iter("a") if a.get("href") and not a.get("href").startswith("#")), "")
-            if any(line):
+            # A heading on two lines: « Credited as » above « Director », « Writer ». The lower line names the columns.
+            if rows and len(rows) == 1 and r.xpath("./th") and not r.xpath("./td"):
+                rows = [(line, "")]
+            elif any(line) and len(set(line)) > 1:
                 rows.append((line, urljoin(url, link) if link else ""))
         if len(rows) >= 4 and max(len(l) for l, _ in rows) >= 2:
             head = [h or f"c{i + 1}" for i, h in enumerate(rows[0][0])]
@@ -512,6 +523,9 @@ async def listing(b, aim, plan, say):
         page_ = lambda l: l[0]["source"].split("#")[0]
         if french(aim):
             lots.sort(key=lambda l: -(filled(l, cols) * min(len(l), 80) * (1.3 if "//fr." in l[0]["source"] else 1)))
+        # The specialised base leads for records: pages of fans put the guest tracks first.
+        if music and len(lots) > 1:
+            lots.sort(key=lambda l: not ("musicbrainz.org/" in l[0]["source"] and len(l) >= 8 or l[0]["source"].endswith("bandcamp.com/music")))
         has, team = {key(r) for r in lots[0]}, [lots[0]]
         for l in lots[1:]:
             k = {key(r) for r in l}
