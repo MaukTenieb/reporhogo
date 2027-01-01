@@ -33,6 +33,12 @@ SYN = {  # a column -> the words that name it, the keys of JSON-LD that hold it
     "link": (r"lien|link|url|adresse", ("url",)), "rating": (r"note|rating|score", ("ratingValue",))}
 
 
+NOISE = r"r[eé]f[eé]rences?|\bnotes?\b|voir aussi|see also|external|liens externes|further reading|sources|citations?|awards|r[eé]compenses|distinctions|navigation|menu|reviews?|critiques|commentaires|comments|news|actualit|related|similar"
+ABOUT = {"film": r"films?\b|filmograph|features?|long[s -]+m[eé]trages|cin[eé]ma|r[eé]alisat|director", "livre": r"books?|bibliograph|novels?|romans?|livres|[œo]uvres|works|fiction|publications|writings|collections", "album": r"album|discograph|releases|sorties|\bEPs?\b|music",
+         "acteur": r"cast|distribution|acteurs|actors|starring", "titre": r"discograph|catalog|releases|sorties"}
+AGAINST = {"film": r"book|bibliograph|livres|[eé]crits|publications|photo|acteur|actor|appearances|documentar(?:y|ies) about|about (?:him|her)|sur (?:lui|tarkov)", "livre": r"film|discograph|recordings|album|audio|appearances|adaptation|about|biograph|sur ", "album": r"book|film|single|video"}
+
+
 def sort_of(col):
     """The nature of a column, by the word that names it. `Title` wins last: many words hold one."""
     low = col.lower()
@@ -121,7 +127,11 @@ async def brief(b, aim):
         plan["subject"], plan["with"] = who[0], who[1:]
         if kind == "list" and len(who) > 1 and not re.search(rf"\b{re.escape(who[0])}\b\W+(?:de|du|d|by|of)\b", aim):
             plan["with"] = who[1:]
-    if kind and who and (cols or kind in ("audit", "presence", "file", "fact", "operate")) or kind == "audit":
+    if kind == "file":
+        m = re.search(r"\b(?:pdf|epub|fichier|file|csv|mp3|document)\b\s+(?:original\s+)?(?:du|de la|de l['’]|des|de|d['’]|of the|of)\s*(?:(?:l['’])?(?:article|livre|texte|book|paper|essai|rapport)\s+)?(.{4,90}?)\s*[.?!]*$", aim, re.I)
+        if m:
+            plan["subject"], plan["with"] = m[1], []
+    if kind and (who or kind == "file") and (cols or kind in ("audit", "presence", "file", "fact", "operate")) or kind == "audit":
         plan["model"] = "zero need"     # the sentence says everything: twenty seconds saved
         return plan
     try:
@@ -185,6 +195,11 @@ def fit(rows, cols, source):
     """Rows of any page -> the columns of the job. A page without the first column gives nothing."""
     if not rows:
         return []
+    part = rows[0].get("section", "")
+    rows = [{k: v for k, v in r.items() if k != "section"} for r in rows]
+    if re.search(NOISE, part, re.I):
+        return []
+    source += "#" + part.replace(" ", "_") if part else ""
     keys = list(dict.fromkeys(k for r in rows for k in r))
     use, left = {}, [k for k in keys if k not in ("image", "url")]
     for c in cols:
@@ -253,6 +268,9 @@ def tables(html, url):
         return []
     for bad in tree.xpath("//script|//style|//noscript|//sup"):
         bad.drop_tree()
+    above = lambda e: next((re.sub(r"\s+|\[.*?\]", " ", h.text_content()).strip() for h in reversed(e.xpath("preceding::*[self::h1 or self::h2 or self::h3 or self::h4]")[-1:])), "")
+    over = lambda e: next((re.sub(r"\s+|\[.*?\]", " ", h.text_content()).strip() for h in reversed(e.xpath("preceding::h2")[-1:])), "")
+    head_of = lambda e: " / ".join(dict.fromkeys(x for x in (over(e), above(e)) if x))[:120]
     out, tx = [], lambda e: re.sub(r"\s+", " ", e.text_content()).strip()
     for t in tree.iter("table"):
         if t.xpath(".//table") or len(out) > 30:
@@ -276,7 +294,7 @@ def tables(html, url):
                 rows.append((line, urljoin(url, link) if link else ""))
         if len(rows) >= 4 and max(len(l) for l, _ in rows) >= 2:
             head = [h or f"c{i + 1}" for i, h in enumerate(rows[0][0])]
-            out.append([{**dict(zip(head + [f"c{i + 1}" for i in range(len(head), len(l))], l)), "url": u} for l, u in rows[1:]])
+            out.append([{"section": head_of(t), **dict(zip(head + [f"c{i + 1}" for i in range(len(head), len(l))], l)), "url": u} for l, u in rows[1:]])
     # A list with one item a line: « 1962 : Ivan's Childhood », « Solaris (1972) ».
     for l in tree.xpath("//ul|//ol"):
         items = [tx(x) for x in l.xpath("./li")]
@@ -286,7 +304,7 @@ def tables(html, url):
             for m, x, li in dated:
                 name = next((tx(e) for e in li.iter("i", "em", "cite", "b", "strong", "a") if len(tx(e)) > 1 and not re.fullmatch(r"[\d\s/–-]+", tx(e))), "") or re.sub(r"^\W+|\W+$", "", re.sub(r"\(?\b(1[89]|20)\d\d\b\)?\s*[:–-]?", "", x))
                 a = next((a.get("href") for a in li.iter("a") if a.get("href") and not a.get("href").startswith("#")), "")
-                rows.append({"title": name[:110], "date": m[0] if m else "", "text": x, "url": urljoin(url, a) if a else ""})
+                rows.append({"section": head_of(l), "title": name[:110], "date": m[0] if m else "", "text": x, "url": urljoin(url, a) if a else ""})
             out.append(rows)
     return out
 
@@ -305,7 +323,7 @@ async def judged(b, aim, lots, plan, say):
         show = "\n".join("- " + " | ".join(f"{c}: {r.get(c) or '?'}" for c in plan["columns"]) for r in lot[::k][:6])
         try:
             g = await mind.ask(b.http, "A browser collected rows from a web page. Say if the rows are items of the kind the job asks for. Reviews, menus, news, months, users, articles and lists about another subject are wrong.",
-                               f"JOB: {aim}\nPAGE: {lot[0]['source']}\nROWS\n{show}", {"type": "object", "additionalProperties": False, "required": ["what", "right"], "properties": {"what": {"type": "string", "maxLength": 40}, "right": {"type": "boolean"}}}, 40)
+                               f"JOB: {aim}\nPAGE AND SECTION: {unquote(lot[0]['source'])}\nROWS\n{show}", {"type": "object", "additionalProperties": False, "required": ["what", "right"], "properties": {"what": {"type": "string", "maxLength": 40}, "right": {"type": "boolean"}}}, 40)
         except Exception:
             return lots
         say(f"{'keeps' if g['right'] else 'rejects'} {len(lot)} rows of {lot[0]['source'][:90]}: {g['what']}")
@@ -341,7 +359,7 @@ def filled(rows, cols):
 
 async def complete(b, rows, cols, say):
     """Opens the page of each item that lacks a field, as a person would."""
-    todo = [r for r in rows if r.get("url", "").startswith("http") and not all(r.get(c) for c in cols)][:30]
+    todo = [r for r in rows if r.get("url", "").startswith("http") and not all(r.get(c) for c in cols)][:120]
     if not todo:
         return
     say(f"opens {len(todo)} pages, one per item, for the missing fields")
@@ -431,6 +449,16 @@ async def listing(b, aim, plan, say):
             say(f"{len(lot)} rows in {u}")
         texts.append((value, d, u))
     lots.sort(key=lambda l: -((filled(l, cols) + (.6 if "musicbrainz" in l[0]["source"] or host and host in l[0]["source"] else 0)) * min(len(l), 80)))
+    thing = next((t for p, t in THING if re.search(p, aim, re.I)), "")
+    if thing:
+        # Headings outweigh the opinion of a small model: « Filmography » holds the films, « Bibliography » the books.
+        mark = lambda l: unquote(l[0]["source"]).replace("_", " ")
+        part = lambda l: mark(l).partition("#")[2]
+        safe = lambda l: bool(re.search(r"musicbrainz\.org/|bandcamp\.com/music", mark(l)))
+        lots = [l for l in lots if safe(l) or not re.search(AGAINST.get(thing, r"$^"), part(l), re.I)]
+        yes = [l for l in lots if safe(l) or re.search(ABOUT[thing], part(l) or mark(l).split("/")[-1], re.I)]
+        if sum(len(l) for l in yes) >= 4:
+            lots = yes
     lots = await judged(b, aim, lots[:14], plan, say)
     rows = merge(lots[:4], cols)
     if len(rows) < max(3, min(plan["count"] or 3, 10)) or filled(rows, cols[1:] or cols) < .3:
@@ -466,7 +494,7 @@ async def listing(b, aim, plan, say):
 
 
 ASPECT = [  # a field of a product: the words that label it, the shape of a right value, its meaning
-    (r"prix|price|tarif|co[uû]t", r"price|prix|tarif|cost|buy|acheter|license", r"(?:USD|EUR|US\$|[$€£])\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|\$)|\b(?:free of charge|gratuit|free)\b", "the price, with its currency"),
+    (r"prix|price|tarif|co[uû]t", r"price|prix|tarif|cost|buy|acheter|license", r"(?:USD|EUR|US\$|[$€£])\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|\$)", "the price, with its currency"),
     (r"syst[eè]me|\bos\b|platform|plate-?forme", r"operating systems?|syst[eè]mes? d.exploitation|environnements?|platforms?|plateformes?|supported on|available (?:for|on)|runs on|requirements", r"(?:(?:Microsoft )?Windows|mac ?OS(?: X)?|OS X|Linux|iOS|iPadOS|Android|ChromeOS|FreeBSD)(?:[^\n.;:|]{0,40}?(?:Windows|mac ?OS(?: X)?|OS X|Linux|iOS|iPadOS|Android|ChromeOS|FreeBSD))*", "the operating systems: Windows, macOS, Linux…"),
     (r"licen[cs]e", r"licen[cs]es?", r"\b(?:proprietary(?: software| commercial)?|propri[eé]taire|commercial(?: software| proprietary)?|freeware|shareware|open[- ]source|(?:A|L)?GPL(?:[ -]?v?\d(?:\.\d)?)?(?:\+| or later)?|MIT|Apache(?:[- ]2\.0)?|BSD)\b", "the kind of license: proprietary, GPL, MIT, freeware…")]
 
@@ -505,6 +533,23 @@ async def compare(b, aim, plan, say):
         facts = {c: next((a for a in ASPECT if re.search(a[0], c, re.I)), None) for c in cols}
         for c, a in facts.items():
             votes = {}
+            if a and "prix" in a[1]:
+                # The amounts that the maker prints on its own pages.
+                for d in ds:
+                    if any(len(w) > 3 and w in study.HOST(d["url"]) for w in re.findall(r"\w+", x.lower())) or re.search(r"reaper\.fm", d["url"]):
+                        sums = list(dict.fromkeys(re.sub(r"\s+", " ", v) for v in re.findall(a[2], d["text"]) if re.search(r"[1-9]", v)))[:5]
+                        if sums:
+                            row[c] = ", ".join(sums)
+                            src.append(f"{c}: {d['url']}")
+                            break
+                if row[c]:
+                    continue
+            if a and "windows" in a[2].lower():
+                best = max(((len(set(re.findall(r"windows|mac|linux|ios|android", v.lower()))), -n, v, d["url"]) for n, d in enumerate(ds) for v in re.findall(a[2], d["text"], re.I)[:40]), default=None)
+                if best:
+                    row[c] = re.sub(r"[*_\[\]]+", "", best[2])[:80]
+                    src.append(f"{c}: {best[3]}")
+                continue
             for n, d in enumerate(ds if a else []):
                 v = labelled(d["text"], a[1], a[2])
                 if v:
@@ -553,6 +598,9 @@ async def quick(b, aim, plan, say):
             v = tidy("date", ld_value(d.get("jsonld") or [], ("datePublished", "releaseDate"))) if re.search(r"MusicAlbum|Movie|Book", json.dumps(d.get("jsonld") or [])[:20000]) else ""
         for got in (mind.harvest(d["text"], sub, pat, labels, True) or [])[:1]:
             v = v or got[1]
+        if not v and kind == "date" and (not ctx or mind.near(d["text"][:20000] + (d.get("title") or ""), ctx)):
+            m = re.search(rf"(?<!\w){re.escape(sub)}(?!\w)[^\n\d]{{0,60}}?\b((?:1[5-9]|20)\d\d)\b|\b((?:1[5-9]|20)\d\d)\b[^\n\w]{{1,6}}(?:\W*){re.escape(sub)}(?!\w)", d["text"])
+            v = (m[1] or m[2]) if m else ""
         if re.search(r"ann[ée]e|year", aim, re.I):
             v = (re.search(r"\b(1[5-9]|20)\d\d\b", v) or [""])[0]
         if v:
@@ -593,9 +641,23 @@ async def method(b, aim, w, say):
         for s, r in short.items():
             if d and d["ok"] and re.search(rf"(?<![\w/-]){re.escape(s)}(?![\w-])", d["text"], re.I):
                 cites[r].add(mind.site(d["url"]))
+    # The names of programs: capitals that come back on several sites, and that the question leaves unsaid.
+    said, low = {}, " ".join(d["text"].lower()[:30000] for d in got if d and d["ok"])
+    for d in got:
+        if not d or not d["ok"]:
+            continue
+        count = {}
+        for m in re.findall(r"(?<=[a-zà-ÿ,;:(] )([A-Z][\w+-]{2,}(?: [A-Z][\w+-]{2,})?)", d["text"][:40000]):
+            count[m] = count.get(m, 0) + 1
+        for m, n in count.items():
+            if n > 1 and m.lower() not in aim.lower() and not re.search(r"^(Windows|Mac|Linux|YouTube|Google|Android|The|This|You|Your|Step|File|Click|Save|Export|Edit|Audio|USB|MP3|WAV|PC|Les|Pour|Une?|Vous|Microsoft|Amazon|Reddit|GitHub|Facebook|Twitter|CD|RCA|January|February|March|April|May|June|July|August|September|October|November|December)", m):
+                said.setdefault(m, set()).add(mind.site(d["url"]))
+    plan_names = sorted(((len(s), m, s) for m, s in said.items() if len(s) > 2 and low.count(" " + m.lower() + " ") > 2), reverse=True)[:6]
+    guide = sorted((d for d in got if d and d["ok"] and len(d["text"]) > 1200 and "github.com" not in d["url"]), key=lambda d: -(sum(k in ((d.get("title") or "") + " " + d["url"]).lower() for k in want) * 3 + sum(m.lower() in d["text"].lower() for _, m, _ in plan_names[:3]) * 2 + len(re.findall(r"(?m)^\s*(?:\d+[.)]|[-*]|#+ )", d["text"][:20000])) / 25))[:2]
+    steps = [(d.get("title") or d["url"], d["url"], mind.passages(d["text"], " ".join([m for _, m, _ in plan_names[:3]] + sorted(want)), 2600)) for d in guide]
     top = sorted(((len(s - {"github.com"}), r, s) for r, s in cites.items()), reverse=True)[:6]
     say(f"reads {sum(bool(d and d['ok']) for d in got)} pages of people who did it")
-    return [{"tool": r, "url": f"https://github.com/{r}", "cited by": ", ".join(sorted(s))[:200], "sites": n} for n, r, s in top if n > 1], list({l: u for l, u in lines}.items())[:8]
+    return [{"tool": r, "url": f"https://github.com/{r}", "cited by": ", ".join(sorted(s))[:200], "sites": n} for n, r, s in top if n > 1], [{"tool": m, "url": "", "cited by": ", ".join(sorted(s))[:200], "sites": n} for n, m, s in plan_names], steps, list({l: u for l, u in lines}.items())[:8]
 
 
 # ---------- the job ----------
@@ -711,10 +773,14 @@ async def job(b, aim):
         say("asks the forges and the forums how others do it")
         w = await chase.task(b, aim, mind.ask)
         r["repos"], r["talks"], r["plan"], r["tried"], r["wins"] = w["repos"], w["talks"], w["plan"], [], []
-        tools, lines = await method(b, aim, w, say)
+        code, soft, guides, lines = await method(b, aim, w, say)
+        tools = sorted(code + soft, key=lambda x: -x["sites"])
         r["records"] = tools
         text.append("\n".join(f"- {x['tool']}, cited by {x['sites']} sites ({x['cited by']})\n  {x['url']}" for x in tools))
         text.append("\n".join(f"- `{l}` ({u})" for l, u in lines))
+        text += [f"### {t_}\n{u}\n\n{p}" for t_, u, p in guides]
+        w["repos"] = [x for x in w["repos"] if x["stars"] >= 30 and x.get("fit", 0) >= 2]
+        r["repos"] = w["repos"]
         text.append("\n".join(f"- {x['name']} ({x['stars']} stars): {x['about'][:160]}\n  {x['url']}" + (f"\n  {x['command']}" if x.get("command") else "") for x in w["repos"]))
         r["ok"] = r["ok"] or kind == "howto" and bool(tools or w["repos"])
     if kind == "study" or (not r["ok"] and kind in ("list", "fact", "operate", "howto")):

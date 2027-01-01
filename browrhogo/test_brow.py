@@ -268,6 +268,7 @@ class Elsewhere(unittest.TestCase):
         self.assertEqual([(r["titre"], r["artiste"]) for r in rows], [("Long Dub", "Scarab"), ("The Illness", "Spectre")])
         x = work.tables("<table><tr><th>Year<th>Title</tr><tr><td rowspan=2>1972<td>A</tr><tr><td>B</tr><tr><td>1979<td>C</tr></table><ul><li><i>One</i> (1962)<li><i>Two</i> (1966)<li><i>Three</i> (1972)<li><i>Four</i> (1975)</ul>", "https://a.org/")
         self.assertEqual(([r["Year"] for r in x[0]], [(r["title"], r["date"]) for r in x[1]][:2]), (["1972", "1972", "1979"], [("One", "1962"), ("Two", "1966")]))
+        self.assertEqual(work.fit(work.tables("<h2>References</h2><ul><li><i>One</i> (1962)<li><i>Two</i> (1966)<li><i>Three</i> (1972)<li><i>Four</i> (1975)</ul>", "https://a.org/")[0], ["titre", "année"], "s"), [])
         self.assertEqual(work.labelled("Operating system | Windows, macOS, Linux\nLicense | Proprietary", work.ASPECT[1][1], work.ASPECT[1][2]), "Windows, macOS, Linux")
         rows = work.fit([{"Title": "One", "Year": "1999", "c3": "x"}, {"Title": "Two", "Year": "2001"}], ["titre", "année"], "s")
         m = work.merge([[{"titre": "One (EP)", "année": "", "url": "", "source": "a"}], rows], ["titre", "année"])
