@@ -14,7 +14,7 @@ PROPS = [  # the word of a column -> the properties that answer it, the best fir
 pids = lambda col: next((p for w, p in PROPS if re.search(w, col, re.I)), ())
 
 
-async def entities(b, ids, props="claims|labels|descriptions|sitelinks"):
+async def entities(b, ids, props="claims|labels|aliases|descriptions|sitelinks"):
     got = {}
     for i in range(0, len(ids), 50):
         r = await b.get(WD + f"action=wbgetentities&languages=fr|en|mul&props={props}&ids=" + "|".join(ids[i:i + 50]))
@@ -139,12 +139,12 @@ async def answer(b, aim, who):
     rest = [w for w in ctx if w != name.lower()]
     best, bare_ = None, lambda s: re.sub(r"^(?:the|le|la|les|l['’])\s*|[\W_]+", "", s.lower())
     called = {bare_(x.strip(" ?.")) for x in (name, m[1] if m else name)}
-    exact = [e for e in ents if any(bare_(x["value"]) in called for x in e.get("labels", {}).values())]
+    exact = [e for e in ents if any(bare_(x["value"]) in called for x in list(e.get("labels", {}).values()) + [y for l in e.get("aliases", {}).values() for y in l])]
     exact.sort(key=lambda e: -len(e.get("sitelinks", {})))
     # The best known bearer of the name, and nobody else: a neighbour's director would be a false answer.
     for e in exact[:12 if rest else 1]:
         p, vs = values(e, props)
-        if not vs or name.lower() not in " ".join(x["value"] for x in e.get("labels", {}).values()).lower():
+        if not vs:
             continue
         link = next((l for l in ("fr", "en") if l + "wiki" in e.get("sitelinks", {})), "")
         if not link:

@@ -1110,6 +1110,8 @@ async def job(b, aim):
     if fr and kind in ("situation", "study", "presence"):
         text, missing = [in_french(x) for x in text], [in_french(x) for x in missing]
     head = ("Obtenu" if r["ok"] else "Rien d'obtenu") if fr else ("Obtained" if r["ok"] else "Nothing obtained")
+    if kind == "fact" and not r.get("answer"):
+        head = "Réponse exacte introuvable ; voici les pages qui parlent du sujet" if fr else "Zero exact answer; here are the pages that speak of the subject"
     say("done" if not missing else "done, with gaps")
     return {"url": aim, "title": aim, **{k: v for k, v in r.items() if k not in ("url", "title", "text", "seconds", "way", "goal")}, "way": f"do, {kind}", "understood": {k: plan[k] for k in ("kind", "subject", "site", "columns", "count", "questions", "model")},
             "missing": missing, "steps": steps, "text": f"{head}\n\n" + "\n\n".join(x for x in text if x) + "\n\n" + ("Manque" if fr else "Missing") + ": " + ("; ".join(missing) or ("rien" if fr else "nothing")), "seconds": round(time.time() - t, 2)}

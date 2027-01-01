@@ -63,7 +63,7 @@ def clean(s):
     return re.sub(r"\s+", " ", unescape(s or "")).strip()
 
 
-def extract(html, url):
+def extract(html, url, slim=False):
     """HTML -> title, meta, markdown, links, JSON-LD. The article first, the whole page when the article is a small part of it."""
     from lxml import html as LH
     out = {"title": "", "text": "", "links": [], "jsonld": [], "meta": {}, "shell": False}
@@ -100,7 +100,7 @@ def extract(html, url):
     if full:
         html = LH.tostring(tree, encoding="unicode")
     body = tree.find("body")
-    small = body is None or len(re.sub(r"<(script|style|noscript|template|svg)\b.*?</\1>|<[^>]+>|\s+", " ", html, flags=re.S | re.I)) < THIN
+    small = slim or body is None or len(re.sub(r"<(script|style|noscript|template|svg)\b.*?</\1>|<[^>]+>|\s+", " ", html, flags=re.S | re.I)) < THIN
     try:
         if small:
             raise ValueError("a page of a few lines")
@@ -754,12 +754,12 @@ class Brow:
             d["closed"] = "private address"
             return d
         host = urlsplit(url).netloc
-        if self.single and not keep_html and not self.sites.get(host):
+        if self.single and not keep_html and not self.sites.get(host, {}).get("closed"):
             k = await asyncio.to_thread(knock, url)
             if k and k[0] == 200 and "html" in (k[1].get_content_type() or "") and not k[1].get("content-encoding"):
                 html = k[2].decode(k[1].get_content_charset() or "utf-8", "replace")
-                x = extract(html, k[3]) if "<script" not in html[:200000].lower() and len(html) < 20000 else {}
-                if x.get("still") and x["text"] and not closed(200, k[1], html) and not signin(k[3], html):
+                x = extract(html, k[3], True) if len(html) < 20000 else {}
+                if x.get("text") and (x.get("still") or len(x["text"]) >= THIN and not x["shell"]) and not closed(200, k[1], html) and not signin(k[3], html):
                     self.sites[host] = {"v": 2, "way": "http", "closed": "", "at": int(time.time()), "seconds": round(time.time() - t, 1)}
                     return {**d, **x, "ok": True, "way": "http", "status": 200, "final": k[3], "kind": "page", "seconds": round(time.time() - t, 2)}
             if k:
