@@ -474,7 +474,11 @@ async def listing(b, aim, plan, say):
     jobs = [chase.brief(discs(b, sub, cols, label), 60, [])] if music else []
 
     async def base():
-        return fit(await facts.works(b, sub, aim), cols, "https://www.wikidata.org/wiki/Special:Search?search=" + quote(sub))
+        at = "https://www.wikidata.org/wiki/Special:Search?search=" + quote(sub)
+        got = await facts.members(b, aim, cols)
+        if got:
+            return [{**{c: str(r.get(c, "")) for c in cols}, "url": r["url"], "source": at} for r in got]
+        return fit(await facts.works(b, sub, aim), cols, at)
     if not music:
         jobs.append(chase.brief(base(), 50, []))
     qs = list(dict.fromkeys(plan["queries"] + [f"{sub} {ctx} {' '.join(cols[:2])}", f"{sub} {ctx} {next((t for p, t in THING if re.search(p, aim, re.I)), 'list')}", mind.keywords(re.sub(r"https?://\S+", " ", aim))]))[:5]

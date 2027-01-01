@@ -125,6 +125,16 @@ ASKED = [  # the words of a question -> the property that answers it, the shape 
     (r"auteur|[ée]crit|wrote|author", ("P50",)), (r"r[ée]alis|directed", ("P57",)), (r"label", ("P264",)), (r"superficie|area of", ("P2046",)), (r"maire|mayor", ("P6",)), (r"version stable|stable version|derni[èe]re version|latest version", ("P348",))]
 
 
+async def named(b, name):
+    """What a name means to the readers of an encyclopedia: its article, redirects followed, a page of namesakes set aside."""
+    for l in ("fr", "en"):
+        r = await b.get(f"https://{l}.wikipedia.org/w/api.php?action=query&redirects=1&prop=pageprops&format=json&titles={quote(name[:1].upper() + name[1:])}")
+        pp = next(iter(r.json().get("query", {}).get("pages", {"": {}}).values())).get("pageprops", {})
+        if pp.get("wikibase_item") and "disambiguation" not in pp:
+            return pp["wikibase_item"]
+    return ""
+
+
 async def answer(b, aim, who):
     """One precise answer that Wikidata states and an encyclopedia article confirms: two bases, a few seconds."""
     props = next((p for w, p in ASKED if re.search(w, aim, re.I)), ())
@@ -141,6 +151,10 @@ async def answer(b, aim, who):
     called = {bare_(x.strip(" ?.")) for x in (name, m[1] if m else name)}
     exact = [e for e in ents if any(bare_(x["value"]) in called for x in list(e.get("labels", {}).values()) + [y for l in e.get("aliases", {}).values() for y in l])]
     exact.sort(key=lambda e: -len(e.get("sitelinks", {})))
+    if not rest:        # one name alone: the thing that the encyclopedia files under it, and nothing beside it
+        full = (m[1] if m else name).strip(" ?.")
+        q = await named(b, full) or await named(b, name)
+        exact = list((await entities(b, [q])).values()) if q else []
     # The best known bearer of the name, and nobody else: a neighbour's director would be a false answer.
     for e in exact[:12]:
         p, vs = values(e, props)
@@ -208,8 +222,27 @@ async def datasets(b, words, shape):
     got = [x for g in await asyncio.gather(france(), zenodo(), return_exceptions=True) if isinstance(g, list) for x in g]
     need = [w[:5].lower() for w in re.findall(r"[^\W\d_]{4,}", words)]
     got = [x for x in got if (not shape or shape in x["format"] or x["url"].lower().split("?")[0].endswith("." + shape)) and sum(w in x["title"].lower() for w in need) >= max(1, len(need) // 2)]
-    got.sort(key=lambda x: (-sum(w in x["title"].lower() for w in need), -x["weight"]))
+    file_ = lambda x: (x["title"].rsplit(" / ", 1)[-1] + " " + x["url"].rsplit("/", 1)[-1]).lower()
+    got.sort(key=lambda x: (-sum(w in x["title"].lower() for w in need) - 2 * sum(w in file_(x) for w in need), -x["weight"], x["date"] and -int(re.sub(r"\D", "", x["date"])[:8] or 0)))
     return got[:15]
+
+
+async def members(b, aim, cols):
+    """« les pays de l'Union européenne avec capitale et population »: the members of today, one row each, one property per column."""
+    m = re.search(r"\b(?:pays|[ée]tats|countries|states|members?|membres)\b(?:\s+membres)?\s+(?:de|du|des|of)\s*(?:l['’]|la |le |les |the )?(.+?)(?:\s+(?:avec|with|et leur|:)\b|[.?!]|$)", aim, re.I)
+    q = await named(b, m[1].strip()) if m else ""
+    if not q:
+        return []
+    s = f"SELECT DISTINCT ?w WHERE {{ ?w p:P463 ?s . ?s ps:P463 wd:{q} . FILTER NOT EXISTS {{ ?s pq:P582 ?e }} ?w wdt:P31 ?k . VALUES ?k {{ wd:Q3624078 wd:Q6256 }} }} LIMIT 300"
+    r = await b.get("https://query.wikidata.org/sparql?format=json&query=" + quote(s), headers={"Accept": "application/sparql-results+json"})
+    ids = [x["w"]["value"].rsplit("/", 1)[-1] for x in r.json()["results"]["bindings"]]
+    if len(ids) < 3:
+        return []
+    ents = await entities(b, ids)
+    raw = [(e, {c: values(e, pids(c))[1] for c in cols[1:] if pids(c)}) for e in ents.values()]
+    need = list({v for _, row in raw for vs in row.values() for v in vs if re.fullmatch(r"Q\d+", v)})
+    names = {k: label(x) for k, x in (await entities(b, need, "labels")).items()} if need else {}
+    return sorted(({cols[0]: label(e), **{c: ", ".join(names.get(v, v) for v in vs) for c, vs in row.items()}, "url": "https://www.wikidata.org/wiki/" + e["id"]} for e, row in raw), key=lambda r: r[cols[0]])
 
 
 async def works(b, who, aim):

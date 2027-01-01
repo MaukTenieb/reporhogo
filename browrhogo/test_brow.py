@@ -242,6 +242,25 @@ class Ways(unittest.TestCase):
         self.assertEqual(facts.values(e, facts.pids("année de création")), ("P571", ["1991-02-20"]))
         self.assertEqual(facts.values(e, facts.pids("population")), ("P1082", ["20"]))
 
+    def test_a_name_and_its_neighbours(self):
+        """« Centre Pompidou » is an alias of its museum: the director of the museum answers another question."""
+        import facts
+        class R:
+            status_code = 200
+            def __init__(self, d): self.d = d
+            def json(self): return self.d
+        off = lambda q: {"rank": "normal", "mainsnak": {"datavalue": {"value": {"id": q}}}}
+        ents = {"Q1": {"id": "Q1", "labels": {"fr": {"value": "Centre national d'art"}}, "aliases": {"fr": [{"value": "Centre Pompidou"}]}, "descriptions": {"fr": {"value": "centre culturel parisien"}}, "sitelinks": {"frwiki": {"title": "Centre Pompidou"}}, "claims": {}},
+                "Q2": {"id": "Q2", "labels": {"fr": {"value": "Musée"}}, "aliases": {"fr": [{"value": "Centre Pompidou"}]}, "descriptions": {"fr": {"value": "musée parisien"}}, "sitelinks": {"frwiki": {"title": "Musée"}, "enwiki": {"title": "M"}}, "claims": {"P1037": [off("Q3")]}}}
+        class B:
+            async def get(self, u, **k):
+                if "wbsearchentities" in u: return R({"search": [{"id": "Q1"}, {"id": "Q2"}]})
+                if "wbgetentities" in u: return R({"entities": {q: e for q, e in ents.items() if q in u.split("ids=")[1].split("|")}})
+                if "pageprops" in u: return R({"query": {"pages": {"1": {"pageprops": {"wikibase_item": "Q1"}}}}})
+                return R({"query": {"pages": {"1": {"extract": "", "revisions": [{"slots": {"main": {"*": "{{Infobox\n | président = [[Laurent Le Bon]]<ref>x</ref>\n}}"}}}]}}}})
+        x = asyncio.run(facts.answer(B(), "Qui dirige le Centre Pompidou ?", ["Centre Pompidou"]))
+        self.assertEqual((x["answer"], x["state"]), ("Laurent Le Bon", "one source"))
+
     def test_kinds(self):
         self.assertEqual(brow.work.guess("Bilan de situation de la musique de Muslimgauze : labels")[0], "study")
         self.assertEqual(brow.work.guess("Trouve la transcription de la conférence TED de Ken Robinson")[0], "transcript")
