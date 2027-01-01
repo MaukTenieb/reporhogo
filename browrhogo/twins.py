@@ -52,7 +52,7 @@ async def find(b, url, copy, known, width=12):
     if not got:
         return None
     prop, ident = got
-    for i in dict.fromkeys((ident, ident.replace(" ", "+"), ident.replace("+", " "))):
+    for i in dict.fromkeys((ident, ident.replace(" ", "+"), ident.replace("+", " "), (re.match(r"\d{2,}(?=[-_.])", ident) or [ident])[0])):
         r = (await b.get(elsewhere.WD + "action=query&list=search&srlimit=2&srsearch=" + quote(f'haswbstatement:"{prop}={i}"'))).json()["query"]["search"]
         if r:
             break
