@@ -81,6 +81,9 @@ def extract(html, url, slim=False):
             out["jsonld"].append(json.loads(s.text or ""))
         except Exception:
             pass
+    og = out["meta"].get("og:title", "")
+    if og.lower().startswith(out["title"].lower()) and len(og) > len(out["title"]):
+        out["title"] = og[:300]
     seen, full = set(), False
     for a in tree.iter("a"):
         h = (a.get("href") or "").strip()
@@ -118,7 +121,7 @@ def extract(html, url, slim=False):
     if body is not None:
         visible = clean(body.text_content())
         if len(art) < 0.45 * len(visible):
-            for bad in body.xpath(".//nav|.//footer|.//form[not(.//table)]"):
+            for bad in body.xpath(".//nav|.//footer|.//form[not(.//table or .//h1 or .//h2 or .//h3 or .//article)]"):
                 if len(clean(bad.text_content())) < 0.5 * len(visible):
                     bad.drop_tree()
             if small and not body.xpath(".//table|.//li|.//h2|.//pre"):
@@ -143,7 +146,11 @@ def extract(html, url, slim=False):
 def given(html, url):
     """The text that a page holds as data for its script, or nothing."""
     title = clean((re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I) or ["", ""])[1])
-    text = state.read(html, re.sub(r"\s[-|–·].*$", "", title))
+    name = re.sub(r"\s[-|–·].*$", "", title)
+    # « TikTok » as the title of a video: the page tells its visitor nothing of the thing asked.
+    if len(urlsplit(url).path.strip("/").split("/")) > 1 and re.sub(r"\W", "", name.lower()) in (chase.brand(url), ""):
+        return None
+    text = state.read(html, name)
     if len(text) < THIN:
         return None
     x = extract(html, url)

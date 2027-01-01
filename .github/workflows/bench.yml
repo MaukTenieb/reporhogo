@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p /tmp/r; cd browrhogo
           python3 versus/bench.py orders "versus/$LIST" ${{ matrix.k }} 4 > /tmp/o.txt
-          ~/bv/bin/python -W ignore brow.py /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail -60
+          ~/bv/bin/python -W ignore -m brow /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail -60
           cp /tmp/out/results.json /tmp/r/brow-${{ matrix.k }}.json
       - name: Obscura on the same pages
         run: |
@@ -41,12 +41,12 @@ jobs:
         run: |
           cd browrhogo; echo "read http://info.cern.ch/hypertext/WWW/TheProject.html" > /tmp/e.txt; echo "read https://example.com/" > /tmp/x.txt; echo "read https://en.wikipedia.org/wiki/Dub_music" > /tmp/w.txt
           for i in 1 2 3; do
-            /usr/bin/time -f "brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/e.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1
+            /usr/bin/time -f "brow %M KB %e s" ~/bv/bin/python -W ignore -m brow /tmp/e.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1
             /usr/bin/time -f "obscura %M KB %e s" "$BROW_OBSCURA" fetch http://info.cern.ch/hypertext/WWW/TheProject.html --dump markdown --quiet 2>&1 >/dev/null | tail -1
           done | tee /tmp/r/memory.txt
           ~/bv/bin/python -W ignore versus/weight.py brow.py /tmp/e.txt --out /tmp/e --memory /tmp/en/watch | tail -1 | tee -a /tmp/r/memory.txt
-          { /usr/bin/time -f "example.com, drawn by script: brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/x.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1; } | tee -a /tmp/r/memory.txt
-          { /usr/bin/time -f "article: brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/w.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1; /usr/bin/time -f "article: obscura %M KB %e s" "$BROW_OBSCURA" fetch https://en.wikipedia.org/wiki/Dub_music --dump markdown --quiet 2>&1 >/dev/null | tail -1; } | tee -a /tmp/r/memory.txt
+          { /usr/bin/time -f "example.com, drawn by script: brow %M KB %e s" ~/bv/bin/python -W ignore -m brow /tmp/x.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1; } | tee -a /tmp/r/memory.txt
+          { /usr/bin/time -f "article: brow %M KB %e s" ~/bv/bin/python -W ignore -m brow /tmp/w.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1; /usr/bin/time -f "article: obscura %M KB %e s" "$BROW_OBSCURA" fetch https://en.wikipedia.org/wiki/Dub_music --dump markdown --quiet 2>&1 >/dev/null | tail -1; } | tee -a /tmp/r/memory.txt
       - uses: actions/upload-artifact@v4
         with: {name: 'p${{ matrix.k }}', path: /tmp/r}
   work:
@@ -71,7 +71,7 @@ jobs:
       - run: |
           mkdir -p /tmp/r; cd browrhogo
           python3 versus/bench.py orders versus/jobs30.tsv ${{ matrix.k }} 6 > /tmp/o.txt
-          ~/bv/bin/python -W ignore brow.py /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail
+          ~/bv/bin/python -W ignore -m brow /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail
           cp /tmp/out/results.json /tmp/r/jobs-${{ matrix.k }}.json
       - uses: actions/upload-artifact@v4
         with: {name: 'j${{ matrix.k }}', path: /tmp/r}

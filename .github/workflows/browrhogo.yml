@@ -68,7 +68,7 @@ jobs:
           E=$(find $O -name obscura -type f 2>/dev/null | head -1); [ -n "$E" ] && export BROW_OBSCURA=$E
           # The containers of the trials reach the Internet, never the machine's own services.
           for a in 169.254.0.0/16 168.63.129.16 172.16.0.0/12; do sudo iptables -I DOCKER-USER -d $a -m conntrack --ctstate NEW -j DROP || true; done
-          env -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py /tmp/orders.txt --out /tmp/out --memory /tmp/brow/watch
+          env -u GITHUB_TOKEN PYTHONPATH=browrhogo ~/bv/bin/python -W ignore -m brow /tmp/orders.txt --out /tmp/out --memory /tmp/brow/watch
       - name: Results
         if: always()
         env:
@@ -114,7 +114,7 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}', BROW_MANDATE: '${{ vars.BROW_MANDATE }}'}
         run: |
           [ -s /tmp/brow/wanted.json ] || exit 0
-          env -u GH_TOKEN -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py --learn --memory /tmp/brow/watch
+          env -u GH_TOKEN -u GITHUB_TOKEN PYTHONPATH=browrhogo ~/bv/bin/python -W ignore -m brow --learn --memory /tmp/brow/watch
           SITE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
           for i in $(seq 1 15); do
             cd /tmp && rm -rf /tmp/now && git clone -q --depth 1 -b brow "$SITE" /tmp/now && cd /tmp/now || exit 0
