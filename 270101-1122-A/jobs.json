@@ -1,0 +1,217 @@
+{
+ "ok": 30,
+ "of": 30,
+ "median": 64.9,
+ "rows": [
+  {
+   "job": "Dresse la situation SEO/GEO de Mauk Tenieb",
+   "ok": true,
+   "missing": [],
+   "seconds": 179.58,
+   "length": 30010
+  },
+  {
+   "job": "Audit SEO de https://mauktenieb.github.io/",
+   "ok": true,
+   "missing": [],
+   "seconds": 95.83,
+   "length": 13921
+  },
+  {
+   "job": "Audit SEO de https://www.python.org/",
+   "ok": true,
+   "missing": [],
+   "seconds": 3.21,
+   "length": 8850
+  },
+  {
+   "job": "Étude de l'illbient : origine, artistes, labels",
+   "ok": true,
+   "missing": [],
+   "seconds": 79.86,
+   "length": 53861
+  },
+  {
+   "job": "Étude du collectif Tsimtsum Rec : sorties, artistes",
+   "ok": true,
+   "missing": [],
+   "seconds": 43.36,
+   "length": 13320
+  },
+  {
+   "job": "Étude de Gilles Deleuze : œuvres, concepts, réception",
+   "ok": true,
+   "missing": [],
+   "seconds": 75.26,
+   "length": 41813
+  },
+  {
+   "job": "Bilan de situation de la musique de Muslimgauze : labels, rééditions",
+   "ok": true,
+   "missing": [],
+   "seconds": 81.3,
+   "length": 43997
+  },
+  {
+   "job": "Dossier encyclopédique sur Korhogo, ville de Côte d'Ivoire : histoire, économie, culture",
+   "ok": true,
+   "missing": [],
+   "seconds": 51.52,
+   "length": 54682
+  },
+  {
+   "job": "Donne le catalogue complet du label WordSound avec artiste, titre et année",
+   "ok": true,
+   "missing": [],
+   "seconds": 165.38,
+   "length": 27789
+  },
+  {
+   "job": "Liste les albums de Portishead avec titre et année",
+   "ok": true,
+   "missing": [],
+   "seconds": 42.18,
+   "length": 745
+  },
+  {
+   "job": "Liste les films réalisés par Andreï Tarkovski avec titre et année",
+   "ok": true,
+   "missing": [],
+   "seconds": 41.77,
+   "length": 3262
+  },
+  {
+   "job": "Liste les romans de Philip K. Dick avec titre et année",
+   "ok": true,
+   "missing": [],
+   "seconds": 39.0,
+   "length": 23174
+  },
+  {
+   "job": "Liste les albums de Boards of Canada avec titre et année",
+   "ok": true,
+   "missing": [],
+   "seconds": 80.3,
+   "length": 3778
+  },
+  {
+   "job": "Liste les Goncourt depuis 2015 avec année, auteur et titre",
+   "ok": true,
+   "missing": [],
+   "seconds": 210.3,
+   "length": 31445
+  },
+  {
+   "job": "Liste les pays de l'Union européenne avec capitale et population",
+   "ok": true,
+   "missing": [],
+   "seconds": 201.12,
+   "length": 7398
+  },
+  {
+   "job": "Compare Python, Ruby et Go : année de création, créateur, typage",
+   "ok": true,
+   "missing": [],
+   "seconds": 2.47,
+   "length": 3001
+  },
+  {
+   "job": "Compare Mastodon, Bluesky et Threads : créateur, année de lancement, protocole",
+   "ok": true,
+   "missing": [],
+   "seconds": 185.99,
+   "length": 2603
+  },
+  {
+   "job": "Compare SQLite, DuckDB et PostgreSQL : licence, langage, année",
+   "ok": true,
+   "missing": [],
+   "seconds": 1.25,
+   "length": 2061
+  },
+  {
+   "job": "Quelle est la date de sortie de l'album Selected Ambient Works 85-92 d'Aphex Twin ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 3.04,
+   "length": 447
+  },
+  {
+   "job": "Qui dirige le Centre Pompidou ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 260.87,
+   "length": 45272
+  },
+  {
+   "job": "Quelle est la population de Toulouse ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 1.72,
+   "length": 428
+  },
+  {
+   "job": "En quelle année paraît Mille plateaux de Deleuze et Guattari ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 54.54,
+   "length": 1536
+  },
+  {
+   "job": "Quel est le dernier numéro de version stable de Python ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 26.83,
+   "length": 184
+  },
+  {
+   "job": "Trouve le PDF de l'article Attention Is All You Need",
+   "ok": true,
+   "missing": [],
+   "seconds": 42.51,
+   "length": 2504
+  },
+  {
+   "job": "Trouve un jeu de données CSV des communes de France",
+   "ok": true,
+   "missing": [],
+   "seconds": 226.22,
+   "length": 8908
+  },
+  {
+   "job": "Trouve la transcription de la conférence TED de Ken Robinson sur la créativité",
+   "ok": true,
+   "missing": [],
+   "seconds": 109.71,
+   "length": 27264
+  },
+  {
+   "job": "Comment télécharger les sous-titres d'une vidéo YouTube en ligne de commande ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 32.08,
+   "length": 11028
+  },
+  {
+   "job": "Comment convertir un fichier EPUB en PDF en ligne de commande ?",
+   "ok": true,
+   "missing": [],
+   "seconds": 37.74,
+   "length": 8474
+  },
+  {
+   "job": "Trouve les comptes et profils publics de DJ Olive",
+   "ok": true,
+   "missing": [],
+   "seconds": 87.7,
+   "length": 38253
+  },
+  {
+   "job": "Actualités récentes de l'Alliance française de Korhogo",
+   "ok": true,
+   "missing": [],
+   "seconds": 87.56,
+   "length": 46045
+  }
+ ]
+}
