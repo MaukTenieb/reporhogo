@@ -28,7 +28,7 @@ DOORS = [
     (r"rubygems\.org/gems/([\w-]+)", "https://rubygems.org/api/v1/gems/{1}.json"),
 ]
 DOI = re.compile(r"10\.\d{4,9}/[^\s?#&]+")
-GONE = re.compile(r"domain (?:name )?(?:[\w.-]+ )?(?:is |may be )?(?:for sale|available)|domaine .{0,40}(?:est )?en vente|buy this domain|this domain is parked|(?:page|profile|file) (?:not found|introuvable|doesn.t exist|does not exist)|page non trouv|n.existe (?:pas|plus)|\b404\b.{0,20}(?:not found|error|erreur)|your search did not return any results", re.I)
+GONE = re.compile(r"domain (?:name )?(?:[\w.-]+ )?(?:is |may be )?(?:for sale|available)|domaine .{0,40}(?:est )?en vente|buy this domain|this domain is parked|(?:page|profile|file) (?:not found|introuvable|doesn.t exist|does not exist)|page non trouv|n.existe (?:pas|plus)|\b404\b.{0,20}(?:not found|error|erreur)|your search did not return any results|log into facebook|log in to (?:instagram|twitter|threads|x)\b|there are no posts\.\s", re.I)
 OTHER_NAMES = [(r"//(?:www\.|new\.)?reddit\.com/", "//old.reddit.com/"), (r"//(?:www\.)?x\.com/", "//twitter.com/"), (r"//(?:www\.)?threads\.(?:net|com)/", "//www.threads.net/"), (r"//(?:www\.)?twitter\.com/", "//x.com/")]
 
 
@@ -101,11 +101,11 @@ async def results(b, url, rss):
 ENGINE = re.compile(r"(?:^|\.)(?:google\.[a-z.]+|duckduckgo\.com|search\.brave\.com|mojeek\.com|qwant\.com|ecosia\.org|startpage\.com|yandex\.\w+|search\.yahoo\.com)$")
 
 
-async def elsewhere_asked(b, url):
+async def elsewhere_asked(b, url, sure=False):
     """An engine that receives people only: the same question to the open engines, each rank under the name of its engine."""
     u = urlsplit(url)
     q = next((v for k, v in parse_qsl(u.query) if k in ("q", "query", "text", "p")), "")
-    if not q or not ENGINE.search(u.netloc) or re.search(r"^(?:news|scholar|books|trends|maps)\.", u.netloc):
+    if not q or not (ENGINE.search(u.netloc) if sure else re.search(r"(?:^|\.)(?:google\.[a-z.]+|duckduckgo\.com|bing\.com|startpage\.com)$", u.netloc)) or re.search(r"^(?:news|scholar|books|trends|maps)\.", u.netloc):
         return None
     s = await b.search(q, ("web",))
     if not s["results"]:

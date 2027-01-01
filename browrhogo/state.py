@@ -19,7 +19,7 @@ def walk(o, key="", depth=0):
     elif isinstance(o, list):
         for v in o:
             yield from walk(v, key, depth + 1)
-    elif isinstance(o, str):
+    elif isinstance(o, str) and re.search(r"[^\W\d_]{2}", o):
         s = re.sub(r"[ \t]+", " ", unescape(re.sub(r"<[^>]{1,300}>", " ", o))).strip()
         if len(s) > 1 and not re.match(r"(https?:)?//|data:|/[\w/]|#[0-9a-f]{3,8}$|[\w+/=-]{24,}$|[a-z]+(?:[A-Z_-][a-z0-9]+)+$|[A-Z]+(?:_[A-Z]+)+$|[^\s/]+(?:/[^\s/]+)+$|[\w.-]+\.(?:js|css|json|png|svg)$", s) and (" " in s or WORDY.search(key)) and re.search(r"\w", s):
             yield s

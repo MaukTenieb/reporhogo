@@ -52,6 +52,9 @@ async def family(b, items):
     return [ents.get(max((q for q in f if tr.get(q)), key=lambda q: (len(tr[q] & strong), weight(q)), default="")) for f in found]
 
 
+OFFICE = ("P1037", "P488", "P169", "P3975", "P6", "P35")
+
+
 def values(e, props):
     """The current values of the first property that the record fills: ids, years, numbers, text."""
     for p in props:
@@ -61,7 +64,9 @@ def values(e, props):
         best = [c for c in cs if c["rank"] == "preferred"]
         when = lambda c: max((q["datavalue"]["value"]["time"] for k in ("P585", "P580") for q in c.get("qualifiers", {}).get(k, []) if q.get("datavalue")), default="")
         if not best:
-            best = [c for c in cs if "P582" not in c.get("qualifiers", {})] or cs
+            best = [c for c in cs if "P582" not in c.get("qualifiers", {})] or ([] if p in OFFICE else cs)
+            if not best:
+                continue        # every holder has left: an old name would mislead
             if p in ("P1082", "P1128"):
                 best = [max(best, key=when)]
         if p in ("P571", "P577", "P580", "P1619"):
@@ -132,8 +137,12 @@ async def answer(b, aim, who):
         ids += await seek(b, n, 7)
     ents = [e for e in (await entities(b, list(dict.fromkeys(ids))[:30])).values() if traits(e)]
     rest = [w for w in ctx if w != name.lower()]
-    best = None
-    for e in sorted(ents, key=lambda e: -len(e.get("sitelinks", {})))[:12]:
+    best, bare_ = None, lambda s: re.sub(r"^(?:the|le|la|les|l['’])\s*|[\W_]+", "", s.lower())
+    called = {bare_(x.strip(" ?.")) for x in (name, m[1] if m else name)}
+    exact = [e for e in ents if any(bare_(x["value"]) in called for x in e.get("labels", {}).values())]
+    exact.sort(key=lambda e: -len(e.get("sitelinks", {})))
+    # The best known bearer of the name, and nobody else: a neighbour's director would be a false answer.
+    for e in exact[:12 if rest else 1]:
         p, vs = values(e, props)
         if not vs or name.lower() not in " ".join(x["value"] for x in e.get("labels", {}).values()).lower():
             continue

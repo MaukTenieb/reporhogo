@@ -731,6 +731,22 @@ class Brow:
             pass
         return None
 
+    async def first(self, page, door, d):
+        """The page and the official interface start together. The first full answer leaves the other three seconds."""
+        p, o = asyncio.ensure_future(page), asyncio.ensure_future(door)
+        val = lambda f: f.exception() or f.result() if not f.cancelled() else None
+        try:
+            await asyncio.wait({p, o}, return_when=asyncio.FIRST_COMPLETED)
+            if not p.done():
+                full = isinstance(val(o), dict) and len(flat(val(o)["data"], budget=[2500])) > 900
+                await asyncio.wait({p}, timeout=3 if full and not self.mine else None)
+            elif not o.done():
+                await asyncio.wait({o}, timeout=3 if d["ok"] and len(d["text"]) > THIN else None)
+            return val(p) if p.done() else None, val(o) if o.done() else None
+        finally:
+            p.cancel()
+            o.cancel()
+
     async def read(self, url, keep_html=False, hunt=True, last=True):
         t = time.time()
         d = {"url": url, "ok": False, "way": "", "status": 0, "title": "", "text": "", "closed": ""}
@@ -759,8 +775,7 @@ class Brow:
         known = self.sites.get(host, {})
         # A site known for its closed door: its public index comes straight away, the door stays in peace for a week.
         rest = not self.mine and known.get("closed") and known.get("v") == 2 and known["closed"] not in ("payment", "sign-in") and time.time() - known.get("at", 0) < 7 * 86400
-        page, door = await asyncio.gather(self._shut(d, known) if rest else self._page(url, d, self.mine or known.get("way") in ("chrome", "obscura")),
-                                          self.door(url), return_exceptions=True)
+        page, door = await self.first(self._shut(d, known) if rest else self._page(url, d, self.mine or known.get("way") in ("chrome", "obscura")), self.door(url), d)
         aside = d.pop("aside", None)
         if isinstance(page, Exception):
             d["error"] = f"{type(page).__name__}: {page}"[:300]
@@ -809,6 +824,13 @@ class Brow:
             if d["ok"] and aside:
                 aside.cancel()
                 aside = None
+        if not d["ok"] and d["closed"] and not self.mine:
+            x = await chase.brief(holders.elsewhere_asked(self, url, True), 30, None)
+            if x:
+                d.update(x, ok=True)
+                if aside:
+                    aside.cancel()
+                    aside = None
         short = brief_
         for route in known.get("routes", []) if not d["ok"] and d["closed"] != "private address" else []:
             await self.follow(url, d, route)
@@ -847,10 +869,13 @@ class Brow:
                 # A dated copy alone misleads: the same thing, read today at an open source, comes first.
                 body = max([y for y in (x, a) if y], key=lambda y: len(y["text"]), default=None)
                 seen = body["text"] if body else ""
-                now = await chase.brief(today.twin(self, url, seen), 60, None)
+                # A full and recent copy answers now: the live sources get a few seconds, and --learn meets them afterwards.
+                aged = re.search(r"copy of (\d{8})", body["way"]) if body else None
+                full = len(seen) > 1500 and "neighbouring" not in body["way"] and not (aged and aged[1] < time.strftime("%Y%m%d", time.gmtime(time.time() - 200 * 86400)))
+                now = await chase.brief(today.twin(self, url, seen), 5 if full else 60, None)
                 if not now and last:
                     # Zero recipe by hand: the machine finds the twins of the page, and remembers them.
-                    now = await chase.brief(twins.find(self, url, seen, known), 75, None)
+                    now = await chase.brief(twins.find(self, url, seen, known), 4 if full else 75, None)
                 if now:
                     # The ledger keeps the source that spoke today: the lessons name it.
                     known["live"] = {"from": now["from"], "at": time.strftime("%Y-%m-%d")}
@@ -990,16 +1015,25 @@ class Brow:
         """What two public search indexes hold of an address: their own copy, open to all."""
         same = lambda u: re.sub(r"^https?://(www\.|old\.)?|[?#].*$|/$|(?<=/\d{4})(\d*)-[^/]*$", r"\2", u).lower()
         name = re.sub(r"^https?://(www\.)?|[?#].*$", "", url)
-        got = await asyncio.gather(*(asyncio.wait_for(self.mcp(*a), 60) for a in (
-            ("https://mcp.exa.ai/mcp", "web_search_exa", {"query": url, "numResults": 10}),
-            ("https://search.parallel.ai/mcp", "web_search", {"objective": f"The page {url}: its content", "search_queries": [name]}))), return_exceptions=True)
         best, site = None, []
-        for name_, rows in zip(("Exa", "Parallel"), got):
-            for title, u, text in rows if isinstance(rows, list) else []:
-                if same(u) == same(url) and len(text) > len(best["text"] if best else ""):
-                    best = {"title": title, "text": text.strip(), "way": f"public index, {name_}"}
-                elif urlsplit(u).netloc.removeprefix("www.") == urlsplit(url).netloc.removeprefix("www."):
-                    site.append(f"- [{title}]({u}) {clean(text)[:300]}")
+        jobs = {asyncio.ensure_future(asyncio.wait_for(self.mcp(*a), 60)): n for n, a in (
+            ("Exa", ("https://mcp.exa.ai/mcp", "web_search_exa", {"query": url, "numResults": 10})),
+            ("Parallel", ("https://search.parallel.ai/mcp", "web_search", {"objective": f"The page {url}: its content", "search_queries": [name]})))}
+        todo = set(jobs)
+        try:
+            while todo:
+                done, todo = await asyncio.wait(todo, return_when=asyncio.FIRST_COMPLETED)
+                for f in done:
+                    for title, u, text in f.result() if not f.exception() else []:
+                        if same(u) == same(url) and len(text) > len(best["text"] if best else ""):
+                            best = {"title": title, "text": text.strip(), "way": f"public index, {jobs[f]}"}
+                        elif urlsplit(u).netloc.removeprefix("www.") == urlsplit(url).netloc.removeprefix("www."):
+                            site.append(f"- [{title}]({u}) {clean(text)[:300]}")
+                if best and len(best["text"]) > 1500:
+                    break       # the page itself, whole: the other index rests
+        finally:
+            for f in todo:
+                f.cancel()
         if best:
             best["text"] += ("\n\nSame site:\n" + "\n".join(dict.fromkeys(site))) if site else ""
             return best if len(best["text"]) > 80 else None
@@ -1093,10 +1127,11 @@ class Brow:
         if data and not signin(d.get("final", url), html):
             d.update(data, ok=True, way="http, data of the page", html=html)
             return
-        quick = await self.drawn(url) if thin else None
+        some = thin and len(x["text"]) > 150      # a page that already speaks: a light try, and Chrome stays asleep
+        quick = await chase.brief(self.drawn(url), 6 if some else 20, None) if thin else None
         if quick and len(quick[0]["text"]) > len(x["text"]):
             (x, html), way = quick, "obscura"
-        elif d["closed"] or x["shell"] or len(x["text"]) < THIN:
+        elif d["closed"] or thin and not (some and self.quick):
             # Chrome under its own name: some pages answer to a browser only, others draw their text by script.
             got = await self.race(url, d.get("aside"))
             if not got:
@@ -1122,7 +1157,7 @@ class Brow:
     # ----- search -----
     async def mcp(self, url, tool, args):
         """An index under load asks for patience: three calls at once, then a pause and another try."""
-        async with self.hosts.setdefault("mcp " + url, asyncio.Semaphore(3)):
+        async with self.hosts.setdefault("mcp " + url, asyncio.Semaphore(6)):
             for turn in range(4):
                 try:
                     return await asyncio.wait_for(self._mcp(url, tool, args), 12)
@@ -1861,6 +1896,10 @@ async def learn(memory, limit=12):
             except Exception as e:
                 h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
             routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
+            try:
+                await asyncio.wait_for(twins.find(b, url, "", b.sites.setdefault(host, {})), 75)
+            except Exception:
+                pass
             got[host] = {"lv": 6, "learned": int(time.time()), **({"routes": routes} if routes else {})}
             log = []
             if not routes and trial.able():

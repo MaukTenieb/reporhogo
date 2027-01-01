@@ -6,7 +6,9 @@ on:
     inputs:
       name: {description: 'Name of the pass', required: true}
       what: {description: 'all, pages or jobs', default: all}
+      list: {description: 'File of pages', default: bench200.tsv}
 permissions: {contents: read}
+env: {LIST: '${{ inputs.list }}'}
 jobs:
   pages:
     if: github.actor == github.repository_owner && inputs.what != 'jobs'
@@ -27,7 +29,7 @@ jobs:
       - name: Pages
         run: |
           mkdir -p /tmp/r; cd browrhogo
-          python3 versus/bench.py orders versus/bench200.tsv ${{ matrix.k }} 4 > /tmp/o.txt
+          python3 versus/bench.py orders "versus/$LIST" ${{ matrix.k }} 4 > /tmp/o.txt
           ~/bv/bin/python -W ignore brow.py /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail -60
           cp /tmp/out/results.json /tmp/r/brow-${{ matrix.k }}.json
       - name: Obscura on the same pages
@@ -42,6 +44,7 @@ jobs:
             /usr/bin/time -f "brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/e.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1
             /usr/bin/time -f "obscura %M KB %e s" "$BROW_OBSCURA" fetch https://example.com/ --dump markdown --quiet 2>&1 >/dev/null | tail -1
           done | tee /tmp/r/memory.txt
+          ~/bv/bin/python -W ignore versus/weight.py brow.py /tmp/e.txt --out /tmp/e --memory /tmp/en/watch | tail -1 | tee -a /tmp/r/memory.txt
           { /usr/bin/time -f "article: brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/w.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1; /usr/bin/time -f "article: obscura %M KB %e s" "$BROW_OBSCURA" fetch https://en.wikipedia.org/wiki/Dub_music --dump markdown --quiet 2>&1 >/dev/null | tail -1; } | tee -a /tmp/r/memory.txt
       - uses: actions/upload-artifact@v4
         with: {name: 'p${{ matrix.k }}', path: /tmp/r}
@@ -84,7 +87,7 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}', NAME: '${{ inputs.name }}'}
         run: |
           cd browrhogo/versus; B="python3 bench.py"; R=/tmp/r
-          if ls $R/brow-* >/dev/null 2>&1; then $B score bench200.tsv $R/brow-*.json > $R/brow.json; $B score bench200.tsv $R/obscura-?.json > $R/obscura.json; fi
+          if ls $R/brow-* >/dev/null 2>&1; then $B score "$LIST" $R/brow-*.json > $R/brow.json; $B score "$LIST" $R/obscura-?.json > $R/obscura.json; fi
           if ls $R/jobs-* >/dev/null 2>&1; then $B jobs jobs30.tsv $R/jobs-*.json > $R/jobs.json; fi
           NAME=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9_-')
           SITE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"

@@ -262,12 +262,21 @@ async def discs(b, subject, cols, label):
     """MusicBrainz holds catalogues by label and by artist: a specialised base, read whole."""
     api = "https://musicbrainz.org/ws/2/"
     what = "label" if label else "artist"
+    # « les albums de X »: the base files albums apart from singles, compilations and concerts.
+    pure = not label and re.search(r"\balbums?\b", WISH.get(), re.I) and not re.search(r"singles?\b|\beps?\b|maxi|compil|live|concert|tout|catalog|discograph", WISH.get(), re.I) and {sort_of(c) for c in cols} <= {"title", "date", "artist"}
     try:
         hits = (await b.get(f"{api}{what}?fmt=json&limit=5&query=" + quote(f'{what}:"{subject}"'), tries=5)).json()[what + "s"]
         hit = next((x for x in hits if mind.norm(x["name"]) == mind.norm(subject)), None) or next((x for x in hits if mind.norm(subject) in mind.norm(x["name"])), None)
         if not hit:
             return []
         rows = []
+        if pure:
+            g = (await b.get(f"{api}release-group?artist={hit['id']}&type=album&inc=artist-credits&fmt=json&limit=100", tries=5)).json().get("release-groups", [])
+            rows = [{"title": x["title"], "artist": "".join(a["name"] + a.get("joinphrase", "") for a in x.get("artist-credit", [])), "date": x.get("first-release-date", ""), "url": "https://musicbrainz.org/release-group/" + x["id"]}
+                    for x in sorted(g, key=lambda x: x.get("first-release-date") or "9999") if not x.get("secondary-types")]
+            if len(rows) > 1:
+                return fit(rows, cols, f"https://musicbrainz.org/artist/{hit['id']}#albums")
+            rows = []
         for off in range(0, 400, 100):
             await b.turn("musicbrainz", 50)
             u = f"{api}release?label={hit['id']}&inc=artist-credits+labels+media&fmt=json&limit=100&offset={off}" if label else f"{api}release?artist={hit['id']}&inc=artist-credits+labels+media&fmt=json&limit=100&offset={off}"
@@ -536,11 +545,11 @@ async def listing(b, aim, plan, say):
         if thing in ("livre", "film", "album"):
             lots = [l for l in lots if sum(r[cols[0]][:1] in "\"“«" for r in l) < .5 * len(l)]      # quotes mark the pieces inside a book
     # The base of facts leads; the pages that share its titles confirm it, and the model has nothing to judge.
-    fact = next((l for l in lots if "wikidata.org/" in l[0]["source"] and len(l) > 3), None)
+    fact = next((l for l in lots if "wikidata.org/" in l[0]["source"] and len(l) > 3 or l[0]["source"].endswith("#albums")), None)
     if fact:
         norm_ = lambda r: re.sub(r"\W+", "", mind.norm(r[cols[0]]))[:60]
         has = {norm_(r) for r in fact}
-        say(f"Wikidata gives {len(fact)} works; the lists that share their titles confirm them")
+        say(f"{study.HOST(fact[0]['source'])} gives {len(fact)} works; the lists that share their titles confirm them")
         rows = merge([fact] + [[r for r in l if norm_(r) in has] for l in lots if l is not fact], cols)
         if filled(rows, cols) < .95 and len(cols) > 2:
             await complete(b, rows, cols, say)
