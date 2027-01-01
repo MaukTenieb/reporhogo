@@ -230,7 +230,7 @@ class Elsewhere(unittest.TestCase):
         asyncio.run(serve.main(source=src, sink=out))
         a, b = [json.loads(l) for l in out.getvalue().splitlines()]
         self.assertEqual(a["result"]["serverInfo"]["name"], "browrhogo")
-        self.assertEqual({t["name"] for t in b["result"]["tools"]}, {"read", "search", "study", "presence", "seo", "orders"})
+        self.assertEqual({t["name"] for t in b["result"]["tools"]}, {"do", "read", "search", "study", "presence", "seo", "orders"})
 
     def test_every_forge(self):
         import hunt
@@ -250,6 +250,17 @@ class Elsewhere(unittest.TestCase):
         self.assertIn('"https://api.geekdo.com/api/geekitems?objectid={id}&objecttype=thing"', x)
         u = [v for w in hunt.URL.findall(x) for v in hunt.variants(w, ["174430"], [])]
         self.assertIn("https://api.geekdo.com/api/geekitems?objectid=174430&objecttype=thing", u)
+
+    def test_jobs(self):
+        import work
+        for aim, kind in (("Fais l'audit SEO de https://a.org/", "audit"), ("Comment télécharger des sous-titres YouTube ?", "howto"), ("Liste les albums de Ann Lee avec date et pistes", "list"),
+                          ("Trouve le PDF de The Long Work", "file"), ("En quelle année sort Ghosts ?", "fact"), ("Qui a écrit sur Esiön de Mauk Tenieb ?", "study"), ("Où parle-t-on de Ann Lee ?", "presence")):
+            self.assertEqual(work.guess(aim)[0], kind, aim)
+        rows = work.fit([{"Title": "One", "Year": "1999", "c3": "x"}, {"Title": "Two", "Year": "2001"}], ["titre", "année"], "s")
+        self.assertEqual([(r["titre"], r["année"]) for r in rows], [("One", "1999"), ("Two", "2001")])
+        m = work.merge([[{"titre": "One (EP)", "année": "", "url": "", "source": "a"}], rows], ["titre", "année"])
+        self.assertEqual((len(m), m[0]["année"]), (2, "1999"))
+        self.assertEqual(work.ld_value([{"@type": "MusicAlbum", "byArtist": {"name": "Ann"}, "numTracks": 8}], ("numTracks",)), "8")
 
     def test_study_orders(self):
         import study

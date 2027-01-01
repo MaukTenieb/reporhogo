@@ -34,6 +34,7 @@ import elsewhere
 import hunt as chase
 import mind
 import study
+import work
 
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
@@ -1357,7 +1358,7 @@ def parse(text):
         tb = re.match(r"table\s+(\d+)\s*\|(.+?)\|(.+)", line, re.I)
         if tb:
             jobs.append(("table", tb[2].strip(), [[c.strip() for c in tb[3].split(",") if c.strip()][:8], min(int(tb[1]), 25)]))
-        elif low in ("osint", "ask") and rest.strip():
+        elif low in ("osint", "ask", "do") and rest.strip():
             jobs.append((low, rest.strip(), None))
         elif low in ("study", "presence") and rest.strip():
             a = [x.strip() for x in rest.split("|")]
@@ -1408,6 +1409,8 @@ async def run(text, out, memory=None, workers=None, mine=None):
                     r = await b.crawl(what, *opt)
                 elif verb == "goal":
                     r = await b.goal(what, opt)
+                elif verb == "do":
+                    r = await work.do(b, what)
                 elif verb == "ask":
                     r = await mind.osint(b, what)
                 elif verb == "osint" and what.startswith("http"):
@@ -1451,7 +1454,7 @@ async def run(text, out, memory=None, workers=None, mine=None):
             first = [b.cpu(extract, "<html><body><p>ready</p></body></html>", "https://example.org/") for _ in range(workers or os.cpu_count() or 2)]
             asyncio.ensure_future(asyncio.gather(*first, return_exceptions=True))
         # Chrome weighs ten times the rest: it starts ahead only for the orders that always use it.
-        warm = asyncio.ensure_future(b.browser()) if mine or any(j[0] in ("shot", "phone", "look", "open", "goal", "js", "pdf", "assets") for j in jobs) else None
+        warm = asyncio.ensure_future(b.browser()) if mine or any(j[0] in ("shot", "phone", "look", "open", "goal", "js", "pdf", "assets") for j in jobs) else None        # noqa
         res = await asyncio.gather(*(one(i, j) for i, j in enumerate(jobs, 1)))
         if warm:
             await asyncio.gather(warm, return_exceptions=True)
@@ -1507,7 +1510,11 @@ async def run(text, out, memory=None, workers=None, mine=None):
         elif r.get("text"):
             r["file"] = f"{i:03d}.md"
             page(r["file"], r)
-            if r["order"] in ("study", "presence", "seo"):
+            if r["order"] == "do":
+                md.append("\n" + r["text"][:30000])
+                md.append("\n### Steps\n")
+                md += [f"- {s}" for s in r.get("steps", [])]
+            elif r["order"] in ("study", "presence", "seo"):
                 md.append("\n" + r["text"][:20000])
             elif r["order"] != "records":
                 md.append("\n" + (r["text"][:3000] if len(res) < 6 else r["text"][:400]))

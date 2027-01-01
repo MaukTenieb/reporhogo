@@ -10,6 +10,7 @@ import brow
 ORDER = {"type": "object", "properties": {"orders": {"type": "string", "description": "one order per line"}}, "required": ["orders"]}
 ONE = lambda name, about: {"type": "object", "properties": {name: {"type": "string", "description": about}}, "required": [name]}
 TOOLS = {
+    "do": ("Takes a whole job in plain words (a list, a study, an audit, a file, a fact, a way to do something), chooses its means, changes them when one fails, and says what is missing.", ONE("job", "the job, one sentence"), lambda a: f"do {a['job']}"),
     "read": ("Reads a web page and gives its text. A page shut to robots comes as a public copy, a record or its subject elsewhere; the answer names which.", ONE("url", "address"), lambda a: f"read {a['url']}"),
     "search": ("Asks about twenty engines and bases at once.", ONE("query", "words to search"), lambda a: f"search {a['query']}"),
     "study": ("Reads up to sixty pages on a subject and sorts their passages by question.", {"type": "object", "properties": {"subject": {"type": "string"}, "questions": {"type": "array", "items": {"type": "string"}}}, "required": ["subject"]},
