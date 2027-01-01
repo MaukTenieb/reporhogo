@@ -38,10 +38,21 @@ import study
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
 MAX_BYTES = 15_000_000
-VERBS = ("read", "crawl", "records", "watch", "shot", "phone", "look", "goal", "open")
+VERBS = ("read", "crawl", "records", "watch", "shot", "phone", "look", "goal", "open", "pdf", "assets")
 
 
 # ---------- text extraction (runs in worker processes) ----------
+def picked(html, url, css):
+    from lxml import html as LH
+    from lxml.cssselect import CSSSelector
+    from markdownify import markdownify
+    rows = []
+    for e in CSSSelector(css)(LH.document_fromstring(html.encode("utf-8", "replace"), parser=LH.HTMLParser(encoding="utf-8")))[:2000]:
+        link = e.get("href") or e.get("src") or next((a.get("href") for a in e.iter("a") if a.get("href")), "")
+        rows.append({"text": re.sub(r"\n{3,}", "\n\n", markdownify(LH.tostring(e, encoding="unicode", with_tail=False), strip=["img", "a"])).strip() or clean(e.get("content") or e.get("alt")), "url": urljoin(url, link) if link else ""})
+    return rows
+
+
 def clean(s):
     return re.sub(r"\s+", " ", unescape(s or "")).strip()
 
@@ -75,6 +86,9 @@ def extract(html, url):
             h = urldefrag(urljoin(url, h))[0]
         except ValueError:
             continue
+        whole_ = clean(a.get("title"))
+        if whole_ and re.search(r"(\.\.\.|…)$", clean(a.text_content())) and len(whole_) > len(clean(a.text_content())) and not len(a):
+            a.text = whole_
         if h.startswith("http") and h not in seen:
             seen.add(h)
             out["links"].append([clean(a.text_content())[:160], h])
@@ -336,19 +350,21 @@ class Brow:
         self.tired, self.hunted, self.doors = set(), set(), {}
         self.hosts, self.pw, self.chrome = {}, None, None
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
+        self.quick, self.lights = os.environ.get("BROW_OBSCURA"), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
         self.pool = ProcessPoolExecutor(workers or os.cpu_count() or 2, mp_context=multiprocessing.get_context("spawn" if os.name == "nt" else "forkserver"))
 
     async def __aenter__(self):
-        self.http = httpx.AsyncClient(http2=True, follow_redirects=True, timeout=httpx.Timeout(15, connect=8),
+        self.http, self.plain = (httpx.AsyncClient(http2=two, follow_redirects=True, timeout=httpx.Timeout(15, connect=8),
                                       limits=httpx.Limits(max_connections=80, max_keepalive_connections=40),
                                       headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8",
-                                               "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"})
+                                               "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"}) for two in (True, False))
         return self
 
     async def __aexit__(self, *a):
         (self.root / "sites.json").write_text(json.dumps(self.sites, ensure_ascii=False, indent=0, sort_keys=True), "utf-8")
         await self.http.aclose()
+        await self.plain.aclose()
         if self.chrome:
             await self.chrome.close()
         if self.pw:
@@ -361,16 +377,25 @@ class Brow:
     async def get(self, url, tries=2, limit=MAX_BYTES, **kw):
         """GET with four connections per host at most, one retry after a pause the site asks for."""
         sem = self.hosts.setdefault(urlsplit(url).netloc, asyncio.Semaphore(4))
-        for n in range(tries):
-            async with self.net, sem:
-                async with self.http.stream("GET", url, **kw) as r:
-                    data = bytearray()
-                    async for c in r.aiter_bytes():
-                        data += c
-                        if len(data) > limit:
-                            break
+        http, n = self.http, 0
+        while n < tries:
+            n += 1
+            try:
+                async with self.net, sem:
+                    async with http.stream("GET", url, **kw) as r:
+                        data = bytearray()
+                        async for c in r.aiter_bytes():
+                            data += c
+                            if len(data) > limit:
+                                break
+            except (httpx.ProtocolError, httpx.ReadError):
+                # Some servers stumble on HTTP/2: the same request in HTTP/1.1.
+                if http is self.plain:
+                    raise
+                http, n = self.plain, n - 1
+                continue
             r._content = bytes(data)
-            if r.status_code in (429, 503) and n + 1 < tries:
+            if r.status_code in (429, 503) and n < tries:
                 w = r.headers.get("retry-after", "2")
                 w = int(w) if w.isdigit() else 2
                 if w <= 10:
@@ -436,10 +461,36 @@ class Brow:
             except Exception:
                 n = -1
             same = same + 1 if n == last else 0
-            if same >= (2 if n > 200 else 5):
+            if same >= (2 if n > 200 else 5 if ms < 9000 else 99):
                 return
             last = n
             await asyncio.sleep(0.25)
+
+    async def light(self, url):
+        """The page drawn by Obscura (Apache-2.0, standard build, without its disguise): ten times lighter than Chrome."""
+        if not self.quick or self.mine:
+            return ""
+        async with self.lights:
+            p = await asyncio.create_subprocess_exec(self.quick, "fetch", url, "--dump", "html", "--timeout", "12", "--quiet",
+                                                     stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"})
+            try:
+                out, _ = await asyncio.wait_for(p.communicate(), 16)
+            except asyncio.TimeoutError:
+                p.kill()
+                await p.wait()
+                return ""
+        return out[:MAX_BYTES].decode("utf-8", "replace") if p.returncode == 0 else ""
+
+    async def drawn(self, url, floor=THIN):
+        """What the light engine gives, when it gives the page whole."""
+        try:
+            html = await self.light(url)
+        except OSError:
+            return None
+        if not html or closed(200, {}, html) or signin(url, html):
+            return None
+        x = await self.cpu(extract, html, url)
+        return (x, html) if len(x["text"]) >= floor and not re.search(r"unexpected (issue|error)|application error|something went wrong|enable javascript", x["text"][:400], re.I) else None
 
     async def render(self, url, shot=None, **kw):
         """A page heavier than 40 seconds stops there."""
@@ -463,7 +514,16 @@ class Brow:
                 except Exception:
                     if r is None:       # a slow page keeps what it already shows
                         raise
-                await self.settle(p, 5000)
+                await self.settle(p, 12000 if not shot and not self.mine else 5000)
+                if not self.mine and not shot:
+                    # Some doors only ask a browser to run their script, then let it in. BrowRhogo waits, and touches nothing.
+                    for _ in range(8):
+                        if closed(r.status if r else 200, r.headers if r else {}, await p.content()) != "human check":
+                            break
+                        await asyncio.sleep(1)
+                    else:
+                        return (r.status if r else 200), (r.headers if r else {}), await p.content(), p.url
+                    await self.settle(p, 3000)
                 if self.mine:
                     shut = await self.threshold(p, r.status if r else 200, r.headers if r else {})
                     if not shut:
@@ -507,7 +567,7 @@ class Brow:
                     # The Discogs address is a key of MusicBrainz: the matching record opens there.
                     for rel in d.get("relations", []):
                         kind = rel["target-type"].replace("_", "-")
-                        inc = {"artist": "release-groups+url-rels+tags", "label": "releases+url-rels", "release": "recordings+labels+artist-credits", "release-group": "releases+artist-credits"}.get(kind)
+                        inc = {"artist": "release-groups+url-rels+tags+aliases+artist-rels", "label": "releases+url-rels", "release": "recordings+labels+artist-credits", "release-group": "releases+artist-credits"}.get(kind)
                         if inc:
                             x = await self.get(f"https://musicbrainz.org/ws/2/{kind}/{rel[kind.replace('-', '_')]['id']}?fmt=json&inc={inc}")
                             if x.status_code == 200:
@@ -542,8 +602,8 @@ class Brow:
         host = urlsplit(url).netloc
         known = self.sites.get(host, {})
         # A site known for its closed door: its public index comes straight away, the door stays in peace for a week.
-        rest = not self.mine and known.get("closed") and time.time() - known.get("at", 0) < 7 * 86400
-        page, door = await asyncio.gather(self._shut(d, known) if rest else self._page(url, d, self.mine or known.get("way") == "chrome"),
+        rest = not self.mine and known.get("closed") and known.get("v") == 2 and known["closed"] not in ("payment", "sign-in") and time.time() - known.get("at", 0) < 7 * 86400
+        page, door = await asyncio.gather(self._shut(d, known) if rest else self._page(url, d, self.mine or known.get("way") in ("chrome", "obscura")),
                                           self.door(url), return_exceptions=True)
         if isinstance(page, Exception):
             d["error"] = f"{type(page).__name__}: {page}"[:300]
@@ -603,7 +663,7 @@ class Brow:
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
         elif not self.mine and not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted") if known.get(k)}, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if rest and known.get("hunted"):
             self.sites[host] = known
         if not keep_html:
@@ -658,6 +718,10 @@ class Brow:
     async def _page(self, url, d, chrome=False):
         html, err = "", None
         if chrome:
+            x = await self.drawn(url)
+            if x:
+                d.update(x[0], ok=True, way="obscura", status=200, final=url, html=x[1])
+                return
             st, hd, html, final = await self.render(url)
             d["status"], d["final"], d["closed"] = st, final, closed(st, hd, html)
             if not d["closed"]:
@@ -695,8 +759,14 @@ class Brow:
             err = e
             d["error"] = f"{type(e).__name__}: {e}"[:200]
         # A human check, a sign-in or a payment stops the reading here.
-        if d["closed"] in ("human check", "sign-in", "payment", "too many requests (429)", "legal block (451)"):
+        if d["closed"] in ("sign-in", "payment", "too many requests (429)", "legal block (451)"):
             return
+        if err and not isinstance(err, httpx.ConnectError):
+            x = await self.drawn(url)
+            if x:
+                d.pop("error", None)
+                d.update(x[0], ok=True, way="obscura", status=200, final=url, html=x[1])
+                return
         if err or d["status"] in (404, 410, 500, 502, 504):
             a = await self.archive(url)
             if a:
@@ -708,7 +778,10 @@ class Brow:
         if d["status"] == 503:
             d["closed"] = "unavailable (503)"
             return
-        if d["closed"] or x["shell"] or len(x["text"]) < THIN:
+        quick = await self.drawn(url) if not d["closed"] and (x["shell"] or len(x["text"]) < THIN) else None
+        if quick and len(quick[0]["text"]) > len(x["text"]):
+            (x, html), way = quick, "obscura"
+        elif d["closed"] or x["shell"] or len(x["text"]) < THIN:
             # Chrome under its own name: some pages answer to a browser only, others draw their text by script.
             st, hd, h2, final = await self.render(url)
             c = closed(st, hd, h2)
@@ -897,6 +970,52 @@ class Brow:
                 done.append(d)
                 add(u for _, u in d.get("links", []))
         return {"url": start, "ok": any(d["ok"] for d in done), "known": len(seen), "pages": done, "seconds": round(time.time() - t, 2)}
+
+    # ----- parts of a page -----
+    async def pick(self, url, css):
+        """Only the parts that a CSS selector names, each as a row."""
+        d = await self.read(url, keep_html=True)
+        html = d.pop("html", "")
+        if html:
+            d["records"] = await self.cpu(picked, html, url, css)
+            d["text"] = "\n\n".join(x["text"] for x in d["records"])
+            d["ok"] = bool(d["records"])
+            if not d["ok"]:
+                d["error"] = f"zero element for {css}"
+        return d
+
+    async def inside(self, url, what, code, name):
+        """In Chrome: a script of the owner, the page as a PDF, or the list of the files it calls."""
+        t, d = time.time(), {"url": url, "ok": False, "way": "chrome, " + what, "text": "", "title": "", "closed": ""}
+        if not public_host(url):
+            return {**d, "closed": "private address"}
+        async with self.tabs:
+            p = await self.tab()
+            seen = {}
+            try:
+                p.on("response", lambda r: seen.setdefault(r.url, {"kind": r.request.resource_type, "status": r.status, "type": r.headers.get("content-type", "").split(";")[0], "bytes": int(r.headers.get("content-length") or 0), "url": r.url}))
+                r = await p.goto(url, wait_until="domcontentloaded", timeout=25000)
+                await self.settle(p)
+                d["closed"] = await self.threshold(p, r.status if r else 200, r.headers if r else {})
+                d["title"] = await p.title()
+                if d["closed"]:
+                    return d
+                if what == "js":
+                    v = await p.evaluate(code)
+                    d["text"] = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, indent=1)
+                    if isinstance(v, list) and v and all(isinstance(x, dict) for x in v):
+                        d["records"] = v
+                elif what == "pdf":
+                    await p.pdf(path=str(self.out / name), format="A4", print_background=True)
+                    d["shot"] = name
+                else:
+                    d["records"] = [x for x in seen.values() if not x["url"].startswith("data:")]
+                    d["text"] = "\n".join(f"- {x['kind']} {x['status']} {x['bytes']} {x['url']}" for x in d["records"])
+                d["ok"] = True
+                return d
+            finally:
+                d["seconds"] = round(time.time() - t, 2)
+                await self.drop(p)
 
     # ----- records, watch, shot -----
     async def rows(self, url):
@@ -1155,6 +1274,8 @@ def parse(text):
         elif low == "seo" and urls:
             a = rest.split()[1:]
             jobs.append(("seo", urls[0], min(int(a[0]), 200) if a and a[0].isdigit() else 25))
+        elif low in ("pick", "js") and urls and "|" in rest:
+            jobs.append((low, urls[0], rest.split("|", 1)[1].strip()))
         elif low == "goal" and urls and "|" in rest:
             jobs.append(("goal", urls[0], rest.split("|", 1)[1].strip()))
         elif low == "open" and urls:
@@ -1217,6 +1338,10 @@ async def run(text, out, memory=None, workers=None, mine=None):
                     r = await study.audit(b, what, opt)
                 elif verb == "table":
                     r = await mind.table(b, what, *opt)
+                elif verb == "pick":
+                    r = await b.pick(what, opt)
+                elif verb in ("js", "pdf", "assets"):
+                    r = await b.inside(what, verb, opt, f"{i:03d}.pdf")
                 elif verb == "look":
                     r = await b.look(what)
                 elif verb == "open":
@@ -1329,7 +1454,12 @@ if __name__ == "__main__":
     a.add_argument("--out", default="out")
     a.add_argument("--memory", help="folder of the previous readings of watch")
     a.add_argument("--mine", metavar="FOLDER", help="your own computer: visible browser, profile kept in FOLDER, you pass the human checks and sign-ins")
+    a.add_argument("--mcp", action="store_true", help="server for an assistant (Claude, Cursor…) on this computer, over standard input and output")
     x = a.parse_args()
+    if x.mcp:
+        import serve
+        asyncio.run(serve.main(x.memory, x.mine))
+        sys.exit()
 
     def orders():
         if x.orders:

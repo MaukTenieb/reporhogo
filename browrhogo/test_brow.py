@@ -214,6 +214,24 @@ class Elsewhere(unittest.TestCase):
         self.assertEqual(e.words("https://www.imdb.com/title/tt0074486/"), "")
         self.assertEqual(e.asked("https://bandcamp.com/search?q=Mauk%20Tenieb"), "Mauk Tenieb")
 
+    def test_parts(self):
+        self.assertEqual(brow.parse("pick https://a.org | h2.t, a\njs https://a.org | document.title\npdf https://a.org"),
+                         [("pick", "https://a.org", "h2.t, a"), ("js", "https://a.org", "document.title"), ("pdf", "https://a.org", None)])
+        rows = brow.picked("<body><h2 class=t>One <a href=/x>go</a></h2><h2>Two</h2></body>", "https://a.org/", "h2.t")
+        self.assertEqual(rows, [{"text": rows[0]["text"], "url": "https://a.org/x"}])
+        self.assertIn("One go", rows[0]["text"])
+        x = brow.extract("<body><h3><a href=/b title='A Light in the Attic'>A Light in the ...</a></h3></body>", "https://a.org/")
+        self.assertIn("A Light in the Attic", x["text"])
+
+    def test_server_for_assistants(self):
+        import asyncio, io, json, serve
+        out = io.StringIO()
+        src = io.StringIO("\n".join(json.dumps(x) for x in ({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, {"jsonrpc": "2.0", "method": "notifications/initialized"}, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"})) + "\n")
+        asyncio.run(serve.main(source=src, sink=out))
+        a, b = [json.loads(l) for l in out.getvalue().splitlines()]
+        self.assertEqual(a["result"]["serverInfo"]["name"], "browrhogo")
+        self.assertEqual({t["name"] for t in b["result"]["tools"]}, {"read", "search", "study", "presence", "seo", "orders"})
+
     def test_study_orders(self):
         import study
         self.assertEqual(brow.parse("study dub | origin, studios\npresence Ann Lee | https://ann.org | music\nseo https://ann.org 9"),
