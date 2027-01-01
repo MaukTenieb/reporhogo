@@ -21,10 +21,26 @@ def walk(o, key="", depth=0):
             yield from walk(v, key, depth + 1)
     elif isinstance(o, str):
         s = re.sub(r"[ \t]+", " ", unescape(re.sub(r"<[^>]{1,300}>", " ", o))).strip()
-        if len(s) > 1 and not re.match(r"(https?:)?//|data:|/[\w/]|#[0-9a-f]{3,8}$|[\w+/=-]{24,}$|[a-z]+(?:[A-Z_-][a-z0-9]+)+$|[A-Z]+(?:_[A-Z]+)+$", s) and (" " in s or WORDY.search(key)) and re.search(r"\w", s):
+        if len(s) > 1 and not re.match(r"(https?:)?//|data:|/[\w/]|#[0-9a-f]{3,8}$|[\w+/=-]{24,}$|[a-z]+(?:[A-Z_-][a-z0-9]+)+$|[A-Z]+(?:_[A-Z]+)+$|[^\s/]+(?:/[^\s/]+)+$|[\w.-]+\.(?:js|css|json|png|svg)$", s) and (" " in s or WORDY.search(key)) and re.search(r"\w", s):
             yield s
     elif isinstance(o, (int, float)) and not isinstance(o, bool) and WORDY.search(key):
         yield f"{key}: {o}"
+
+
+def attributes(html, text):
+    """Lists that a page hides in an attribute for its script to unroll at the scroll: « data-items »."""
+    out = []
+    for raw in re.findall(r"\sdata-(?:items|products|list|results|rows|props|page|entries)=(?:\"([^\"]{200,2000000})\"|'([^']{200,2000000})')", html)[:20]:
+        try:
+            d = json.loads(unescape(raw[0] or raw[1]))
+        except ValueError:
+            continue
+        rows = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list) and len(v) > 2), []) if isinstance(d, dict) else []
+        for r in rows[:2000] if len(rows) > 2 else []:
+            line = " · ".join(dict.fromkeys(walk(r)))
+            if line and line.split(" · ")[0] not in text:
+                out.append("- " + line[:600])
+    return "\n".join(dict.fromkeys(out))
 
 
 def read(html, title=""):
@@ -45,6 +61,6 @@ def read(html, title=""):
     text = "\n".join(lines)[:300000]
     need = [w for w in re.findall(r"[^\W\d_]{4,}", title.lower())][:6]
     low = text.lower()
-    if len(re.findall(r"[^\W\d_]{3,}", text)) < 40 or need and sum(w in low for w in need) < .5 * len(need):
+    if len(re.findall(r"[^\W\d_]{3,}", " ".join(l for l in lines if " " in l))) < 40 or need and sum(w in low for w in need) < .5 * len(need):
         return ""
     return text

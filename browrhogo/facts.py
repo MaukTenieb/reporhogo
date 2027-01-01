@@ -114,6 +114,56 @@ async def cells(b, items, cols):
     return out
 
 
+ASKED = [  # the words of a question -> the property that answers it, the shape of the answer
+    (r"qui (?:dirige|pr[ée]side)|who (?:runs|leads|heads|directs)|directeur|director of|\bceo\b|pr[ée]sident", ("P1037", "P488", "P169", "P3975")), (r"population|combien d.habitants|how many (?:people|inhabitants)", ("P1082",)), (r"capitale|capital of", ("P36",)),
+    (r"meurt|\bmort\b|d[ée]c[èe]s|\bdied?\b", ("P570",)), (r"\bn[ée]e?\b|na[iî]t|naissance|\bborn\b", ("P569",)), (r"sort(?:ie)?\b|para[iî]t|parution|paru|publi|released?", ("P577",)), (r"fond[ée]|cr[ée][ée]|founded|created", ("P571",)),
+    (r"auteur|[ée]crit|wrote|author", ("P50",)), (r"r[ée]alis|directed", ("P57",)), (r"label", ("P264",)), (r"superficie|area of", ("P2046",)), (r"maire|mayor", ("P6",)), (r"version stable|stable version|derni[èe]re version|latest version", ("P348",))]
+
+
+async def answer(b, aim, who):
+    """One precise answer that Wikidata states and an encyclopedia article confirms: two bases, a few seconds."""
+    props = next((p for w, p in ASKED if re.search(w, aim, re.I)), ())
+    if not props or not who:
+        return None
+    name, ctx = max(who, key=lambda w: (len(w.split()) > 1, -who.index(w))), [w.lower() for w in who]
+    m = re.search(r"\b(?:de|du|d['’]|of|le|la|l['’]|the)\s*(" + re.escape(name) + r"(?:\s+[\w'’.-]+){0,2})", aim, re.I)
+    ids = []
+    for n in dict.fromkeys(x.strip(" ?.") for x in ((re.sub(r"\s+(?:de|d['’]|du|by|of|en|in)\b.*", "", m[1]) if m else ""), name) if x):
+        ids += await seek(b, n, 7)
+    ents = [e for e in (await entities(b, list(dict.fromkeys(ids))[:30])).values() if traits(e)]
+    rest = [w for w in ctx if w != name.lower()]
+    best = None
+    for e in sorted(ents, key=lambda e: -len(e.get("sitelinks", {})))[:12]:
+        p, vs = values(e, props)
+        if not vs or name.lower() not in " ".join(x["value"] for x in e.get("labels", {}).values()).lower():
+            continue
+        link = next((l for l in ("fr", "en") if l + "wiki" in e.get("sitelinks", {})), "")
+        if not link:
+            continue
+        title = e["sitelinks"][link + "wiki"]["title"]
+        r = await b.get(f"https://{link}.wikipedia.org/w/api.php?action=query&prop=revisions|extracts&rvprop=content&rvslots=main&explaintext=1&format=json&titles={quote(title)}")
+        pg = next(iter(r.json()["query"]["pages"].values()))
+        text = pg.get("extract", "") + "\n" + (pg.get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("*", "")
+        if rest and not all(any(t in text[:30000].lower() for t in w.split()) for w in rest):
+            continue        # another work of the same name
+        names = {k: label(x) for k, x in (await entities(b, [v for v in vs if re.fullmatch(r"Q\d+", v)], "labels")).items()}
+        show = [names.get(v, v) for v in vs]
+        bare = re.sub(r"(?<=\d)[\s\u202f\u00a0.,](?=\d{3}\b)", "", text)
+        hit = next((l.strip() for l in bare.split("\n") for v in show if (v[:4] if re.match(r"\d{4}(-|$)", v) else v).lower() in l.lower()), "")
+        if show and hit:
+            best = (", ".join(show), e, p, link, title, hit)
+            break
+    if not best:
+        return None
+    v, e, p, link, title, hit = best
+    if re.search(r"ann[ée]e|year", aim, re.I):
+        v = v[:4]
+    at = hit.lower().find(v[:4].lower())
+    return {"ok": True, "answer": v, "state": "established", "others": [], "proof": [
+        {"answer": v, "source": f"https://www.wikidata.org/wiki/{e['id']}#{p}", "quote": f"{label(e)}, {next((d['value'] for d in e.get('descriptions', {}).values()), '')}: {v}", "way": "record"},
+        {"answer": v, "source": f"https://{link}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}", "quote": re.sub(r"[\[\]{}|']+", " ", hit[max(0, at - 120):at + 140]).strip(), "way": "http"}]}
+
+
 async def works(b, who, aim):
     """The films or the books of a person, with their first year: rows of title and date."""
     film = bool(re.search(r"films?\b|movies?|filmograph", aim, re.I))

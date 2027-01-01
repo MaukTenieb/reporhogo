@@ -37,11 +37,12 @@ jobs:
       - name: Memory on a simple page
         if: matrix.k == 0
         run: |
-          cd browrhogo; echo "read https://example.com/" > /tmp/e.txt
+          cd browrhogo; echo "read https://example.com/" > /tmp/e.txt; echo "read https://en.wikipedia.org/wiki/Dub_music" > /tmp/w.txt
           for i in 1 2 3; do
             /usr/bin/time -f "brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/e.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1
             /usr/bin/time -f "obscura %M KB %e s" "$BROW_OBSCURA" fetch https://example.com/ --dump markdown --quiet 2>&1 >/dev/null | tail -1
           done | tee /tmp/r/memory.txt
+          { /usr/bin/time -f "article: brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/w.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1; /usr/bin/time -f "article: obscura %M KB %e s" "$BROW_OBSCURA" fetch https://en.wikipedia.org/wiki/Dub_music --dump markdown --quiet 2>&1 >/dev/null | tail -1; } | tee -a /tmp/r/memory.txt
       - uses: actions/upload-artifact@v4
         with: {name: 'p${{ matrix.k }}', path: /tmp/r}
   work:

@@ -1041,7 +1041,14 @@ async def job(b, aim):
             elif g.get("closed"):
                 shut.append(url)
         if not r["ok"] and kind == "fact":
-            g = await quick(b, aim, plan, say)
+            try:
+                g = await asyncio.wait_for(facts.answer(b, aim, names(aim)), 25)
+            except Exception as e:
+                g = None
+                say(f"Wikidata stays silent: {type(e).__name__}")
+            if g:
+                say("Wikidata answers, Wikipedia confirms")
+            g = g or await quick(b, aim, plan, say)
             if g:
                 r = g
                 text.append(f"{g['answer']}\n\n" + "\n".join(f"- {p['source']} « {p['quote']} »" for p in g["proof"][:6]))

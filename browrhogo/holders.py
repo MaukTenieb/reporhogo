@@ -9,6 +9,7 @@ import state
 # Address -> official interface of the same service, or of the base that publishes the same data.
 DOORS = [
     (r"discord(?:\.gg|\.com/invite|app\.com/invite)/([\w-]+)", "https://discord.com/api/v10/invites/{1}?with_counts=true"),
+    (r"imdb\.com/(?:\w\w/)?(?:title|name)/((?:tt|nm)\d+)", "https://v3.sg.media-imdb.com/suggestion/x/{1}.json"),
     (r"trends\.google\.\w+/trend\w*.*[?&]geo=(\w\w)", "https://trends.google.com/trending/rss?geo={1}"),
     (r"news\.google\.\w+/search\?(?:.*&)?q=([^&#]+)", "https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR:fr&q={1}"),
     (r"scholar\.google\.\w+/scholar\?(?:.*&)?q=([^&#]+)", "https://api.openalex.org/works?per-page=25&select=title,publication_year,doi,cited_by_count,authorships,open_access&search={1}"),
@@ -95,6 +96,23 @@ async def results(b, url, rss):
             rows.append({"rank": len(rows) + 1, "title": re.sub("<[^>]+>", "", t), "url": unquote(m[1]) if m else a, "text": re.sub("<[^>]+>", "", s)})
         way = "ranks of DuckDuckGo, its page without script"
     return {"title": q, "records": rows, "text": "\n".join(f"{x['rank']}. [{x['title']}]({x['url']}) {x['text']}" for x in rows), "way": way, "kind": "page"} if rows else None
+
+
+ENGINE = re.compile(r"(?:^|\.)(?:google\.[a-z.]+|duckduckgo\.com|search\.brave\.com|mojeek\.com|qwant\.com|ecosia\.org|startpage\.com|yandex\.\w+|search\.yahoo\.com)$")
+
+
+async def elsewhere_asked(b, url):
+    """An engine that receives people only: the same question to the open engines, each rank under the name of its engine."""
+    u = urlsplit(url)
+    q = next((v for k, v in parse_qsl(u.query) if k in ("q", "query", "text", "p")), "")
+    if not q or not ENGINE.search(u.netloc) or re.search(r"^(?:news|scholar|books|trends|maps)\.", u.netloc):
+        return None
+    s = await b.search(q, ("web",))
+    if not s["results"]:
+        return None
+    return {"title": q, "kind": "subject", "way": f"{u.netloc} receives people only; the same question to the open engines, ranks named",
+            "records": [{"title": x["title"], "url": x["url"], "ranks": ", ".join(f"{k} {n}" for k, n in x["ranks"].items()), "text": x["text"]} for x in s["results"]],
+            "text": "\n".join(f"- [{x['title']}]({x['url']}) ({', '.join(f'{k} {n}' for k, n in x['ranks'].items())}) {x['text']}" for x in s["results"])}
 
 
 async def doi(b, url):

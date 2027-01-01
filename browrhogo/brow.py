@@ -20,27 +20,25 @@ One order per line, in a file or on standard input:
                                       up to an empty line (see README.md)
 Code under the MIT License. By Mauk Tenieb & Korhogo.
 """
-import argparse, asyncio, csv, difflib, hashlib, io, ipaddress, json, multiprocessing, os, re, sys, time
-import urllib.robotparser
-import xml.etree.ElementTree as ET
-from concurrent.futures import ProcessPoolExecutor
+import argparse, asyncio, hashlib, importlib, io, ipaddress, json, os, re, sys, time
 from html import unescape
 from pathlib import Path
 from urllib.parse import quote, quote_plus, urljoin, urlsplit, urldefrag
 
-import httpx
 
-import elsewhere
-import holders
-import hunt as chase
-import trial
-import kits
-import live as today
-import twins
-import mind
-import state
-import study
-import work
+class Later:
+    """A module that loads at its first use: a plain page costs the memory of a plain page."""
+    def __init__(self, name):
+        object.__setattr__(self, "_n", name)
+
+    def __getattr__(self, k):
+        return getattr(importlib.import_module(self._n), k)
+
+    def __setattr__(self, k, v):
+        setattr(importlib.import_module(self._n), k, v)
+
+
+elsewhere, holders, chase, trial, kits, mind, state, study, work, csv, difflib, httpx, today, twins = map(Later, ("elsewhere", "holders", "hunt", "trial", "kits", "mind", "state", "study", "work", "csv", "difflib", "httpx", "live", "twins"))
 
 UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; robot reading on behalf of a person; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
@@ -68,7 +66,6 @@ def clean(s):
 def extract(html, url):
     """HTML -> title, meta, markdown, links, JSON-LD. The article first, the whole page when the article is a small part of it."""
     from lxml import html as LH
-    from markdownify import markdownify
     out = {"title": "", "text": "", "links": [], "jsonld": [], "meta": {}, "shell": False}
     try:
         tree = LH.document_fromstring(html.encode("utf-8", "replace"), parser=LH.HTMLParser(encoding="utf-8"))
@@ -99,7 +96,7 @@ def extract(html, url):
         if h.startswith("http") and h not in seen:
             seen.add(h)
             out["links"].append([clean(a.text_content())[:160], h])
-    scripts = len(tree.xpath("//script"))
+    scripts, frames = len(tree.xpath("//script")), len(tree.xpath("//iframe|//frame|//object|//meta[translate(@http-equiv,'REFSH','refsh')='refresh']"))
     if full:
         html = LH.tostring(tree, encoding="unicode")
     body = tree.find("body")
@@ -124,9 +121,14 @@ def extract(html, url):
             for bad in body.xpath(".//nav|.//footer|.//form[not(.//table)]"):
                 if len(clean(bad.text_content())) < 0.5 * len(visible):
                     bad.drop_tree()
-            whole = markdownify(LH.tostring(body, encoding="unicode"), strip=["img", "a"], heading_style="ATX")
+            if small and not body.xpath(".//table|.//li|.//h2|.//pre"):
+                whole = "\n\n".join(clean(t) for t in body.itertext() if clean(t))
+            else:
+                from markdownify import markdownify
+                whole = markdownify(LH.tostring(body, encoding="unicode"), strip=["img", "a"], heading_style="ATX")
             whole = re.sub(r"\n\s*\n\s*\n+", "\n\n", whole).strip()
         out["shell"] = len(visible) < THIN and scripts > 0
+        out["still"] = not scripts and not frames      # nothing on this page draws more text
         if len(visible) < THIN and len(art) < len(visible):
             # A short page is given whole, its fields included.
             asks = [clean(e.get("placeholder") or e.get("aria-label")) for e in body.iter("input", "textarea", "button", "select")]
@@ -224,6 +226,7 @@ def pdf_text(data):
 
 def feed_rows(xml):
     """RSS and Atom -> rows."""
+    import xml.etree.ElementTree as ET
     root = ET.fromstring(xml)
     rows = []
     for it in root.iter():
@@ -283,6 +286,19 @@ def public_host(url):
         return ipaddress.ip_address(h).is_global
     except ValueError:
         return True
+
+
+def knock(url):
+    """One page asked with the standard library alone: the weight of a plain page, no more."""
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "fr,en;q=0.8"}), timeout=12) as r:
+            return r.status, r.headers, r.read(MAX_BYTES), r.url
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read(MAX_BYTES), e.url
+    except Exception:
+        return None
 
 
 # ---------- official public doors of services ----------
@@ -386,6 +402,7 @@ class Brow:
         self.out.mkdir(parents=True, exist_ok=True)
         self.memory = Path(memory) if memory else self.out / "watch"
         self.root = self.memory.parent
+        self.root.mkdir(parents=True, exist_ok=True)
         try:
             self.sites = json.loads((self.root / "sites.json").read_text("utf-8"))
         except (OSError, ValueError):
@@ -400,17 +417,28 @@ class Brow:
         self.lock, self.tabs = asyncio.Lock(), asyncio.Semaphore(8)
         self.quick, self.lights = os.environ.get("BROW_OBSCURA"), asyncio.Semaphore(8)
         self.net = asyncio.Semaphore(64)
-        self.talks, self._pool = {}, None
-        self._workers = lambda: ProcessPoolExecutor(workers or os.cpu_count() or 2, mp_context=multiprocessing.get_context("spawn" if os.name == "nt" else "forkserver"))
+        self.talks, self._pool, self.single, self.held = {}, None, False, {}
+
+        def start():
+            import multiprocessing
+            from concurrent.futures import ProcessPoolExecutor
+            return ProcessPoolExecutor(workers or os.cpu_count() or 2, mp_context=multiprocessing.get_context("spawn" if os.name == "nt" else "forkserver"))
+        self._workers = start
 
     async def __aenter__(self):
-        self.http, self._plain = self.client(True), None
+        self._http, self._plain = None, None
         return self
 
     @staticmethod
     def client(two):
         return httpx.AsyncClient(http2=two, follow_redirects=True, timeout=httpx.Timeout(15, connect=8), limits=httpx.Limits(max_connections=80, max_keepalive_connections=40),
                                  headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8", "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"})
+
+    @property
+    def http(self):
+        # One page needs one request: HTTP/2 serves the jobs that send hundreds.
+        self._http = self._http or self.client(not self.slim)
+        return self._http
 
     @property
     def plain(self):
@@ -423,7 +451,8 @@ class Brow:
         if self.hunts:
             (self.root / "hunts.json").write_text(json.dumps(self.hunts, ensure_ascii=False, indent=0, sort_keys=True), "utf-8")
         (self.root / "sites.json").write_text(json.dumps(self.sites, ensure_ascii=False, indent=0, sort_keys=True), "utf-8")
-        await self.http.aclose()
+        if self._http:
+            await self._http.aclose()
         if self._plain:
             await self._plain.aclose()
         if self.chrome:
@@ -443,6 +472,9 @@ class Brow:
 
     async def get(self, url, tries=2, limit=MAX_BYTES, **kw):
         """GET with four connections per host at most, one retry after a pause the site asks for."""
+        if url in self.held and not kw:
+            st, hd, data, final = self.held.pop(url)
+            return httpx.Response(st, headers=[(k, v) for k, v in hd.items() if k.lower() not in ("content-length", "transfer-encoding", "content-encoding")] if not hd.get("content-encoding") else list(hd.items()), content=data, request=httpx.Request("GET", final))
         sem = self.hosts.setdefault(urlsplit(url).netloc, asyncio.Semaphore(24 if re.search(r"(^|//)(cdn|data)\.jsdelivr\.net|raw\.githubusercontent\.com", url) else 10 if re.search(r"//(web\.)?archive\.org/", url) else 4))
         http, n = self.http, 0
         while n < tries:
@@ -645,6 +677,14 @@ class Brow:
             return None
         head = {"Accept": "application/json, application/xml;q=0.9, */*;q=0.5"}
         m = re.search(r"discogs\.com/(?:\w\w/)?(release|master|artist|label)/(\d+)", url)
+        if m and not os.environ.get("DISCOGS_TOKEN"):
+            try:
+                await self.turn("discogs", 24)
+                r = await self.get(f"https://api.discogs.com/{m[1]}s/{m[2]}", tries=1)
+                if r.status_code == 200:
+                    return {"api": str(r.url), "data": r.json()}
+            except (httpx.HTTPError, ValueError):
+                pass
         if m and os.environ.get("DISCOGS_TOKEN"):
             # The owner's free Discogs key opens the official interface.
             api, head["Authorization"] = f"https://api.discogs.com/{m[1]}s/{m[2]}", "Discogs token=" + os.environ["DISCOGS_TOKEN"]
@@ -698,8 +738,18 @@ class Brow:
             d["closed"] = "private address"
             return d
         host = urlsplit(url).netloc
+        if self.single and not keep_html and not self.sites.get(host):
+            k = await asyncio.to_thread(knock, url)
+            if k and k[0] == 200 and "html" in (k[1].get_content_type() or "") and not k[1].get("content-encoding"):
+                html = k[2].decode(k[1].get_content_charset() or "utf-8", "replace")
+                x = extract(html, k[3]) if "<script" not in html[:200000].lower() and len(html) < 20000 else {}
+                if x.get("still") and x["text"] and not closed(200, k[1], html) and not signin(k[3], html):
+                    self.sites[host] = {"v": 2, "way": "http", "closed": "", "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+                    return {**d, **x, "ok": True, "way": "http", "status": 200, "final": k[3], "kind": "page", "seconds": round(time.time() - t, 2)}
+            if k:
+                self.held[url] = k      # the full path starts from this answer instead of asking twice
         if not self.mine and not keep_html:
-            for first in (holders.embed(self, url), holders.results(self, url, feed_rows)):
+            for first in (holders.embed(self, url), holders.results(self, url, feed_rows), holders.elsewhere_asked(self, url)):
                 try:
                     x = await first
                 except Exception:
@@ -712,16 +762,22 @@ class Brow:
         page, door = await asyncio.gather(self._shut(d, known) if rest else self._page(url, d, self.mine or known.get("way") in ("chrome", "obscura")),
                                           self.door(url), return_exceptions=True)
         aside = d.pop("aside", None)
-        if isinstance(door, dict) and not d["closed"] and len(d["text"]) < THIN:
-            pass
         if isinstance(page, Exception):
             d["error"] = f"{type(page).__name__}: {page}"[:300]
+        brief_ = None
         if isinstance(door, dict):
             d["door"] = door
+            name_ = clean(str(door["data"].get("title") or "")) if isinstance(door["data"], dict) else ""
+            if d["ok"] and name_ and name_.lower() not in (d["title"] + " " + d["text"]).lower():
+                d["text"] = flat(door["data"]) + "\n\n" + d["text"]
+                d["title"] = d["title"].strip(" -|") if len(d["title"].strip(" -|")) > len(name_) else name_
             if d["ok"] and len(d["text"]) < THIN:
                 d["text"] += "\n\n" + flat(door["data"])
                 d["way"] += " + public API"
-            if not d["ok"]:
+            rec = flat(door["data"], budget=[2500])
+            if not d["ok"] and d["closed"] and len(rec) < 900:
+                brief_ = ("public API", rec)        # a few lines complete a copy, they replace none
+            elif not d["ok"]:
                 d.update(ok=True, way="public API", kind="record" if d["closed"] else "page", text=flat(door["data"], budget=[2500]))
                 if not d["title"]:
                     x = door["data"] if isinstance(door["data"], dict) else {}
@@ -753,7 +809,7 @@ class Brow:
             if d["ok"] and aside:
                 aside.cancel()
                 aside = None
-        short = None
+        short = brief_
         for route in known.get("routes", []) if not d["ok"] and d["closed"] != "private address" else []:
             await self.follow(url, d, route)
             if d["ok"] and (len(d["text"]) < 1500 or elsewhere.base(urlsplit(route["route"]).netloc) != elsewhere.base(host)):
@@ -816,7 +872,7 @@ class Brow:
                 d.setdefault("kind", "copy")
         if aside:
             aside.cancel()
-        if hunt and not self.mine and not d["ok"] and d["closed"] and d["closed"] != "private address" and host not in self.hunted and time.time() - known.get("hunted", 0) > 7 * 86400:
+        if hunt and not short and not self.mine and not d["ok"] and d["closed"] and d["closed"] != "private address" and host not in self.hunted and time.time() - known.get("hunted", 0) > 7 * 86400:
             # The way is shut: search for those who found another one.
             self.hunted.add(host)
             known["hunted"] = int(time.time())
@@ -826,7 +882,7 @@ class Brow:
             if h["ok"]:
                 w = h["wins"][0]
                 d.update(ok=True, way="found by osint: " + w["address"][:120], text=self.body(w["body"]))
-        if last and not d["ok"] and d["closed"] != "private address" and not re.match(r"localhost|[\d.]+(:\d+)?$", host):
+        if last and not short and not d["ok"] and d["closed"] != "private address" and not re.match(r"localhost|[\d.]+(:\d+)?$", host):
             # The page itself stays shut: its record, its site's answers, then its subject on open pages.
             got = await asyncio.gather(elsewhere.record(self, url), elsewhere.inside(self, url), return_exceptions=True)
             got = [x for x in got if isinstance(x, dict)] or ([near] if near and len(near["text"]) > 700 else [])
@@ -1017,14 +1073,20 @@ class Brow:
                 return
         if err or d["status"] in (404, 410, 500, 502, 504):
             a = await self.archive(url)
-            if a:
-                x = await self.cpu(extract, a[1], url)
-                d.update(x, ok=bool(x["text"]), way=f"Wayback Machine, copy of {a[0][:8]}", html=a[1], kind="copy")
+            x = await self.cpu(extract, a[1], url) if a else None
+            if x and len(x["text"]) > 200 and not holders.lost(url, url, x["text"], x["title"]):
+                d.update(x, ok=True, way=f"Wayback Machine, copy of {a[0][:8]}", html=a[1], kind="copy")
+            else:
+                d.update(await elsewhere.before(self, url, closed, extract) or (dict(x, ok=True, way=f"Wayback Machine, copy of {a[0][:8]}", html=a[1], kind="copy") if x and x["text"] else {}))
+                d["ok"] = bool(d["text"])
             return
         x = await self.cpu(extract, html, d.get("final", url))
         way = "http"
         if d["status"] == 503:
             d["closed"] = "unavailable (503)"
+            return
+        if x.get("still") and not d["closed"] and x["text"]:
+            d.update(x, ok=True, way=way, html=html)
             return
         thin = not d["closed"] and (x["shell"] or len(x["text"]) < THIN)
         data = await self.cpu(given, html, d.get("final", url)) if thin else None
@@ -1052,6 +1114,9 @@ class Brow:
         if signin(d.get("final", url), html):
             d["closed"] = "sign-in"
             return
+        more = await self.cpu(state.attributes, html, x["text"]) if "data-" in html else ""
+        if more:
+            x["text"] += "\n\n" + more
         d.update(x, ok=bool(x["text"] or x["meta"]), way=way, html=html)
 
     # ----- search -----
@@ -1215,6 +1280,7 @@ class Brow:
     async def crawl(self, start, limit=20, pattern=None, keep_html=False):
         t, host = time.time(), urlsplit(start).netloc
         root = f"{urlsplit(start).scheme}://{host}"
+        import urllib.robotparser
         rp, maps = urllib.robotparser.RobotFileParser(), []
         try:
             r = await self.get(root + "/robots.txt")
@@ -1592,6 +1658,8 @@ async def run(text, out, memory=None, workers=None, mine=None):
     async with Brow(out, memory, workers, mine) as b:
         b.slim = len(jobs) < 3 and all(j[0] in ("read", "search", "pick", "js", "pdf", "assets", "shot", "phone", "look", "watch") for j in jobs)
         gate = asyncio.Semaphore(int(os.environ.get("BROW_ATONCE", 10)))
+
+        b.single = len(jobs) == 1 and jobs[0][0] == "read" and not mine
 
         async def one(i, job):
             # Ten pages at once: each one goes faster, and the whole run as well.
