@@ -1446,6 +1446,10 @@ async def run(text, out, memory=None, workers=None, mine=None):
             except Exception as e:
                 r = {"url": what, "ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
             return {"n": i, "order": verb, **r}
+        if not b.slim:
+            # The extraction workers load their libraries while the first answers travel.
+            first = [b.cpu(extract, "<html><body><p>ready</p></body></html>", "https://example.org/") for _ in range(workers or os.cpu_count() or 2)]
+            asyncio.ensure_future(asyncio.gather(*first, return_exceptions=True))
         # Chrome weighs ten times the rest: it starts ahead only for the orders that always use it.
         warm = asyncio.ensure_future(b.browser()) if mine or any(j[0] in ("shot", "phone", "look", "open", "goal", "js", "pdf", "assets") for j in jobs) else None
         res = await asyncio.gather(*(one(i, j) for i, j in enumerate(jobs, 1)))
