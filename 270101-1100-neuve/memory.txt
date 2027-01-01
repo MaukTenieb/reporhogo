@@ -1,0 +1,9 @@
+brow 58524 KB 0.36 s
+obscura 38056 KB 0.08 s
+brow 58532 KB 0.36 s
+obscura 38108 KB 0.06 s
+brow 58548 KB 0.35 s
+obscura 38088 KB 0.09 s
+peak 52 MB, loads ['httpx', 'trafilatura', 'lxml.html', 'holders', 'mind', 'hunt', 'email', 'http.client']
+article: brow 73396 KB 0.43 s
+article: obscura 164928 KB 2.27 s

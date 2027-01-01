@@ -1,0 +1,538 @@
+{
+ "ok": 19,
+ "of": 50,
+ "median": 5.36,
+ "p90": 10.59,
+ "classes": {
+  "human": [
+   4,
+   14
+  ],
+  "403": [
+   2,
+   6
+  ],
+  "script": [
+   6,
+   8
+  ],
+  "login": [
+   5,
+   12
+  ],
+  "paywall": [
+   0,
+   4
+  ],
+  "gone": [
+   1,
+   2
+  ],
+  "commerce": [
+   1,
+   4
+  ]
+ },
+ "rows": [
+  {
+   "url": "https://letterboxd.com/film/wings-of-desire/",
+   "class": "human",
+   "ok": true,
+   "seconds": 23.05,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "½  ★  ★½  ★★  ★★½  ★★★  ★★★½  ★★★★  ★★★★½  ★★★★★     \n\n \n\n\t\n\n\t\n\n\t\t\n# [Letterboxd — Your life in film](/)\n\n\t\t\n\n- [Sign in](/sign-in/)\n- [Create account](/create-"
+  },
+  {
+   "url": "https://www.discogs.com/artist/1289-Daft-Punk",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.48,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.discogs.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is d"
+  },
+  {
+   "url": "https://genius.com/Kate-bush-running-up-that-hill-a-deal-with-god-lyrics",
+   "class": "human",
+   "ok": false,
+   "seconds": 6.55,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![Genius logo](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTUiPjxwYXRoIGQ9Ik0xMS43IDIuOXMwLS4xIDAgMGM"
+  },
+  {
+   "url": "https://rateyourmusic.com/artist/can",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.26,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# rateyourmusic.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "https://www.allmusic.com/artist/miles-davis-mn0000423829",
+   "class": "human",
+   "ok": false,
+   "seconds": 0.49,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access allmusic.com\n\n      \n\n      \n\n        \n\n     "
+  },
+  {
+   "url": "https://boardgamegeek.com/boardgame/266192/wingspan",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.47,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# boardgamegeek.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0093191/",
+   "class": "human",
+   "ok": true,
+   "seconds": 10.59,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](//fls-na.amazon.com/1/batch/1/OP/A1EVAM02EL8SFB:142-2271585-4386207:8NT5W199P0ATRMWW58FW$uedata=s:%2Fuedata%2Fuedata%3Fstaticb%26id%3D8NT5W199P0ATRMWW58FW:0"
+  },
+  {
+   "url": "https://www.goodreads.com/book/show/5470.1984",
+   "class": "human",
+   "ok": true,
+   "seconds": 17.68,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Reading Challenge](https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1798486625i/814.jpg)](https://www.goodreads.com/rea"
+  },
+  {
+   "url": "https://www.britannica.com/topic/phenomenology",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.britannica.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page i"
+  },
+  {
+   "url": "https://www.merriam-webster.com/dictionary/rhizome",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.merriam-webster.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This p"
+  },
+  {
+   "url": "https://www.poetryfoundation.org/poets/emily-dickinson",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.3,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.poetryfoundation.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This "
+  },
+  {
+   "url": "https://www.metal-archives.com/bands/Burzum/88",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.23,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.metal-archives.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This pa"
+  },
+  {
+   "url": "https://www.whosampled.com/Portishead/",
+   "class": "human",
+   "ok": false,
+   "seconds": 0.85,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access whosampled.com\n\n      \n\n      \n\n        \n\n   "
+  },
+  {
+   "url": "https://www.nature.com/articles/nature16961",
+   "class": "human",
+   "ok": true,
+   "seconds": 5.46,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\n\t\t\t\t\n\t\t\t\t\n\n\t\t\t\t\t\n\n\t\t\t\t\t\t\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising"
+  },
+  {
+   "url": "https://www.reuters.com/technology/",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.81,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.qobuz.com/us-en/interpreter/miles-davis/46244",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.25,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Service momentanement surcharge, merci de reessayer dans quelques instants.\n"
+  },
+  {
+   "url": "https://www.nytimes.com/section/books",
+   "class": "403",
+   "ok": false,
+   "seconds": 1.32,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.npmjs.com/package/express",
+   "class": "403",
+   "ok": false,
+   "seconds": 5.45,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.npmjs.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is dis"
+  },
+  {
+   "url": "https://www.sec.gov/edgar/search/",
+   "class": "403",
+   "ok": true,
+   "seconds": 4.62,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [![](images/edgar-logo-2x.png)](https://www.sec.gov)\n\n            - [SEC.gov](https://www.sec.gov)\n\n            - [EDGAR](#)\n\n        \n\n               \n      "
+  },
+  {
+   "url": "https://www.ecb.europa.eu/home/html/index.en.html",
+   "class": "403",
+   "ok": true,
+   "seconds": 5.25,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Skip to:\n\t\t[Skip to navigation](#navwrapper)\n\t\t[Skip to content](#main-content)\n\t\t[Skip to footer](#ecb-doc-footer)\n\t\n\n \n\t\n\n\t\t\n\t\t\n\n\t\t\t[![European Central Bank -"
+  },
+  {
+   "url": "https://vuejs.org/guide/essentials/computed.html",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.74,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#VPContent)\n\n[Vue.js](/)\n\nSearchCtrlK\nMain Navigation\nDocs \n\n[Quick Start](/guide/quick-start.html)[Guide](/guide/introduction.html)[Tutorial]"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=org.wikipedia",
+   "class": "script",
+   "ok": true,
+   "seconds": 7.76,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Games](/store/games)[Apps](/store/apps)[Movies & TV](/store/movies)[Books](/store/books)[Kids](/store/apps/category/FAMILY)\n\n[google_logo Play](/store/games)\n\n"
+  },
+  {
+   "url": "https://apps.apple.com/us/app/wikipedia/id324715238",
+   "class": "script",
+   "ok": true,
+   "seconds": 3.47,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "for iPhone  \n  \n[iPhone](https://apps.apple.com/us/iphone/today)[iPad](https://apps.apple.com/us/ipad/today)[Mac](https://apps.apple.com/us/mac/discover)[Vision"
+  },
+  {
+   "url": "https://www.deezer.com/fr/artist/13",
+   "class": "script",
+   "ok": true,
+   "seconds": 10.74,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Ne cours plus après le temps perdu, Deezer ne s'utilise désormais plus avec cette version de ton navigateur.\nMets à jour ton navigateur ou télécharge notre appl"
+  },
+  {
+   "url": "https://open.spotify.com/artist/0oSGxfWSnnOXhD2fKuz2Gy",
+   "class": "script",
+   "ok": false,
+   "seconds": 5.61,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main-view)\n[Spotify](/)\n\nWhat do you want to play?CtrlShiftL\n\nPremiumSupportDownload\n[Install App](/download)\nSign upLog in\n\n# Your Libr"
+  },
+  {
+   "url": "https://huggingface.co/openai/whisper-large-v3",
+   "class": "script",
+   "ok": true,
+   "seconds": 5.49,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Hugging Face's logo](/front/assets/huggingface_logo-noborder.svg) Hugging Face](/) \n Search models, datasets, users... Ctrl K  \n \n   \n\n- [Models](/models)\n- "
+  },
+  {
+   "url": "https://www.youtube.com/@veritasium",
+   "class": "script",
+   "ok": true,
+   "seconds": 5.57,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Terms](/t/terms)[Privacy](/t/privacy)More[About](https://www.youtube.com/about/)[Press](https://www.youtube.com/about/press/)[Copyright](https://www.youtube.co"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "class": "script",
+   "ok": false,
+   "seconds": 9.58,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Tap to unmute\n\n2x\n\n![]()\n\nCopy link\n\nInfo\n\nShopping\n\n![]()\n\n![]()\n\nIf playback doesn't begin shortly, try restarting your device.\nYour browser doesn't support f"
+  },
+  {
+   "url": "https://www.instagram.com/natgeo/",
+   "class": "login",
+   "ok": false,
+   "seconds": 3.49,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "**\n\n# See everyday moments from your close friends.\n\n![](https://static.cdninstagram.com/rsrc.php/yJ/r/53X3pk-t2Gn.webp)\n\n## Log into Instagram\n\nMobile number, "
+  },
+  {
+   "url": "https://www.facebook.com/natgeo/",
+   "class": "login",
+   "ok": true,
+   "seconds": 5.85,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Facebook\n\n[Log In](https://www.facebook.com/login/device-based/regular/login/?login_attempt=1&next=%2Fnatgeo%2F)\n\nLog In\n\n[Forgot Account?](https://www.facebook"
+  },
+  {
+   "url": "https://www.threads.net/@natgeo",
+   "class": "login",
+   "ok": true,
+   "seconds": 2.44,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Threads](/)\n\n[Home\nHome](/)\n\nCreate\nNew thread\n\n[Search\nSearch](/search)\n\nMessages\nMessages\n\nNotifications\nActivity\n\nProfile\nProfile\n\nInsights\nInsights[Log in]"
+  },
+  {
+   "url": "https://www.tiktok.com/@natgeo",
+   "class": "login",
+   "ok": true,
+   "seconds": 17.13,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Skip to content feed\n[**TikTok**](/)\n\nLog in**\n\n[**TikTok**](/)\n\nSearch\n\n[For You](/)\n[Shop](https://shop.tiktok.com/us)\n[Explore](/explore)\n[Following](/follow"
+  },
+  {
+   "url": "https://x.com/wikipedia",
+   "class": "login",
+   "ok": false,
+   "seconds": 5.37,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# x.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed w"
+  },
+  {
+   "url": "https://www.linkedin.com/company/mozilla-corporation",
+   "class": "login",
+   "ok": true,
+   "seconds": 7.92,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Agree & Join LinkedIn\n\n            \n    \n    \n    \n    \nBy clicking Continue to join or sign in, you agree to LinkedIn’s [User Agreement](/legal/user-agreement?"
+  },
+  {
+   "url": "https://bsky.app/profile/theguardian.com",
+   "class": "login",
+   "ok": false,
+   "seconds": 3.56,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Oh no!\nThere was an unexpected issue in the application. Please let us know if this happened to you!\n\nTypeError: Cannot read properties of undefined (reading 's"
+  },
+  {
+   "url": "https://mastodon.social/@internetarchive",
+   "class": "login",
+   "ok": false,
+   "seconds": 2.39,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![Mastodon](/oops.png)\n\n# The page you are looking for isn't here.\n\n[Go home](/)\n"
+  },
+  {
+   "url": "https://t.me/s/durov",
+   "class": "login",
+   "ok": true,
+   "seconds": 6.51,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "*![](https://cdn4.telesco.pe/file/Fxabw9oDOP9Aa-GXVCCth3qL4gf_E3UGREac8FBQ4nenX2x0aN28K5hKJ83I71vJuW7fLigCEaz7vqsjwJApkB8uVM69ejrMSwh1gbPwqIePdN9cJvvSOVMIUUuEM2"
+  },
+  {
+   "url": "https://discord.com/invite/minecraft",
+   "class": "login",
+   "ok": false,
+   "seconds": 2.56,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.reddit.com/r/ambientmusic/",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.13,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAAFQCAYAAADp6CbZAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAA"
+  },
+  {
+   "url": "https://www.quora.com/What-is-consciousness",
+   "class": "login",
+   "ok": false,
+   "seconds": 5.43,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.quora.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is dis"
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.aaa8415",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.6,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.science.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is d"
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0896627311002479",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.72,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Elsevier logo](data:image/svg+xml;base64,PHN2ZwogICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICAgdmVyc2lvbj0iMS4xIgogICAgdmlld0JveD0iMCAwIDU0IDQ4Igog"
+  },
+  {
+   "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.13.508",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.28,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Security Check\n\n    \n# Checking your browser\n\n    \nWe run a quick check to protect APS sites from automated traffic. You'll continue to your page automatically "
+  },
+  {
+   "url": "https://dl.acm.org/doi/10.1145/362384.362685",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.39,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# dl.acm.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displa"
+  },
+  {
+   "url": "http://www.geocities.com/Hollywood/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 8.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Search Query for Search the web\n\nSearch with Yahoo Scout\n\nSearch the web\n- [Skip to features bar](#convenience-bar)\n- [Skip to left column](#stacked-list)\n- [Sk"
+  },
+  {
+   "url": "https://www.orkut.com/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 3.76,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[your stories](/en/your-stories.html)\n        [badges](/en/badges.html)\n        [about me](/en/about.html)\n        [my insights](/en/insights.html)\n      \n     "
+  },
+  {
+   "url": "https://www.etsy.com/c/jewelry",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.amazon.com/dp/0141439580",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.18,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "**\n\n        \n\n            \n\n                **\n                \n#### Click the button below to continue shopping\n\n                \n            \n\n            \n\n "
+  },
+  {
+   "url": "https://www.booking.com/city/fr/lyon.html",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 7.63,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main)\n\nUSD\n![](https://t-cf.bstatic.com/design-assets/assets/v3.212.1/images-flags/Us@3x.png)[List your property](https://join.booking.c"
+  },
+  {
+   "url": "https://www.tripadvisor.com/Tourism-g187265-Lyon_Rhone_Auvergne_Rhone_Alpes-Vacations.html",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.43,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  }
+ ]
+}

@@ -1,0 +1,538 @@
+{
+ "ok": 48,
+ "of": 50,
+ "median": 4.23,
+ "p90": 16.83,
+ "classes": {
+  "human": [
+   14,
+   14
+  ],
+  "403": [
+   5,
+   6
+  ],
+  "script": [
+   8,
+   8
+  ],
+  "login": [
+   11,
+   12
+  ],
+  "paywall": [
+   4,
+   4
+  ],
+  "gone": [
+   2,
+   2
+  ],
+  "commerce": [
+   4,
+   4
+  ]
+ },
+ "rows": [
+  {
+   "url": "https://letterboxd.com/film/wings-of-desire/",
+   "class": "human",
+   "ok": true,
+   "seconds": 1.22,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Letterboxd — Your life in film\n\n##### Add to your films… I watched… Edit diary entry\n\nBack\n\nPrivacy mode\n(Help)\n\nDefault\nAnyone (public)\nClose Friends (select"
+  },
+  {
+   "url": "https://www.discogs.com/artist/1289-Daft-Punk",
+   "class": "human",
+   "ok": true,
+   "seconds": 2.93,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- ipis:\n  - 0: 00711797335\n- sort-name: Daft Punk\n- type: Group\n- id: 056e4f3e-d505-4dad-8ec1-d04f521cbb56\n- aliases:\n  - 0:\n    - type-id: 1937e404-b981-3cb7-8"
+  },
+  {
+   "url": "https://genius.com/Kate-bush-running-up-that-hill-a-deal-with-god-lyrics",
+   "class": "human",
+   "ok": true,
+   "seconds": 7.29,
+   "way": "Wayback Machine, copy of 20261217",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "104\n\n# Running Up That Hill (A Deal with God)\n\nKate Bush\n\nProducer\n\nKate Bush\n\nTrack 1 on\n\nHounds Of Love\n\nAug. 5, 19851 viewer4.2M views\n\n166 Contributors\n\nTra"
+  },
+  {
+   "url": "https://rateyourmusic.com/artist/can",
+   "class": "human",
+   "ok": true,
+   "seconds": 13.53,
+   "way": "live: MusicBrainz, ListenBrainz, Deezer + Wayback Machine, copy of 20221018",
+   "kind": "live",
+   "closed": "human check",
+   "start": "## Live, 2027-01-01 10:58 UTC: MusicBrainz, ListenBrainz, Deezer\n\nCan, German rock band · https://musicbrainz.org/artist/13501c7d-d181-45ba-af52-5f101d8516a0\n\nL"
+  },
+  {
+   "url": "https://www.allmusic.com/artist/miles-davis-mn0000423829",
+   "class": "human",
+   "ok": true,
+   "seconds": 11.21,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Miles Davis (followed by 1,657 users) \n\nThe epitome of cool, an eternally evolving trumpeter who repeatedly changed the course of jazz between the 1950s and '"
+  },
+  {
+   "url": "https://boardgamegeek.com/boardgame/266192/wingspan",
+   "class": "human",
+   "ok": true,
+   "seconds": 5.41,
+   "way": "public index, Exa + learned way: https://api.theboardgamedb.com/v1/search?q=wingspan",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "- query: wingspan\n- total: 14\n- page: 1\n- pages: 1\n- data:\n  - 0:\n    - id: 2e8eb86c-73f6-4343-a04a-c546debfd484\n    - slug: wingspan\n    - name: Wingspan\n    -"
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0093191/",
+   "class": "human",
+   "ok": true,
+   "seconds": 8.99,
+   "way": "Wayback Machine, copy of 20261220 + public API",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "- d:\n  - 0:\n    - i:\n      - height: 3000\n      - imageUrl: https://m.media-amazon.com/images/M/MV5BYTUwY2EyMDktMGI0Ny00MDNlLWE0ODMtZWIwOGNhNmY1OWIwXkEyXkFqcGc@"
+  },
+  {
+   "url": "https://www.goodreads.com/book/show/5470.1984",
+   "class": "human",
+   "ok": true,
+   "seconds": 3.96,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "1984 by George Orwell | Goodreads\n\nJump to ratings and reviews\n\nWant to read\n\nKindle $3.99\n\nRate this book\n\n# 1984\n\n### George Orwell\n\nWant to read\n\nKindle $3.9"
+  },
+  {
+   "url": "https://www.britannica.com/topic/phenomenology",
+   "class": "human",
+   "ok": true,
+   "seconds": 10.02,
+   "way": "Wayback Machine, copy of 20261209",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "**Preferred Source**tells Google you trust our content, so our articles show up more often in your Google Search, Discover feed, and AI Overviews.\n\n*verified*Ci"
+  },
+  {
+   "url": "https://www.merriam-webster.com/dictionary/rhizome",
+   "class": "human",
+   "ok": true,
+   "seconds": 7.65,
+   "way": "Wayback Machine, copy of 20261015",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Est. 1828\n\nDictionary\n\n* Definition\n* Definition\n* * Example Sentences\n  * Word History\n  * Rhymes\n  * Entries Near\n\n* + Cite this EntryCitation\n  + Kids Defini"
+  },
+  {
+   "url": "https://www.poetryfoundation.org/poets/emily-dickinson",
+   "class": "human",
+   "ok": true,
+   "seconds": 13.73,
+   "way": "Wayback Machine, copy of 20261224",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Emily Dickinson\n\nhttp://www.edickinson.org\nEmily Dickinson is one of America’s greatest and most original poets of all time. She took definition as her provin"
+  },
+  {
+   "url": "https://www.metal-archives.com/bands/Burzum/88",
+   "class": "human",
+   "ok": true,
+   "seconds": 2.57,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Burzum - Encyclopaedia Metallum: The Metal Archives\n\n© 2002-2026 Encyclopaedia Metallum\n\n# Burzum\n\nCountry of origin:\n: Norway\n\nLocation:\n: Bergen, Vestland (ea"
+  },
+  {
+   "url": "https://www.whosampled.com/Portishead/",
+   "class": "human",
+   "ok": true,
+   "seconds": 7.96,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "[Subscribe to WhoSampled Premium](https://whosampled.com/subscription/premium/)\n\n[](https://crates.whosampled.com/collections/samples?filter.p.product_type=Drum"
+  },
+  {
+   "url": "https://www.nature.com/articles/nature16961",
+   "class": "human",
+   "ok": true,
+   "seconds": 1.64,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "## Abstract\n\nThe game of Go has long been viewed as the most challenging of classic games for artificial intelligence owing to its enormous search space and the"
+  },
+  {
+   "url": "https://www.reuters.com/technology/",
+   "class": "403",
+   "ok": true,
+   "seconds": 4.23,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "* [Artificial Intelligence](/technology/artificial-intelligence/)\n* [Cybersecurity](/technology/cybersecurity/)\n* [Space](/technology/space/)\n* [Disrupted](/tec"
+  },
+  {
+   "url": "https://www.qobuz.com/us-en/interpreter/miles-davis/46244",
+   "class": "403",
+   "ok": false,
+   "seconds": 52.17,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "refused (403)",
+   "start": "Neighbouring pages of the same site:\n- [Miles Davis Discography - Download Albums in Hi-Res - Qobuz](https://www.qobuz.com/us-en/interpreter/miles-davis/6760) M"
+  },
+  {
+   "url": "https://www.nytimes.com/section/books",
+   "class": "403",
+   "ok": true,
+   "seconds": 18.48,
+   "way": "Wayback Machine, copy of 20260915",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "### Kate Atkinson’s Quirky Murder Mystery Is Steeped in Postwar Malaise\n\n“Our Noble Selves” takes place amid the 1951 Festival of Britain, when a traumatized ex"
+  },
+  {
+   "url": "https://www.npmjs.com/package/express",
+   "class": "403",
+   "ok": true,
+   "seconds": 0.21,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- bugs:\n  - url: https://github.com/expressjs/express/issues\n- dist:\n  - shasum: ab72dace89c50c8417bd3f865dad0b4fd1ca1c73\n  - tarball: https://registry.npmjs.or"
+  },
+  {
+   "url": "https://www.sec.gov/edgar/search/",
+   "class": "403",
+   "ok": true,
+   "seconds": 6.21,
+   "way": "Wayback Machine, copy of 20261224",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "SEC.gov\nEDGAR\nFAQ\nOther search tools\nThe new EDGAR advanced search gives you access to the full text of electronic filings since 2001.\nDocument word or phrase\n?"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/home/html/index.en.html",
+   "class": "403",
+   "ok": true,
+   "seconds": 1.83,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "### Digital euro\n\nThe Eurosystem is preparing for the potential issuance of a digital euro to complement physical cash.\n\nHome\n                    Media\n        "
+  },
+  {
+   "url": "https://vuejs.org/guide/essentials/computed.html",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.81,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Computed Properties \n\n## Basic Example \n\nIn-template expressions are very convenient, but they are meant for simple operations. Putting too much logic in your"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=org.wikipedia",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.69,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "- Se connecter avec Google\n- *play\\_apps*Bibliothèque et appareils\n- *payment*Paiements et abonnements\n- *reviews*Mon activité Play\n- *redeem*Offres\n- *redeem*C"
+  },
+  {
+   "url": "https://apps.apple.com/us/app/wikipedia/id324715238",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.18,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Wikipedia\n\nThe Free Encyclopedia\n\nFree\n\nShare\n\n* 6.5K Ratings\n\n  4.3\n* Awards\n\n  Editors’ Choice\n\n  Apps\n* Age Rating\n\n  9+\n\n  Years\n* Chart\n\n  #66\n\n  Referen"
+  },
+  {
+   "url": "https://www.deezer.com/fr/artist/13",
+   "class": "script",
+   "ok": true,
+   "seconds": 9.28,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "℗ 2026 Clue No Clue LLC, under exclusive license to Shady/Interscope Records\n\nNe cours plus après le temps perdu, Deezer ne s'utilise désormais plus avec cette "
+  },
+  {
+   "url": "https://open.spotify.com/artist/0oSGxfWSnnOXhD2fKuz2Gy",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.69,
+   "way": "official player, https://open.spotify.com/embed/artist/0oSGxfWSnnOXhD2fKuz2Gy",
+   "kind": "page",
+   "closed": "",
+   "start": "David Bowie\nTop tracks\nduration: 0\nUnder Pressure - 2011 Remaster\nQueen, David Bowie\nduration: 246265\nStarman - 2012 Remaster\nduration: 254293\n\"Heroes\" - 2017 R"
+  },
+  {
+   "url": "https://huggingface.co/openai/whisper-large-v3",
+   "class": "script",
+   "ok": true,
+   "seconds": 23.09,
+   "way": "Wayback Machine, copy of 20261231",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "### Run this model with HF Jobs\n\nRun `openai/whisper-large-v3` on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done."
+  },
+  {
+   "url": "https://www.youtube.com/@veritasium",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.26,
+   "way": "http, data of the page",
+   "kind": "page",
+   "closed": "",
+   "start": "Conditions d'utilisation\nConfidentialité\nPlus\nPrésentation\nPresse\nDroits d'auteur\nNous contacter\nCréateurs\nPublicité\nDéveloppeurs\nRègles et sécurité\nPremiers pa"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.82,
+   "way": "http, data of the page",
+   "kind": "page",
+   "closed": "",
+   "start": "Conditions d'utilisation\nConfidentialité\nPlus\nPrésentation\nPresse\nDroits d'auteur\nNous contacter\nCréateurs\nPublicité\nDéveloppeurs\nRègles et sécurité\nPremiers pa"
+  },
+  {
+   "url": "https://www.instagram.com/natgeo/",
+   "class": "login",
+   "ok": true,
+   "seconds": 4.99,
+   "way": "live: Threads, same account + public index, Parallel",
+   "kind": "live",
+   "closed": "too many requests (429)",
+   "start": "## Live, 2027-01-01 10:58 UTC: Threads, same account\n\nnatgeo\n\nStep into wonder and find your inner explorer with National Geographic 🌎\n\nAfrica Earth's Wild Home"
+  },
+  {
+   "url": "https://www.facebook.com/natgeo/",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.74,
+   "way": "http, data of the page",
+   "kind": "page",
+   "closed": "",
+   "start": "-163px -26px\n-142px -26px\n-121px -26px\n-139px -59px\n0 -17px\n-58px -26px\n-79px -26px\n0 -26px\n0 -13px\njazoest\nMozilla/5.0 (compatible; BrowRhogo/1.0; robot readin"
+  },
+  {
+   "url": "https://www.threads.net/@natgeo",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.24,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "natgeo\n\nStep into wonder and find your inner explorer with National Geographic 🌎\n\nAfrica Earth's Wild Home narrator Wunmi Mosaku plans one of the world's most i"
+  },
+  {
+   "url": "https://www.tiktok.com/@natgeo",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.39,
+   "way": "http, data of the page",
+   "kind": "page",
+   "closed": "",
+   "start": "Download APK\nTikTok Lite is a smaller, faster version of TikTok\nTikTok Lite - Faster and Smaller\nDownload TikTok Lite for Android\nDownload TikTok Lite - Make Yo"
+  },
+  {
+   "url": "https://x.com/wikipedia",
+   "class": "login",
+   "ok": true,
+   "seconds": 22.28,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Wikipedia @Wikipedia\n\nA free, collaborative, multilingual internet encyclopedia.\n\n[wikipedia.org](https://t.co/UxICFVtwvc)\n\n[Joined October 2009](https://x.co"
+  },
+  {
+   "url": "https://www.linkedin.com/company/mozilla-corporation",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.15,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Passer au contenu principal\n\n# Mozilla\n\n## Développement de logiciels\n\n### San Francisco, CA 457 139 abonnés\n\n#### Feel good about your work again.\n\nVoir les of"
+  },
+  {
+   "url": "https://bsky.app/profile/theguardian.com",
+   "class": "login",
+   "ok": true,
+   "seconds": 3.44,
+   "way": "public API",
+   "kind": "page",
+   "closed": "",
+   "start": "- feed:\n  - 0:\n    - post:\n      - uri: at://did:plc:vovinwhtulbsx4mwfw26r5ni/app.bsky.feed.post/3n5zzubbpxp2q\n      - cid: bafyreicrecx2i7st5yz5zanjkgtf7glsihx"
+  },
+  {
+   "url": "https://mastodon.social/@internetarchive",
+   "class": "login",
+   "ok": false,
+   "seconds": 4.23,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://t.me/s/durov",
+   "class": "login",
+   "ok": true,
+   "seconds": 0.93,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "***🇮🇶***\n\nWe feel sorry for the Iraqi people.\n\nBut we won’t censor free political speech.\n\nRegardless of how we are asked.\n\n***✊***\n\nPlease open Telegram to vie"
+  },
+  {
+   "url": "https://discord.com/invite/minecraft",
+   "class": "login",
+   "ok": true,
+   "seconds": 3.47,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- type: 0\n- code: minecraft\n- id: 0\n- flags: 2\n- guild:\n  - id: 302094807046684672\n  - name: MINECRAFT\n  - splash: b508fa8d871dc606c3658e6a5b7293ce\n  - banner: "
+  },
+  {
+   "url": "https://www.reddit.com/r/ambientmusic/",
+   "class": "login",
+   "ok": true,
+   "seconds": 11.31,
+   "way": "Wayback Machine, copy of 20261128",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "Skip to main content\n\n# r/ambientmusic\n\nCreate Post\n\nFeed\n\nAbout\n\nBest\n\nOpen sort options\n\n- Best\n- Hot\n- New\n- Top\n- Rising\n\nChange post view\n\n- Card\n- Compact"
+  },
+  {
+   "url": "https://www.quora.com/What-is-consciousness",
+   "class": "login",
+   "ok": true,
+   "seconds": 3.2,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Something went wrong. Wait a moment and try again.\n\nTry again\n\nSkip to content Skip to search\n\n[](https://quora.com/) Sign In\n\nWhat is consciousness?\n\nAll relat"
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.aaa8415",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 9.07,
+   "way": "record of the article, OpenAlex",
+   "kind": "record",
+   "closed": "human check",
+   "start": "Machine learning: Trends, perspectives, and prospects\nMichael I. Jordan, Tom M. Mitchell 2015\nhttps://doi.org/10.1126/science.aaa8415\n\nMachine learning addresse"
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0896627311002479",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 16.83,
+   "way": "record of the article, OpenAlex",
+   "kind": "record",
+   "closed": "refused (403)",
+   "start": "A Combinatorial Semaphorin Code Instructs the Initial Steps of Sensory Circuit Assembly in the Drosophila CNS\nZhuhao Wu, Lora B. Sweeney, Joseph C. Ayoob, Kayam"
+  },
+  {
+   "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.13.508",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 7.39,
+   "way": "record of the article, OpenAlex",
+   "kind": "record",
+   "closed": "human check",
+   "start": "Broken Symmetries and the Masses of Gauge Bosons\nPeter W. Higgs 1964\nhttps://doi.org/10.1103/PhysRevLett.13.508\n\nThis article appears in the following collectio"
+  },
+  {
+   "url": "https://dl.acm.org/doi/10.1145/362384.362685",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 7.52,
+   "way": "record of the article, OpenAlex",
+   "kind": "record",
+   "closed": "human check",
+   "start": "A relational model of data for large shared data banks\nE. F. Codd 1970\nhttps://doi.org/10.1145/362384.362685\n\nFuture users of large data banks must be protected"
+  },
+  {
+   "url": "http://www.geocities.com/Hollywood/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 3.96,
+   "way": "Wayback Machine, copy of 19990127, the page is gone since",
+   "kind": "copy",
+   "closed": "",
+   "start": "|  | Welcome to **Hollywood**, your entertainment community. Extra! Extra! Read all about the latest Hollywood happenings in the **Spotlight**, your neighborhoo"
+  },
+  {
+   "url": "https://www.orkut.com/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 4.64,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "your story matters\n          What did you love about orkut?\n          Share your favorite orkut memory: how you found love or friendship, the communities where "
+  },
+  {
+   "url": "https://www.etsy.com/c/jewelry",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 3.52,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Jewelry - Etsy\n\n# Jewelry\n\nRings, earrings and necklaces to instantly raise your jewelry-box game\n\n \n\n \n\n \n\n \n\n Bracelets \n\n \n\n \n\n \n\n Brooches, Pins & Clips \n\n "
+  },
+  {
+   "url": "https://www.amazon.com/dp/0141439580",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 1.8,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "##### -                        \n            \n                                                           \n                                \n                      "
+  },
+  {
+   "url": "https://www.booking.com/city/fr/lyon.html",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 9.37,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "10 Best Lyon Hotels, France (From US$59)\n\n# Search hotels in Lyon\n\nEnter your dates to see the latest prices and deals for Lyon hotels\n\n## Lyon – 1686 hotels an"
+  },
+  {
+   "url": "https://www.tripadvisor.com/Tourism-g187265-Lyon_Rhone_Auvergne_Rhone_Alpes-Vacations.html",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 7.7,
+   "way": "Wayback Machine, copy of 20261218",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Skip to main content\n\nLyonThings to DoHotelsRestaurantsCruisesForums\n\nEurope\n\nFrance\n\nAuvergne-Rhône-Alpes\n\nRhone\n\nLyon\n\nLyon\n\nLyon TourismLyon HotelsLyon Bed a"
+  }
+ ]
+}
