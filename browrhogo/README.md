@@ -27,6 +27,7 @@ One order per line. All the orders of a file run at the same time.
 | `js https://example.org \| document.title` | the value of a script that Chrome runs in the page |
 | `pdf https://example.org` | the page as an A4 PDF |
 | `assets https://example.org` | the files the page calls: kind, status, size, address |
+| `do a whole job in one sentence, French or English` | the job done: a list, a comparison, a fact, a file, a way to do something, a study, an audit, a presence; then what is missing and the steps |
 | `ask a question with a proper name` | changes words, engines and sources for up to four rounds, until two independent sites agree; the dossier stays and the next call resumes it |
 | `goal https://example.org \| the release date of the album X` | walks the site to the page of X, reads the value beside its label, then replays the learned path |
 | `table 8 \| subject \| field, field` | searches, reads up to 8 pages and fills one row per page, with its source |
@@ -97,6 +98,12 @@ Search asks up to twenty-one public sources at once and merges their rankings. T
 ```json
 {"mcpServers": {"browrhogo": {"command": "python", "args": ["/path/to/browrhogo/brow.py", "--mcp"]}}}
 ```
+
+## One order for a whole job
+
+`do` takes a sentence: « Donne le catalogue complet du label WordSound avec artiste, titre et année ». BrowRhogo reads the kind of job, the names, the fields and the site out of the sentence; an open model helps when the sentence leaves them vague. It asks the engines and the specialised bases, reads the pages side by side, keeps the lists whose heading and rows answer, joins them, then opens the page of each item for the empty fields. A means that fails gives way to another: copies for a shut site, the forges and the forums for a method, a study for the rest. Each value comes from a page that the result names. The last line says what is missing. A job has eight minutes at most.
+
+On 1 January 2027, over ten jobs of the last series, all ten give a result and nine answer the sentence, in 28 to 137 seconds. The tenth lists films that Andrei Tarkovsky leaves unmade; a correction follows.
 
 ## Ways learned in the forges
 

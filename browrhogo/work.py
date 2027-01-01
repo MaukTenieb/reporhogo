@@ -35,7 +35,7 @@ SYN = {  # a column -> the words that name it, the keys of JSON-LD that hold it
     "link": (r"lien|link|url|adresse", ("url",)), "rating": (r"note|rating|score", ("ratingValue",))}
 
 
-NOISE = r"r[eé]f[eé]rences?|\bnotes?\b|voir aussi|see also|external|liens externes|further reading|sources|citations?|awards|r[eé]compenses|distinctions|navigation|menu|reviews?|critiques|commentaires|comments|news|actualit|related|similar"
+NOISE = r"r[eé]f[eé]rences?|\bnotes?\b|voir aussi|see also|external|liens externes|further reading|sources|citations?|awards|r[eé]compenses|distinctions|navigation|menu|reviews?|critiques|commentaires|comments|news|actualit|related|similar|projets?|inabouti|inachev|non r[eé]alis|unrealis|unrealiz|unfinished|unmade|favou?rite|pr[eé]f[eé]r|influence|top (?:10|ten)|h[eé]ritage|legacy|hommage"
 ABOUT = {"film": r"films?\b|filmograph|features?|long[s -]+m[eé]trages|cin[eé]ma|r[eé]alisat|director", "livre": r"books?|bibliograph|novels?|romans?|livres|[œo]uvres|works|fiction|publications|writings|collections", "album": r"album|discograph|releases|sorties|\bEPs?\b|music",
          "acteur": r"cast|distribution|acteurs|actors|starring", "titre": r"discograph|catalog|releases|sorties"}
 AGAINST = {"film": r"book|bibliograph|livres|[eé]crits|publications|photo|acteur|actor|appearances|documentar(?:y|ies) about|about (?:him|her)|sur (?:lui|tarkov)", "livre": r"film|discograph|recordings|album|audio|appearances|adaptation|about|biograph|sur ", "album": r"book|film|single|video"}
@@ -451,6 +451,10 @@ async def listing(b, aim, plan, say):
     async def page(u):
         d = await b.read(u, keep_html=True)
         html = d.pop("html", "")
+        if html and ctx and mind.norm(ctx).replace(" ", "") in study.HOST(u) and u.endswith("bandcamp.com/music"):
+            # « chez Staalplaat »: on the page of the label, the rows that name the artist meet both conditions.
+            d["lots"] = [[r for r in await b.cpu(grid, html, u) if mind.norm(sub) in mind.norm(r["artist"] + " " + r["title"])]]
+            return u, d
         if html:
             if u.endswith("bandcamp.com/music"):
                 d["lots"] = [await b.cpu(grid, html, u)]
@@ -509,10 +513,16 @@ async def listing(b, aim, plan, say):
         has, team = {key(r) for r in lots[0]}, [lots[0]]
         for l in lots[1:]:
             k = {key(r) for r in l}
-            if len(k & has) >= .2 * len(k) or page_(l) in {page_(x) for x in team} or "musicbrainz" in page_(l) or page_(l).endswith("bandcamp.com/music"):
+            if len(k & has) >= .2 * len(k) or page_(l) in {page_(x) for x in team} and bool(thing and re.search(ABOUT[thing], unquote(l[0]["source"].partition("#")[2]).replace("_", " "), re.I)) or "musicbrainz" in page_(l) or page_(l).endswith("bandcamp.com/music"):
                 team.append(l)
                 has |= k
         lots = team
+    both = [l for l in lots if ctx and mind.norm(ctx).replace(" ", "") in mind.norm(unquote(l[0]["source"])).replace(" ", "")]
+    if both:
+        lots = both
+        say(f"keeps the lists that answer for « {ctx} » too")
+    elif ctx:
+        plan["unmet"] = f"the condition « {ctx} »: no list proves it, the rows answer for « {sub} » alone"
     rows = merge(lots[:5], cols)
     if len(rows) < max(3, min(plan["count"] or 3, 10)) or filled(rows, cols[1:] or cols) < .3:
         # The list stands in prose or in cards without order: the model copies it, and each value has to be in the page.
@@ -590,13 +600,17 @@ async def compare(b, aim, plan, say):
                 # The amounts that the maker prints on its own pages.
                 for d in ds:
                     if any(len(w) > 3 and w in study.HOST(d["url"]) for w in re.findall(r"\w+", x.lower())) or re.search(r"reaper\.fm", d["url"]):
-                        sums = list(dict.fromkeys(re.sub(r"\s+", " ", v) for v in re.findall(a[2], d["text"]) if re.search(r"[1-9]", v)))[:5]
+                        sums = list(dict.fromkeys(re.sub(r"\s+", " ", v) for v in re.findall(a[2], d["text"]) if re.search(r"[1-9]", v) and not re.search(r"\d,\d{3}|\d{4}", v)))[:4]
                         if sums:
-                            row[c] = ", ".join(sums)
+                            row[c] = ", ".join(v.strip(" .,") for v in sums)
                             src.append(f"{c}: {d['url']}")
                             break
-                if row[c]:
-                    continue
+                if not row[c]:
+                    d = next((d for d in ds if re.search(r"free of charge|completely free|free,? open[- ]source|free and open[- ]source|logiciel (?:libre et )?gratuit", d["text"], re.I)), None)
+                    if d:
+                        row[c] = "gratuit" if french(aim) else "free"
+                        src.append(f"{c}: {d['url']}")
+                continue
             if a and "windows" in a[2].lower():
                 best = max(((len(set(re.findall(r"windows|mac|linux|ios|android", v.lower()))), -n, v, d["url"]) for n, d in enumerate(ds) for v in re.findall(a[2], d["text"], re.I)[:40]), default=None)
                 if best:
@@ -682,7 +696,7 @@ async def method(b, aim, w, say):
             continue
         here = {m.lower().removesuffix(".git") for m in re.findall(r"github\.com/([\w.-]+/[\w.-]+)", d["text"] + " " + json.dumps(d.get("links", []), ensure_ascii=False))}
         for r in here:
-            if not re.match(r"(features|topics|about|sponsors|orgs|login|settings|apps|marketplace|site)/", r):
+            if not re.match(r"(features|topics|about|sponsors|orgs|login|settings|apps|marketplace|site|resources|solutions|customer-stories|security|enterprise|pricing|search|collections|trending|readme|team|contact|user-attachments|github)/", r):
                 cites.setdefault(r, set()).add(mind.site(d["url"]))
         for l in d["text"].split("\n"):
             l = l.strip(" `$>#")
@@ -786,6 +800,8 @@ async def job(b, aim):
             gap = sum(not x.get(c) for x in rows)
             if gap:
                 missing.append(f"{c}: {gap} of {len(rows)} rows empty")
+        if plan.get("unmet"):
+            missing.append(plan["unmet"])
         if plan["count"] and len(rows) < plan["count"]:
             missing.append(f"{len(rows)} items of the {plan['count']} asked")
         text.append("\n".join("- " + " · ".join(str(x.get(c) or "?") for c in cols) for x in rows[:150]))
