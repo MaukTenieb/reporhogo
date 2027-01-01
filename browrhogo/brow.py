@@ -348,6 +348,7 @@ def flat(o, depth=0, budget=None):
 # ---------- engine ----------
 class Brow:
     extract = staticmethod(extract)
+    family = staticmethod(records)
 
     def __init__(self, out, memory=None, workers=None, mine=None):
         # mine: the folder of a browser profile on the person's own computer. The window is visible;
