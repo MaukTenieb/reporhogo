@@ -1,0 +1,10 @@
+brow 35872 KB 0.72 s
+obscura 39412 KB 0.32 s
+brow 35880 KB 0.40 s
+obscura 39200 KB 0.33 s
+brow 35680 KB 0.40 s
+obscura 36276 KB 0.32 s
+peak 39 MB, loads ['lxml.html', 'email', 'http.client']
+example.com, drawn by script: brow 50732 KB 0.25 s
+article: brow 65528 KB 0.50 s
+article: obscura 165844 KB 2.18 s
