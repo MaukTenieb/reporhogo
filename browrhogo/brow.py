@@ -47,9 +47,10 @@ def picked(html, url, css):
     from lxml.cssselect import CSSSelector
     from markdownify import markdownify
     rows = []
+    full = lambda t, e: clean(e.get("title")) if re.search(r"(\.\.\.|…)$", t) and len(clean(e.get("title"))) > len(t) else t
     for e in CSSSelector(css)(LH.document_fromstring(html.encode("utf-8", "replace"), parser=LH.HTMLParser(encoding="utf-8")))[:2000]:
         link = e.get("href") or e.get("src") or next((a.get("href") for a in e.iter("a") if a.get("href")), "")
-        rows.append({"text": re.sub(r"\n{3,}", "\n\n", markdownify(LH.tostring(e, encoding="unicode", with_tail=False), strip=["img", "a"])).strip() or clean(e.get("content") or e.get("alt")), "url": urljoin(url, link) if link else ""})
+        rows.append({"text": full(re.sub(r"\n{3,}", "\n\n", markdownify(LH.tostring(e, encoding="unicode", with_tail=False), strip=["img", "a"])).strip(), e) or clean(e.get("content") or e.get("alt")), "url": urljoin(url, link) if link else ""})
     return rows
 
 
@@ -1026,6 +1027,9 @@ class Brow:
                         d["records"] = v
                 elif what == "pdf":
                     await p.pdf(path=str(self.out / name), format="A4", print_background=True)
+                    if (self.out / name).stat().st_size > 8_000_000:     # heavy pictures stay out of a file that GitHub keeps
+                        await p.evaluate("document.querySelectorAll('img,video,canvas,picture').forEach(e => e.remove())")
+                        await p.pdf(path=str(self.out / name), format="A4")
                     d["shot"] = name
                 else:
                     d["records"] = [x for x in seen.values() if not x["url"].startswith("data:")]
