@@ -663,7 +663,7 @@ async def compare(b, aim, plan, say):
     say(f"compares {', '.join(items)} on {', '.join(cols)}")
 
     try:
-        known = await asyncio.wait_for(facts.cells(b, items, cols), 40)
+        known = await asyncio.wait_for(facts.cells(b, items, cols), 60)
     except Exception as e:
         known = [{} for _ in items]
         say(f"Wikidata stays silent: {type(e).__name__}")

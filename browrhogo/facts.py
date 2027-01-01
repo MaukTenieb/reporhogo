@@ -14,10 +14,24 @@ PROPS = [  # the word of a column -> the properties that answer it, the best fir
 pids = lambda col: next((p for w, p in PROPS if re.search(w, col, re.I)), ())
 
 
+async def polite(b, url):
+    """Wikidata counts its visitors: an answer that asks for patience gets it, up to four times."""
+    for turn in range(4):
+        r = await b.get(url, limit=90_000_000)
+        if r.status_code == 200:
+            try:
+                return r.json()
+            except ValueError:
+                pass
+        wait = str(getattr(r, "headers", {}).get("retry-after", ""))
+        await asyncio.sleep(min(int(wait), 12) if wait.isdigit() else 1 + 2 * turn)
+    return {}
+
+
 async def entities(b, ids, props="claims|labels|aliases|descriptions|sitelinks"):
-    got, n = {}, 8 if "claims" in props else 50        # the record of a country weighs a megabyte
-    for r in await asyncio.gather(*(b.get(WD + f"action=wbgetentities&languages=fr|en|mul&props={props}&ids=" + "|".join(ids[i:i + n]), limit=90_000_000) for i in range(0, len(ids), n))):
-        got.update(r.json().get("entities", {}))
+    got = {}
+    for i in range(0, len(ids), 25):        # one after the other: the record of a country weighs a megabyte
+        got.update((await polite(b, WD + f"action=wbgetentities&languages=fr|en|mul&props={props}&ids=" + "|".join(ids[i:i + 25]))).get("entities", {}))
     return got
 
 
@@ -25,8 +39,8 @@ label = lambda e: next((e["labels"][l]["value"] for l in ("fr", "mul", "en") if 
 
 
 async def seek(b, name, limit=8):
-    got = await asyncio.gather(*(b.get(WD + f"action=wbsearchentities&type=item&limit={limit}&uselang={l}&language={l}&search={quote(name)}") for l in ("en", "fr")), return_exceptions=True)
-    return list(dict.fromkeys(x["id"] for r in got if not isinstance(r, Exception) and r.status_code == 200 for x in r.json().get("search", [])))
+    got = [await polite(b, WD + f"action=wbsearchentities&type=item&limit={limit}&uselang={l}&language={l}&search={quote(name)}") for l in ("en", "fr")]
+    return list(dict.fromkeys(x["id"] for d in got for x in d.get("search", [])))
 
 
 def traits(e):
