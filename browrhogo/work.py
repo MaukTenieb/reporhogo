@@ -35,7 +35,7 @@ SYN = {  # a column -> the words that name it, the keys of JSON-LD that hold it
     "link": (r"lien|link|url|adresse", ("url",)), "rating": (r"note|rating|score", ("ratingValue",))}
 
 
-NOISE = r"r[eé]f[eé]rences?|\bnotes?\b|voir aussi|see also|external|liens externes|further reading|sources|citations?|awards|r[eé]compenses|distinctions|navigation|menu|reviews?|critiques|commentaires|comments|news|actualit|related|similar|projets?|inabouti|inachev|non r[eé]alis|unrealis|unrealiz|unfinished|unmade|favou?rite|pr[eé]f[eé]r|influence|top (?:10|ten)|h[eé]ritage|legacy|hommage"
+NOISE = r"r[eé]f[eé]rences?|\bnotes?\b|voir aussi|see also|external|liens externes|further reading|sources|citations?|awards|r[eé]compenses|distinctions|navigation|menu|reviews?|critiques|commentaires|comments|news|actualit|related|similar|projets?|inabouti|inachev|non r[eé]alis|unrealis|unrealiz|unfinished|unmade|favou?rite|pr[eé]f[eé]r|influence|top (?:10|ten)|h[eé]ritage|legacy|hommage|appear|apparition|contribut|participation|guest|tribute|remixes for"
 ABOUT = {"film": r"films?\b|filmograph|features?|long[s -]+m[eé]trages|cin[eé]ma|r[eé]alisat|director", "livre": r"books?|bibliograph|novels?|romans?|livres|[œo]uvres|works|fiction|publications|writings|collections", "album": r"album|discograph|releases|sorties|\bEPs?\b|music",
          "acteur": r"cast|distribution|acteurs|actors|starring", "titre": r"discograph|catalog|releases|sorties"}
 AGAINST = {"film": r"book|bibliograph|livres|[eé]crits|publications|photo|acteur|actor|appearances|documentar(?:y|ies) about|about (?:him|her)|sur (?:lui|tarkov)", "livre": r"film|discograph|recordings|album|audio|appearances|adaptation|about|biograph|sur ", "album": r"book|film|single|video"}
@@ -207,13 +207,15 @@ def fit(rows, cols, source):
     # « Director: Yes »: a filmography tells what the person did on each film.
     did = next((v for k, v in {r"r[eé]alis|direct": r"^(director|directed|r[eé]alisat\w+)", r"[eé]cri|writ": r"^(writer|written|sc[eé]nar\w+|screenplay)", r"jou[eé]|act": r"^(actor|acteur)", r"produi|produc": r"^(producer|produc\w+)"}.items() if re.search(k, WISH.get(), re.I)), None)
     col = next((k for k in rows[0] if did and re.search(did, k, re.I)), None)
-    if col and sum(bool(re.fullmatch(r"yes|no|oui|non|x|✓|✔|", str(r.get(col, "")).strip(), re.I)) for r in rows) > .7 * len(rows):
-        rows = [r for r in rows if re.fullmatch(r"yes|oui|x|✓|✔", str(r.get(col, "")).strip(), re.I)]
+    if col and sum(bool(re.match(r"(?:yes|no|oui|non|x|✓|✔)\b|$", str(r.get(col, "")).strip(), re.I)) for r in rows) > .5 * len(rows):
+        rows = [r for r in rows if re.match(r"(?:yes|oui|x)\b|✓|✔", str(r.get(col, "")).strip(), re.I)]
         if not rows:
             return []
     source += "#" + part.replace(" ", "_") if part else ""
     keys = list(dict.fromkeys(k for r in rows for k in r))
     use, left = {}, [k for k in keys if k not in ("image", "url")]
+    # Of two dates, the year of publication answers, and the year of writing or of recording waits.
+    left.sort(key=lambda k: (bool(re.search(r"writ|[eé]crit|r[eé]dig|compos|record|enregistr|completed|ach[eè]v|tourn", k, re.I)) or not k.strip(), not re.search(r"publi|paru|releas|sorti|first|[eé]dit", k, re.I)) if sort_of(k) == "date" else (False, False))
     for c in cols:
         s = sort_of(c)
         hit = next((k for k in left if k.lower() == c.lower()), None) or (next((k for k in left if sort_of(k) == s and not re.fullmatch(r"c\d+|text", k)), None) if s else None)

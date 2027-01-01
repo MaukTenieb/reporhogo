@@ -275,6 +275,8 @@ class Elsewhere(unittest.TestCase):
         work.WISH.set("films réalisés par X")
         rows = work.fit([{"Year": "1956", "Title": "One", "Director": "Yes"}, {"Year": "1968", "Title": "Two", "Director": "No"}, {"Year": "1972", "Title": "Three", "Director": "Yes"}], ["titre", "année"], "s")
         self.assertEqual([r["titre"] for r in rows], ["One", "Three"])
+        rows = work.fit([{"Title": n, "Written": "1961", "Published": "1962"} for n in ("One", "Two", "Three")], ["titre", "année"], "s")
+        self.assertEqual({r["année"] for r in rows}, {"1962"})
         self.assertEqual(work.labelled("Operating system | Windows, macOS, Linux\nLicense | Proprietary", work.ASPECT[1][1], work.ASPECT[1][2]), "Windows, macOS, Linux")
         rows = work.fit([{"Title": "One", "Year": "1999", "c3": "x"}, {"Title": "Two", "Year": "2001"}], ["titre", "année"], "s")
         m = work.merge([[{"titre": "One (EP)", "année": "", "url": "", "source": "a"}], rows], ["titre", "année"])
