@@ -77,7 +77,7 @@ def extract(html, url):
             out["jsonld"].append(json.loads(s.text or ""))
         except Exception:
             pass
-    seen = set()
+    seen, full = set(), False
     for a in tree.iter("a"):
         h = (a.get("href") or "").strip()
         if not h or h.startswith(("#", "javascript:", "mailto:", "tel:")):
@@ -88,11 +88,13 @@ def extract(html, url):
             continue
         whole_ = clean(a.get("title"))
         if whole_ and re.search(r"(\.\.\.|…)$", clean(a.text_content())) and len(whole_) > len(clean(a.text_content())) and not len(a):
-            a.text = whole_
+            a.text, full = whole_, True
         if h.startswith("http") and h not in seen:
             seen.add(h)
             out["links"].append([clean(a.text_content())[:160], h])
     scripts = len(tree.xpath("//script"))
+    if full:
+        html = LH.tostring(tree, encoding="unicode")
     try:
         art = trafilatura.extract(html, url=url, output_format="markdown", include_links=False,
                                   include_tables=True, include_comments=False, favor_recall=True) or ""

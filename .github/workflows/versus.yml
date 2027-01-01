@@ -1,5 +1,8 @@
 name: versus
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      list: {description: file of pages, default: pages.tsv}
 permissions: {contents: read}
 jobs:
   obscura:
@@ -10,9 +13,11 @@ jobs:
       - uses: actions/checkout@v4
         with: {persist-credentials: false, sparse-checkout: browrhogo}
       - name: Obscura, standard build
+        env: {LIST: '${{ inputs.list }}'}
         run: |
           mkdir -p /tmp/o && curl -fsSL https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz | tar xz -C /tmp/o
           B=$(find /tmp/o -name obscura -type f | head -1); $B --version; ls -la $(dirname $B)
           /usr/bin/time -v $B fetch https://quotes.toscrape.com/js/ --dump text --quiet 2>&1 >/dev/null | grep -E "Maximum|Elapsed"
-          python3 browrhogo/versus/obscura.py $B browrhogo/versus/pages.tsv /tmp/obscura.json 8
-      - run: python3 browrhogo/versus/score.py browrhogo/versus/pages.tsv /tmp/obscura.json
+          python3 browrhogo/versus/obscura.py $B "browrhogo/versus/$LIST" /tmp/obscura.json 8
+      - env: {LIST: '${{ inputs.list }}'}
+        run: python3 browrhogo/versus/score.py "browrhogo/versus/$LIST" /tmp/obscura.json
