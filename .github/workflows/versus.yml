@@ -15,5 +15,4 @@ jobs:
           B=$(find /tmp/o -name obscura -type f | head -1); $B --version; ls -la $(dirname $B)
           /usr/bin/time -v $B fetch https://quotes.toscrape.com/js/ --dump text --quiet 2>&1 >/dev/null | grep -E "Maximum|Elapsed"
           python3 browrhogo/versus/obscura.py $B browrhogo/versus/pages.tsv /tmp/obscura.json 8
-      - uses: actions/upload-artifact@v4
-        with: {name: obscura, path: /tmp/obscura.json}
+      - run: python3 browrhogo/versus/score.py browrhogo/versus/pages.tsv /tmp/obscura.json
