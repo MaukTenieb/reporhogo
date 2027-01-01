@@ -38,7 +38,7 @@ SYN = {  # a column -> the words that name it, the keys of JSON-LD that hold it
 NOISE = r"r[eé]f[eé]rences?|\bnotes?\b|voir aussi|see also|external|liens externes|further reading|sources|citations?|awards|r[eé]compenses|distinctions|navigation|menu|reviews?|critiques|commentaires|comments|news|actualit|related|similar|projets?|inabouti|inachev|non r[eé]alis|unrealis|unrealiz|unfinished|unmade|favou?rite|pr[eé]f[eé]r|influence|top (?:10|ten)|h[eé]ritage|legacy|hommage|appear|apparition|contribut|participation|guest|tribute|remixes for"
 ABOUT = {"film": r"films?\b|filmograph|features?|long[s -]+m[eé]trages|cin[eé]ma|r[eé]alisat|director", "livre": r"books?|bibliograph|novels?|romans?|livres|[œo]uvres|works|fiction|publications|writings|collections", "album": r"album|discograph|releases|sorties|\bEPs?\b|music",
          "acteur": r"cast|distribution|acteurs|actors|starring", "titre": r"discograph|catalog|releases|sorties"}
-AGAINST = {"film": r"book|bibliograph|livres|[eé]crits|publications|photo|acteur|actor|appearances|documentar(?:y|ies) about|about (?:him|her)|sur (?:lui|tarkov)", "livre": r"film|discograph|recordings|album|audio|appearances|adaptation|about|biograph|sur ", "album": r"book|film|single|video"}
+AGAINST = {"film": r"book|bibliograph|livres|[eé]crits|publications|photo|sc[eé]nar|producteur|producer|monteur|theat|th[eé][aâ]tr|op[eé]ra|acteur|actor|appearances|documentar(?:y|ies) about|about (?:him|her)|sur (?:lui|tarkov)", "livre": r"film|discograph|recordings|album|audio|appearances|adaptation|about|biograph|sur ", "album": r"book|film|single|video"}
 
 
 def sort_of(col):
@@ -470,7 +470,9 @@ async def listing(b, aim, plan, say):
             return u, d
         if html:
             if u.endswith("bandcamp.com/music"):
-                d["lots"] = [await b.cpu(grid, html, u)]
+                deal = await b.cpu(grid, html, u)
+                own = mind.norm(sub).replace(" ", "") in study.HOST(u).replace("-", "")
+                d["lots"] = [deal if own else [r for r in deal if mind.norm(sub) in mind.norm(r["artist"] + " " + r["title"])]]
                 return u, d
             d["lots"] = await b.cpu(tables, html, d.get("final") or u)
             best = await b.cpu(b.family, html, d.get("final") or u)
@@ -522,13 +524,16 @@ async def listing(b, aim, plan, say):
         # The first list leads. Another joins it when it shares titles with it, or comes from the same page: a translation stays out.
         page_ = lambda l: l[0]["source"].split("#")[0]
         if french(aim):
-            lots.sort(key=lambda l: -(filled(l, cols) * min(len(l), 80) * (1.3 if "//fr." in l[0]["source"] else 1)))
+            lots.sort(key=lambda l: -(filled(l, cols) * min(len(l), 80) * (2 if "//fr." in l[0]["source"] else 1)))
         # The specialised base leads for records: pages of fans put the guest tracks first.
         if music and len(lots) > 1:
             lots.sort(key=lambda l: not ("musicbrainz.org/" in l[0]["source"] and len(l) >= 8 or l[0]["source"].endswith("bandcamp.com/music")))
         has, team = {key(r) for r in lots[0]}, [lots[0]]
         for l in lots[1:]:
             k = {key(r) for r in l}
+            lang = lambda x: (re.match(r"https?://(\w\w)\.(?:m\.)?wikipedia", x[0]["source"]) or [None, ""])[1]
+            if lang(l) and lang(team[0]) and lang(l) != lang(team[0]) and thing != "album":
+                continue        # the same works under translated titles
             if len(k & has) >= .2 * len(k) or page_(l) in {page_(x) for x in team} and bool(thing and re.search(ABOUT[thing], unquote(l[0]["source"].partition("#")[2]).replace("_", " "), re.I)) or "musicbrainz" in page_(l) or page_(l).endswith("bandcamp.com/music"):
                 team.append(l)
                 has |= k
@@ -670,9 +675,22 @@ async def quick(b, aim, plan, say):
     kind, pat, labels = mind.shape(aim, f"{sub} {ctx}".strip())
     if not pat:
         return None
+    votes = {}
+    prop = next((p for k, p in ((r"meurt|mort\b|d[eé]c[eè]|died?\b|death", "P570"), (r"n[eé]e?\b|na[iî]t|naissance|born|birth", "P569"), (r"sort|paru|publi|release", "P577"), (r"fond[eé]|cr[eé][eé]|founded|inception", "P571")) if re.search(k, aim, re.I)), None)
+    if prop and kind == "date":
+        try:        # Wikidata states the dates of people and works, field by field
+            for x in (await b.get(f"https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=fr&uselang=fr&limit=5&search={quote(sub)}")).json()["search"]:
+                if mind.norm(x.get("label", "")) == mind.norm(sub) and (not ctx or mind.near(x.get("description", ""), ctx)):
+                    c = (await b.get(f"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&entity={x['id']}&property={prop}")).json()["claims"].get(prop)
+                    if c:
+                        v = c[0]["mainsnak"]["datavalue"]["value"]["time"][1:11].replace("-00", "")
+                        v = v[:4] if re.search(r"ann[ée]e|year", aim, re.I) else v
+                        votes.setdefault(v, {})["wikidata.org"] = {"answer": v, "source": f"https://www.wikidata.org/wiki/{x['id']}", "quote": f"{x['label']}, {x.get('description', '')}", "way": "record"}
+                        break
+        except Exception:
+            pass
     rows, _ = await study.sweep(b, [f"{sub} {ctx} {' '.join(sorted(labels)[:3])}", f"{sub} {ctx} wikipedia", f"{sub} {ctx}"], ("web", "music"))
     rows = [r for r in rows if mind.near(r["title"] + " " + r["text"] + " " + unquote(r["url"]), f"{sub} {ctx}")][:12]
-    votes = {}
     for d in await asyncio.gather(*(chase.brief(b.read(r["url"], hunt=False, last=False), 35, None) for r in rows)):
         if not d or not d["ok"]:
             continue
@@ -681,7 +699,10 @@ async def quick(b, aim, plan, say):
             v = tidy("date", ld_value(d.get("jsonld") or [], ("datePublished", "releaseDate"))) if re.search(r"MusicAlbum|Movie|Book", json.dumps(d.get("jsonld") or [])[:20000]) else ""
         for got in (mind.harvest(d["text"], sub, pat, labels, True) or [])[:1]:
             v = v or got[1]
-        if not v and kind == "date" and (not ctx or mind.near(d["text"][:20000] + (d.get("title") or ""), ctx)):
+        if prop in ("P570", "P569"):        # « (1928-2009) » beside the name
+            m = re.search(rf"{re.escape(sub)}[^\n]{{0,120}}?\b(1\d{{3}}|20\d\d)\b[^\n\d]{{1,40}}?(?:\d{{1,2}} \w+ )?\b(1\d{{3}}|20\d\d)\b", d["text"])
+            v = (m[2] if prop == "P570" else m[1]) if m and 15 < int(m[2]) - int(m[1]) < 110 else v
+        elif not v and kind == "date" and (not ctx or mind.near(d["text"][:20000] + (d.get("title") or ""), ctx)):
             m = re.search(rf"(?<!\w){re.escape(sub)}(?!\w)[^\n\d]{{0,60}}?\b((?:1[5-9]|20)\d\d)\b|\b((?:1[5-9]|20)\d\d)\b[^\n\w]{{1,6}}(?:\W*){re.escape(sub)}(?!\w)", d["text"])
             v = (m[1] or m[2]) if m else ""
         if re.search(r"ann[ée]e|year", aim, re.I):

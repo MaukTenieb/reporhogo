@@ -146,7 +146,7 @@ KINDS = [  # what the goal asks for, the words that ask it, the shape of an answ
     ("place", r"\b(birth ?place|place|where|city|town|lieu|ville|où|location)\b", PLACE),
     ("version", r"\bversions?\b", r"\bv?\d+(?:\.\d+)+\w*\b"),
     ("number", r"\b(number|how many|combien|nombre|karma|score|count|copies|population|total)\b", r"(?<![\w.,])\d[\d.,\u202f\u00a0]*[kKM]?(?![\w])")]
-SAME = [{"birth", "born", "naissance", "né", "née"}, {"death", "died", "mort", "décès"}, {"release", "released", "publication", "published", "sortie", "paru", "parution"},
+SAME = [{"birth", "born", "naît", "naquit", "naissance", "né", "née"}, {"death", "died", "dies", "die", "meurt", "décédé", "décède", "disparition", "mort", "décès"}, {"release", "released", "publication", "published", "sortie", "paru", "parution"},
         {"founding", "founded", "foundation", "established", "began", "begin", "since", "fondation", "fondé", "création"}, {"stock", "copies", "available", "disponible", "exemplaires", "availability"},
         {"runtime", "run time", "duration", "length", "durée", "running"}, {"price", "prix", "cost", "tarif"}, {"closing", "closed", "shut", "fermeture", "fermé"},
         {"place", "lieu", "location", "city", "ville", "where"}, {"author", "auteur", "writer", "by"}, {"license", "licence"}]
