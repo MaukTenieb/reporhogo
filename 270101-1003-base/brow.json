@@ -1,0 +1,2062 @@
+{
+ "ok": 161,
+ "of": 200,
+ "median": 13.22,
+ "p90": 44.34,
+ "classes": {
+  "human": [
+   22,
+   30
+  ],
+  "403": [
+   14,
+   18
+  ],
+  "429": [
+   7,
+   10
+  ],
+  "script": [
+   20,
+   21
+  ],
+  "image": [
+   6,
+   7
+  ],
+  "login": [
+   23,
+   29
+  ],
+  "paywall": [
+   16,
+   16
+  ],
+  "gone": [
+   5,
+   10
+  ],
+  "format": [
+   12,
+   15
+  ],
+  "google": [
+   8,
+   12
+  ],
+  "culture": [
+   14,
+   17
+  ],
+  "commerce": [
+   7,
+   8
+  ],
+  "institution": [
+   7,
+   7
+  ]
+ },
+ "rows": [
+  {
+   "url": "https://letterboxd.com/film/mulholland-drive/",
+   "class": "human",
+   "ok": true,
+   "seconds": 2.58,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Letterboxd — Your life in film\n\n##### Add to your films… I watched… Edit diary entry\n\nBack\n\nPrivacy mode\n(Help)\n\nDefault\nAnyone (public)\nClose Friends (select"
+  },
+  {
+   "url": "https://letterboxd.com/film/la-jetee/",
+   "class": "human",
+   "ok": true,
+   "seconds": 0.32,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "### Synopsis\n\n#### A man's obsession with an image of his past\n\nA man confronts his past during an experiment that attempts to find a solution to the problems o"
+  },
+  {
+   "url": "https://www.discogs.com/artist/3857-Nine-Inch-Nails",
+   "class": "human",
+   "ok": true,
+   "seconds": 4.59,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- aliases:\n  - 0:\n    - name: N.I.N.\n    - ended: False\n    - sort-name: N.I.N.\n  - 1:\n    - sort-name: NIN\n    - type-id: 894afba6-2816-3c24-8072-eadb66bd04bc\n"
+  },
+  {
+   "url": "https://www.discogs.com/master/2897-Boards-Of-Canada-Music-Has-The-Right-To-Children",
+   "class": "human",
+   "ok": false,
+   "seconds": 1.88,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- primary-type: Album\n- first-release-date: 1989-03\n- id: 12007f67-f2fc-3a1f-8335-29e9375f597a\n- primary-type-id: f529b476-6e62-324f-b0aa-1f3e33d313fc\n- artist-"
+  },
+  {
+   "url": "https://genius.com/Radiohead-paranoid-android-lyrics",
+   "class": "human",
+   "ok": true,
+   "seconds": 3.15,
+   "way": "Wayback Machine, copy of 20261214",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "## About\n\n“Paranoid Android,” the first single from *OK Computer*, is characterized by three distinct moods written in what Thom Yorke referred to as three diff"
+  },
+  {
+   "url": "https://rateyourmusic.com/release/album/portishead/dummy/",
+   "class": "human",
+   "ok": true,
+   "seconds": 1.85,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Dummy by Portishead (Album, Trip Hop): Reviews, Ratings, Credits, Song list - Rate Your Music\n\n| artist release label work film video pic | x |\n| --- | --- |\n\nD"
+  },
+  {
+   "url": "https://www.sputnikmusic.com/bands/Neurosis/1078/",
+   "class": "human",
+   "ok": false,
+   "seconds": 78.63,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [Neurosis Albums: Discography, Reviews and Ratings | Sputnikmusic](https://www.sputnikmusic.com/bands/Neurosis/720/) Neur"
+  },
+  {
+   "url": "https://www.allmusic.com/album/blue-lines-mw0000197874",
+   "class": "human",
+   "ok": false,
+   "seconds": 1.7,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [Massive Attack: Blue Lines Tracks & Reviews | AllMusic](https://www.allmusic.com/album/blue-lines-mw0000264743) Massive "
+  },
+  {
+   "url": "https://www.metal-archives.com/bands/Darkthrone/146",
+   "class": "human",
+   "ok": true,
+   "seconds": 4.25,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Darkthrone - Black/Death Metal Band from Norway - Encyclopaedia Metallum: The Metal Archives\n\n© 2002-2026 Encyclopaedia Metallum\n\n \n\n \n\n# Darkthrone\n\nCountry of"
+  },
+  {
+   "url": "https://boardgamegeek.com/boardgame/13/catan",
+   "class": "human",
+   "ok": true,
+   "seconds": 4.49,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Catan | Board Game | BoardGameGeek\n\n \n\n Reimplemented by: \n\nN/A Baden-Württemberg… + 32 more \n\n Rank: \n\n- Overall 625 \n\n- Strategy 600 \n\n- Family 216 \n\n 7.1 -- "
+  },
+  {
+   "url": "https://www.whosampled.com/Massive-Attack/Teardrop/",
+   "class": "human",
+   "ok": true,
+   "seconds": 5.22,
+   "way": "Wayback Machine, copy of 20250117",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Teardrop\n                \n                \n                    by Massive Attack feat. Elizabeth Fraser\n\n## Song Connections\n\n### Contains samples of 1 song\n\n"
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0166924/",
+   "class": "human",
+   "ok": false,
+   "seconds": 12.67,
+   "way": "Wayback Machine, copy of 20261206",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "After a car wreck on Mulholland Drive renders a woman amnesiac, she and a Hollywood-hopeful search for clues and answers across Los Angeles in a twisting ventur"
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0056119/",
+   "class": "human",
+   "ok": true,
+   "seconds": 11.07,
+   "way": "Wayback Machine, copy of 20261222",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "* Cast & crew\n* User reviews\n* Trivia\n* FAQ\n\nIMDbPro\n\nAll topics\n\n# La Jetée\n\nOriginal title: La jetée\n\n* 1962\n* Not Rated\n* 28m\n\nIMDb RATING\n\n8.2/10\n\n41K\n\nYOUR"
+  },
+  {
+   "url": "https://www.goodreads.com/book/show/9717.The_Unbearable_Lightness_of_Being",
+   "class": "human",
+   "ok": true,
+   "seconds": 1.92,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "What do *you* think?\n\nRate this book\n\nIn *The Unbearable Lightness of Being*, Milan Kundera tells the story of a young woman in love with a man torn between his"
+  },
+  {
+   "url": "https://www.researchgate.net/publication/317558625_Attention_Is_All_You_Need",
+   "class": "human",
+   "ok": false,
+   "seconds": 19.58,
+   "way": "Wayback Machine, copy of 20261111",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "(�/��X�\\��� : G���\f�\f@$\u0004 �x\u0011�H\";$m��ž�T݂��\"�B��T��('jFv��6Y9�\n\u0002\u0011p+\u0011\u0002�\u0001�\u0001\u0006\u000ex5��y\f�T�\u000beXvMʁ� ���z8��\\Ӓ�lN�DQ\u0012v98��;�������f��\u000f�\u0018�C\u0013ř�'�z5��x4Uؔe��9\u001c��`�\u001d��|<��Qf"
+  },
+  {
+   "url": "https://www.jstor.org/stable/2183914",
+   "class": "human",
+   "ok": true,
+   "seconds": 20.46,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- status: ok\n- message-type: work\n- message-version: 1.0.0\n- message:\n  - indexed:\n    - date-parts:\n      - 0:\n        - 0: 2026\n        - 1: 12\n        - 2: 3"
+  },
+  {
+   "url": "https://www.britannica.com/biography/Gilles-Deleuze",
+   "class": "human",
+   "ok": true,
+   "seconds": 32.58,
+   "way": "Wayback Machine, copy of 20261218",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "## Quick Facts\n\n- Died:\n  November 4, 1995, Paris (aged 70)\n\n- Notable Works:\n  “A Thousand Plateaus”\n  “Capitalism and Schizophrenia”\n  “Difference and Repetit"
+  },
+  {
+   "url": "https://www.merriam-webster.com/dictionary/serendipity",
+   "class": "human",
+   "ok": false,
+   "seconds": 21.13,
+   "way": "Wayback Machine, copy of 20261217",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "(�/�X,����wE0i&m���FCA��\\`9Q����j��}�n�Bű��Y�:�j�cL,J���̺�H���n��E���7�r�8�^�7�\n��o��JBe+�=�\\~�л��h4�sp�N������3��d�i��)Ű7���B�\\[�b�\\�7�=\\[��m�(���\n\tA\nwV�����\n�"
+  },
+  {
+   "url": "https://www.moma.org/collection/works/79802",
+   "class": "human",
+   "ok": true,
+   "seconds": 21.2,
+   "way": "Wayback Machine, copy of 20261219",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "In creating this image of the night sky—dominated by the bright moon at right and Venus at center left—van Gogh heralded modern painting’s new embrace of mood, "
+  },
+  {
+   "url": "https://www.poetryfoundation.org/poets/william-blake",
+   "class": "human",
+   "ok": true,
+   "seconds": 20.52,
+   "way": "Wayback Machine, copy of 20261224",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# William Blake\n\nhttp://www.blakearchive.org/blake/\nPoet, painter, engraver, and visionary William Blake worked to bring about a change both in the social order"
+  },
+  {
+   "url": "https://www.criterion.com/films/300-stalker",
+   "class": "human",
+   "ok": false,
+   "seconds": 79.42,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [Stalker (1979) | The Criterion Collection](https://www.criterion.com/films/28150-stalker) Stalker (1979) | The Criterion"
+  },
+  {
+   "url": "https://www.isfdb.org/cgi-bin/title.cgi?1309",
+   "class": "human",
+   "ok": true,
+   "seconds": 2.06,
+   "way": "Wayback Machine, copy of 20250215",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "**Title:**The Revenge of the Rose\n\n**Title Record #**1309\n\n**Author:**Michael Moorcock\n\n**Date:**1991-05-00\n\n**Type:**NOVEL\n\n**Series:**The Elric Saga\n\n**Series"
+  },
+  {
+   "url": "https://www.sensesofcinema.com/2002/great-directors/tarkovsky/",
+   "class": "human",
+   "ok": true,
+   "seconds": 21.26,
+   "way": "Wayback Machine, copy of 20261009",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Andrei Arsenevich Tarkovsky,\n\nsometimes Andrey Tarkovski, Tarkowski, Tarkovskij\n\nb. April 4, 1932. Zavrazhe, Ivanono, Russia (now Belorus).\n\nd. December 28, 198"
+  },
+  {
+   "url": "https://www.allaboutjazz.com/musicians/sun-ra/",
+   "class": "human",
+   "ok": true,
+   "seconds": 2.28,
+   "way": "Wayback Machine, copy of 20260211",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Home » Jazz Musicians » Sun Ra\n\n# Sun Ra\n\nEclectic, outrageous, sometimes mystifying but always imbued with a powerful jazz consciousness, the music of Sun Ra h"
+  },
+  {
+   "url": "https://www.nature.com/articles/nature14539",
+   "class": "human",
+   "ok": true,
+   "seconds": 24.81,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of cont"
+  },
+  {
+   "url": "https://academic.oup.com/mind/article/LIX/236/433/986238",
+   "class": "human",
+   "ok": true,
+   "seconds": 20.8,
+   "way": "Wayback Machine, copy of 20261214",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "- Split View\n- \n                            \n                                \n                                Views\n- \n    Cite ### Cite A. M. TURING,  I.—COMPU"
+  },
+  {
+   "url": "https://www.crunchbase.com/organization/spotify",
+   "class": "human",
+   "ok": true,
+   "seconds": 19.86,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Spotify - Crunchbase Company Profile & Funding\n\n Spotify \n\nGrowth Score\n\n 47 \n\nCB Rank\n\n 10202 \n\nHeat Score\n\n 32 \n\n Spotify is a commercial music streaming serv"
+  },
+  {
+   "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288/",
+   "class": "human",
+   "ok": true,
+   "seconds": 31.89,
+   "way": "Wayback Machine, copy of 20250327",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "* Aller au contenu\n* Aller au menu\n* Aller au menu\n* Aller à la recherche\n\nMenu\n\n* Informations de mises à jour\n* Gestion des cookies\n* Nous contacter\n\n* Active"
+  },
+  {
+   "url": "https://www.cairn.info/revue-rue-descartes-2008-1-page-11.htm",
+   "class": "human",
+   "ok": false,
+   "seconds": 86.22,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [Qu'est-ce qu'une une pensée intempestive ? (De Deleuze à Lynch) | Cairn.info](https://www.cairn.info/revue-rue-descartes"
+  },
+  {
+   "url": "https://medium.com/@karpathy/software-2-0-a64152b37c35",
+   "class": "human",
+   "ok": true,
+   "seconds": 20.39,
+   "way": "Wayback Machine, copy of 20221018",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Get unlimited access\n\nOpen in app\n\nHome\n\nNotifications\n\nLists\n\nStories\n\nWrite\n\nGet started\n\nAndrej Karpathy\n\n45K Followers\n\nI like to train deep neural nets on "
+  },
+  {
+   "url": "https://www.reuters.com/world/",
+   "class": "403",
+   "ok": true,
+   "seconds": 4.81,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "[Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv](https://reuters.com/differentiator/)\n\n# World\n\n* 1 hour ago\n "
+  },
+  {
+   "url": "https://www.rogerebert.com/reviews/great-movie-stalker-1979",
+   "class": "403",
+   "ok": false,
+   "seconds": 72.89,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "refused (403)",
+   "start": "Neighbouring pages of the same site:\n- [Great Movies | Roger Ebert](https://www.rogerebert.com/great-movies) Great Movies | Roger Ebert # Great Movies ### Balla"
+  },
+  {
+   "url": "https://www.qobuz.com/fr-fr/album/dummy-portishead/0042282852229",
+   "class": "403",
+   "ok": false,
+   "seconds": 75.29,
+   "way": "same subject, www.allmusic.com, pitchfork.com, music.apple.com",
+   "kind": "subject",
+   "closed": "refused (403)",
+   "start": "Portishead: Dummy Tracks & Reviews | AllMusic\nhttps://www.allmusic.com/album/dummy-mw0000626613\n\nAllMusic Rating\n\nUser Rating (0)\n\nYour Rating\n\nOctober, 1994\n\n4"
+  },
+  {
+   "url": "https://www.shazam.com/song/1440857781/bohemian-rhapsody",
+   "class": "403",
+   "ok": false,
+   "seconds": 35.03,
+   "way": "same subject, en.wikipedia.org, www.billboard.com, www.sothebys.com",
+   "kind": "subject",
+   "closed": "refused (403)",
+   "start": "Bohemian Rhapsody - Wikipedia\nhttps://en.wikipedia.org/wiki/Bohemian_Rhapsody\n\n# Bohemian Rhapsody\n\n\n| \"Bohemian Rhapsody\" |  | \n|---|---|\n| Single by Queen |  "
+  },
+  {
+   "url": "https://libraries.io/npm/lodash",
+   "class": "403",
+   "ok": true,
+   "seconds": 13.81,
+   "way": "Wayback Machine, copy of 20260112",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "Site | Docs | FP Guide | Contributing | Wiki | Code of Conduct | Governance | Twitter | Chat\n\nImportant\n\nAs announced on the OpenJS Foundation blog, Lodash has "
+  },
+  {
+   "url": "https://www.zeit.de/kultur/index",
+   "class": "403",
+   "ok": true,
+   "seconds": 3.34,
+   "way": "Wayback Machine, copy of 20260205",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "Zum Inhalt springen\n\nMenü\n\n# \n\nAbo testen\n\nFilmeSerienLiteraturMusikAktuelle Themen\n\nEva Illouz: Europa ist den USA überlegen\n\n### Eva Illouz: Europa ist den US"
+  },
+  {
+   "url": "https://www.fnac.com/livre-numerique.asp",
+   "class": "403",
+   "ok": false,
+   "seconds": 2.18,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "refused (403)",
+   "start": "Neighbouring pages of the same site:\n- [Abonnement ebook kobo+ by Fnac livre numérique | fnac](https://www.fnac.com/livre-numerique/s534603/Abonnement-Ebooks-Ko"
+  },
+  {
+   "url": "https://metropole.toulouse.fr/",
+   "class": "403",
+   "ok": true,
+   "seconds": 24.8,
+   "way": "Wayback Machine, copy of 20261117",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "#\n\nVous utilisez **un navigateur obsolète**. Merci de mettre à jour votre navigateur pour profiter pleinement du site.\n\nVous utilisez **un OS obsolète**. Merci "
+  },
+  {
+   "url": "https://www.mojeek.com/about/",
+   "class": "403",
+   "ok": true,
+   "seconds": 4.75,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "About Mojeek - building the world's alternative search engine\n\n# The alternative search engine that puts the people who use it first.\n\n \n\nThat's why we're on a "
+  },
+  {
+   "url": "https://www.roughtrade.com/",
+   "class": "403",
+   "ok": true,
+   "seconds": 18.34,
+   "way": "Wayback Machine, copy of 20261130",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "FREE SHIPPING ON UK ORDERS OVER £75\n\n4.3/5 ON TRUSTPILOT FROM OVER 3,500 REVIEWS | READ REVIEWS\n\nEASY RETURNS WITHIN 14 DAYS\n\nSAVE PRODUCTS FOR LATER WITH OUR W"
+  },
+  {
+   "url": "https://www.nytimes.com/section/arts/music",
+   "class": "403",
+   "ok": true,
+   "seconds": 30.59,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Music - Page 3 - The New York Times\n\n## Highlights\n\n1. Popcast\n\n### Lil Baby Still Has Ups and Downs, Even at the Top\n\nThe Atlanta superstar rapper is back with"
+  },
+  {
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-K",
+   "class": "403",
+   "ok": true,
+   "seconds": 8.17,
+   "way": "Wayback Machine, copy of 20260824",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "- SEC Home »\n- Company Search »\n- Current Page\n\nMailing Address\n         ONE APPLE PARK WAY\n         \nCUPERTINO CA 95014\n\nBusiness Address\n         ONE APPLE PA"
+  },
+  {
+   "url": "https://www.sec.gov/edgar/about",
+   "class": "403",
+   "ok": true,
+   "seconds": 16.0,
+   "way": "Wayback Machine, copy of 20240626",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "Skip to main content\n\nCompany Filings\n\nU.S. Securities and   \nExchange Commission\n\nq\n\n* About\n  + Careers\n  + Commissioners\n  + Contact\n  + Reports and Publicat"
+  },
+  {
+   "url": "https://www.bls.gov/cpi/",
+   "class": "403",
+   "ok": true,
+   "seconds": 8.35,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "C ... Bureau of Labor Statistics\n\n# CPI Home \n\nThe Consumer Price Index (CPI) is a measure of the average change over time in the prices paid by urban consumers"
+  },
+  {
+   "url": "https://www.congress.gov/bill/117th-congress/house-bill/3684",
+   "class": "403",
+   "ok": true,
+   "seconds": 31.9,
+   "way": "Wayback Machine, copy of 20261204",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# H.R.3684 - Infrastructure Investment and Jobs Act 117th Congress (2021-2022)\n\n| Sponsor: | Rep. DeFazio, Peter A. \\[D-OR-4\\] (Introduced 06/04/2021) | \n|---|-"
+  },
+  {
+   "url": "https://www.canada.ca/en.html",
+   "class": "403",
+   "ok": true,
+   "seconds": 3.44,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "## Language selection\n\n* Français\n  fr\n\n/\nGouvernement du Canada\n\n## Search\n\n---\n\n## Sign in\n\nSign inSign in\n\n# Canada.ca\n\nThe official website of the Governmen"
+  },
+  {
+   "url": "https://www.insee.fr/fr/statistiques/serie/001759970",
+   "class": "403",
+   "ok": true,
+   "seconds": 32.48,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "1. Accueil\n2. Statistiques et études\n3. Indices des prix à la consommation\n4. Indice des prix à la consommation - Base 2015 - Ensemble des ménages - France - En"
+  },
+  {
+   "url": "https://www.numbeo.com/cost-of-living/in/Toulouse",
+   "class": "403",
+   "ok": true,
+   "seconds": 1.32,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Summary of cost of living in Toulouse, France:\n\n- The estimated monthly costs for a family of four are £2,989.0 (€3,592.0), excluding rent (using our estimator)"
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=8863",
+   "class": "429",
+   "ok": true,
+   "seconds": 1.56,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "|  |  |  |  |\n| --- | --- | --- | --- |\n| |  |  |  | | --- | --- | --- | |  | **Hacker News**new | past | comments | ask | show | jobs | submit | login | |\n|\n| "
+  },
+  {
+   "url": "https://stackshare.io/react",
+   "class": "429",
+   "ok": true,
+   "seconds": 37.6,
+   "way": "Wayback Machine, copy of 20260117",
+   "kind": "copy",
+   "closed": "too many requests (429)",
+   "start": "Lots of people use React as the V in MVC. Since React makes no assumptions about the rest of your technology stack, it's easy to try it out on a small feature i"
+  },
+  {
+   "url": "https://observablehq.com/@d3/bar-chart",
+   "class": "429",
+   "ok": true,
+   "seconds": 4.32,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "too many requests (429)",
+   "start": "Bar Chart | D3 | Observable\n\nD3\n\nUnlisted\n\nMar 31, 2025\n\nchart = BarChart(alphabet, {\n\n x: d => d. letter,\n\n y: d => d. frequency,\n\n xDomain: d3. groupSort(alph"
+  },
+  {
+   "url": "https://venturebeat.com/ai/",
+   "class": "429",
+   "ok": true,
+   "seconds": 39.53,
+   "way": "Wayback Machine, copy of 20261010",
+   "kind": "copy",
+   "closed": "too many requests (429)",
+   "start": "Featured\n\nPartner Content\n\n## Enterprise AI's real risk isn't autonomous agents. It's the complexity between them.\n\nPresented by Gravitee\n\nRory Blundell, Gravit"
+  },
+  {
+   "url": "https://deepwiki.com/facebook/react",
+   "class": "429",
+   "ok": true,
+   "seconds": 43.04,
+   "way": "Wayback Machine, copy of 20260813",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Loading...\n\nMenu\n\nThe React repository is a comprehensive monorepo that hosts the core React library, its various renderers (such as React DOM and React Native)"
+  },
+  {
+   "url": "https://www.semanticscholar.org/paper/Attention-is-All-you-Need-Vaswani-Shazeer/204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+   "class": "429",
+   "ok": false,
+   "seconds": 88.73,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [[PDF] Attention is All you Need | Semantic Scholar](https://www.semanticscholar.org/reader/204e3073870fae3d05bcbc2f6a8e2"
+  },
+  {
+   "url": "https://api.github.com/repos/torvalds/linux",
+   "class": "429",
+   "ok": false,
+   "seconds": 0.49,
+   "way": "http, JSON",
+   "kind": "page",
+   "closed": "",
+   "start": "{\"id\":2325298,\"node_id\":\"MDEwOlJlcG9zaXRvcnkyMzI1Mjk4\",\"name\":\"linux\",\"full_name\":\"torvalds/linux\",\"private\":false,\"owner\":{\"login\":\"torvalds\",\"id\":1024025,\"nod"
+  },
+  {
+   "url": "https://musicbrainz.org/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11",
+   "class": "429",
+   "ok": true,
+   "seconds": 6.61,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "* Log in\n* Create account\n\n* About us ▾\n  + About MusicBrainz\n  + Sponsors\n  + Team\n  + Shop\n  + Contact us\n  + Data licenses\n  + Social contract\n  + Code of Co"
+  },
+  {
+   "url": "https://export.arxiv.org/abs/1706.03762",
+   "class": "429",
+   "ok": false,
+   "seconds": 0.77,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Computer Science > Computation and Language\n\n\\[Submitted on 12 Jun 2017 (v1), last revised 2 Aug 2023 (this version, v7)\\]\n\n# Title:Attention Is All You Need\n"
+  },
+  {
+   "url": "https://pares.cultura.gob.es/inicio.html",
+   "class": "429",
+   "ok": true,
+   "seconds": 9.97,
+   "way": "Wayback Machine, copy of 20261013",
+   "kind": "copy",
+   "closed": "too many requests (429)",
+   "start": "- **Novedades**\n\n02/10/2026\n\t\t\t\t\t\tNovedades\n\t\t\t\nPublicación en PARES de documentación relativa a la Bailía de Cardona\n\nEl Archivo de la Corona de Aragón publica"
+  },
+  {
+   "url": "https://quotes.toscrape.com/js/page/2/",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.76,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "“This life is what you make it. No matter what, you're going to mess up sometimes, it's a universal truth. But the good part is you get to decide how you're goi"
+  },
+  {
+   "url": "https://quotes.toscrape.com/js-delayed/page/2/",
+   "class": "script",
+   "ok": true,
+   "seconds": 32.7,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "“This life is what you make it. No matter what, you're going to mess up sometimes, it's a universal truth. But the good part is you get to decide how you're goi"
+  },
+  {
+   "url": "https://www.scrapethissite.com/pages/ajax-javascript/",
+   "class": "script",
+   "ok": true,
+   "seconds": 39.41,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Click through a bunch of great films. Learn how content is added to the page asynchronously with Javascript and how you can scrape it. Look for ways that you ca"
+  },
+  {
+   "url": "https://webscraper.io/test-sites/e-commerce/scroll/computers/laptops",
+   "class": "script",
+   "ok": false,
+   "seconds": 0.64,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Web Scraper Cloud\nreplaces your complex scraping stack.\n-\nTry it free for 7 days\nCloud login\nWeb Scraper Cloud\nExtension\nPricing\nMarketplace\nSolutions\nE-commerc"
+  },
+  {
+   "url": "https://react.dev/reference/react/useEffect",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.65,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# useEffect\n\n`useEffect` is a React Hook that lets you synchronize a component with an external system.\n\n`useEffect(setup, dependencies?)`\n## Reference\n\n### `us"
+  },
+  {
+   "url": "https://angular.dev/guide/signals",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.32,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "**TIP:** Check out Angular's Essentials before diving into this comprehensive guide.\n\n## What are signals?\n\nA **signal** is a wrapper around a value that notifi"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=org.videolan.vlc",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.99,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "- Se connecter avec Google\n- *play\\_apps*Bibliothèque et appareils\n- *payment*Paiements et abonnements\n- *reviews*Mon activité Play\n- *redeem*Offres\n- *redeem*C"
+  },
+  {
+   "url": "https://apps.apple.com/us/app/signal-private-messenger/id874139669",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.51,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Signal - Private Messenger\n\nSay “hello” to privacy.\n\nFree · In‑App Purchases\n\nShare\n\n* 1.1M Ratings\n\n  4.7\n* Age Rating\n\n  13+\n\n  Years\n* Chart\n\n  #14\n\n  Soci"
+  },
+  {
+   "url": "https://www.openstreetmap.org/node/240109189",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.35,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Chargement en cours…\n\n## Nœud : Berlin (240109189)\n\n#### Version #185\n\nCentre moved to a very specific landmark - old Prussian zero milestone which previously m"
+  },
+  {
+   "url": "https://codepen.io/trending",
+   "class": "script",
+   "ok": true,
+   "seconds": 20.5,
+   "way": "Wayback Machine, copy of 20261215",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "{\"\\_\\_browser\":{\"country\":\"US\",\"device\":\"unknown\\_device\",\"mobile\":false,\"name\":\"unknown browser\",\"platform\":\"unknown\\_platform\",\"version\":\"0\"},\"\\_\\_constants\":"
+  },
+  {
+   "url": "https://www.figma.com/community",
+   "class": "script",
+   "ok": true,
+   "seconds": 14.7,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip to content\n\nBrowse\n\nLog inSign up\n\n# Discover community-made libraries , plugins , icon sets , and more\n\nThere’s a skill for that\n\nSkills are reusable inst"
+  },
+  {
+   "url": "https://excalidraw.com/",
+   "class": "script",
+   "ok": true,
+   "seconds": 24.78,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "You need to enable JavaScript to run this app.\nExcalidraw\nVos dessins sont enregistrés dans le stockage de votre navigateur.\nLe stockage du navigateur peut être"
+  },
+  {
+   "url": "https://www.youtube.com/@NASA/videos",
+   "class": "script",
+   "ok": true,
+   "seconds": 44.54,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "# \n\n#\n\nRetour\n\nIgnorer les liens de navigation\n\nRechercher\n\nEffectuer une recherche vocale\n\nSe connecter\n\nAccueil\n\nAccueil\n\nShorts\n\nShorts\n\nAbonnements\n\nAbonnem"
+  },
+  {
+   "url": "https://huggingface.co/datasets",
+   "class": "script",
+   "ok": true,
+   "seconds": 38.71,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Datasets compatible with the Datasets library – Hugging Face\n\n# Datasets\n\n#### nohurry/Opus-4.6-Reasoning-3000x-filtered\n\n Viewer • Updated Feb 10 • 2.33k • 4.8"
+  },
+  {
+   "url": "https://www.kaggle.com/datasets/uciml/iris",
+   "class": "script",
+   "ok": true,
+   "seconds": 12.14,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Kaggle uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic.\n\nLearn more\n\nOK, Got it.\n\nUCI Machine Learning and 1 "
+  },
+  {
+   "url": "https://www.deezer.com/fr/artist/27",
+   "class": "script",
+   "ok": true,
+   "seconds": 14.53,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "(P) 2013 Daft Life Limited under exclusive license to Columbia Records, a Division of Sony Music Entertainment\n\n## Random Access Memories\n\n17/05/2013\n\nNe cours "
+  },
+  {
+   "url": "https://music.apple.com/us/album/discovery/697194953",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.31,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Discovery\n\nDaft Punk\n\nDance · 2001\n\n**100 Best Albums** There’s a video that Daft Punk made to promote 2001’s *Discovery* in which the French duo, wearing the"
+  },
+  {
+   "url": "https://tidal.com/browse/artist/8847",
+   "class": "script",
+   "ok": true,
+   "seconds": 34.84,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Aller au contenuRaccourcis clavier\n\nAccueilFil d'actualitéExplorer\n\nCollection\n\nMixes & RadioPlaylistsAlbumsTitresVidéosProfilsEnregistrer pour plus tard\n\nUploa"
+  },
+  {
+   "url": "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.72,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "One More Time\n\nDaft Punk\n\nAerodynamic\n\nDaft Punk\n\nDigital Love\n\nDaft Punk\n\nHarder, Better, Faster, Stronger\n\nDaft Punk\n\nCrescendolls\n\nDaft Punk\n\nNightvision\n\nDa"
+  },
+  {
+   "url": "https://www.arte.tv/fr/videos/",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.93,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "* Guide TV\n* Direct\n* ARTE Concert\n\nAfficher la recherche\n\nAfficher la recherche\n\nMon compte\n\nARTE en 7 languesFR\n\n* Français (FR)\n* Deutsch (DE)\n* English (EN)"
+  },
+  {
+   "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
+   "class": "image",
+   "ok": true,
+   "seconds": 2.58,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "This eBook is for the use of anyone anywhere in the United States and\nmost other parts of the world at no cost and with almost no restrictions\nwhatsoever. You m"
+  },
+  {
+   "url": "https://xkcd.com/1053/",
+   "class": "image",
+   "ok": true,
+   "seconds": 0.76,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Ten Thousand\n\nPermanent link to this comic:\n\nhttps://xkcd.com/1053/\nImage URL (for hotlinking/embedding):\n\nhttps://imgs.xkcd.com/comics/ten\\_thousand.png\nI try "
+  },
+  {
+   "url": "https://gallica.bnf.fr/ark:/12148/bpt6k5401328r",
+   "class": "image",
+   "ok": false,
+   "seconds": 87.82,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [Advanced search | Gallica](https://gallica.bnf.fr/services/engine/search/advancedSearch/) ## CATALOG AND TEXT This block"
+  },
+  {
+   "url": "https://archive.org/details/texts",
+   "class": "image",
+   "ok": true,
+   "seconds": 36.85,
+   "way": "http + public API",
+   "kind": "page",
+   "closed": "",
+   "start": "Javascript is required for this site. Consider enabling Javascript or upgrading to a modern browser.\n\n- alternate_locations:\n  - servers:\n    - 0:\n      - serve"
+  },
+  {
+   "url": "https://www.metmuseum.org/art/collection/search/45434",
+   "class": "image",
+   "ok": true,
+   "seconds": 0.68,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- objectID: 45434\n- isHighlight: False\n- accessionNumber: JP1847\n- accessionYear: 1929\n- isPublicDomain: True\n- primaryImage: https://images.metmuseum.org/CRDIm"
+  },
+  {
+   "url": "https://www.rijksmuseum.nl/en/collection/SK-C-5",
+   "class": "image",
+   "ok": true,
+   "seconds": 2.5,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "The Night Watch\n\nDownload image\n\n# The Night Watch Militia Company of District II under the Command of Captain Frans Banninck Cocq\n\nRembrandt van Rijn, 1642\n\nRe"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+   "class": "image",
+   "ok": true,
+   "seconds": 0.77,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# File:Tsunami by hokusai 19th century.jpg\n\n## Captions\n\n## Summary\n\n\\[edit\\]\n| Katsushika Hokusai: The Great Wave off Kanagawa |  |  | \n|---|---|---|\n| Artist "
+  },
+  {
+   "url": "https://www.instagram.com/nasa/",
+   "class": "login",
+   "ok": true,
+   "seconds": 20.38,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "too many requests (429)",
+   "start": "[](https://instagram.com/)\n\n[Log In](https://instagram.com/accounts/login/?next=%2Fnasa%2F&source=desktop_nav)\n\n[Sign Up](https://instagram.com/accounts/emailsi"
+  },
+  {
+   "url": "https://www.instagram.com/tatemodern/",
+   "class": "login",
+   "ok": false,
+   "seconds": 67.25,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "too many requests (429)",
+   "start": "Neighbouring pages of the same site:\n- [Aubrey Tate | Graphic Designer & Artist (@tatemademodern) • Instagram photos and videos](https://www.instagram.com/tatem"
+  },
+  {
+   "url": "https://www.facebook.com/NASA/",
+   "class": "login",
+   "ok": true,
+   "seconds": 12.79,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "# NASA - National Aeronautics and Space Administration\n\n**28M** followers • **52** following\n\nPosts\n\nAbout\n\nPhotos\n\nMore\n\nPosts\n\nAbout\n\nPhotos\n\nMore\n\nNASA - Nat"
+  },
+  {
+   "url": "https://www.facebook.com/arte.tv/",
+   "class": "login",
+   "ok": true,
+   "seconds": 9.67,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Log In\nLog In\nForgot Account?\nARTE\n5.2M\nfollowers\nPosts\nAbout\nReels\nPhotos\nMore\nPosts\nAbout\nReels\nPhotos\nMore\nARTE\nIntro\nDes repères clairs et de la culture pou"
+  },
+  {
+   "url": "https://www.threads.net/@nasa",
+   "class": "login",
+   "ok": true,
+   "seconds": 2.26,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "We're going to Saturn's moon Titan. Coming with us?\n\nSign up by Jan. 15 to send your name on a chip aboard our Dragonfly rotorcraft, and get your own boarding p"
+  },
+  {
+   "url": "https://www.threads.net/@zuck",
+   "class": "login",
+   "ok": true,
+   "seconds": 3.09,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Accueil\n\nNouveau thread\n\nRechercher\n\nMessages\n\nActivité\n\nProfil\n\nStatistiques\n\nSe connecter\n\nPlus\n\n# zuck\n\n# Mark Zuckerberg\n\nzuck\n\nMostly superintelligence and"
+  },
+  {
+   "url": "https://www.tiktok.com/@nasa",
+   "class": "login",
+   "ok": true,
+   "seconds": 9.94,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip to content feed\n\n**TikTok**\n\nLog in\n\n**TikTok**\n\nSearch\n\nFor You\n\nShop\n\nExplore\n\nFollowing\n\nDrama\n\nWatch\n\nBrowse\n\nLIVE\n\nUpload\n\nProfile\n\nMore\n\nLog in\n\n####"
+  },
+  {
+   "url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+   "class": "login",
+   "ok": true,
+   "seconds": 44.97,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "**TikTok**\n\nSe connecter\n\n**TikTok**\n\nRechercher\n\nPour toi\n\nBoutique\n\nExplorer\n\nSuivis\n\nMini-drama\n\nRegarder\n\nParcourir\n\nLIVE\n\nImporter\n\nProfil\n\nPlus\n\nSe connec"
+  },
+  {
+   "url": "https://x.com/NASA",
+   "class": "login",
+   "ok": true,
+   "seconds": 42.02,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# NASA @NASA\n\nMaking the seemingly impossible, possible. ✨\n\nPale Blue Dot\n\n[nasa.gov](https://t.co/9NkQJKAnuU)\n\nBorn October 1, 1958\n\n[Joined December 2007](htt"
+  },
+  {
+   "url": "https://x.com/jack/status/20",
+   "class": "login",
+   "ok": true,
+   "seconds": 38.01,
+   "way": "public API",
+   "kind": "record",
+   "closed": "refused (403)",
+   "start": "- url: https://x.com/jack/status/20\n- author_name: jack\n- author_url: https://x.com/jack\n- html: just setting up my twttr — jack (@jack) March 21, 2006\n- width:"
+  },
+  {
+   "url": "https://www.linkedin.com/company/spotify",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.99,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Passer au contenu principal\n\n# Spotify\n\n## Musiciens\n\n### Stockholm, Stockholm County 4 850 030 abonnés\n\n#### Passionate music fans. Innovative tech pros. Perfe"
+  },
+  {
+   "url": "https://www.linkedin.com/in/williamhgates",
+   "class": "login",
+   "ok": true,
+   "seconds": 2.94,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Passer au contenu principal\n\n## Identifiez-vous pour voir le profil complet de Bill\n\nS’identifier avec un e-mail\n\nou\n\nNouveau sur LinkedIn ? Inscrivez-vous main"
+  },
+  {
+   "url": "https://www.pinterest.com/pinterest/",
+   "class": "login",
+   "ok": true,
+   "seconds": 3.36,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Profil de Pinterest (pinterest) | Pinterest\n\nAller directement au contenu\n\nExplorer\n\nLorsque les résultats de saisie automatique sont disponibles, utilisez les "
+  },
+  {
+   "url": "https://www.pinterest.fr/ideas/",
+   "class": "login",
+   "ok": false,
+   "seconds": 2.62,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Aller directement au contenu\nExplorer\nLorsque les résultats de saisie automatique sont disponibles, utilisez les flèches Haut et Bas pour parcourir et la touche"
+  },
+  {
+   "url": "https://www.quora.com/What-is-the-meaning-of-life",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.68,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "· [11y](https://quora.com/What-is-the-meaning-of-life/answer/Ryan-Chew-1?no_redirect=1)\n\nThis. Everything I do, I do it for them. My purpose is to clothe them, "
+  },
+  {
+   "url": "https://www.quora.com/topic/Philosophy",
+   "class": "login",
+   "ok": true,
+   "seconds": 4.23,
+   "way": "record of the same identifier, Wikidata Q5891",
+   "kind": "record",
+   "closed": "human check",
+   "start": "discipline intellectuelle de réflexion et de questionnement sur le monde, la connaissance et l'existence humaine\n- nature de l’élément: discipline académique, p"
+  },
+  {
+   "url": "https://bsky.app/profile/nytimes.com",
+   "class": "login",
+   "ok": true,
+   "seconds": 31.05,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "S’abonner\n\nThe New York Times\n\n@nytimes.com\n\n1,3 M abonné·e·s124 abonnements\n\n46,8 k posts\n\nWe seek the truth and help people understand the world. Not a subscr"
+  },
+  {
+   "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "class": "login",
+   "ok": true,
+   "seconds": 32.36,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Post\n\n👋  Bluesky is an open social network that gives creators independence from platforms, developers the freedom to build, and users a choice in their experie"
+  },
+  {
+   "url": "https://mastodon.social/@Gargron",
+   "class": "login",
+   "ok": true,
+   "seconds": 36.09,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Accéder au contenu principalRaccourci 2\n\nRetour\n\n# Eugen Rochko\n\n# Eugen Rochko\n\n@Gargron@mastodon.social\n\nSuivrePlus d'options de compte\n\n* Abonné·e·s382K\n* Ab"
+  },
+  {
+   "url": "https://mastodon.social/@Mastodon",
+   "class": "login",
+   "ok": true,
+   "seconds": 7.0,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip to main contentHotkey 2\n\nBack\n\n# Mastodon\n\n# Mastodon\n\n@Mastodon@mastodon.social\n\nFollowMore account options\n\n* Followers882K\n* Following51\n* Posts**575**\n"
+  },
+  {
+   "url": "https://t.me/s/telegram",
+   "class": "login",
+   "ok": true,
+   "seconds": 1.31,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Telegram News\n\n*✔*\n\n@telegram\n\n8.87M subscribers\n\n16 photos\n\n228 videos\n\n378 links\n\nThe official Telegram on Telegram. Much recursion. Very Telegram. Wow.\n\nDown"
+  },
+  {
+   "url": "https://t.me/durov",
+   "class": "login",
+   "ok": true,
+   "seconds": 38.9,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Download\nPavel Durov\n✔\n9 581 229 subscribers\nFounder/CEO/Owner of Telegram.\nFounder of TON/Gram.\nHalf-part troll.\nView in Telegram\nPreview channel\nIf you have\nT"
+  },
+  {
+   "url": "https://discord.com/invite/python",
+   "class": "login",
+   "ok": true,
+   "seconds": 29.71,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Discord\n\nYou've been invited to join\n\n# Python\n\n35,627 Online 428,708 Members\n\nWhat should everyone call you?\n\nThis is how others see you. You can use special c"
+  },
+  {
+   "url": "https://discord.com/invite/reactiflux",
+   "class": "login",
+   "ok": false,
+   "seconds": 41.18,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Discord\n\n,\n\n,\n\nReactions\n\nOfficial message\n\nclick to open image dialog\n\nDiscord\n,\n,\nReactions\nOfficial message\nclick to open image dialog\n\n---"
+  },
+  {
+   "url": "https://www.reddit.com/r/Python/",
+   "class": "login",
+   "ok": false,
+   "seconds": 73.59,
+   "way": "",
+   "kind": "",
+   "closed": "refused (403)",
+   "start": ""
+  },
+  {
+   "url": "https://www.reddit.com/r/illbient/",
+   "class": "login",
+   "ok": true,
+   "seconds": 23.68,
+   "way": "Wayback Machine, copy of 20250626",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "Skip to main content\n\n# r/Illbient\n\nmembers\n\nonline\n\nCreate Post\n\nFeed\n\nAbout\n\nBest\n\nOpen sort options\n\n- Best\n- Hot\n- New\n- Top\n- Rising\n\nChange post view\n\n- C"
+  },
+  {
+   "url": "https://www.reddit.com/r/AskReddit/comments/1lbyjj/",
+   "class": "login",
+   "ok": false,
+   "seconds": 54.31,
+   "way": "",
+   "kind": "",
+   "closed": "refused (403)",
+   "start": ""
+  },
+  {
+   "url": "https://old.reddit.com/r/idm/",
+   "class": "login",
+   "ok": true,
+   "seconds": 21.67,
+   "way": "Wayback Machine, copy of 20260521",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "jump to content\n\nmy subreddits\n\nedit subscriptions\n\n* popular\n* -all\n* -users\n\n | \n\n* AskReddit\n* -pics\n* -funny\n* -movies\n* -gaming\n* -worldnews\n* -news\n* -tod"
+  },
+  {
+   "url": "https://www.glassdoor.com/Overview/Working-at-Spotify-EI_IE408251.11,18.htm",
+   "class": "login",
+   "ok": false,
+   "seconds": 88.63,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "human check",
+   "start": "Neighbouring pages of the same site:\n- [Spotify Reviews (1,821): Pros & Cons of Working At Spotify | Glassdoor](https://www.glassdoor.com/Reviews/Spotify-Review"
+  },
+  {
+   "url": "https://www.nature.com/articles/171737a0",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 19.66,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of cont"
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.1225829",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 24.51,
+   "way": "Wayback Machine, copy of 20250809",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity\n\n## Ditching Invading DNA\n\n**Jinek*et al.***(p. 816, published online 28 June; "
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0092867413012270",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 35.89,
+   "way": "Wayback Machine, copy of 20250103",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "# Super-Enhancers in the Control of Cell Identity and Disease\n\nAuthor links open overlay panelDenes Hnisz <sup>1</sup> <sup>3</sup>, Brian J. Abraham <sup>1</su"
+  },
+  {
+   "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 19.67,
+   "way": "Wayback Machine, copy of 20261222",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Skip to Main Content\n\nAll JournalsPhysics Magazine\n\nArticle Lookup\n\nSign in\n\nArticle Lookup\n\nSign in\n\nSign in\n\nAll JournalsPhysics Magazine\n\n* Highlights\n* Rece"
+  },
+  {
+   "url": "https://dl.acm.org/doi/10.1145/3065386",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 22.67,
+   "way": "Wayback Machine, copy of 20250527",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "We trained a large, deep convolutional neural network to classify the 1.2 million high-resolution images in the ImageNet LSVRC-2010 contest into the 1000 differ"
+  },
+  {
+   "url": "https://ieeexplore.ieee.org/document/7780459",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 24.26,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Deep Residual Learning for Image Recognition\n\nPublisher: IEEE\n\nKaiming He; Xiangyu Zhang; Shaoqing Ren; Jian Sun\n\n## Abstract:\n\nDeeper neural networks are mor"
+  },
+  {
+   "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.200300610",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 31.83,
+   "way": "Wayback Machine, copy of 20250616",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Functional Porous Coordination Polymers\n\nSusumu Kitagawa Prof. Dr.\n\nDepartment of Synthetic Chemistry and Biological Chemistry, Graduate School of Engineering"
+  },
+  {
+   "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(20)30183-5/fulltext",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 21.97,
+   "way": "Wayback Machine, copy of 20260111",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China\n\naJin Yin-tan Hospital, Wuhan, China\n\nbDepartment of Pulmonary and Critical"
+  },
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.1118373109",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 32.78,
+   "way": "Wayback Machine, copy of 20260904",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Searching:\n\nAnywhere\n\nAnywhereCitationPNAS NexusProceedings of the National Academy of Sciences\n\nAdvanced Search\nSearch\n\nSUGGESTED SEARCHES:\n\nCovid-19\nArtificia"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/BF00344251",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 14.81,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of cont"
+  },
+  {
+   "url": "https://www.cell.com/fulltext/S0092-8674(11)00127-9",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 34.76,
+   "way": "Wayback Machine, copy of 20250731",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Skip to Main Content\nSkip to Main Menu\n\n## Login to your account\n\nDon’t have an account?\n\nCreate a Free Account\n\nIf you don't remember your password, you can re"
+  },
+  {
+   "url": "https://www.mediapart.fr/journal/france",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 1.8,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "* Contenu principal\n* Recherche\n* Pied de page\n\n* Français\n* English\n* Español\n\nVendredi 1 janvier\n\nÉdition du matin\n\nMediapart\n\n* Nous contacter\n* Se connecter"
+  },
+  {
+   "url": "https://www.lemonde.fr/idees/",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 11.33,
+   "way": "Wayback Machine, copy of 20261223",
+   "kind": "copy",
+   "closed": "payment",
+   "start": "Débats Éditoriaux Chroniques Analyses Tribunes Enquêtes idées Entretiens idées Un mot dans l’air Dessins Tribune Article réservé à nos abonnés « Avec le chèque "
+  },
+  {
+   "url": "https://www.ft.com/",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 22.83,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Home - Financial Times\n\n# Financial Times Home\n\nTrump tariffs\n\nTrump to hit Canadian cars with 35% tariff in escalation of trade war\n\nUS president’s decision dr"
+  },
+  {
+   "url": "https://www.wsj.com/",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 30.73,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "The Wall Street Journal - Breaking News, Business, Financial & Economic News, World News and Video\n\n## Top Stories\n\nThe Bar for American Military Intervention H"
+  },
+  {
+   "url": "https://www.economist.com/",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 23.11,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "The Economist | Go beyond breaking news\n\nCatch up on global daily news\n\n## Featured Story\n\n### An “AI Chernobyl” looks horrifyingly plausible\n\nGovernments are d"
+  },
+  {
+   "url": "http://www.geocities.com/SunsetStrip/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 2.11,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "I watched nearly 500 movies in 2026. These were the 10 best and 5 worst. Yahoo Entertainment 629 2of 18\n\nChristian McCaffrey undergoes tests for kidney issue wi"
+  },
+  {
+   "url": "https://www.google.com/reader/about/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 7.35,
+   "way": "Wayback Machine, copy of 20210503",
+   "kind": "copy",
+   "closed": "",
+   "start": "## Thank you for stopping by.\n\nGoogle Reader has been discontinued. We want to thank all our loyal fans. We understand you may not agree with this decision, but"
+  },
+  {
+   "url": "https://plus.google.com/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 1.72,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "April 12, 2023\n\n# New community features for Google Chat and an update on Currents\n\n**Note:**This blog post outlines upcoming changes to Google Currents for Wor"
+  },
+  {
+   "url": "https://www.myspace.com/portishead",
+   "class": "gone",
+   "ok": false,
+   "seconds": 1.72,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Username\n**?**\nThis is your profile URL. Pick one that's 25 characters or less and includes a letter. You can throw in numbers, dots and dashes, too.\n\nPassword\n"
+  },
+  {
+   "url": "https://www.vice.com/en/topic/noisey",
+   "class": "gone",
+   "ok": true,
+   "seconds": 2.53,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Back to homepage\n\n# Subscribe to VICE\n\nGet unlimited access to everything VICE has to offer.\n\nSkip to content\n\n+ English \n\nClose \n\n## VICE Editions\n\n* English\n*"
+  },
+  {
+   "url": "http://www.wordsound.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 44.34,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "http://www.suck.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 36.95,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Le domaine suck.com est en vente. Pour l'acheter, appelez Afternic.com au +1 781-373-6847 ou au 855-201-2286. Pour plus d'informations, cliquez ici.\n\nSUCK.COM\n\n"
+  },
+  {
+   "url": "http://www.altavista.com/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 1.32,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Home\nToday's news\nUS\nPolitics\nWorld\nWeather\nClimate change\nScience\nOriginals\nNewsletters\nGames\nLife\nHealth\nParenting\nHoroscopes\nShopping\nFood\nTravel\nAutos\nGift "
+  },
+  {
+   "url": "https://www.last.fm/group/Illbient",
+   "class": "gone",
+   "ok": false,
+   "seconds": 13.65,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "# 404 - Page Not Found\n\nWhoops! Sorry, but this page doesn't exist.\n\nWhy not use the links above or search to find what you're looking for?\nAlternatively, you c"
+  },
+  {
+   "url": "https://www.residentadvisor.net/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 33.01,
+   "way": "Wayback Machine, copy of 20210104",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "- # News\n    - Sat, 18:55 # Miami's Club Space is behind a new open-air venue called Space Park Founders claim the area can safely accommodate 1,500 people.\n   "
+  },
+  {
+   "url": "https://arxiv.org/pdf/1512.03385",
+   "class": "format",
+   "ok": true,
+   "seconds": 3.68,
+   "way": "http, PDF",
+   "kind": "page",
+   "closed": "",
+   "start": "Deep Residual Learning for Image Recognition\nKaiming He Xiangyu Zhang Shaoqing Ren Jian Sun\nMicrosoft Research\n{kahe, v-xiangz, v-shren, jiansun}@microsoft.com\n"
+  },
+  {
+   "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+   "class": "format",
+   "ok": false,
+   "seconds": 0.63,
+   "way": "http, PDF",
+   "kind": "page",
+   "closed": "",
+   "start": "Dummy PDF file"
+  },
+  {
+   "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+   "class": "format",
+   "ok": true,
+   "seconds": 2.38,
+   "way": "http, PDF",
+   "kind": "page",
+   "closed": "",
+   "start": "Form  W-4\n2027\nEmployee’s Withholding Certificate\nDepartment of the Treasury  \nInternal Revenue Service \nComplete Form W-4 so that your employer can withhold th"
+  },
+  {
+   "url": "https://people.sc.fsu.edu/~jburkardt/data/csv/airtravel.csv",
+   "class": "format",
+   "ok": true,
+   "seconds": 8.86,
+   "way": "Wayback Machine, copy of 20261206",
+   "kind": "copy",
+   "closed": "",
+   "start": "\"Month\", \"1958\", \"1959\", \"1960\" \"JAN\", 340, 360, 417 \"FEB\", 318, 342, 391 \"MAR\", 362, 406, 419 \"APR\", 348, 396, 461 \"MAY\", 363, 420, 472 \"JUN\", 435, 472, 535 \"J"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv",
+   "class": "format",
+   "ok": true,
+   "seconds": 0.92,
+   "way": "http, text",
+   "kind": "page",
+   "closed": "",
+   "start": "FIFA,Dial,ISO3166-1-Alpha-3,MARC,is_independent,ISO3166-1-numeric,GAUL,FIPS,WMO,ISO3166-1-Alpha-2,ITU,IOC,DS,UNTERM Spanish Formal,Global Code,Intermediate Regi"
+  },
+  {
+   "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+   "class": "format",
+   "ok": true,
+   "seconds": 2.4,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Description\n\n> **Attention** : depuis la fin du mois de mai, l'alimentation des données Sirene sur datagouv se fait directement par l'Insee. Les URL stables des"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "class": "format",
+   "ok": true,
+   "seconds": 47.57,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "# Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)\n\n1 852 164 075 vues\n\n24 oct. 2009\n\n19 M\n\nTélécharger\n\n# Rick Astley - Billetterie\n\nSelon "
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+   "class": "format",
+   "ok": false,
+   "seconds": 38.39,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "# \n\n#\n\nRetour\n\nIgnorer les liens de navigation\n\nRechercher\n\nEffectuer une recherche vocale\n\nSe connecter\n\nMais, c'est quoi un réseau de neurones ? | Chapitre 1,"
+  },
+  {
+   "url": "https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity",
+   "class": "format",
+   "ok": true,
+   "seconds": 1.3,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip to main content\n\nIdeas change everything\n\n# Do schools kill creativity?\n\n80,936,732 plays|\n\nSir Ken Robinson |\n\nTED2006\n\n• February 2006\n\nShare\n\nSave\n\nLike"
+  },
+  {
+   "url": "https://podcasts.apple.com/us/podcast/serial/id917918570",
+   "class": "format",
+   "ok": true,
+   "seconds": 1.98,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Serial\n\nSerial\n\nSerial\n\n* 4.5 (75K)\n* News\n* Monthly\n\nOur newest podcast, “The Last 12 Weeks” is out now. Search for it wherever you get your podcasts.\nSerial"
+  },
+  {
+   "url": "https://feeds.npr.org/510289/podcast.xml",
+   "class": "format",
+   "ok": true,
+   "seconds": 1.55,
+   "way": "http, feed",
+   "kind": "page",
+   "closed": "",
+   "start": "- Wed, 30 Dec 2026 08:01:00 +0000 The Rest of the Story, 2026 https://www.npr.org/2026/12/30/nx-s1-6095514/dan-ariely-epstein-ken-jouppi-supreme-court-helium-sh"
+  },
+  {
+   "url": "https://www.wikidata.org/wiki/Q42",
+   "class": "format",
+   "ok": true,
+   "seconds": 6.65,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Jump to content\n\nSearch\n\n# Douglas Adams (Q42)\n\nFrom Wikidata\n\nBritish science fiction writer and humorist\n\n| Language | Label | Description | Also known as |\n|"
+  },
+  {
+   "url": "https://dbpedia.org/page/Gilles_Deleuze",
+   "class": "format",
+   "ok": true,
+   "seconds": 4.25,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# **About:** Gilles Deleuze\n\nAn Entity of Type: animal, \nfrom Named Graph: http://dbpedia.org, \nwithin Data Space: dbpedia.org\n\nPhilosophe français du XXe s.\n\n|"
+  },
+  {
+   "url": "https://data.bnf.fr/fr/11899530/gilles_deleuze/",
+   "class": "format",
+   "ok": false,
+   "seconds": 50.44,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Panneau de gestion des cookies\n\nPanneau de gestion des cookies                  En autorisant ces services tiers, vous acceptez le dépôt et la lecture de cookie"
+  },
+  {
+   "url": "https://www.worldcat.org/",
+   "class": "format",
+   "ok": true,
+   "seconds": 2.45,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Cherchez des ouvrages dans les bibliothèques près de chez vous\n\n## 2026 National Book Awards (Finalists)\n\n### Shook\n\nJulian Randall\n\n### The fight of our live"
+  },
+  {
+   "url": "https://news.google.com/search?q=korhogo",
+   "class": "google",
+   "ok": true,
+   "seconds": 110.81,
+   "way": "the pages of google.com on this question, open engines",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "- [Mairie De KORHOGO](https://www.google.com/maps/place?q=place_id:ChIJdUUKEHfJtQ8RDX32DggV6CA) Mairie De KORHOGO Name: Mairie De KORHOGO Category: City governm"
+  },
+  {
+   "url": "https://trends.google.com/trending?geo=FR",
+   "class": "google",
+   "ok": true,
+   "seconds": 3.34,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Tendances actuelles – Google Trends\n\n## Lieu tendance\n\n*search*\n\n  - ## Début de la tendance\n  - 4 dernières heures\n  - Dernières 24 heures\n  - Dernières 48 h"
+  },
+  {
+   "url": "https://books.google.com/books?id=zyTCAlFPjgYC",
+   "class": "google",
+   "ok": true,
+   "seconds": 0.79,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "| The Google Story (2018 Updated Edition): Inside the Hottest Business, Media, and Technology Success of Our Time Random House Publishing Group, 15 nov. 2005 - "
+  },
+  {
+   "url": "https://scholar.google.com/scholar?q=anti-oedipus+deleuze",
+   "class": "google",
+   "ok": true,
+   "seconds": 34.68,
+   "way": "public index, Parallel",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "### [BOOK] [B] [EPZ **Deleuze** and **Guattari's** ' **Anti** \\- **Oedipus** ': A reader's guide](https://books.google.com/books?hl=en&lr=&id=yoXUAwAAQBAJ&oi=fn"
+  },
+  {
+   "url": "https://www.google.com/search?q=illbient",
+   "class": "google",
+   "ok": false,
+   "seconds": 107.94,
+   "way": "the pages of google.com on this question, open engines",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "- [\"Illbient\" - Google Scholar](https://scholar.google.com/scholar?q=%22Illbient%22) \"Illbient\" - Google Scholar Loading... The system can't perform the operati"
+  },
+  {
+   "url": "https://www.youtube.com/@3blue1brown",
+   "class": "google",
+   "ok": true,
+   "seconds": 47.31,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "# \n\n#\n\nRetour\n\nIgnorer les liens de navigation\n\nRechercher\n\nEffectuer une recherche vocale\n\nSe connecter\n\nAccueil\n\nAccueil\n\nShorts\n\nShorts\n\nAbonnements\n\nAbonnem"
+  },
+  {
+   "url": "https://www.youtube.com/results?search_query=illbient",
+   "class": "google",
+   "ok": true,
+   "seconds": 34.11,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "# \n\n#\n\nRetour\n\nIgnorer les liens de navigation\n\nRechercher\n\nEffectuer une recherche vocale\n\nSe connecter\n\nTout\n\nShorts\n\nNon regardées\n\nVidéos\n\nMises en ligne ré"
+  },
+  {
+   "url": "https://www.bing.com/search?q=illbient+dj+olive",
+   "class": "google",
+   "ok": false,
+   "seconds": 35.89,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "1. # Aucun résultat pour**illbient dj olive**\n   - Vérifiez l’orthographe ou essayez d’autres mots clés\n\nPasser au contenu\n\nCommentaires sur l’accessibilité\n\nLe"
+  },
+  {
+   "url": "https://duckduckgo.com/?q=illbient+dj+olive",
+   "class": "google",
+   "ok": false,
+   "seconds": 14.97,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "DuckDuckGo\n\nOpen menu\n\n## Sorry, we ran into an error displaying these results. Click here to try again.\n\n1. ## Illbient\n\n   Music genre\n\n   ### About\n\n   I… Re"
+  },
+  {
+   "url": "https://search.brave.com/search?q=illbient+dj+olive",
+   "class": "google",
+   "ok": true,
+   "seconds": 2.23,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "DJ Olive\n\nAmerican DJ\n\nAlbumsSongsNewsBooks\n\nGregor Asch' (born ca. 1961), better known by the stage names DJ Olive and The Audio Janitor; is an American disc j"
+  },
+  {
+   "url": "https://marginalia-search.com/search?query=illbient",
+   "class": "google",
+   "ok": true,
+   "seconds": 1.53,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip To Content\n\n# Marginalia Search\n\nFilters\n\nLanguage\n\n## Filter\n\nAll\n\nBlogs\n\nAcademia\n\nVintage\n\nSmall Web\n\nWikis\n\nForums\n\nRecipes\n\nCustom Filter\n\n Close\n\nSea"
+  },
+  {
+   "url": "https://index.commoncrawl.org/",
+   "class": "google",
+   "ok": false,
+   "seconds": 0.71,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Select an archive from the list below, enter a URL pattern, and hit Search to query the index. See the PyWB CDX Server API Reference for more about the query AP"
+  },
+  {
+   "url": "https://vimeo.com/22439234",
+   "class": "culture",
+   "ok": true,
+   "seconds": 0.65,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- type: video\n- version: 1.0\n- provider_name: Vimeo\n- provider_url: https://vimeo.com/\n- title: The Mountain\n- author_name: TSO Photography\n- author_url: https:"
+  },
+  {
+   "url": "https://vimeo.com/76979871",
+   "class": "culture",
+   "ok": true,
+   "seconds": 0.75,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- type: video\n- version: 1.0\n- provider_name: Vimeo\n- provider_url: https://vimeo.com/\n- title: The New Vimeo Player (You Know, For Videos)\n- author_name: Vimeo"
+  },
+  {
+   "url": "https://www.twitch.tv/twitch",
+   "class": "culture",
+   "ok": true,
+   "seconds": 36.12,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Parcourir\n\nJLTomy\n\nDiscussions\n\nLive\n\n4,5 k spectateurs\n\nUtilisez la touche fléchée droite pour afficher plus d’informations.\n\nzacknani\n\nDiscussions\n\nLive\n\n331 "
+  },
+  {
+   "url": "https://www.twitch.tv/directory",
+   "class": "culture",
+   "ok": true,
+   "seconds": 9.72,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Cookies and Advertising Choices\n\nWe work with trusted partners to provide relevant advertising based on information about your use of Twitch and third-party web"
+  },
+  {
+   "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi",
+   "class": "culture",
+   "ok": true,
+   "seconds": 1.49,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Daft Punk\n\n28 741 772 auditeur·rice·s par mois\n\nPopulaires1 030 541 508928 794 5031 487 953 185762 533 139565 109 503\n\n## Avec Daft Punk\n\n## Clips vidéo\n\nBurn"
+  },
+  {
+   "url": "https://soundcloud.com/forss/flickermood",
+   "class": "culture",
+   "ok": true,
+   "seconds": 8.01,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip to content\n\nSoundCloud\nSoundCloud\n\nSign in\nCreate account\n\nUpload\n\n* Settings and more\n\n# Flickermood\n\n## Forss\n\n19 years ago19 years ago\n\nElectronic\n\nComm"
+  },
+  {
+   "url": "https://soundcloud.com/mauktenieb",
+   "class": "culture",
+   "ok": true,
+   "seconds": 7.57,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "Skip to content\n\nSoundCloud\nSoundCloud\n\nSign in\nCreate account\n\nUpload\n\n* Settings and more\n\n**Complete library:** Every song you know plus millions you don't, "
+  },
+  {
+   "url": "https://boardsofcanada.bandcamp.com/album/music-has-the-right-to-children",
+   "class": "culture",
+   "ok": true,
+   "seconds": 17.91,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Warp Records\n\npowrdude\n\npowrdude\n        Rue the Whirl is the biggest headbop in my music collection.\n        \n            Piste favorite : Rue The Whirl.\n\nBald"
+  },
+  {
+   "url": "https://mauktenieb.bandcamp.com/music",
+   "class": "culture",
+   "ok": true,
+   "seconds": 15.44,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "* cancel\n\n* sign up\n* log in\n\nGet fresh music recommendations delivered to your inbox every Friday.\n\n1. music\n2. community\n\n1. Chrême - Gatekeepin' the Fuck Out"
+  },
+  {
+   "url": "https://www.last.fm/music/Portishead",
+   "class": "culture",
+   "ok": true,
+   "seconds": 32.38,
+   "way": "Wayback Machine, copy of 20261202",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "# Portishead\n\nPlay artist\n\nMore actions\n\n* Play similar artists\n\n* #### Listeners\n\n  3.5M\n* #### Scrobbles\n\n  147.8M\n\n* #### Latest release\n\n  ### Live in Paris"
+  },
+  {
+   "url": "https://www.last.fm/tag/illbient",
+   "class": "culture",
+   "ok": true,
+   "seconds": 23.24,
+   "way": "Wayback Machine, copy of 20260507",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "#### Recommended next\n\nelectronic\nelectronic\n\nShare…\n\n## Share this tag:\n\n# Illbient music\n\nDon't want to see ads? Upgrade Now\n\n## Tags\n\nRelated to:\n\n* ambient\n"
+  },
+  {
+   "url": "https://listenbrainz.org/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11/",
+   "class": "culture",
+   "ok": true,
+   "seconds": 41.16,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Statistics and weekly playlists are currently unstable, you can read more details in this blog post.\nSorry for the inconvenience, and thank you all for your pat"
+  },
+  {
+   "url": "https://musicbrainz.org/label/46f0f4cd-8aab-4b33-b698-f459faf64190",
+   "class": "culture",
+   "ok": true,
+   "seconds": 11.53,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "# Warp (UK independent label)\n\n\\~ Label\n\n## Annotation\n\nInfluential independent label that started life as a shop in Sheffield, UK. Was a leader in British tech"
+  },
+  {
+   "url": "https://www.discogs.com/label/23528-Warp-Records",
+   "class": "culture",
+   "ok": false,
+   "seconds": 1.82,
+   "way": "public API",
+   "kind": "record",
+   "closed": "human check",
+   "start": "- sort-name: Warp\n- label-code: 2070\n- type: Original Production\n- id: 46f0f4cd-8aab-4b33-b698-f459faf64190\n- country: GB\n- life-span:\n  - ended: False\n  - begi"
+  },
+  {
+   "url": "https://www.senscritique.com/film/Stalker/483376",
+   "class": "culture",
+   "ok": false,
+   "seconds": 1.72,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Se connecterS'inscrire\n\nfilms\n\nséries\n\njeux vidéo\n\nlivres\n\nbd\n\nmusique\n\nL'Édito\n\nCommunauté\n\nDécouvrir\n\nL'app mobile\n\nAccueil\n\nActualité\n\nStreaming\n\nBientôt\n\nFi"
+  },
+  {
+   "url": "https://www.babelio.com/auteur/Gilles-Deleuze/3122",
+   "class": "culture",
+   "ok": false,
+   "seconds": 21.73,
+   "way": "record of the same identifier, Wikidata Q921774",
+   "kind": "record",
+   "closed": "",
+   "start": "linguiste et lexicographe français (1928–2020)\n- distinction reçue: commandeur des Arts et des Lettres‎, chevalier ou chevalière de l'Ordre national du Québec‎,"
+  },
+  {
+   "url": "https://www.etsy.com/market/handmade_ceramic_mug",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 8.04,
+   "way": "Wayback Machine, copy of 20231118",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Etsy\n\nSkip to Content\n\n# Handmade Ceramic Mug\n\n(1 - 60 of 5,000+ results)\n\n* Gold jewelry\n\n  Gold jewelry\n* Cute\n\n  Cute\n* Modern\n\n  Modern\n* Ceramic mug\n\n  Cer"
+  },
+  {
+   "url": "https://www.amazon.com/dp/0143039431",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 11.9,
+   "way": "Wayback Machine, copy of 20260719",
+   "kind": "copy",
+   "closed": "unavailable (503)",
+   "start": "Download the free Kindle app and start reading Kindle books instantly on your smartphone, tablet, or computer - **no Kindle device required**.\n\nRead instantly o"
+  },
+  {
+   "url": "https://www.amazon.fr/dp/2707301027",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 85.31,
+   "way": "public index, neighbouring pages",
+   "kind": "neighbours",
+   "closed": "unavailable (503)",
+   "start": "Neighbouring pages of the same site:\n- [Asiles](https://www.amazon.fr/Asiles-Erving-Goffman/dp/2707300837) # Asiles Brand: Erving Goffman Category: University >"
+  },
+  {
+   "url": "https://www.ebay.com/b/Vinyl-Records/176985/bn_1860303",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 25.54,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "Vinyl Records for sale | eBay\n\n# Vinyl Records\n\n- Watch Tool - Lateralus [New Vinyl LP]\n\n### Tool - Lateralus [New Vinyl LP]\n\nBrand New\n\nUS $44.47\n\nWas: US $51."
+  },
+  {
+   "url": "https://www.leboncoin.fr/",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 30.2,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "leboncoin - Achetez et vendez : immobilier, voitures et bien plus\n\n# leboncoin - Achetez et vendez : immobilier, voitures et bien plus\n\nC’est le moment de vendr"
+  },
+  {
+   "url": "https://www.booking.com/city/fr/toulouse.html",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 38.77,
+   "way": "chrome",
+   "kind": "page",
+   "closed": "",
+   "start": "Accéder au contenu principal\n\n# Recherchez des hôtels à Toulouse\n\nIndiquez vos dates afin de voir nos derniers tarifs et nos offres pour des hôtels à Toulouse\n\n"
+  },
+  {
+   "url": "https://www.airbnb.com/toulouse-france/stays",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 9.41,
+   "way": "obscura",
+   "kind": "page",
+   "closed": "",
+   "start": "# Vacation rentals in Toulouse\n\nFind and book unique accommodations on Airbnb\n\n## Quick stats about vacation rentals in Toulouse\n\n- ### Total vacation rentals E"
+  },
+  {
+   "url": "https://www.tripadvisor.com/Tourism-g187175-Toulouse_Haute_Garonne_Occitanie-Vacations.html",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 32.54,
+   "way": "Wayback Machine, copy of 20261012",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Skip to main content\n\nToulouseThings to DoHotelsRestaurantsCruisesForums\n\nEurope\n\nFrance\n\nOccitanie\n\nHaute-Garonne\n\nToulouse\n\nToulouse\n\nToulouse TourismToulouse"
+  },
+  {
+   "url": "https://www.sorbonne-universite.fr/",
+   "class": "institution",
+   "ok": true,
+   "seconds": 2.29,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "* Skip to main navigation\n* Aller au contenu principal\n* Skip to search\n\n* A+\n* A\n* A-\n\n* fr\n* en\n\n* Université\n* Lettres\n* Santé\n* Sciences & Ingénierie\n\n* For"
+  },
+  {
+   "url": "https://www.univ-tlse2.fr/",
+   "class": "institution",
+   "ok": true,
+   "seconds": 2.87,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "Accès direct au contenu\n |\nNavigation\n |\nAccès directs\n |\nConnexion\n\n* ENT\n* Bibliothèques\n* Miroir\n* International\n\n* fr\n* en\n\n* Accueil\n* Université\n\n  + En b"
+  },
+  {
+   "url": "https://www.service-public.fr/particuliers/vosdroits/F1342",
+   "class": "institution",
+   "ok": true,
+   "seconds": 3.21,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "# Carte d'identité d'un mineur : première demande\n\nVérifié le 27 avril 2026 - Service Public / Direction de l'information légale et administrative (Premier mini"
+  },
+  {
+   "url": "https://www.europarl.europa.eu/portal/en",
+   "class": "institution",
+   "ok": true,
+   "seconds": 20.48,
+   "way": "public index, Exa",
+   "kind": "copy",
+   "closed": "refused (403)",
+   "start": "European Parliament\n\n## Stay informed \n\nStay updated on what Parliament is doing. Check out the latest news, watch our meetings live and follow MEPs on social m"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/world",
+   "class": "institution",
+   "ok": true,
+   "seconds": 1.7,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "BBC News\n\n# World\n\nFollow WorldFollowFollowingFollowingUnfollowUnfollow\n\nclose panel\n\nYou are now following\nWorld\n\nUpdates from your News topics will appear in "
+  },
+  {
+   "url": "https://www.ohchr.org/en/universal-declaration-of-human-rights",
+   "class": "institution",
+   "ok": true,
+   "seconds": 41.17,
+   "way": "Wayback Machine, copy of 20261220",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Skip to main content\n\nWelcome to the United Nations\n\nEnglish\n\nMore +\n\nOHCHR\n\nDonate\n\nGet Involved\n\n# Universal Declaration of Human Rights\n\n## \n\n*“The power of "
+  },
+  {
+   "url": "https://hal.science/hal-00000001",
+   "class": "institution",
+   "ok": true,
+   "seconds": 31.28,
+   "way": "Wayback Machine, copy of 20240610",
+   "kind": "copy",
+   "closed": "human check",
+   "start": "Access content directly \n\n×\n\n×\n\n×\n\nLoading...\n\n×\n\nJournal Articles\nAmerican Journal of Physics\nYear : 2001\n\n## Do we really understand quantum mechanics?\n\nFranc"
+  },
+  {
+   "url": "https://www.openculture.com/",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.29,
+   "way": "http",
+   "kind": "page",
+   "closed": "",
+   "start": "* Online Courses\n* Audio Books\n* Movies\n* Podcasts\n* K-12\n* eBooks\n* Languages\n* Donate\n\n# Watch the World’s Most Popular New Year’s Eve Movie: The Soviet Rom-C"
+  },
+  {
+   "url": "https://www.ubu.com/sound/",
+   "class": "culture",
+   "ok": true,
+   "seconds": 24.45,
+   "way": "Wayback Machine, copy of 20261213",
+   "kind": "copy",
+   "closed": "",
+   "start": "|  |\n| --- |\n|  |\n\n|  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | UbuWeb |  | **UbuWeb: Sound**       ? Conc"
+  }
+ ]
+}

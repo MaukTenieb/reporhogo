@@ -1,0 +1,2062 @@
+{
+ "ok": 0,
+ "of": 200,
+ "median": 0,
+ "p90": 0,
+ "classes": {
+  "human": [
+   0,
+   30
+  ],
+  "403": [
+   0,
+   18
+  ],
+  "429": [
+   0,
+   10
+  ],
+  "script": [
+   0,
+   21
+  ],
+  "image": [
+   0,
+   7
+  ],
+  "login": [
+   0,
+   29
+  ],
+  "paywall": [
+   0,
+   16
+  ],
+  "gone": [
+   0,
+   10
+  ],
+  "format": [
+   0,
+   15
+  ],
+  "google": [
+   0,
+   12
+  ],
+  "culture": [
+   0,
+   17
+  ],
+  "commerce": [
+   0,
+   8
+  ],
+  "institution": [
+   0,
+   7
+  ]
+ },
+ "rows": [
+  {
+   "url": "https://letterboxd.com/film/mulholland-drive/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://letterboxd.com/film/la-jetee/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.discogs.com/artist/3857-Nine-Inch-Nails",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.discogs.com/master/2897-Boards-Of-Canada-Music-Has-The-Right-To-Children",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://genius.com/Radiohead-paranoid-android-lyrics",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://rateyourmusic.com/release/album/portishead/dummy/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.sputnikmusic.com/bands/Neurosis/1078/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.allmusic.com/album/blue-lines-mw0000197874",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.metal-archives.com/bands/Darkthrone/146",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://boardgamegeek.com/boardgame/13/catan",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.whosampled.com/Massive-Attack/Teardrop/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0166924/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0056119/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.goodreads.com/book/show/9717.The_Unbearable_Lightness_of_Being",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.researchgate.net/publication/317558625_Attention_Is_All_You_Need",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.jstor.org/stable/2183914",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.britannica.com/biography/Gilles-Deleuze",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.merriam-webster.com/dictionary/serendipity",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.moma.org/collection/works/79802",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.poetryfoundation.org/poets/william-blake",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.criterion.com/films/300-stalker",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.isfdb.org/cgi-bin/title.cgi?1309",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.sensesofcinema.com/2002/great-directors/tarkovsky/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.allaboutjazz.com/musicians/sun-ra/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.nature.com/articles/nature14539",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://academic.oup.com/mind/article/LIX/236/433/986238",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.crunchbase.com/organization/spotify",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288/",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.cairn.info/revue-rue-descartes-2008-1-page-11.htm",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://medium.com/@karpathy/software-2-0-a64152b37c35",
+   "class": "human",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.reuters.com/world/",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.rogerebert.com/reviews/great-movie-stalker-1979",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.qobuz.com/fr-fr/album/dummy-portishead/0042282852229",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.shazam.com/song/1440857781/bohemian-rhapsody",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://libraries.io/npm/lodash",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.zeit.de/kultur/index",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.fnac.com/livre-numerique.asp",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://metropole.toulouse.fr/",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.mojeek.com/about/",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.roughtrade.com/",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.nytimes.com/section/arts/music",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-K",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.sec.gov/edgar/about",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.bls.gov/cpi/",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.congress.gov/bill/117th-congress/house-bill/3684",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.canada.ca/en.html",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.insee.fr/fr/statistiques/serie/001759970",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.numbeo.com/cost-of-living/in/Toulouse",
+   "class": "403",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=8863",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://stackshare.io/react",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://observablehq.com/@d3/bar-chart",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://venturebeat.com/ai/",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://deepwiki.com/facebook/react",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.semanticscholar.org/paper/Attention-is-All-you-Need-Vaswani-Shazeer/204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://api.github.com/repos/torvalds/linux",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://musicbrainz.org/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://export.arxiv.org/abs/1706.03762",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://pares.cultura.gob.es/inicio.html",
+   "class": "429",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://quotes.toscrape.com/js/page/2/",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://quotes.toscrape.com/js-delayed/page/2/",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.scrapethissite.com/pages/ajax-javascript/",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://webscraper.io/test-sites/e-commerce/scroll/computers/laptops",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://react.dev/reference/react/useEffect",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://angular.dev/guide/signals",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=org.videolan.vlc",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://apps.apple.com/us/app/signal-private-messenger/id874139669",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.openstreetmap.org/node/240109189",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://codepen.io/trending",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.figma.com/community",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://excalidraw.com/",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.youtube.com/@NASA/videos",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://huggingface.co/datasets",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.kaggle.com/datasets/uciml/iris",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.deezer.com/fr/artist/27",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://music.apple.com/us/album/discovery/697194953",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://tidal.com/browse/artist/8847",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.arte.tv/fr/videos/",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://xkcd.com/1053/",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://gallica.bnf.fr/ark:/12148/bpt6k5401328r",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://archive.org/details/texts",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.metmuseum.org/art/collection/search/45434",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.rijksmuseum.nl/en/collection/SK-C-5",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+   "class": "image",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.instagram.com/nasa/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.instagram.com/tatemodern/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.facebook.com/NASA/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.facebook.com/arte.tv/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.threads.net/@nasa",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.threads.net/@zuck",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.tiktok.com/@nasa",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://x.com/NASA",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://x.com/jack/status/20",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.linkedin.com/company/spotify",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.linkedin.com/in/williamhgates",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.pinterest.com/pinterest/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.pinterest.fr/ideas/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.quora.com/What-is-the-meaning-of-life",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.quora.com/topic/Philosophy",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://bsky.app/profile/nytimes.com",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://mastodon.social/@Gargron",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://mastodon.social/@Mastodon",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://t.me/s/telegram",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://t.me/durov",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://discord.com/invite/python",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://discord.com/invite/reactiflux",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.reddit.com/r/Python/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.reddit.com/r/illbient/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.reddit.com/r/AskReddit/comments/1lbyjj/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://old.reddit.com/r/idm/",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.glassdoor.com/Overview/Working-at-Spotify-EI_IE408251.11,18.htm",
+   "class": "login",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.nature.com/articles/171737a0",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.1225829",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0092867413012270",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://dl.acm.org/doi/10.1145/3065386",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://ieeexplore.ieee.org/document/7780459",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.200300610",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(20)30183-5/fulltext",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.1118373109",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/BF00344251",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.cell.com/fulltext/S0092-8674(11)00127-9",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.mediapart.fr/journal/france",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.lemonde.fr/idees/",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.ft.com/",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.wsj.com/",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.economist.com/",
+   "class": "paywall",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "http://www.geocities.com/SunsetStrip/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.google.com/reader/about/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://plus.google.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.myspace.com/portishead",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.vice.com/en/topic/noisey",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "http://www.wordsound.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "http://www.suck.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "http://www.altavista.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.last.fm/group/Illbient",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.residentadvisor.net/",
+   "class": "gone",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://arxiv.org/pdf/1512.03385",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://people.sc.fsu.edu/~jburkardt/data/csv/airtravel.csv",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://podcasts.apple.com/us/podcast/serial/id917918570",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://feeds.npr.org/510289/podcast.xml",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.wikidata.org/wiki/Q42",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://dbpedia.org/page/Gilles_Deleuze",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://data.bnf.fr/fr/11899530/gilles_deleuze/",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.worldcat.org/",
+   "class": "format",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://news.google.com/search?q=korhogo",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://trends.google.com/trending?geo=FR",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://books.google.com/books?id=zyTCAlFPjgYC",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://scholar.google.com/scholar?q=anti-oedipus+deleuze",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.google.com/search?q=illbient",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.youtube.com/@3blue1brown",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.youtube.com/results?search_query=illbient",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.bing.com/search?q=illbient+dj+olive",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://duckduckgo.com/?q=illbient+dj+olive",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://search.brave.com/search?q=illbient+dj+olive",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://marginalia-search.com/search?query=illbient",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://index.commoncrawl.org/",
+   "class": "google",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://vimeo.com/22439234",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://vimeo.com/76979871",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.twitch.tv/twitch",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.twitch.tv/directory",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://soundcloud.com/forss/flickermood",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://soundcloud.com/mauktenieb",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://boardsofcanada.bandcamp.com/album/music-has-the-right-to-children",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://mauktenieb.bandcamp.com/music",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.last.fm/music/Portishead",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.last.fm/tag/illbient",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://listenbrainz.org/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11/",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://musicbrainz.org/label/46f0f4cd-8aab-4b33-b698-f459faf64190",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.discogs.com/label/23528-Warp-Records",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.senscritique.com/film/Stalker/483376",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.babelio.com/auteur/Gilles-Deleuze/3122",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.etsy.com/market/handmade_ceramic_mug",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.amazon.com/dp/0143039431",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.amazon.fr/dp/2707301027",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.ebay.com/b/Vinyl-Records/176985/bn_1860303",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.leboncoin.fr/",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.booking.com/city/fr/toulouse.html",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.airbnb.com/toulouse-france/stays",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.tripadvisor.com/Tourism-g187175-Toulouse_Haute_Garonne_Occitanie-Vacations.html",
+   "class": "commerce",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.sorbonne-universite.fr/",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.univ-tlse2.fr/",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.service-public.fr/particuliers/vosdroits/F1342",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.europarl.europa.eu/portal/en",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/world",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.ohchr.org/en/universal-declaration-of-human-rights",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://hal.science/hal-00000001",
+   "class": "institution",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.openculture.com/",
+   "class": "script",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  },
+  {
+   "url": "https://www.ubu.com/sound/",
+   "class": "culture",
+   "ok": false,
+   "seconds": null,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": ""
+  }
+ ]
+}
