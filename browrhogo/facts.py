@@ -207,6 +207,13 @@ async def box(b, aim, e):
             v = re.sub(r"\s+", " ", v).strip(" ,;|")
             if 2 < len(v) < 120 and re.search(r"[A-ZÀ-Ý]|\d", v):
                 return {"ok": True, "answer": v, "state": "one source", "others": [], "proof": [{"answer": v, "source": f"https://{l}.wikipedia.org/wiki/{quote(s['title'].replace(' ', '_'))}", "quote": f"{m[1].strip()} : {v}", "way": "http"}]}
+        # The list of the holders of an office: « Depuis 2021 : X » under the heading « Présidents ».
+        for part in re.split(r"^(?==+[^=])", text, flags=re.M) if want != FIELDS[1][1] else []:
+            head = part.split("\n", 1)[0]
+            m = re.search(r"^\*+\s*(?:depuis|since|from)\b([^\[\n]{0,40})\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", part, re.M | re.I) or re.search(r"^\*+\s*(\d{4}\s*[-–—]\s*(?:pr[ée]sent|aujourd.hui|en cours|\.{3}|…)?\s*:)[^\[\n]{0,10}\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", part, re.M | re.I)
+            if m and re.search(rf"(?:{want})", head, re.I):
+                v = m[2].strip()
+                return {"ok": True, "answer": v, "state": "one source", "others": [], "proof": [{"answer": v, "source": f"https://{l}.wikipedia.org/wiki/{quote(s['title'].replace(' ', '_'))}", "quote": f"{head.strip('= ')} : {re.sub(r'[*]+ *', '', m[0].split('[[')[0]).strip(' :')}, {v}", "way": "http"}]}
     return None
 
 

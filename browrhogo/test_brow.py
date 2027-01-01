@@ -253,13 +253,17 @@ class Ways(unittest.TestCase):
         ents = {"Q1": {"id": "Q1", "labels": {"fr": {"value": "Centre national d'art"}}, "aliases": {"fr": [{"value": "Centre Pompidou"}]}, "descriptions": {"fr": {"value": "centre culturel parisien"}}, "sitelinks": {"frwiki": {"title": "Centre Pompidou"}}, "claims": {}},
                 "Q2": {"id": "Q2", "labels": {"fr": {"value": "Musée"}}, "aliases": {"fr": [{"value": "Centre Pompidou"}]}, "descriptions": {"fr": {"value": "musée parisien"}}, "sitelinks": {"frwiki": {"title": "Musée"}, "enwiki": {"title": "M"}}, "claims": {"P1037": [off("Q3")]}}}
         class B:
+            text = "{{Infobox\n | président = [[Laurent Le Bon]]<ref>x</ref>\n}}"
             async def get(self, u, **k):
                 if "wbsearchentities" in u: return R({"search": [{"id": "Q1"}, {"id": "Q2"}]})
                 if "wbgetentities" in u: return R({"entities": {q: e for q, e in ents.items() if q in u.split("ids=")[1].split("|")}})
                 if "pageprops" in u: return R({"query": {"pages": {"1": {"pageprops": {"wikibase_item": "Q1"}}}}})
-                return R({"query": {"pages": {"1": {"extract": "", "revisions": [{"slots": {"main": {"*": "{{Infobox\n | président = [[Laurent Le Bon]]<ref>x</ref>\n}}"}}}]}}}})
+                return R({"query": {"pages": {"1": {"extract": "", "revisions": [{"slots": {"main": {"*": self.text}}}]}}}})
         x = asyncio.run(facts.answer(B(), "Qui dirige le Centre Pompidou ?", ["Centre Pompidou"]))
         self.assertEqual((x["answer"], x["state"]), ("Laurent Le Bon", "one source"))
+        B.text = "{{Infobox\n| ville = Paris\n}}\n== Histoire ==\n* Depuis 1970 : [[Autre Nom]]\n=== Présidents du centre ===\n* 2015-2021 : [[Serge Lasvignes]]\n* Depuis 2021 : [[Laurent Le Bon]]{{Article}}\n=== Budget ===\n"
+        x = asyncio.run(facts.answer(B(), "Qui dirige le Centre Pompidou ?", ["Centre Pompidou"]))
+        self.assertEqual(x["answer"], "Laurent Le Bon")
 
     def test_kinds(self):
         self.assertEqual(brow.work.guess("Bilan de situation de la musique de Muslimgauze : labels")[0], "study")
