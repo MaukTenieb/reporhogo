@@ -161,11 +161,11 @@ Fifty other pages (`versus/fresh50.tsv`), written before their first reading and
 
 Memory, peak of one process: the first page of the web, BrowRhogo 36 MB, Obscura 36 to 39 MB; a Wikipedia article, BrowRhogo 66 MB, Obscura 166 MB; example.com, whose text a script draws, BrowRhogo 51 MB, with Obscura beside it.
 
-Thirty whole jobs (`versus/jobs30.tsv`): 28, 27 and 28 in passes A, B and C, then 29 after corrections, in 57 seconds at the median. The rule looks for a few key facts in each answer; a person still judges the whole.
+Thirty whole jobs (`versus/jobs30.tsv`): 28, 27 and 28 in passes A, B and C. Corrections follow, and five more passes give 28, 29, 29, 28 and 30, the last in 46 seconds at the median. The rule looks for a few key facts in each answer; a person still judges the whole.
 
 The first pass of the morning gives 161 pages, before the corrections. Seventeen addresses or expectations of the list were wrong and received a correction after that pass, for the three tools alike.
 
-Eight pages resist in at least one pass: a Google and a DuckDuckGo results page, an AllMusic album, a Gallica book, a lost MySpace profile, a Discogs label, a Semantic Scholar record and an IEEE article. To replay: Actions tab, Bench, Run workflow; the results go to the branch `bench`.
+Eight pages resist in at least one pass: a Google and a DuckDuckGo results page, an AllMusic album, a Gallica book, a lost MySpace profile, a Discogs label, a Semantic Scholar record and an IEEE article. The version of 13:40 gives 193 pages. Still to come: Search Console, reading of text in pictures, Common Crawl, a dated record of three ways for each site of the brief. To replay: Actions tab, Bench, Run workflow; the results go to the branch `bench`.
 
 ## Free keys, as an option
 
