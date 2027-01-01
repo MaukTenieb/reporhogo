@@ -116,6 +116,10 @@ def extract(html, url):
             whole = markdownify(LH.tostring(body, encoding="unicode"), strip=["img", "a"], heading_style="ATX")
             whole = re.sub(r"\n\s*\n\s*\n+", "\n\n", whole).strip()
         out["shell"] = len(visible) < THIN and scripts > 0
+        if len(visible) < THIN and len(art) < len(visible):
+            # A short page is given whole, its fields included.
+            asks = [clean(e.get("placeholder") or e.get("aria-label")) for e in body.iter("input", "textarea", "button", "select")]
+            art, whole = "", "\n\n".join(dict.fromkeys(x for x in [clean(t) for t in body.itertext()] + asks if x))
     out["text"] = whole if len(whole) > len(art) else art
     return out
 
@@ -221,7 +225,7 @@ def closed(status, headers, html):
     small = len(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>|\s+", " ", low, flags=re.S)) < 3000
     if headers.get("cf-mitigated") == "challenge" or re.search(r"<title>[^<]*(captcha|robot check)", low) or (small and re.search(
             r"captcha-delivery|px-captcha|_incapsula_|awswaf|cf-turnstile|challenge-platform|g-recaptcha|h-captcha|"
-            r"just a moment\.\.\.|javascript is disabled in your browser|a required part of this site couldn|verify you are (a )?human|are you a robot|not a bot|unusual traffic|anubis_|"
+            r"just a moment\.\.\.|javascript is disabled in your browser|a required part of this site couldn|verify you are (a )?human|are you a robot|not a bot|unusual traffic|anubis_|(security )?firewall has (flagged|blocked)|you have been blocked|performing security verif|verifying your browser|automated check to get rid of|attention required! \| cloudflare|"
             r"un instant…|vérifi\w+ que vous êtes (un )?humain", low)):
         return "human check"
     if status == 401 or status == 407:
@@ -516,7 +520,7 @@ class Brow:
                 except Exception:
                     if r is None:       # a slow page keeps what it already shows
                         raise
-                await self.settle(p, 12000 if not shot and not self.mine else 5000)
+                await self.settle(p, 5000)
                 if not self.mine and not shot:
                     # Some doors only ask a browser to run their script, then let it in. BrowRhogo waits, and touches nothing.
                     for _ in range(8):
@@ -526,6 +530,8 @@ class Brow:
                     else:
                         return (r.status if r else 200), (r.headers if r else {}), await p.content(), p.url
                     await self.settle(p, 3000)
+                    if await p.evaluate("document.body ? document.body.innerText.length < 200 && document.scripts.length > 0 : false"):
+                        await self.settle(p, 11000)
                 if self.mine:
                     shut = await self.threshold(p, r.status if r else 200, r.headers if r else {})
                     if not shut:
@@ -607,6 +613,7 @@ class Brow:
         rest = not self.mine and known.get("closed") and known.get("v") == 2 and known["closed"] not in ("payment", "sign-in") and time.time() - known.get("at", 0) < 7 * 86400
         page, door = await asyncio.gather(self._shut(d, known) if rest else self._page(url, d, self.mine or known.get("way") in ("chrome", "obscura")),
                                           self.door(url), return_exceptions=True)
+        aside = d.pop("aside", None)
         if isinstance(page, Exception):
             d["error"] = f"{type(page).__name__}: {page}"[:300]
         if isinstance(door, dict):
@@ -621,7 +628,8 @@ class Brow:
                     d["title"] = clean(str(x.get("title") or x.get("full_name") or x.get("name") or ""))
         near = None
         if not d["ok"] and d["closed"]:
-            x, a = await asyncio.gather(self.index(url), elsewhere.copy(self, url, closed, extract))
+            x, a = await (aside or self.copies(url))
+            aside = None
             if x and "neighbouring" in x["way"]:
                 near, x = x, None
             if a and elsewhere.asked(url) and time.time() - time.mktime(time.strptime(a["way"][-8:], "%Y%m%d")) > 90 * 86400:
@@ -631,6 +639,8 @@ class Brow:
             if x:
                 d.update(x, ok=True)
                 d.setdefault("kind", "copy")
+        if aside:
+            aside.cancel()
         for route in known.get("routes", []) if not d["ok"] else []:
             await self.follow(url, d, route)
             if d["ok"]:
@@ -693,6 +703,10 @@ class Brow:
                 d.update(ok=True, way="known route: " + u[:120], text=self.body(r.text))
         except (IndexError, httpx.HTTPError):
             pass
+
+    async def copies(self, url):
+        got = await asyncio.gather(self.index(url), elsewhere.copy(self, url, closed, extract), return_exceptions=True)
+        return [None if isinstance(x, BaseException) else x for x in got]
 
     async def _shut(self, d, known):
         d["closed"] = known["closed"]
@@ -763,6 +777,9 @@ class Brow:
         # A human check, a sign-in or a payment stops the reading here.
         if d["closed"] in ("sign-in", "payment", "too many requests (429)", "legal block (451)"):
             return
+        if d["closed"] in ("human check", "refused (403)") and not self.mine:
+            # The recourses start beside Chrome: whichever comes first serves.
+            d["aside"] = asyncio.ensure_future(self.copies(url))
         if err and not isinstance(err, httpx.ConnectError):
             x = await self.drawn(url)
             if x:

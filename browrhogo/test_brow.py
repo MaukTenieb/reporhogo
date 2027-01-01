@@ -243,6 +243,10 @@ class Elsewhere(unittest.TestCase):
         self.assertIn("1 of 1 images without alt", f)
 
     def test_door_page_without_script(self):
+        self.assertEqual(brow.closed(200, {}, "<p>To protect our website, our security firewall has flagged this request.</p>"), "human check")
+        x = brow.extract("<body><h1>todos</h1><input placeholder='What to do?'><script>1</script></body>", "https://a.org/")
+        self.assertIn("todos", x["text"])
+        self.assertIn("What to do?", x["text"])
         self.assertEqual(brow.closed(200, {}, "<p>JavaScript is disabled in your browser. Please enable JavaScript to proceed.</p>"), "human check")
 
 
