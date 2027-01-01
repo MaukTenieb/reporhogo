@@ -790,7 +790,7 @@ class Brow:
             a = await self.archive(url)
             if a:
                 x = await self.cpu(extract, a[1], url)
-                d.update(x, ok=bool(x["text"]), way=f"Wayback Machine, copy of {a[0][:8]}", html=a[1])
+                d.update(x, ok=bool(x["text"]), way=f"Wayback Machine, copy of {a[0][:8]}", html=a[1], kind="copy")
             return
         x = await self.cpu(extract, html, d.get("final", url))
         way = "http"

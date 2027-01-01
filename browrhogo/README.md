@@ -23,6 +23,10 @@ One order per line. All the orders of a file run at the same time.
 | `study a subject \| question, question` | asks every engine, reads up to 60 pages, keeps those that name the subject: passages per question, sources with their quotes, one file per page, a CSV |
 | `presence A Name \| own-site.org, other.org \| angle, angle` | the ranks of the name per engine, its records in Wikidata, MusicBrainz, Wikipedia, Internet Archive and OpenAlex, its accounts, what third parties say |
 | `seo https://example.org 25` | robots.txt, sitemap, llms.txt, admitted robots, then the faults of each page: title, description, h1, canonical, JSON-LD, picture, alt |
+| `pick https://example.org \| h2, .price` | the parts that a CSS selector names, one row each, a CSV |
+| `js https://example.org \| document.title` | the value of a script that Chrome runs in the page |
+| `pdf https://example.org` | the page as an A4 PDF |
+| `assets https://example.org` | the files the page calls: kind, status, size, address |
 | `ask a question with a proper name` | changes words, engines and sources for up to four rounds, until two independent sites agree; the dossier stays and the next call resumes it |
 | `goal https://example.org \| the release date of the album X` | walks the site to the page of X, reads the value beside its label, then replays the learned path |
 | `table 8 \| subject \| field, field` | searches, reads up to 8 pages and fills one row per page, with its source |
@@ -85,6 +89,30 @@ Search asks up to twenty-one public sources at once and merges their rankings. T
 - `presence` measures the engines that answer anonymous visitors. Google ranks, traffic figures and the answers of ChatGPT or Gemini stay outside its reach.
 - A run takes about fifteen seconds to start, and the open model needs one to five minutes per question. Several questions go faster as several runs.
 - GitHub reserves Actions for work tied to the repository and forbids their use as a public server; BrowRhogo runs on demand, for its owner.
+
+## Server for an assistant
+
+`python brow.py --mcp` serves six tools (read, search, study, presence, seo, orders) to Claude, Cursor or any MCP client, over standard input and output:
+
+```json
+{"mcpServers": {"browrhogo": {"command": "python", "args": ["/path/to/browrhogo/brow.py", "--mcp"]}}}
+```
+
+## Engines
+
+Plain HTTP comes first, then [Obscura](https://github.com/h4ckf0r0day/obscura) 0.3.0 (Apache-2.0, standard build, disguise left aside) for pages that scripts draw, then Chrome. In front of a human check, Chrome waits eight seconds and touches nothing; public copies load meanwhile. Set `BROW_OBSCURA` to the path of the binary to use it on your own computer.
+
+## Measure of 1 January 2027
+
+BrowRhogo, Obscura 0.3.0 and TinyFish Fetch read the same addresses the same night. One rule applies to all: the expected passage is in the text (`versus/score.py`). BrowRhogo's engines get corrections between the lists; each list is new to it.
+
+| List | BrowRhogo | TinyFish | Obscura | TinyFish or Obscura |
+|---|---|---|---|---|
+| `pages2.tsv`, 40 pages | 37 | 34 | 22 | 37 |
+| `pages3.tsv`, 39 pages | 39 | 33 | 26 | 37 |
+| `pages3.tsv`, median time | 1.9 s | 3.6 s | 5.4 s | |
+
+Of its 39 answers on the last list, BrowRhogo takes 27 from the page itself and 12 from a public copy, with the date of each archived copy. TinyFish takes its 33 from the pages themselves.
 
 ## Measure of 31 December 2026
 
