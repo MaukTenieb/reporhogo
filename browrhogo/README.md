@@ -44,6 +44,10 @@ browrhogo/ask.sh "do Dresse la situation SEO/GEO de Mauk Tenieb"
 
 `do` with a name and SEO, GEO, référencement, visibilité or présence Internet gives the whole situation: what to do by weight, sixteen platforms, ranks per engine, records in the bases, third parties, audit of the own sites.
 
+## Lessons
+
+A shut page often has an open twin: the same artist, film, book or company in another catalogue. BrowRhogo asks Wikidata which catalogue the site is, opens the other addresses of the same entry, keeps those that share names, dates and titles with the last public copy, and starts with them next time. After each run it writes [LESSONS.md](https://github.com/MaukTenieb/reporhogo/blob/brow/LESSONS.md): blockages, ways that work, failures, orders. `teach site | what works` adds the finding of a session.
+
 ## One agreement
 
 BrowRhogo asks its owner for a single agreement, before the first job: [MANDATE.md](MANDATE.md). With it, BrowRhogo installs and runs the free programs of the forges in throwaway containers, and keeps those that work. Until then these programs stay off, and the rest works.

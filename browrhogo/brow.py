@@ -35,6 +35,8 @@ import holders
 import hunt as chase
 import trial
 import kits
+import live as today
+import twins
 import mind
 import state
 import study
@@ -764,7 +766,7 @@ class Brow:
                     aside.cancel()
                 aside = None
                 break
-        if not d["ok"] and d["closed"]:
+        if (not d["ok"] or today.kind(url) and d.get("kind") == "record") and d["closed"]:
             # The great collections of free programs race with the copies: live data beat a copy.
             tool = asyncio.ensure_future(trial.media(url)) if not self.mine and d["closed"] not in ("private address", "payment") and not kits.VIDEO.search(url) else None
             x, a = await (aside or self.copies(url))
@@ -785,6 +787,20 @@ class Brow:
             if live:
                 d.update({k: v for k, v in live.items() if v}, ok=True, kind="page")
                 x = a = None
+            elif not self.mine and (last or today.kind(url)):
+                # A dated copy alone misleads: the same thing, read today at an open source, comes first.
+                body = max([y for y in (x, a) if y], key=lambda y: len(y["text"]), default=None)
+                seen = body["text"] if body else ""
+                now = await chase.brief(today.twin(self, url, seen), 60, None)
+                if not now and last:
+                    # Zero recipe by hand: the machine finds the twins of the page, and remembers them.
+                    now = await chase.brief(twins.find(self, url, seen, known), 75, None)
+                if now:
+                    if d["ok"]:
+                        body, d["text"] = {"way": d["way"], "text": d["text"]}, ""
+                    d.update(ok=True, kind="live", title=(body or {}).get("title") or d["title"], records=now["records"] or d.get("records"), way="live: " + now["from"] + (" + " + body["way"] if body else ""),
+                             text=now["head"] + "\n\n" + now["text"] + (f"\n\n## The page itself, {body['way']}\n\n{body['text']}" if body else ""))
+                    x = a = None
             if x and "neighbouring" in x["way"]:
                 near, x = x, None
             if a and elsewhere.asked(url) and time.time() - time.mktime(time.strptime(a["way"][-8:], "%Y%m%d")) > 90 * 86400:
@@ -826,7 +842,7 @@ class Brow:
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
         elif not self.mine and not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv", "program", "hub", "failed") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv", "program", "hub", "failed", "twins", "catalogue", "asked", "taught") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if rest and known.get("hunted"):
             self.sites[host] = known
         if short:
@@ -844,6 +860,17 @@ class Brow:
             d.setdefault("kind", "page")
         d["seconds"] = round(time.time() - t, 2)
         return d
+
+    def teach(self, site, text):
+        """A session hands on what it found. An address with {0} in it joins the ways that the machine tries."""
+        host = urlsplit(site if "//" in site else "https://" + site).netloc
+        if "." not in host or chase.KEYED.search(text) or re.search(r"password|mot de passe|bearer ", text, re.I) or len(text) > 1500:
+            return {"url": site, "ok": False, "error": "a site, a bar, then what works; zero key, zero password: the lessons are public"}
+        k = self.sites.setdefault(host, {})
+        k["taught"] = ([t for t in k.get("taught", []) if t["text"] != text] + [{"at": time.strftime("%Y-%m-%d"), "text": text}])[-8:]
+        new = [u for u in re.findall(r"https?://\S+", text) if re.search(r"\{\d\}", u) and public_host(u) and not chase.OUT.search(u) and not chase.ACTS.search(u)]
+        k["routes"] = ([{"route": u, "source": "taught by a session", "at": time.strftime("%Y-%m-%d")} for u in new] + k.get("routes", []))[:5]
+        return {"url": host, "title": host, "ok": True, "way": "lesson kept", "text": text + (f"\n\n{len(new)} address joins the ways of the machine." if new else "")}
 
     @staticmethod
     def body(s):
@@ -1514,6 +1541,8 @@ def parse(text):
         tb = re.match(r"table\s+(\d+)\s*\|(.+?)\|(.+)", line, re.I)
         if tb:
             jobs.append(("table", tb[2].strip(), [[c.strip() for c in tb[3].split(",") if c.strip()][:8], min(int(tb[1]), 25)]))
+        elif low == "teach" and "|" in rest:
+            jobs.append(("teach", rest.split("|", 1)[0].strip(), rest.split("|", 1)[1].strip()))
         elif low in ("osint", "ask", "do") and rest.strip():
             jobs.append((low, rest.strip(), None))
         elif low in ("study", "presence") and rest.strip():
@@ -1606,6 +1635,8 @@ async def run(text, out, memory=None, workers=None, mine=None):
                     r["hunt"] = {k: r[k] for k in ("wins", "tried", "repos", "talks", "seen")}
                     for w in r["wins"]:
                         w.pop("body", None)
+                elif verb == "teach":
+                    r = b.teach(what, opt)
                 elif verb == "osint":
                     r = await chase.task(b, what, mind.ask)
                 elif verb == "study":

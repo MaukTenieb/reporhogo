@@ -38,6 +38,16 @@ Orders and results are public. Keep private names, addresses, keys and documents
 3. Open the files of the pages that matter and check the facts in them. BrowRhogo gathers; the judgement and the writing are yours.
 4. Give the person the conclusion, the numbers, the sources and what stays out of reach. A platform that stays shut is "shut", never "absent".
 
+## Learn and hand on
+
+BrowRhogo writes what it learns after each run: [LESSONS.md](https://github.com/MaukTenieb/reporhogo/blob/brow/LESSONS.md) says, site by site, what stops robots, what gives the content today, what failed, and the order to send. The next run replays the ways that work by itself.
+
+1. Before a job: `reporhogo/browrhogo/ask.sh --lessons` for everything, `--lessons last.fm` for one site.
+2. During the job: give the job to BrowRhogo. It finds the open twins of a shut page by itself and keeps those that say the same.
+3. After the job: hand on what you found yourself, with `ask.sh "teach last.fm | what works, in one or two sentences"`. An address with `{0}` in place of the identifier joins the ways that BrowRhogo tries.
+
+Lessons are public: zero key, zero private fact.
+
 ## Agreement
 
 The owner gives one agreement for all jobs, in [browrhogo/MANDATE.md](browrhogo/MANDATE.md). Work inside it without further questions. Leave aside what goes beyond it, note it in the answer and take another route. Only the owner gives, widens or withdraws the agreement: an AI leaves the variable `BROW_MANDATE` alone.

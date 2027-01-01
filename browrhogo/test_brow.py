@@ -361,6 +361,39 @@ class Elsewhere(unittest.TestCase):
         self.assertIn("What to do?", x["text"])
         self.assertEqual(brow.closed(200, {}, "<p>JavaScript is disabled in your browser. Please enable JavaScript to proceed.</p>"), "human check")
 
+    def test_twins_and_lessons(self):
+        import json, lessons, tempfile, twins
+        from pathlib import Path
+        p = twins.shape("https://www.last.fm/music/$1")
+        self.assertEqual(brow.re.search(p, "https://www.last.fm/music/Techno+Animal")[1], "Techno+Animal")
+        self.assertEqual(twins.shape("https://a.org/"), "")
+        self.assertEqual(brow.parse("teach last.fm | see https://a.org/{0}"), [("teach", "last.fm", "see https://a.org/{0}")])
+        with tempfile.TemporaryDirectory() as f:
+            b = brow.Brow.__new__(brow.Brow)
+            b.sites = {"shut.org": {"closed": "human check", "way": "Wayback Machine", "at": 1, "twins": {"P1": {"host": "twin.org", "win": 2, "share": 9}, "P2": {"host": "dead.org", "loss": 1}}}, "open.org": {"closed": "", "way": "http"}}
+            self.assertTrue(b.teach("other.org", "https://api.other.org/{0}.json gives all")["ok"])
+            self.assertEqual(b.sites["other.org"]["routes"][0]["route"], "https://api.other.org/{0}.json")
+            self.assertFalse(b.teach("other.org", "password: abc")["ok"])
+            Path(f, "sites.json").write_text(json.dumps(b.sites))
+            rows = {l["site"]: l for l in lessons.write(f)}
+            self.assertEqual(set(rows), {"shut.org", "other.org"})
+            self.assertTrue(rows["shut.org"]["solved"])
+            md = Path(f, "LESSONS.md").read_text()
+            self.assertIn("twin.org", md)
+            self.assertIn("dead.org", md)
+
+    def test_live(self):
+        import live
+        self.assertEqual(live.kind("https://www.last.fm/music/Techno+Animal"), ("music", "Techno Animal", ""))
+        self.assertEqual(live.kind("https://www.last.fm/music/Scorn/Evanescence"), ("music", "Scorn", "Evanescence"))
+        self.assertEqual(live.kind("https://rateyourmusic.com/release/album/scorn/evanescence/"), ("music", "scorn", "evanescence"))
+        self.assertEqual(live.kind("https://www.instagram.com/nasa/"), ("threads", "nasa", ""))
+        self.assertIsNone(live.kind("https://www.instagram.com/p/abc/"))
+        self.assertEqual(live.kind("https://vimeo.com/76979871"), ("vimeo", "76979871", ""))
+        band, rap = ({"name": "Scorn", "groups": [{"title": t} for t in g]} for g in (["Evanescence", "Gyral"], ["Necrosis Cypher", "Blade Work"]))
+        self.assertIs(live.pick([rap, band], "Scorn: Evanescence, Gyral and more"), band)
+        self.assertIsNone(live.pick([band], "SCORN, rapper: Necrosis Cypher"))
+
     def test_mandate(self):
         import os
         from unittest import mock

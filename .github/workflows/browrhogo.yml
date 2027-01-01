@@ -9,7 +9,7 @@ on:
   issues:
     types: [opened]
   push:
-    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/elsewhere.py', 'browrhogo/study.py', 'browrhogo/work.py', 'browrhogo/serve.py', 'browrhogo/state.py', 'browrhogo/holders.py', 'browrhogo/kits.py', 'browrhogo/facts.py', 'browrhogo/trial.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/elsewhere.py', 'browrhogo/study.py', 'browrhogo/work.py', 'browrhogo/serve.py', 'browrhogo/state.py', 'browrhogo/holders.py', 'browrhogo/kits.py', 'browrhogo/facts.py', 'browrhogo/trial.py', 'browrhogo/live.py', 'browrhogo/twins.py', 'browrhogo/lessons.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
 permissions:
   contents: read
 jobs:
@@ -96,6 +96,7 @@ jobs:
             ls -1r runs | tail -n +41 | while read -r d; do rm -rf "runs/$d"; done
             ls -1r runs | jq -Rn '[inputs]' > runs.json
             git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
+            python3 "$GITHUB_WORKSPACE/browrhogo/lessons.py" /tmp/now || true
             git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo $DIR"
             git push -q "--force-with-lease=brow:$OLD" "$SITE" next:brow && break
             sleep $((RANDOM % 6 + 1))
@@ -122,6 +123,7 @@ jobs:
             cp /tmp/brow/notes.json learned.json
             cp /tmp/brow/hunts.json . 2>/dev/null || true
             git config user.name "Mauk Tenieb"; git config user.email "mauktenieb@gmail.com"
+            python3 "$GITHUB_WORKSPACE/browrhogo/lessons.py" /tmp/now || true
             git checkout -q --orphan next && git add -A && git commit -qm "BrowRhogo: ways"
             git push -q "--force-with-lease=brow:$OLD" "$SITE" next:brow && break
             sleep $((RANDOM % 6 + 1))

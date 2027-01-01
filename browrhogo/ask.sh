@@ -4,6 +4,12 @@
 set -euo pipefail
 REPO=${BROW_REPO:-MaukTenieb/reporhogo}
 [ $# -gt 0 ] || { sed -n 2,3p "$0"; exit 2; }
+if [ "$1" = --lessons ]; then
+  # What the earlier runs learned: the whole page, or the part on one site.
+  L=$(curl -fsSL "https://raw.githubusercontent.com/$REPO/brow/LESSONS.md")
+  [ -n "${2:-}" ] && awk -v s="$2" '/^##+ /{on=(/^### / && index($0,s)>0)} on' <<< "$L" || echo "$L"
+  exit
+fi
 TAG=a$(date +%s)$RANDOM
 printf '%s\n' "$@" > "/tmp/$TAG.txt"
 jq -n --arg t "$TAG" --rawfile o "/tmp/$TAG.txt" '{ref:"main",inputs:{tag:$t,orders:$o}}' | gh api -X POST "repos/$REPO/actions/workflows/browrhogo.yml/dispatches" --input -
