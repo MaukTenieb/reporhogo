@@ -15,9 +15,8 @@ pids = lambda col: next((p for w, p in PROPS if re.search(w, col, re.I)), ())
 
 
 async def entities(b, ids, props="claims|labels|aliases|descriptions|sitelinks"):
-    got = {}
-    for i in range(0, len(ids), 50):
-        r = await b.get(WD + f"action=wbgetentities&languages=fr|en|mul&props={props}&ids=" + "|".join(ids[i:i + 50]))
+    got, n = {}, 8 if "claims" in props else 50        # the record of a country weighs a megabyte
+    for r in await asyncio.gather(*(b.get(WD + f"action=wbgetentities&languages=fr|en|mul&props={props}&ids=" + "|".join(ids[i:i + n]), limit=90_000_000) for i in range(0, len(ids), n))):
         got.update(r.json().get("entities", {}))
     return got
 

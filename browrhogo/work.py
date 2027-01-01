@@ -475,7 +475,10 @@ async def listing(b, aim, plan, say):
 
     async def base():
         at = "https://www.wikidata.org/wiki/Special:Search?search=" + quote(sub)
-        got = await facts.members(b, aim, cols)
+        try:
+            got = await facts.members(b, aim, cols)
+        except Exception as e:
+            got = say(f"Wikidata stays silent on the members: {type(e).__name__} {str(e)[:80]}")
         if got:
             return [{**{c: str(r.get(c, "")) for c in cols}, "url": r["url"], "source": at} for r in got]
         return fit(await facts.works(b, sub, aim), cols, at)
