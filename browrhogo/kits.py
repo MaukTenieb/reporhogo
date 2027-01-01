@@ -61,10 +61,12 @@ async def media(b, url, agent):
         try:
             d = json.loads(out)
         except ValueError:
+            d = None
+        if not isinstance(d, dict):
             return None, err.strip()[-200:]
         keep = ("title", "uploader", "channel", "artist", "album", "upload_date", "release_date", "duration", "view_count", "like_count", "comment_count", "tags", "categories", "description")
         text = "\n".join(f"{k}: {', '.join(map(str, d[k])) if isinstance(d[k], list) else d[k]}" for k in keep if d.get(k))
-        text += "".join(f"\n- {e.get('title')} {e.get('url') or ''}" for e in d.get("entries") or [] if e.get("title"))
+        text += "".join(f"\n- {e.get('title')} {e.get('url') or ''}" for e in d.get("entries") or [] if e and e.get("title"))
         for bag in (d.get("subtitles") or {}, d.get("automatic_captions") or {}):
             lang = next((l for p in ("fr", "en", "") for l in bag if l.startswith(p) and l != "live_chat"), None)
             sub = next((s for s in bag.get(lang, []) if s.get("ext") == "vtt"), None) or next((s for s in bag.get(lang, []) if s.get("ext") in ("srt", "ttml")), None) if lang else None

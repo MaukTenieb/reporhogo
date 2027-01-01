@@ -715,7 +715,9 @@ class Brow:
                     return None
                 bad = isinstance(d, dict) and (d.get("error") or d.get("resultCount") == 0 or d.get("numFound") == 0 or isinstance(d.get("response"), dict) and d["response"].get("numFound") == 0)
                 return None if bad or not d else {"api": api, "data": d}
-            return {"api": api, "data": feed_rows(r.content)}
+            rows = feed_rows(r.content)
+            head = [clean(unescape(x)) for x in re.findall(r"<(?:title|description|subtitle)[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</", r.text.split("<item")[0].split("<entry")[0], re.S)[:2]]
+            return {"api": api, "data": {"title": head[0] if head else "", "about": head[1] if len(head) > 1 else "", "items": rows}} if rows or head else None
         except Exception as e:
             self.doors[url] = f"{api}: {type(e).__name__} {str(e)[:120]}"
             return None
@@ -1785,7 +1787,7 @@ async def run(text, out, memory=None, workers=None, mine=None):
     md, wall = [], round(time.time() - t, 2)
     good = sum(1 for r in res if r["ok"])
     md.append(f"**{good} of {len(res)} orders answered, {wall} s**\n")
-    if os.environ.get("GITHUB_ACTIONS") and not trial.mandate():
+    if os.environ.get("GITHUB_ACTIONS") and os.environ.get("BROW_MANDATE", "").strip().lower() not in ("oui", "yes"):
         md.append("One agreement is missing, asked once for all: with it, BrowRhogo also installs and runs in throwaway containers the free programs that read closed sites. "
                   "Only the owner gives it: https://github.com/MaukTenieb/reporhogo/blob/main/browrhogo/MANDATE.md\n")
 

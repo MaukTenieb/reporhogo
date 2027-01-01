@@ -259,6 +259,16 @@ def fit(rows, cols, source):
 
 
 async def discs(b, subject, cols, label):
+    """The base counts its visitors: an empty answer gets two more tries, a few seconds apart."""
+    for turn in range(3):
+        rows = await discs_(b, subject, cols, label)
+        if rows:
+            return rows
+        await asyncio.sleep(3 * (turn + 1))
+    return []
+
+
+async def discs_(b, subject, cols, label):
     """MusicBrainz holds catalogues by label and by artist: a specialised base, read whole."""
     api = "https://musicbrainz.org/ws/2/"
     what = "label" if label else "artist"
