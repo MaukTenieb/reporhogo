@@ -9,7 +9,7 @@ on:
   issues:
     types: [opened]
   push:
-    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/elsewhere.py', 'browrhogo/study.py', 'browrhogo/work.py', 'browrhogo/serve.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
+    paths: ['browrhogo/brow.py', 'browrhogo/mind.py', 'browrhogo/hunt.py', 'browrhogo/trial.py', 'browrhogo/elsewhere.py', 'browrhogo/study.py', 'browrhogo/work.py', 'browrhogo/serve.py', 'browrhogo/test_brow.py', 'browrhogo/brow.cmd', 'browrhogo/requirements.txt', '.github/workflows/browrhogo.yml']
 permissions:
   contents: read
 jobs:
@@ -18,7 +18,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
       (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'BrowRhogo'))
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     permissions: {contents: write, issues: write}
     steps:
       - uses: actions/checkout@v4
@@ -59,12 +59,15 @@ jobs:
           LD_LIBRARY_PATH=$(dirname "$S") nohup "$S" -m model.gguf -c 8192 -t 4 --port 8080 --jinja -np 1 -fa on > /tmp/mind.log 2>&1 &
           for i in $(seq 1 90); do curl -fs localhost:8080/health >/dev/null && exit 0; sleep 1; done; tail -20 /tmp/mind.log; exit 1
       - name: Run
-        env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}'}
+        # BROW_MANDATE: the single agreement of the owner, browrhogo/MANDATE.md. Absent, unknown programs stay off.
+        env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}', BROW_MANDATE: '${{ vars.BROW_MANDATE }}'}
         run: |
           # Light engine: Obscura, standard build, fixed version. Without it, Chrome draws every page.
           O=~/bv/obscura-0.3.0
           [ -x $O/obscura ] || { mkdir -p $O && curl -fsSL --retry 2 https://github.com/h4ckf0r0day/obscura/releases/download/v0.3.0/obscura-x86_64-linux.tar.gz | tar xz -C $O || true; }
           E=$(find $O -name obscura -type f 2>/dev/null | head -1); [ -n "$E" ] && export BROW_OBSCURA=$E
+          # The containers of the trials reach the Internet, never the machine's own services.
+          for a in 169.254.0.0/16 168.63.129.16 172.16.0.0/12; do sudo iptables -I DOCKER-USER -d $a -m conntrack --ctstate NEW -j DROP || true; done
           env -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py /tmp/orders.txt --out /tmp/out --memory /tmp/brow/watch
       - name: Results
         if: always()
@@ -105,8 +108,8 @@ jobs:
         # The answers are out. For each site that stayed shut, the forges say how others read it.
         if: always() && hashFiles('browrhogo/brow.py') != ''
         continue-on-error: true
-        timeout-minutes: 9
-        env: {GH_TOKEN: '${{ github.token }}'}
+        timeout-minutes: 20
+        env: {GH_TOKEN: '${{ github.token }}', BROW_MANDATE: '${{ vars.BROW_MANDATE }}'}
         run: |
           [ -s /tmp/brow/wanted.json ] || exit 0
           env -u GH_TOKEN -u GITHUB_TOKEN ~/bv/bin/python -W ignore browrhogo/brow.py --learn --memory /tmp/brow/watch

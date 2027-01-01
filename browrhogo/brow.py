@@ -32,11 +32,12 @@ import httpx
 
 import elsewhere
 import hunt as chase
+import trial
 import mind
 import study
 import work
 
-UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
+UA = "Mozilla/5.0 (compatible; BrowRhogo/1.0; robot reading on behalf of a person; +https://github.com/MaukTenieb/reporhogo/tree/main/browrhogo)"
 THIN = 400            # characters under which a page goes to Chrome
 MAX_BYTES = 15_000_000
 VERBS = ("read", "crawl", "records", "watch", "shot", "phone", "look", "goal", "open", "pdf", "assets")
@@ -668,8 +669,26 @@ class Brow:
                 aside = None
                 break
         if not d["ok"] and d["closed"]:
+            # The great collections of free programs race with the copies: live data beat a copy.
+            tool = asyncio.ensure_future(trial.media(url)) if not self.mine and d["closed"] not in ("private address", "payment") else None
             x, a = await (aside or self.copies(url))
             aside = None
+            live = None
+            if tool:
+                try:
+                    live = await asyncio.wait_for(tool, 8 if x or a else 36)
+                except Exception:
+                    pass
+            if not live and known.get("program") and trial.able():
+                out = await chase.brief(trial.again(known["program"], url), 115)
+                live = {"way": "open program, " + known["program"]["source"], "text": out[:300000]} if out else None
+            if not live and known.get("hub") and trial.able():
+                f = await chase.brief(trial.hub(self, url), 120, None)
+                rows = feed_rows(f["xml"].encode()) if f else []
+                live = {"way": f["way"], "records": rows, "text": "\n".join(f"- {x['date']} [{x['title']}]({x['url']}) {x.get('text', '')[:600]}" for x in rows)} if len(rows) > 1 else None
+            if live:
+                d.update({k: v for k, v in live.items() if v}, ok=True, kind="page")
+                x = a = None
             if x and "neighbouring" in x["way"]:
                 near, x = x, None
             if a and elsewhere.asked(url) and time.time() - time.mktime(time.strptime(a["way"][-8:], "%Y%m%d")) > 90 * 86400:
@@ -685,7 +704,7 @@ class Brow:
             # The way is shut: search for those who found another one.
             self.hunted.add(host)
             known["hunted"] = int(time.time())
-            h = await chase.solve(self, url, flat, closed)
+            h = await chase.brief(chase.solve(self, url, flat, closed), 150, {"ok": False, "wins": [], "tried": []})
             d["hunt"] = {**h, "wins": [{k: v for k, v in w.items() if k != "body"} for w in h["wins"]]}
             known["routes"] = [{k: w[k] for k in ("route", "source")} for w in h["wins"] if "{" in w["route"]][:3]
             if h["ok"]:
@@ -711,7 +730,7 @@ class Brow:
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
         elif not self.mine and not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv", "program", "hub", "failed") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if rest and known.get("hunted"):
             self.sites[host] = known
         if short:
@@ -719,7 +738,7 @@ class Brow:
             d["way"] = (d["way"] + " + " if d["ok"] else "") + short[0]
             d["ok"] = True
             d.setdefault("kind", "record")
-        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 5 or time.time() - known.get("learned", 0) > 7 * 86400):
+        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 6 or time.time() - known.get("learned", 0) > (7 if known.get("program") or known.get("routes") or known.get("hub") else .5) * 86400):
             self.wanted.setdefault(host, url)       # the answer leaves now; the search for a better way follows it
         if not keep_html:
             d.pop("html", None)
@@ -1415,7 +1434,25 @@ async def run(text, out, memory=None, workers=None, mine=None):
                 elif verb == "ask":
                     r = await mind.osint(b, what)
                 elif verb == "osint" and what.startswith("http"):
-                    r = {"url": what, **await chase.solve(b, what, flat, closed)}
+                    h, live = await asyncio.gather(chase.brief(chase.solve(b, what, flat, closed), 150, {"ok": False, "wins": [], "tried": []}), chase.brief(trial.media(what), 40, None))
+                    r = {"url": what, **h}
+                    log = []
+                    if not live and not h["ok"] and trial.able():
+                        f = await chase.brief(trial.hub(b, what), 200, None)
+                        rows_ = feed_rows(f["xml"].encode()) if f else []
+                        if len(rows_) > 1:
+                            live = {"way": f["way"], "records": rows_, "text": "\n".join(f"- {x['date']} [{x['title']}]({x['url']}) {x.get('text', '')[:600]}" for x in rows_)}
+                        else:
+                            site_ = b.sites.setdefault(urlsplit(what).netloc, {})
+                            p = await chase.brief(trial.programs(b, what, skip=site_.get("failed", [])), 330, {"win": None, "log": []})
+                            log = p["log"]
+                            if p["win"]:
+                                site_["program"] = {k: v for k, v in p["win"].items() if k != "out"}
+                                live = {"way": "open program, " + p["win"]["source"], "text": p["win"]["out"][:300000]}
+                            site_["failed"] = (site_.get("failed", []) + [x["program"] for x in log if x["state"] != "works"])[-60:]
+                    r["programs"] = log
+                    if live:
+                        r.update({k: v for k, v in live.items() if v}, ok=True)
                     if r["ok"]:
                         w = r["wins"][0]
                         r.update(way="found by osint: " + w["address"][:120], text=b.body(w["body"]))
@@ -1463,6 +1500,9 @@ async def run(text, out, memory=None, workers=None, mine=None):
     md, wall = [], round(time.time() - t, 2)
     good = sum(1 for r in res if r["ok"])
     md.append(f"**{good} of {len(res)} orders answered, {wall} s**\n")
+    if os.environ.get("GITHUB_ACTIONS") and not trial.mandate():
+        md.append("One agreement is missing, asked once for all: with it, BrowRhogo also installs and runs in throwaway containers the free programs that read closed sites. "
+                  "Only the owner gives it: https://github.com/MaukTenieb/reporhogo/blob/main/browrhogo/MANDATE.md\n")
 
     def page(name, r):
         (o / name).write_text(f"# {r.get('title') or r['url']}\n\n{r['url']}\n\n{r['text']}\n", "utf-8")
@@ -1531,6 +1571,7 @@ async def run(text, out, memory=None, workers=None, mine=None):
                 md.append(f"\n### Osint: {h['seen']['repositories']} repositories, {h['seen']['threads']} threads, {h['seen']['addresses']} addresses met, {len(h['tried'])} tried\n")
                 md += [f"- works: {w['address']} · from {w['source']}" for w in h["wins"]]
                 md += [f"- {x['state']}: {x['address'][:140]}" for x in h["tried"] if x["state"] != "works"][:8]
+                md += [f"- program {x['program']} ({x['stars']} stars): {x['state']}" for x in h.get("programs") or []]
             if h["repos"]:
                 md.append("\n### Repositories\n")
                 md += [f"- [{x['name']}]({x['url']}) {x['stars']} stars. {x['about'][:160]}" for x in h["repos"]]
@@ -1570,10 +1611,22 @@ async def learn(memory, limit=12):
             except Exception as e:
                 h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
             routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
-            if h.get("error"):
-                return notes.append({"site": host, "url": url, "routes": [], "seen": {}, "forges": {}, "tried": [], "seconds": None, "error": h["error"]})
-            got[host] = {"lv": 5, "learned": int(time.time()), **({"routes": routes} if routes else {})}
-            notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error")})
+            got[host] = {"lv": 6, "learned": int(time.time()), **({"routes": routes} if routes else {})}
+            log = []
+            if not routes and trial.able():
+                # Zero open address: the programs themselves, those of the last time aside.
+                old = b.sites.get(host, {}).get("failed", [])
+                f = await chase.brief(trial.hub(b, url), 200, None)
+                if f and len(feed_rows(f["xml"].encode())) > 1:
+                    got[host]["hub"] = True
+                    log.append({"program": f["way"], "state": "works"})
+                else:
+                    p = await chase.brief(trial.programs(b, url, skip=old), 330, {"win": None, "log": []})
+                    log = p["log"]
+                    if p["win"]:
+                        got[host]["program"] = {k: v for k, v in p["win"].items() if k != "out"}
+                    got[host]["failed"] = (old + [x["program"] for x in log if x["state"] != "works"])[-60:]
+            notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error"), "programs": log})
         await asyncio.gather(*(one(*x) for x in list(want.items())[:limit]))
         b.wanted = {}
         for k, v in got.items():
@@ -1581,7 +1634,7 @@ async def learn(memory, limit=12):
     (root / "learned.json").write_text(json.dumps(got, ensure_ascii=False), "utf-8")
     (root / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1), "utf-8")
     for n in notes:
-        print(n["site"], n["forges"], n["seen"], n["seconds"], n["error"] or "", [r["route"] for r in n["routes"]] or "zero way")
+        print(n["site"], n["forges"], n["seen"], n["seconds"], n["error"] or "", [r["route"] for r in n["routes"]] or "zero address", "| programs:", [f"{x['program']}: {x['state']}" for x in n["programs"]] or "zero")
 
 
 if __name__ == "__main__":

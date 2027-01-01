@@ -44,6 +44,10 @@ browrhogo/ask.sh "do Dresse la situation SEO/GEO de Mauk Tenieb"
 
 `do` with a name and SEO, GEO, référencement, visibilité or présence Internet gives the whole situation: what to do by weight, sixteen platforms, ranks per engine, records in the bases, third parties, audit of the own sites.
 
+## One agreement
+
+BrowRhogo asks its owner for a single agreement, before the first job: [MANDATE.md](MANDATE.md). With it, BrowRhogo installs and runs the free programs of the forges in throwaway containers, and keeps those that work. Until then these programs stay off, and the rest works.
+
 ## Recipes
 
 BrowRhogo finds an element by the words a person sees: name, label, placeholder, text. `#2` after the words takes the second match; `css=…` takes a CSS selector.

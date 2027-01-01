@@ -7,12 +7,12 @@ REPO=${BROW_REPO:-MaukTenieb/reporhogo}
 TAG=a$(date +%s)$RANDOM
 printf '%s\n' "$@" > "/tmp/$TAG.txt"
 jq -n --arg t "$TAG" --rawfile o "/tmp/$TAG.txt" '{ref:"main",inputs:{tag:$t,orders:$o}}' | gh api -X POST "repos/$REPO/actions/workflows/browrhogo.yml/dispatches" --input -
-for _ in $(seq 1 150); do
+for _ in $(seq 1 450); do
   sleep 4
   D=$(gh api "repos/$REPO/contents/runs?ref=brow" -q '.[].name' 2>/dev/null | grep -- "-$TAG\$" || true)
   [ -n "$D" ] && break
 done
-[ -n "${D:-}" ] || { echo "Zero result after ten minutes: https://github.com/$REPO/actions"; exit 1; }
+[ -n "${D:-}" ] || { echo "Zero result after thirty minutes: https://github.com/$REPO/actions"; exit 1; }
 OUT=${BROW_OUT:-/tmp/browrhogo-$TAG}
 git clone -q --depth 1 -b brow "https://github.com/$REPO.git" "$OUT"
 echo "FILES $OUT/runs/$D"

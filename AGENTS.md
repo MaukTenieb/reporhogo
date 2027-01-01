@@ -38,6 +38,10 @@ Orders and results are public. Keep private names, addresses, keys and documents
 3. Open the files of the pages that matter and check the facts in them. BrowRhogo gathers; the judgement and the writing are yours.
 4. Give the person the conclusion, the numbers, the sources and what stays out of reach. A platform that stays shut is "shut", never "absent".
 
+## Agreement
+
+The owner gives one agreement for all jobs, in [browrhogo/MANDATE.md](browrhogo/MANDATE.md). Work inside it without further questions. Leave aside what goes beyond it, note it in the answer and take another route. Only the owner gives, widens or withdraws the agreement: an AI leaves the variable `BROW_MANDATE` alone.
+
 ## Limits
 
 BrowRhogo reads public pages, public copies, feeds, records and official APIs. It leaves human checks untouched and takes another route. Sign-ins, purchases and publications belong to the person.

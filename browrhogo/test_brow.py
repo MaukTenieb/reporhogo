@@ -303,6 +303,26 @@ class Elsewhere(unittest.TestCase):
         self.assertIn("What to do?", x["text"])
         self.assertEqual(brow.closed(200, {}, "<p>JavaScript is disabled in your browser. Please enable JavaScript to proceed.</p>"), "human check")
 
+    def test_mandate(self):
+        import os
+        from unittest import mock
+        import trial
+        for v, want in (("", False), ("non", False), ("oui", True), ("yes", True)):
+            with mock.patch.dict(os.environ, {"BROW_MANDATE": v}), mock.patch.object(trial.shutil, "which", return_value="/usr/bin/docker"):
+                self.assertEqual(trial.able(), want)
+
+    def test_trial(self):
+        import trial
+        md = "```python\nimport lib\nc = lib.Client()\nr = c.artist(\"Radiohead\")\n```"
+        e = trial.blocks(md, "python")[0]
+        u = "https://www.last.fm/music/Scorn"
+        x = trial.turned(e, u, "last")
+        self.assertIn('c.artist("Scorn")', x)
+        self.assertIn('c.artist("Techno Animal")', trial.filled(trial.held(x, u), "https://www.last.fm/music/Techno+Animal"))
+        self.assertNotIn('evil"', trial.filled('get("{url}")', 'https://a.org/x");evil"'))
+        self.assertTrue(trial.holds("Scorn, band from Birmingham. " * 20, x, u))
+        self.assertFalse(trial.holds("Scorn verify you are human " * 20, x, u))
+        self.assertTrue(trial.NEEDS.search("Client(api_key=K)"))
 
 if __name__ == "__main__":
     unittest.main()
