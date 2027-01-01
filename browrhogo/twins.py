@@ -67,7 +67,7 @@ async def find(b, url, copy, known, width=12):
         g = (await b.get(elsewhere.WD + "action=wbgetentities&props=claims|labels&languages=en&ids=" + "|".join(list(ids)[i:i + 50]))).json()["entities"]
         for p, x in g.items():
             f = next((c["mainsnak"]["datavalue"]["value"] for c in x["claims"].get("P1630", []) if c["mainsnak"].get("datavalue") and c.get("rank") != "deprecated"), "")
-            if f.startswith("http"):
+            if f.startswith("http") and not re.search(r"//[\w.-]*(archive\.(org|is|ph)|wikidata\.org|wmflabs|toolforge)", f):
                 form[p] = f.replace("$1", quote(str(ids[p]), safe="/:+@"))
     site = [c["mainsnak"]["datavalue"]["value"] for c in e["claims"].get("P856", []) if c["mainsnak"].get("datavalue")]
     if site:

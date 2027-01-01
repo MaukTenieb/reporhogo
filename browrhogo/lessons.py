@@ -21,7 +21,9 @@ def lesson(host, s, note):
         does.append("RSSHub, run in a container")
     tw = sorted(((t.get("win", 0), t.get("share", 0), t["host"]) for t in s.get("twins", {}).values() if t.get("win")), reverse=True)
     if tw:
-        does.append("live twins: " + ", ".join(h for _, _, h in tw[:5]))
+        does.append("live twins: " + ", ".join(list(dict.fromkeys(h for _, _, h in tw))[:5]))
+    if s.get("live") and not tw:
+        does.append(f"live source: {s['live']['from']} ({s['live']['at']})")
     does += [f"{t['at']}, taught by a session: {t['text']}" for t in s.get("taught", [])]
     fam = family(s.get("way"))
     if fam and not any(fam.split()[0] in d for d in does):
@@ -29,17 +31,23 @@ def lesson(host, s, note):
     fails = [f"{x['program']}: {x['state'][:80]}" for x in note.get("programs", []) if x["state"] != "works"][:5]
     dead = [t["host"] for t in s.get("twins", {}).values() if not t.get("win")]
     if dead:
-        fails.append("twins without the content: " + ", ".join(dead[:8]))
+        fails.append("twins without the content: " + ", ".join(dict.fromkeys(dead))[:160])
     tried = Counter(x["state"] for x in note.get("tried", []))
     if tried:
         fails.append("addresses tried: " + ", ".join(f"{n} × {k}" for k, n in tried.most_common(3)))
-    return {"site": host, "closed": s.get("closed", ""), "works": does, "failed": fails, "date": time.strftime("%Y-%m-%d", time.gmtime(s.get("at", 0))), "solved": bool(s.get("routes") or s.get("program") or s.get("hub") or tw or s.get("taught"))}
+    return {"site": host, "closed": s.get("closed", ""), "works": does, "failed": fails, "date": time.strftime("%Y-%m-%d", time.gmtime(s["at"])) if s.get("at") else (s.get("taught") or [{"at": "?"}])[-1]["at"], "solved": bool(s.get("routes") or s.get("program") or s.get("hub") or tw or s.get("live") or s.get("taught"))}
 
 
 def write(folder):
     root = Path(folder)
     read = lambda n, e: json.loads((root / n).read_text("utf-8")) if (root / n).exists() else e
-    sites, notes = read("sites.json", {}), {n["site"]: n for n in read("learned.json", [])}
+    sites = read("sites.json", {})
+    for h in [h for h in sites if "www." + h in sites and sites[h].get("taught")]:
+        sites["www." + h]["taught"] = (sites["www." + h].get("taught", []) + sites.pop(h)["taught"])[-8:]
+    for s in sites.values():
+        s["twins"] = {p: t for p, t in s.get("twins", {}).items() if "archive.org" not in t["host"]}
+    (root / "sites.json").write_text(json.dumps(sites, ensure_ascii=False, indent=0, sort_keys=True), "utf-8")
+    notes = {n["site"]: n for n in read("learned.json", [])}
     # The notes of one run replace those of the last: the file of lessons keeps the older ones.
     old = {l["site"]: l for l in read("lessons.json", {}).get("sites", [])}
     rows = []

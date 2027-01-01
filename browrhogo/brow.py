@@ -796,6 +796,10 @@ class Brow:
                     # Zero recipe by hand: the machine finds the twins of the page, and remembers them.
                     now = await chase.brief(twins.find(self, url, seen, known), 75, None)
                 if now:
+                    # The ledger keeps the source that spoke today: the lessons name it.
+                    known["live"] = {"from": now["from"], "at": time.strftime("%Y-%m-%d")}
+                    known.update(closed=known.get("closed") or d["closed"], at=int(time.time()))
+                    self.sites[host] = known
                     if d["ok"]:
                         body, d["text"] = {"way": d["way"], "text": d["text"]}, ""
                     d.update(ok=True, kind="live", title=(body or {}).get("title") or d["title"], records=now["records"] or d.get("records"), way="live: " + now["from"] + (" + " + body["way"] if body else ""),
@@ -842,7 +846,7 @@ class Brow:
         if d["closed"] and self.sites.get(host, {}).get("way") and not self.sites[host].get("closed"):
             pass
         elif not self.mine and not rest and (d["ok"] or d["closed"]) and "Wayback" not in d["way"]:
-            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv", "program", "hub", "failed", "twins", "catalogue", "asked", "taught") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
+            self.sites[host] = {**{k: known[k] for k in ("routes", "hunted", "learned", "lv", "program", "hub", "failed", "twins", "catalogue", "asked", "taught", "live") if known.get(k)}, "v": 2, "way": d["way"], "closed": d["closed"], "at": int(time.time()), "seconds": round(time.time() - t, 1)}
         if rest and known.get("hunted"):
             self.sites[host] = known
         if short:
@@ -866,6 +870,8 @@ class Brow:
         host = urlsplit(site if "//" in site else "https://" + site).netloc
         if "." not in host or chase.KEYED.search(text) or re.search(r"password|mot de passe|bearer ", text, re.I) or len(text) > 1500:
             return {"url": site, "ok": False, "error": "a site, a bar, then what works; zero key, zero password: the lessons are public"}
+        bare = host.removeprefix("www.")
+        host = next((h for h in (host, "www." + bare, bare) if h in self.sites), host)      # one ledger per site, with or without www
         k = self.sites.setdefault(host, {})
         k["taught"] = ([t for t in k.get("taught", []) if t["text"] != text] + [{"at": time.strftime("%Y-%m-%d"), "text": text}])[-8:]
         new = [u for u in re.findall(r"https?://\S+", text) if re.search(r"\{\d\}", u) and public_host(u) and not chase.OUT.search(u) and not chase.ACTS.search(u)]
