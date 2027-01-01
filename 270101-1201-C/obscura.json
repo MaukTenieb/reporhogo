@@ -1,0 +1,2062 @@
+{
+ "ok": 90,
+ "of": 200,
+ "median": 4.27,
+ "p90": 9.94,
+ "classes": {
+  "human": [
+   6,
+   30
+  ],
+  "403": [
+   5,
+   18
+  ],
+  "429": [
+   4,
+   10
+  ],
+  "script": [
+   17,
+   21
+  ],
+  "image": [
+   5,
+   7
+  ],
+  "login": [
+   13,
+   29
+  ],
+  "paywall": [
+   6,
+   16
+  ],
+  "gone": [
+   2,
+   10
+  ],
+  "format": [
+   10,
+   15
+  ],
+  "google": [
+   6,
+   12
+  ],
+  "culture": [
+   9,
+   17
+  ],
+  "commerce": [
+   2,
+   8
+  ],
+  "institution": [
+   5,
+   7
+  ]
+ },
+ "rows": [
+  {
+   "url": "https://letterboxd.com/film/mulholland-drive/",
+   "class": "human",
+   "ok": false,
+   "seconds": 30.15,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Error: Failed to navigate to https://letterboxd.com/film/mulholland-drive/: Network error: navigation exceeded 30000ms deadline\n"
+  },
+  {
+   "url": "https://letterboxd.com/film/la-jetee/",
+   "class": "human",
+   "ok": true,
+   "seconds": 17.64,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "½  ★  ★½  ★★  ★★½  ★★★  ★★★½  ★★★★  ★★★★½  ★★★★★     \n\n \n\n\t\n\n\t\n\n\t\t\n# [Letterboxd — Your life in film](/)\n\n\t\t\n\n- [Sign in](/sign-in/)\n- [Create account](/create-"
+  },
+  {
+   "url": "https://www.discogs.com/artist/3857-Nine-Inch-Nails",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.35,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.discogs.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is d"
+  },
+  {
+   "url": "https://www.discogs.com/master/2897",
+   "class": "human",
+   "ok": false,
+   "seconds": 4.04,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.discogs.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is d"
+  },
+  {
+   "url": "https://genius.com/Radiohead-paranoid-android-lyrics",
+   "class": "human",
+   "ok": false,
+   "seconds": 6.71,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![Genius logo](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTUiPjxwYXRoIGQ9Ik0xMS43IDIuOXMwLS4xIDAgMGM"
+  },
+  {
+   "url": "https://rateyourmusic.com/release/album/portishead/dummy/",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.5,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# rateyourmusic.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "https://www.sputnikmusic.com/",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.36,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.sputnikmusic.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page"
+  },
+  {
+   "url": "https://www.allmusic.com/album/blue-lines-mw0000197874",
+   "class": "human",
+   "ok": false,
+   "seconds": 0.3,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access allmusic.com\n\n      \n\n      \n\n        \n\n     "
+  },
+  {
+   "url": "https://www.metal-archives.com/bands/Darkthrone/146",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.33,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.metal-archives.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This pa"
+  },
+  {
+   "url": "https://boardgamegeek.com/boardgame/13/catan",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.32,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# boardgamegeek.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "https://www.whosampled.com/Massive-Attack/Teardrop/",
+   "class": "human",
+   "ok": false,
+   "seconds": 0.89,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access whosampled.com\n\n      \n\n      \n\n        \n\n   "
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0166924/",
+   "class": "human",
+   "ok": true,
+   "seconds": 18.45,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](//fls-na.amazon.com/1/batch/1/OP/A1EVAM02EL8SFB:139-4902193-4278600:2HEV0YKET5WDFBM3KX72$uedata=s:%2Fuedata%2Fuedata%3Fstaticb%26id%3D2HEV0YKET5WDFBM3KX72:0"
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0056119/",
+   "class": "human",
+   "ok": true,
+   "seconds": 30.09,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](//fls-na.amazon.com/1/batch/1/OP/A1EVAM02EL8SFB:140-0135909-7106147:28M1WW8358VPTMYHG3AQ$uedata=s:%2Fuedata%2Fuedata%3Fstaticb%26id%3D28M1WW8358VPTMYHG3AQ:0"
+  },
+  {
+   "url": "https://www.goodreads.com/book/show/9717.The_Unbearable_Lightness_of_Being",
+   "class": "human",
+   "ok": true,
+   "seconds": 14.71,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Reading Challenge](https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/siteheaderbannerimages/1798486625i/814.jpg)](https://www.goodreads.com/rea"
+  },
+  {
+   "url": "https://www.researchgate.net/publication/317558625_Attention_Is_All_You_Need",
+   "class": "human",
+   "ok": false,
+   "seconds": 0.22,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Access restricted\n\nWe've detected unusual activity from your network. Access to this page is temporarily restricted.\n\n## Are you a researcher?\n\nLog in or sign"
+  },
+  {
+   "url": "https://www.jstor.org/stable/2183914",
+   "class": "human",
+   "ok": true,
+   "seconds": 4.37,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- Read 10 articles per month free\n- Save and organize content with Workspace\n- Access your account and content off-campus\n\n![Google icon](/mfe-copper-roof/acces"
+  },
+  {
+   "url": "https://www.britannica.com/biography/Gilles-Deleuze",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.47,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.britannica.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page i"
+  },
+  {
+   "url": "https://www.merriam-webster.com/dictionary/serendipity",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.0,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.merriam-webster.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This p"
+  },
+  {
+   "url": "https://www.moma.org/collection/works/79802",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.37,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.moma.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is disp"
+  },
+  {
+   "url": "https://www.poetryfoundation.org/poets/william-blake",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.41,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.poetryfoundation.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This "
+  },
+  {
+   "url": "https://www.criterion.com/films/300-stalker",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.33,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.criterion.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "https://www.isfdb.org/cgi-bin/title.cgi?1309",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.35,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.isfdb.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is dis"
+  },
+  {
+   "url": "https://www.sensesofcinema.com/2002/great-directors/tarkovsky/",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.43,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.sensesofcinema.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This pa"
+  },
+  {
+   "url": "https://www.allaboutjazz.com/musicians/sun-ra/",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.23,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.allaboutjazz.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page"
+  },
+  {
+   "url": "https://www.nature.com/articles/nature14539",
+   "class": "human",
+   "ok": true,
+   "seconds": 4.1,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\n\t\t\t\t\n\t\t\t\t\n\n\t\t\t\t\t\n\n\t\t\t\t\t\t\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising"
+  },
+  {
+   "url": "https://academic.oup.com/mind/article/LIX/236/433/986238",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.6,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# academic.oup.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is "
+  },
+  {
+   "url": "https://www.crunchbase.com/organization/spotify",
+   "class": "human",
+   "ok": false,
+   "seconds": 0.32,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access crunchbase.com\n\n      \n\n      \n\n        \n\n   "
+  },
+  {
+   "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288/",
+   "class": "human",
+   "ok": false,
+   "seconds": 6.26,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.legifrance.gouv.fr\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This pa"
+  },
+  {
+   "url": "https://shs.cairn.info/",
+   "class": "human",
+   "ok": false,
+   "seconds": 1.42,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://medium.com/@karpathy/software-2-0-a64152b37c35",
+   "class": "human",
+   "ok": false,
+   "seconds": 5.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# medium.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displa"
+  },
+  {
+   "url": "https://www.reuters.com/world/",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.74,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.rogerebert.com/reviews/in-the-earth-movie-review-2021",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.11,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# 403 Forbidden\n"
+  },
+  {
+   "url": "https://www.qobuz.com/us-en/album/dummy-portishead/0004228285532",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.32,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Service momentanement surcharge, merci de reessayer dans quelques instants.\n"
+  },
+  {
+   "url": "https://www.shazam.com/song/1440653206/glory-box",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.17,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Error 403 Forbidden\n\n    \nForbidden\n\n    \n### Error 54113\n\n    \nDetails: cache-dfw-kdfw8210108-DFW 1798804646 2837065721\n\n    \n---\n\n    \nVarnish cache server\n"
+  },
+  {
+   "url": "https://libraries.io/npm/lodash",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.35,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "403 Forbidden\n"
+  },
+  {
+   "url": "https://www.zeit.de/kultur/index",
+   "class": "403",
+   "ok": false,
+   "seconds": 3.66,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.fnac.com/",
+   "class": "403",
+   "ok": false,
+   "seconds": 1.15,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://metropole.toulouse.fr/",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.41,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "```\nForbidden\n```\n"
+  },
+  {
+   "url": "https://www.mojeek.com/about/",
+   "class": "403",
+   "ok": true,
+   "seconds": 2.58,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main-content)\n\n[![Mojeek](/logos/icon_cc.svg)![Mojeek](/logos/logo_cc.svg)](https://www.mojeek.com)\n\nCompany\n\n- [About\nVision, values & "
+  },
+  {
+   "url": "https://www.roughtrade.com/",
+   "class": "403",
+   "ok": false,
+   "seconds": 0.28,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access roughtrade.com\n\n      \n\n      \n\n        \n\n   "
+  },
+  {
+   "url": "https://www.nytimes.com/section/arts/music",
+   "class": "403",
+   "ok": false,
+   "seconds": 1.27,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-K",
+   "class": "403",
+   "ok": true,
+   "seconds": 2.73,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [![](/edgar/search/images/edgar-logo-2x.png)](https://www.sec.gov)\n\n            - [SEC.gov](https://www.sec.gov)\n\n            - [EDGAR](//www.sec.gov/submit-f"
+  },
+  {
+   "url": "https://www.sec.gov/edgar/about",
+   "class": "403",
+   "ok": true,
+   "seconds": 3.25,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to search field](#global-search-box)\n\n    [Skip to main content](#main-content)\n\n    \n\n      \n\n    \n\n    \n  \n\n    \n\n  \n\n    \n\n      \n\n        \n\n          "
+  },
+  {
+   "url": "https://www.bls.gov/cpi/",
+   "class": "403",
+   "ok": true,
+   "seconds": 1.86,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to Content](#startcontent)\n\n\t\t\n\n\t\n\n\t\n\n\t![U.S. flag](https://www.dol.gov/themes/opa_theme/img/flag-favicon-57.png)\n\t\nAn official website of the United Stat"
+  },
+  {
+   "url": "https://www.congress.gov/bill/117th-congress/house-bill/3684",
+   "class": "403",
+   "ok": false,
+   "seconds": 5.27,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.congress.gov\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is "
+  },
+  {
+   "url": "https://www.canada.ca/en.html",
+   "class": "403",
+   "ok": false,
+   "seconds": 30.02,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Error: Failed to navigate to https://www.canada.ca/en.html: Network error: navigation exceeded 30000ms deadline\n"
+  },
+  {
+   "url": "https://www.insee.fr/fr/statistiques/serie/001759970",
+   "class": "403",
+   "ok": false,
+   "seconds": 5.47,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.numbeo.com/cost-of-living/in/Toulouse",
+   "class": "403",
+   "ok": true,
+   "seconds": 2.91,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "| [![](https://www.numbeo.com/images/numbeo_1B3B6F.svg)](https://www.numbeo.com/cost-of-living/) |  |  |\n\n \n \n\n    \n\n\t- [Cost of Living](https://www.numbeo.com/"
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=8863",
+   "class": "429",
+   "ok": true,
+   "seconds": 0.5,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "| | [![](y18.svg)](https://news.ycombinator.com) | **[Hacker News](news)**[new](newest) | [past](front) | [comments](newcomments) | [ask](ask) | [show](show) | "
+  },
+  {
+   "url": "https://stackshare.io/react",
+   "class": "429",
+   "ok": false,
+   "seconds": 1.44,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Failed to verify your browser\n\n[Website owner? Click here to fix](https://vercel.link/security-checkpoint)\n\nCode 30\n\nVercel Security Checkpoint\n\n|\n\niad1::179880"
+  },
+  {
+   "url": "https://observablehq.com/@d3/bar-chart",
+   "class": "429",
+   "ok": false,
+   "seconds": 0.92,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Failed to verify your browser\n\n[Website owner? Click here to fix](https://vercel.link/security-checkpoint)\n\nCode 30\n\nVercel Security Checkpoint\n\n|\n\nsfo1::179880"
+  },
+  {
+   "url": "https://venturebeat.com/ai/",
+   "class": "429",
+   "ok": false,
+   "seconds": 0.92,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Failed to verify your browser\n\n[Website owner? Click here to fix](https://vercel.link/security-checkpoint)\n\nCode 30\n\nVercel Security Checkpoint\n\n|\n\ncle1::179880"
+  },
+  {
+   "url": "https://deepwiki.com/facebook/react",
+   "class": "429",
+   "ok": false,
+   "seconds": 1.06,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Failed to verify your browser\n\n[Website owner? Click here to fix](https://vercel.link/security-checkpoint)\n\nCode 30\n\nVercel Security Checkpoint\n\n|\n\ncle1::179880"
+  },
+  {
+   "url": "https://www.semanticscholar.org/paper/Attention-is-All-you-Need-Vaswani-Shazeer/204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+   "class": "429",
+   "ok": false,
+   "seconds": 3.13,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![Error](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnI"
+  },
+  {
+   "url": "https://api.github.com/repos/torvalds/linux",
+   "class": "429",
+   "ok": true,
+   "seconds": 0.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "{\n  \"id\": 2325298,\n  \"node_id\": \"MDEwOlJlcG9zaXRvcnkyMzI1Mjk4\",\n  \"name\": \"linux\",\n  \"full_name\": \"torvalds/linux\",\n  \"private\": false,\n  \"owner\": {\n    \"login\""
+  },
+  {
+   "url": "https://musicbrainz.org/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11",
+   "class": "429",
+   "ok": true,
+   "seconds": 2.46,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![MusicBrainz](https://static.metabrainz.org/MB/header-logo-1f7dc2a.svg)](/)\n\n- [Log in](/login?returnto=%2Fartist%2F8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11)\n- [C"
+  },
+  {
+   "url": "https://export.arxiv.org/abs/1706.03762",
+   "class": "429",
+   "ok": true,
+   "seconds": 1.46,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#content)\n  \n  \n  \n\n  \n\n  [![archive](/static/base/1.0.1/images/arxiv-logo-primary-light.svg)](https://arxiv.org/)\n\n  \n    \n      \n      "
+  },
+  {
+   "url": "https://pares.cultura.gob.es/inicio.html",
+   "class": "429",
+   "ok": false,
+   "seconds": 0.53,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Too Many Requests\n\nThe user has sent too many requests\nin a given amount of time.\n"
+  },
+  {
+   "url": "https://quotes.toscrape.com/js/page/2/",
+   "class": "script",
+   "ok": true,
+   "seconds": 0.74,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# [Quotes to Scrape](/)\n\n            \n            \n\n                \n[Login](/login)\n\n            \n        \n    \n\n“This life is what you make it. No matter what"
+  },
+  {
+   "url": "https://quotes.toscrape.com/js-delayed/page/2/",
+   "class": "script",
+   "ok": false,
+   "seconds": 0.7,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# [Quotes to Scrape](/)\n\n            \n            \n\n                \n[Login](/login)\n\n            \n        \n    \n\n    \n\n        \n        - [← Previous](/js-dela"
+  },
+  {
+   "url": "https://www.scrapethissite.com/pages/ajax-javascript/",
+   "class": "script",
+   "ok": true,
+   "seconds": 1.57,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [![](/static/images/scraper-icon.png)\n                                Scrape This Site](/)\n\n                        - [**\n                                Sand"
+  },
+  {
+   "url": "https://webscraper.io/test-sites/e-commerce/scroll/computers/laptops",
+   "class": "script",
+   "ok": false,
+   "seconds": 2.41,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Web Scraper Cloud\n\t\t\t\treplaces your complex scraping stack.\n\t\t\t\t-\n\t\t\t\tTry it free for 7 days](https://cloud.webscraper.io/register?utm_source=cloud-landing&utm"
+  },
+  {
+   "url": "https://react.dev/reference/react/useEffect",
+   "class": "script",
+   "ok": true,
+   "seconds": 8.92,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![logo by @sawaratsuki1004](/_next/image?url=%2Fimages%2Fuwu.png&w=128&q=75)](/)\n[React](/)\n[v19.3](/versions)\nSearch⌘CtrlK\n\n[Learn](/learn)\n[Reference](/refer"
+  },
+  {
+   "url": "https://angular.dev/guide/signals",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.6,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Skip to main content\n\nmenu\nclose\n- v22\n- Search docsctrlK\n- [Docs](/docs)\n- [Tutorials](/tutorials)\n- [Playground](/playground)\n- [Reference](/reference)\n\nmore_"
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=org.videolan.vlc",
+   "class": "script",
+   "ok": true,
+   "seconds": 4.7,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Games](/store/games)[Apps](/store/apps)[Movies & TV](/store/movies)[Books](/store/books)[Kids](/store/apps/category/FAMILY)\n\n[google_logo Play](/store/games)\n\n"
+  },
+  {
+   "url": "https://apps.apple.com/us/app/signal-private-messenger/id874139669",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.76,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "for iPhone  \n  \n[iPhone](https://apps.apple.com/us/iphone/today)[iPad](https://apps.apple.com/us/ipad/today)[Mac](https://apps.apple.com/us/mac/discover)[Vision"
+  },
+  {
+   "url": "https://www.openstreetmap.org/node/240109189",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.49,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# [![OpenStreetMap logo](/assets/osm_logo-cc7d94392992162133be3baa21a37eb84f19f9b91178f704005378fbeecabb4e.svg)\n      OpenStreetMap](https://www.openstreetmap.o"
+  },
+  {
+   "url": "https://codepen.io/trending",
+   "class": "script",
+   "ok": true,
+   "seconds": 5.26,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# codepen.io\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displa"
+  },
+  {
+   "url": "https://www.figma.com/community",
+   "class": "script",
+   "ok": true,
+   "seconds": 9.88,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#community-main-content)\n\nBrowse\n\nLog inSign up\n\n# Discover community-made libraries\n, plugins\n![PluginIcon](https://static.figma.com/uploads/"
+  },
+  {
+   "url": "https://excalidraw.com/",
+   "class": "script",
+   "ok": true,
+   "seconds": 2.35,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Excalidraw\n\nYour drawings are saved in your browser's storage.\nBrowser storage can be cleared unexpectedly.\nSave your work to a file regularly to avoid losing"
+  },
+  {
+   "url": "https://www.youtube.com/@NASA/videos",
+   "class": "script",
+   "ok": true,
+   "seconds": 6.17,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Terms](/t/terms)[Privacy](/t/privacy)More[About](https://www.youtube.com/about/)[Press](https://www.youtube.com/about/press/)[Copyright](https://www.youtube.co"
+  },
+  {
+   "url": "https://huggingface.co/datasets",
+   "class": "script",
+   "ok": true,
+   "seconds": 6.33,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Hugging Face's logo](/front/assets/huggingface_logo-noborder.svg) Hugging Face](/) \n Search models, datasets, users... Ctrl K  \n \n   \n\n- [Models](/models)\n- "
+  },
+  {
+   "url": "https://www.kaggle.com/datasets/uciml/iris",
+   "class": "script",
+   "ok": true,
+   "seconds": 7.98,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "menu[Skip to\ncontent](#site-content)\n[![](/static/images/new-site-logo-light.svg)](/)\n\nCreate\n\n​\n- [Home](/)\n- [Competitions](/competitions)\n- [Benchmarks](/ben"
+  },
+  {
+   "url": "https://www.deezer.com/fr/artist/27",
+   "class": "script",
+   "ok": true,
+   "seconds": 6.44,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Ne cours plus après le temps perdu, Deezer ne s'utilise désormais plus avec cette version de ton navigateur.\nMets à jour ton navigateur ou télécharge notre appl"
+  },
+  {
+   "url": "https://music.apple.com/us/album/discovery/697194953",
+   "class": "script",
+   "ok": true,
+   "seconds": 6.66,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Search](https://music.apple.com/us/search)\n- [Home](https://music.apple.com/us/home)\n- [New](https://music.apple.com/us/new)\n- [Radio](https://music.apple.co"
+  },
+  {
+   "url": "https://tidal.com/browse/artist/8847",
+   "class": "script",
+   "ok": false,
+   "seconds": 8.46,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Skip to contentKeyboard shortcuts\n\n[Home](/)[Feed](/feed)[Explore](/view/pages/explore)\nCollection\n[Mixes & Radio](/my-collection/mixes)[Playlists](/my-collecti"
+  },
+  {
+   "url": "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc",
+   "class": "script",
+   "ok": false,
+   "seconds": 6.89,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main-view)\n[Spotify](/)\n\nWhat do you want to play?CtrlShiftL\n\nPremiumSupportDownload\n[Install App](/download)\nSign upLog in\n\nResize main"
+  },
+  {
+   "url": "https://www.arte.tv/fr/videos/",
+   "class": "script",
+   "ok": true,
+   "seconds": 4.13,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Menu\n\n- [Accueil](/fr/)\n- [Guide TV](/fr/guide/)\n- [Direct](/fr/direct/)\n- [ARTE Concert](/fr/arte-concert/)\n\n- [Documentaires et reportages](/fr/videos/documen"
+  },
+  {
+   "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
+   "class": "image",
+   "ok": true,
+   "seconds": 0.56,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "## The Project Gutenberg eBook of Pride and Prejudice\n\n    \n\nThis eBook is for the use of anyone anywhere in the United States and\nmost other parts of the world"
+  },
+  {
+   "url": "https://xkcd.com/1053/",
+   "class": "image",
+   "ok": true,
+   "seconds": 0.4,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Archive](/archive)\n\n- [What If?](https://what-if.xkcd.com)\n\n- [About](/about)\n\n- [Feed](/atom.xml)•[Email](/newsletter/)\n\n- [TW](https://twitter.com/xkcd/)•["
+  },
+  {
+   "url": "https://gallica.bnf.fr/ark:/12148/bpt6k5401328r",
+   "class": "image",
+   "ok": true,
+   "seconds": 0.75,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access gallica.bnf.fr\n\n      \n\n      \n\n        \n\n   "
+  },
+  {
+   "url": "https://archive.org/details/texts",
+   "class": "image",
+   "ok": false,
+   "seconds": 4.06,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.metmuseum.org/art/collection/search/45434",
+   "class": "image",
+   "ok": false,
+   "seconds": 1.3,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Failed to verify your browser\n\n[Website owner? Click here to fix](https://vercel.link/security-checkpoint)\n\nCode 30\n\nVercel Security Checkpoint\n\n|\n\nsfo1::179880"
+  },
+  {
+   "url": "https://www.rijksmuseum.nl/en/collection/SK-C-5",
+   "class": "image",
+   "ok": true,
+   "seconds": 4.18,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- - Language \n\n- [Nederlands (Dutch)](/nl/collectie/object/De-Nachtwacht--3137deb45cd7765f9a76084a16c99544)\n- [English (English)](/en/collection/object/The-Nigh"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+   "class": "image",
+   "ok": true,
+   "seconds": 8.22,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Jump to content](#bodyContent)\n\n\t\n\n\t\t\n\n\t\t\t\n\n\t\t\t\t\n\n\t\n\t\n\nMain menu\n\t\n\t\n\n\t\t\t\t\n\n\t\t\n\n\t\n\n\t\nMain menu\n\tmove to sidebar\n\thide\n\n\t\n\n\t\n\n\t\tNavigate\n\t\n\t\n\n\t\t\n\t\t\n\n\t\t\t\n\t\t\t- [M"
+  },
+  {
+   "url": "https://www.instagram.com/nasa/",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.16,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "ram.com/nasa/: Network error: net::ERR_HTTP_RESPONSE_CODE_FAILURE: HTTP 429 with an empty body for https://www.instagram.com/accounts/login/?next=https%3A%2F%2F"
+  },
+  {
+   "url": "https://www.instagram.com/tate/",
+   "class": "login",
+   "ok": false,
+   "seconds": 4.13,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "**\n\n# See everyday moments from your close friends.\n\n![](https://static.cdninstagram.com/rsrc.php/yJ/r/53X3pk-t2Gn.webp)\n\n## Log into Instagram\n\nMobile number, "
+  },
+  {
+   "url": "https://www.facebook.com/NASA/",
+   "class": "login",
+   "ok": true,
+   "seconds": 4.98,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Facebook\n\n[Log In](https://www.facebook.com/login/device-based/regular/login/?login_attempt=1&next=%2FNASA%2F)\n\nLog In\n\n[Forgot Account?](https://www.facebook.c"
+  },
+  {
+   "url": "https://www.facebook.com/arte.tv/",
+   "class": "login",
+   "ok": true,
+   "seconds": 6.75,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Facebook\n\n[Log In](https://www.facebook.com/login/device-based/regular/login/?login_attempt=1&next=%2Fartetv%2F)\n\nLog In\n\n[Forgot Account?](https://www.facebook"
+  },
+  {
+   "url": "https://www.threads.net/@nasa",
+   "class": "login",
+   "ok": true,
+   "seconds": 2.53,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Threads](/)\n\n[Home\nHome](/)\n\nCreate\nNew thread\n\n[Search\nSearch](/search)\n\nMessages\nMessages\n\nNotifications\nActivity\n\nProfile\nProfile\n\nInsights\nInsights[Log in]"
+  },
+  {
+   "url": "https://www.threads.net/@zuck",
+   "class": "login",
+   "ok": true,
+   "seconds": 5.6,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Threads](/)\n\n[Home\nHome](/)\n\nCreate\nNew thread\n\n[Search\nSearch](/search)\n\nMessages\nMessages\n\nNotifications\nActivity\n\nProfile\nProfile\n\nInsights\nInsights[Log in]"
+  },
+  {
+   "url": "https://www.tiktok.com/@nasa",
+   "class": "login",
+   "ok": true,
+   "seconds": 14.22,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Skip to content feed\n[**TikTok**](/)\n\nLog in**\n\n[**TikTok**](/)\n\nSearch\n\n[For You](/)\n[Shop](https://shop.tiktok.com/us)\n[Explore](/explore)\n[Following](/follow"
+  },
+  {
+   "url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+   "class": "login",
+   "ok": true,
+   "seconds": 11.52,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftiktok #aesthetic](https://p19-common-sign.tiktokcdn-us.com/tos-maliva-p-0068/8ac0190d8ad5453"
+  },
+  {
+   "url": "https://x.com/NASA",
+   "class": "login",
+   "ok": false,
+   "seconds": 5.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# x.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed w"
+  },
+  {
+   "url": "https://x.com/jack/status/20",
+   "class": "login",
+   "ok": false,
+   "seconds": 4.49,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "## Post\n\n[Log in](/i/jf/onboarding/web?mode=login&redirect_after_login=%2Fjack%2Fstatus%2F20)[Sign up](/i/jf/onboarding/web?mode=signup&redirect_after_login=%2F"
+  },
+  {
+   "url": "https://www.linkedin.com/company/spotify",
+   "class": "login",
+   "ok": true,
+   "seconds": 6.93,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main-content)\n  \n    \n\n      \n        \n\n    \n    \n    \n    \n\n    \n\n    \n\n      [LinkedIn](/?trk=organization_guest_nav-header-logo)\n\n   "
+  },
+  {
+   "url": "https://www.linkedin.com/in/williamhgates",
+   "class": "login",
+   "ok": true,
+   "seconds": 14.16,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main-content)\n  \n    \n\n      \n        \n\n    \n    \n    \n    \n\n    \n\n    \n\n      [LinkedIn](/?trk=public_profile_nav-header-logo)\n\n       "
+  },
+  {
+   "url": "https://www.pinterest.com/pinterest/",
+   "class": "login",
+   "ok": true,
+   "seconds": 5.82,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#)\n\nWhen autocomplete results are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with"
+  },
+  {
+   "url": "https://www.pinterest.fr/ideas/",
+   "class": "login",
+   "ok": true,
+   "seconds": 11.75,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#)\n\nWhen autocomplete results are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with"
+  },
+  {
+   "url": "https://www.quora.com/What-is-the-meaning-of-life",
+   "class": "login",
+   "ok": false,
+   "seconds": 5.38,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.quora.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is dis"
+  },
+  {
+   "url": "https://www.quora.com/topic/Philosophy",
+   "class": "login",
+   "ok": false,
+   "seconds": 5.51,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.quora.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is dis"
+  },
+  {
+   "url": "https://bsky.app/profile/nytimes.com",
+   "class": "login",
+   "ok": false,
+   "seconds": 4.1,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Oh no!\nThere was an unexpected issue in the application. Please let us know if this happened to you!\n\nTypeError: Cannot read properties of undefined (reading 's"
+  },
+  {
+   "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "class": "login",
+   "ok": false,
+   "seconds": 4.59,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Oh no!\nThere was an unexpected issue in the application. Please let us know if this happened to you!\n\nTypeError: Cannot read properties of undefined (reading 's"
+  },
+  {
+   "url": "https://mastodon.social/@Gargron",
+   "class": "login",
+   "ok": true,
+   "seconds": 4.32,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#skip-link-target-content-1)Hotkey 2\n\n[Mastodon.socialpowered by Mastodon](/)\n- [About](/about)\n- [Explore](/explore)\n\nThe original serve"
+  },
+  {
+   "url": "https://mastodon.social/@Mastodon",
+   "class": "login",
+   "ok": false,
+   "seconds": 5.65,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://t.me/s/telegram",
+   "class": "login",
+   "ok": true,
+   "seconds": 5.38,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "*![](https://cdn1.telesco.pe/file/LzhYEwGrCfjshWFVZnhPBoUfxyYHv2TOqQf6hN4ZfThzYZS9Pwz-U2fe-81EErBWYUJ614U5A7liPKolleppvQdEklyoFtjKE0BrEGy8cESG1WYoA7cJYqVLXRhXkO"
+  },
+  {
+   "url": "https://t.me/durov",
+   "class": "login",
+   "ok": true,
+   "seconds": 2.54,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Download](//telegram.org/dl?tme=d553db85b89d7ffaa8_13255201658528725765)\n        \n      \n      \n\n        \n\n          \n\n  [![](https://cdn4.telesco.pe/file/JYB2"
+  },
+  {
+   "url": "https://discord.com/invite/python",
+   "class": "login",
+   "ok": false,
+   "seconds": 2.37,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://discord.com/invite/reactiflux",
+   "class": "login",
+   "ok": false,
+   "seconds": 2.57,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.reddit.com/r/Python/",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.17,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAAFQCAYAAADp6CbZAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAA"
+  },
+  {
+   "url": "https://www.reddit.com/r/illbient/",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.15,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAAFQCAYAAADp6CbZAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAA"
+  },
+  {
+   "url": "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.16,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAAFQCAYAAADp6CbZAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAA"
+  },
+  {
+   "url": "https://old.reddit.com/r/idm/",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.2,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# whoa there, pardner!\n\nYour request has been blocked due to a network policy.\n\nTry logging in or creating an account [here](https://www.reddit.com/login/) to g"
+  },
+  {
+   "url": "https://www.glassdoor.com/Overview/Working-at-Spotify-EI_IE408251.11,18.htm",
+   "class": "login",
+   "ok": false,
+   "seconds": 0.66,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Please sign in to continue\n\nYour connection is coming from a cloud network, such as a virtual desktop. To keep Glassdoor safe, we ask visitors from these netw"
+  },
+  {
+   "url": "https://www.nature.com/articles/171737a0",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 4.28,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\n\t\t\t\t\n\t\t\t\t\n\n\t\t\t\t\t\n\n\t\t\t\t\t\t\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising"
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.1225829",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.59,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.science.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is d"
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0092867413012270",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.61,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Elsevier logo](data:image/svg+xml;base64,PHN2ZwogICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICAgdmVyc2lvbj0iMS4xIgogICAgdmlld0JveD0iMCAwIDU0IDQ4Igog"
+  },
+  {
+   "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.37,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Security Check\n\n    \n# Checking your browser\n\n    \nWe run a quick check to protect APS sites from automated traffic. You'll continue to your page automatically "
+  },
+  {
+   "url": "https://dl.acm.org/doi/10.1145/3065386",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.57,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# dl.acm.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displa"
+  },
+  {
+   "url": "https://ieeexplore.ieee.org/document/7780459",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 3.68,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Deep Residual Learning for Image Recognition | IEEE Conference Publication | IEEE Xplore\n\t\t\n     \n\t\n\t    \n\t\t\n  \t\t\n  \t\t    \n\t\t\t\t\t\t\n \t\t\t\t\t\t\n  \t\t\n\t\t\t\t\t\n\t\t\n\t\t\t\n\t\t\t\n"
+  },
+  {
+   "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.200300610",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.38,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# onlinelibrary.wiley.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This p"
+  },
+  {
+   "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(20)30183-5/fulltext",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.5,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.thelancet.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.1118373109",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.54,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.pnas.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is disp"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/BF00344251",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 3.58,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "## Your privacy, your choice\n\n\t\t\t\t\n\t\t\t\t\n\n\t\t\t\t\t\n\n\t\t\t\t\t\t\nWe use essential cookies to make sure the site can function. We also use optional cookies for advertising"
+  },
+  {
+   "url": "https://www.cell.com/fulltext/S0092-8674(11)00127-9",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.47,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.cell.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is disp"
+  },
+  {
+   "url": "https://www.mediapart.fr/journal/france",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 4.12,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Contenu principal](#main)\n\n    - [Recherche](/search)\n\n    - [Pied de page](#footer)\n\n        \n\n    \n\n    \n\n    \n\n        [![](https://static.mediapart.fr/ma"
+  },
+  {
+   "url": "https://www.lemonde.fr/idees/",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 4.26,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Contenu](#ds-anchor-target-content)\n    - [Menu](#ds-anchor-target-menu)\n    - [Recherche](#ds-anchor-target-search)\n    - [Pied de page](#footer)\n   \n    \n "
+  },
+  {
+   "url": "https://www.ft.com/",
+   "class": "paywall",
+   "ok": true,
+   "seconds": 5.3,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Financial Times](https://www.ft.com/)\n\n# Security verification\n\nReviewing the security of your connection\n\nFor help please visit [help.ft.com](https://help.ft."
+  },
+  {
+   "url": "https://www.wsj.com/",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 1.39,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.economist.com/",
+   "class": "paywall",
+   "ok": false,
+   "seconds": 5.34,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.economist.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is"
+  },
+  {
+   "url": "http://www.geocities.com/SunsetStrip/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 9.83,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Search Query for Search the web\n\nSearch with Yahoo Scout\n\nSearch the web\n- [Skip to features bar](#convenience-bar)\n- [Skip to left column](#stacked-list)\n- [Sk"
+  },
+  {
+   "url": "https://www.google.com/reader/about/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 0.15,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "**404.** That’s an error.\n\nThe requested URL `/reader/about/` was not found on this server.  That’s all we know.\n"
+  },
+  {
+   "url": "https://plus.google.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 1.35,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "---\n\n---\n\n**About this page**\n\nOur systems have detected unusual traffic from your computer network.  This page checks to see if it's really you sending the req"
+  },
+  {
+   "url": "https://www.myspace.com/portishead",
+   "class": "gone",
+   "ok": false,
+   "seconds": 30.02,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Error: Failed to navigate to https://www.myspace.com/portishead: Network error: navigation exceeded 30000ms deadline\n"
+  },
+  {
+   "url": "https://www.vice.com/en/topic/noisey",
+   "class": "gone",
+   "ok": true,
+   "seconds": 5.06,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![close](https://www.vice.com/wp-content/plugins/savage-membership-chargebee/includes/assets/uploads/close.svg)\n            \n            \n\n                \n\n   "
+  },
+  {
+   "url": "http://www.wordsound.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 0.63,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "| | [![](images/1.jpg)](javascript:nothing();) | [![](images/2.jpg)](javascript:nothing();) | [![](images/3.jpg)](javascript:nothing();) | |\n\n\t\t\t| | [![](images"
+  },
+  {
+   "url": "http://www.suck.com/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 1.6,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[The domain suck.com is for sale. To purchase, call Afternic.com at +1 781-373-6847 or 855-201-2286. Click here for more details.](https://www.afternic.com/fors"
+  },
+  {
+   "url": "http://www.altavista.com/",
+   "class": "gone",
+   "ok": true,
+   "seconds": 3.08,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Home](https://www.yahoo.com/)\n- [Today's news](https://www.yahoo.com/news/)\n- [US](https://www.yahoo.com/news/us/)\n- [Politics](https://www.yahoo.com/news/poli"
+  },
+  {
+   "url": "https://www.last.fm/group/Illbient",
+   "class": "gone",
+   "ok": false,
+   "seconds": 9.85,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Last.fm](/)\n                \n            \n\n            \n                \n\n                    \n    [Search](/search)\n    \n        \n\n            Search\n        "
+  },
+  {
+   "url": "https://www.residentadvisor.net/",
+   "class": "gone",
+   "ok": false,
+   "seconds": 0.65,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1512.03385",
+   "class": "format",
+   "ok": true,
+   "seconds": 0.97,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "%PDF-1.5\n%�\n37 0 obj\n<< /Type /XObject /Subtype /Form /BBox [ 0 0 323 107 ]\n/Filter /FlateDecode /FormType 1 /Length 2352\n/PTEX.FileName (./eps/teaser.pdf) /PTE"
+  },
+  {
+   "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+   "class": "format",
+   "ok": false,
+   "seconds": 5.26,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.w3.org\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displa"
+  },
+  {
+   "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+   "class": "format",
+   "ok": true,
+   "seconds": 0.28,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "%PDF-1.7\n%����\n2 0 obj\n<>stream\nH�\u001c��\u000e�0\u0018\u0006��)�Q\u0017Z*11!\f\u0014\u0006\u0007\u0016��\u0014�\u0003��\u001ahL|{��p�%W\u001b\u0012:��!�,E��\n$��n4H��2�����}XG\u001f\u00177sZ�\u0003�#a�D\u000e3�:���BeJ�8]dV�\u0002f���܊�\u001d\u0019�]�3\u0007�}�b���yH�\n�"
+  },
+  {
+   "url": "https://people.sc.fsu.edu/~jburkardt/data/csv/airtravel.csv",
+   "class": "format",
+   "ok": false,
+   "seconds": 0.31,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Not Found\n\nThe requested URL was not found on this server.\n"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv",
+   "class": "format",
+   "ok": true,
+   "seconds": 0.22,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "```\nFIFA,Dial,ISO3166-1-Alpha-3,MARC,is_independent,ISO3166-1-numeric,GAUL,FIPS,WMO,ISO3166-1-Alpha-2,ITU,IOC,DS,UNTERM Spanish Formal,Global Code,Intermediate "
+  },
+  {
+   "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+   "class": "format",
+   "ok": true,
+   "seconds": 8.12,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Jeu de données - Base Sirene des entreprises et de leurs établissements (SIREN, SIRET) | data.gouv.fr\n\nQualité des métadonnées :\n\n- Description des données rens"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "class": "format",
+   "ok": true,
+   "seconds": 7.7,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)\n\nTap to unmute\n\n2x\n\n![]()\n\nCopy link\n\nInfo\n\nShopping\n\n![]()\n\n![]()\n\nIf playback doesn't beg"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+   "class": "format",
+   "ok": false,
+   "seconds": 7.22,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Tap to unmute\n\n2x\n\n![]()\n\nCopy link\n\nInfo\n\nShopping\n\n![]()\n\n![]()\n\nIf playback doesn't begin shortly, try restarting your device.\nYour browser doesn't support f"
+  },
+  {
+   "url": "https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity",
+   "class": "format",
+   "ok": false,
+   "seconds": 4.57,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Sorry, we're experiencing technical difficulties.\n\nWe've logged this error and will fix it as soon as we can.\n\nWe apologize for the inconvenience. Our team ha"
+  },
+  {
+   "url": "https://podcasts.apple.com/us/podcast/serial/id917918570",
+   "class": "format",
+   "ok": true,
+   "seconds": 3.54,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Search](https://podcasts.apple.com/us/search)\n- [Home](https://podcasts.apple.com/us/home)\n- [New](https://podcasts.apple.com/us/new)\n- [Top Charts](https://"
+  },
+  {
+   "url": "https://feeds.npr.org/510289/podcast.xml",
+   "class": "format",
+   "ok": true,
+   "seconds": 0.7,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Planet Money\n    https://www.npr.org/podcasts/510289/planet-money\n    Planet Money, we explore the forces that shape our lives and bring you along for the ride."
+  },
+  {
+   "url": "https://www.wikidata.org/wiki/Q42",
+   "class": "format",
+   "ok": true,
+   "seconds": 6.06,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Jump to content](#bodyContent)\n\n\t\n\n\t\t\n\n\t\t\t\n\n\t\t\t\t\n\n\t\n\t\n\nMain menu\n\t\n\t\n\n\t\t\t\t\n\n\t\t\n\n\t\n\n\t\nMain menu\n\tmove to sidebar\n\thide\n\n\t\n\n\t\n\n\t\tNavigation\n\t\n\t\n\n\t\t\n\t\t\n\n\t\t\t\n\t\t\t- "
+  },
+  {
+   "url": "https://dbpedia.org/page/Gilles_Deleuze",
+   "class": "format",
+   "ok": true,
+   "seconds": 1.91,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![About DBpedia](/statics/images/dbpedia_logo_land_120.png)](http://wiki.dbpedia.org/Imprint)\n\t\n\t    \n\t\n\n\t\n\n\t    \n\n\t\t- [** Browse using](#)\n\n\t\t    \n\n\t\t\t- [Open"
+  },
+  {
+   "url": "https://data.bnf.fr/fr/ark:/12148/cb167614223",
+   "class": "format",
+   "ok": true,
+   "seconds": 3.9,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Bnf](https://data.bnf.fr/data/7e45093f7f4234b367104cf8ac1908b3/v2/databnf_logo.svg)](http://www.bnf.fr)\n            [Data](https://data.bnf.fr/fr/)\n        \n"
+  },
+  {
+   "url": "https://www.worldcat.org/",
+   "class": "format",
+   "ok": false,
+   "seconds": 0.81,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access worldcat.org\n\n      \n\n      \n\n        \n\n     "
+  },
+  {
+   "url": "https://news.google.com/search?q=korhogo",
+   "class": "google",
+   "ok": false,
+   "seconds": 4.6,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "---\n\n---\n\n**About this page**\n\nOur systems have detected unusual traffic from your computer network.  This page checks to see if it's really you sending the req"
+  },
+  {
+   "url": "https://trends.google.com/trending?geo=FR",
+   "class": "google",
+   "ok": true,
+   "seconds": 23.38,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Trends](/home)\nTrends\n\n[Trends](/home)\n\nHome\n\nHome\n\nExplore\n\nExplore\n\nTrending now\n\nTrending now\n\n*maps*France\n\n- Afghanistan\n- Åland Islands\n- Albania\n- Alger"
+  },
+  {
+   "url": "https://books.google.com/books?id=zyTCAlFPjgYC",
+   "class": "google",
+   "ok": true,
+   "seconds": 2.04,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Sign in](https://www.google.com/accounts/Login?service=print&continue=https://books.google.com/books%3Fid%3DzyTCAlFPjgYC%26hl%3Den&hl=en&ec=GAZACg)\n\nHidden fie"
+  },
+  {
+   "url": "https://scholar.google.com/scholar?q=anti-oedipus+deleuze",
+   "class": "google",
+   "ok": false,
+   "seconds": 0.58,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "| **Google** | Sorry... |\n\n# We're sorry...\n\n... but your computer or network may be sending automated queries. To protect our users, we can't process your requ"
+  },
+  {
+   "url": "https://www.google.com/search?q=illbient",
+   "class": "google",
+   "ok": false,
+   "seconds": 2.83,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "---\n\n---\n\n**About this page**\n\nOur systems have detected unusual traffic from your computer network.  This page checks to see if it's really you sending the req"
+  },
+  {
+   "url": "https://www.youtube.com/@3blue1brown",
+   "class": "google",
+   "ok": false,
+   "seconds": 8.55,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Terms](/t/terms)[Privacy](/t/privacy)More[About](https://www.youtube.com/about/)[Press](https://www.youtube.com/about/press/)[Copyright](https://www.youtube.co"
+  },
+  {
+   "url": "https://www.youtube.com/results?search_query=illbient",
+   "class": "google",
+   "ok": false,
+   "seconds": 4.21,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Terms](/t/terms)[Privacy](/t/privacy)More[About](https://www.youtube.com/about/)[Press](https://www.youtube.com/about/press/)[Copyright](https://www.youtube.co"
+  },
+  {
+   "url": "https://www.bing.com/search?q=illbient+dj+olive",
+   "class": "google",
+   "ok": true,
+   "seconds": 2.33,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#)[Accessibility Feedback](#)[#](/?FORM=Z9FD1)\n\n**\n\n[Rewards](javascript:void(0))[![Profile Picture](data:image/png;base64,iVBORw0KGgoAAAANSUh"
+  },
+  {
+   "url": "https://duckduckgo.com/?q=illbient+dj+olive",
+   "class": "google",
+   "ok": false,
+   "seconds": 3.16,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[DuckDuckGo](/)\n                \n\nOpen menu\n\n- [** All**](/?q=illbient+dj+olive&ia=web)\n- [**Images**](/?q=illbient+dj+olive&ia=images&iax=images)\n\n- [Ask Duck."
+  },
+  {
+   "url": "https://search.brave.com/search?q=illbient+dj+olive",
+   "class": "google",
+   "ok": true,
+   "seconds": 4.32,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Brave logo](https://cdn.search.brave.com/serp/v3/_app/immutable/assets/brave-logo-light.D0nx3pfh.svg) ![Brave logo](https://cdn.search.brave.com/serp/v3/_app"
+  },
+  {
+   "url": "https://marginalia-search.com/search?query=illbient",
+   "class": "google",
+   "ok": true,
+   "seconds": 2.39,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip To Content](skipnav)\n\n    \n\n        \n\n            \n\n                \n\n                    \n\n                        [Search](/)\n\n                    \n\n   "
+  },
+  {
+   "url": "https://index.commoncrawl.org/",
+   "class": "google",
+   "ok": true,
+   "seconds": 0.73,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![Common Crawl](/logo.svg)](https://commoncrawl.org)\n            \n\n                \n# Index Server\n\n                \nSearch the CDXJ index for any Common Crawl"
+  },
+  {
+   "url": "https://vimeo.com/22439234",
+   "class": "culture",
+   "ok": false,
+   "seconds": 2.75,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Verify to continue\n\n      \nTo continue, please confirm that you're a human (and not a spambot).\n\n      \n\n        \n\n          \n## Checking if the site connecti"
+  },
+  {
+   "url": "https://vimeo.com/76979871",
+   "class": "culture",
+   "ok": false,
+   "seconds": 2.69,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "# Verify to continue\n\n      \nTo continue, please confirm that you're a human (and not a spambot).\n\n      \n\n        \n\n          \n## Checking if the site connecti"
+  },
+  {
+   "url": "https://www.twitch.tv/twitch",
+   "class": "culture",
+   "ok": true,
+   "seconds": 10.9,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![Cookies](https://assets.twitch.tv/assets/cookie_pink-e5a8e8f65d332dabb8b0.png)\n\nCookies and Advertising Choices\n\nWe work with trusted partners to provide rele"
+  },
+  {
+   "url": "https://www.twitch.tv/directory",
+   "class": "culture",
+   "ok": true,
+   "seconds": 7.0,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Skip to...\n\nAlt\nP\n\n[Browse](/directory)\n\n27\n\nLog In\n\nSign Up\n\n### Live Channels\n\n[![](https://static-cdn.jtvnw.net/jtv_user_pictures/33bd0e7f-9062-4c7b-be84-666"
+  },
+  {
+   "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi",
+   "class": "culture",
+   "ok": false,
+   "seconds": 4.19,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main-view)\n[Spotify](/)\n\nWhat do you want to play?CtrlShiftL\n\nPremiumSupportDownload\n[Install App](/download)\nSign upLog in\n\n# Your Libr"
+  },
+  {
+   "url": "https://soundcloud.com/forss/flickermood",
+   "class": "culture",
+   "ok": true,
+   "seconds": 5.22,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#content)\n\n  \n\n    \n\n      [SoundCloud](/)\n      [SoundCloud](/)\n    \n    \n\n      \n\n        - [Home](/discover)\n\n        - [Feed](/feed)\n\n    "
+  },
+  {
+   "url": "https://soundcloud.com/mauktenieb",
+   "class": "culture",
+   "ok": true,
+   "seconds": 6.09,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#content)\n\n  \n\n    \n\n      [SoundCloud](/)\n      [SoundCloud](/)\n    \n    \n\n      \n\n        - [Home](/discover)\n\n        - [Feed](/feed)\n\n    "
+  },
+  {
+   "url": "https://boardsofcanada.bandcamp.com/album/music-has-the-right-to-children",
+   "class": "culture",
+   "ok": true,
+   "seconds": 8.99,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[←\n        \n            more from\nWarp Records](https://warprecords.bandcamp.com?from=btl)\n\n    \n        \n\n        \n\n    \n    \n    \n    \n\n    \n\n    \n    \n\n    \n"
+  },
+  {
+   "url": "https://mauktenieb.bandcamp.com/music",
+   "class": "culture",
+   "ok": true,
+   "seconds": 4.47,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- \n\n    - \n\n    \n\n    \n\n    \n    \n    \n    \n        - ×\n  \n  \n  \n  \n- [electronic](https://bandcamp.com/discover/electronic)\n- [metal](https://bandcamp.com/disc"
+  },
+  {
+   "url": "https://www.last.fm/music/Portishead",
+   "class": "culture",
+   "ok": true,
+   "seconds": 12.63,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Last.fm](/)\n                \n            \n\n            \n                \n\n                    \n    [Search](/search)\n    \n        \n\n            Search\n        "
+  },
+  {
+   "url": "https://www.last.fm/tag/illbient",
+   "class": "culture",
+   "ok": false,
+   "seconds": 0.58,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![last.fm logo](https://cdn.last.fm/images/logo.svg)\n    \n    \n\n        \n# Your request was blocked\n\n        \nTo protect our website, our security firewall has "
+  },
+  {
+   "url": "https://listenbrainz.org/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11/",
+   "class": "culture",
+   "ok": false,
+   "seconds": 4.68,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://musicbrainz.org/label/46f0f4cd-8aab-4b33-b698-f459faf64190",
+   "class": "culture",
+   "ok": true,
+   "seconds": 3.77,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[![MusicBrainz](https://static.metabrainz.org/MB/header-logo-1f7dc2a.svg)](/)\n\n- [Log in](/login?returnto=%2Flabel%2F46f0f4cd-8aab-4b33-b698-f459faf64190)\n- [Cr"
+  },
+  {
+   "url": "https://www.discogs.com/label/23528-Warp-Records",
+   "class": "culture",
+   "ok": false,
+   "seconds": 5.45,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "![](/favicon.ico)\n# www.discogs.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is d"
+  },
+  {
+   "url": "https://www.senscritique.com/film/Stalker/483376",
+   "class": "culture",
+   "ok": true,
+   "seconds": 5.93,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Continue without agreeing →\n![Logo](https://www.senscritique.com/logo/senscritique-small.png)\n\nWith your agreement, we and [our 1359 partners](javascript:Didomi"
+  },
+  {
+   "url": "https://www.babelio.com/auteur/Alain-Rey/3122",
+   "class": "culture",
+   "ok": false,
+   "seconds": 30.01,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "/auteur/Alain-Rey/3122: Network error: Network error: https://www.babelio.com/auteur/Alain-Rey/3122: error sending request for url (https://www.babelio.com/aute"
+  },
+  {
+   "url": "https://www.etsy.com/market/handmade_ceramic_mug",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.37,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.amazon.com/dp/0143039431",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.33,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "**\n\n        \n\n            \n\n                **\n                \n#### Click the button below to continue shopping\n\n                \n            \n\n            \n\n "
+  },
+  {
+   "url": "https://www.amazon.fr/dp/2707300675",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.64,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "**\n\n        \n\n            \n\n                **\n                \n#### Cliquez sur le bouton ci-dessous pour continuer vos achats\n\n                \n            \n\n"
+  },
+  {
+   "url": "https://www.ebay.com/b/Vinyl-Records/176985/bn_1860303",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 1.53,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "SORRY\n\nSomething went wrong on our end\n\n---\n\n0.6e6d3e17.1798804665.7dc89b03\n\n---\n\nPlease go back and try again.\n\nCopyright © 1995-2026 eBay Inc. All Rights Rese"
+  },
+  {
+   "url": "https://www.leboncoin.fr/",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 1.19,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.booking.com/city/fr/toulouse.html",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 6.07,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to main content](#main)\n\nUSD\n![](https://t-cf.bstatic.com/design-assets/assets/v3.212.1/images-flags/Us@3x.png)[List your property](https://join.booking.c"
+  },
+  {
+   "url": "https://www.airbnb.com/toulouse-france/stays",
+   "class": "commerce",
+   "ok": true,
+   "seconds": 3.52,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#site-content)\n\n[Become a host](/host/homes)\n\n[Become a host](/host/homes)\n\n![](https://a0.muscache.com/im/pictures/83836a40-a713-43fa-945d-d9"
+  },
+  {
+   "url": "https://www.tripadvisor.com/Tourism-g187175-Toulouse_Haute_Garonne_Occitanie-Vacations.html",
+   "class": "commerce",
+   "ok": false,
+   "seconds": 0.36,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "\n"
+  },
+  {
+   "url": "https://www.sorbonne-universite.fr/",
+   "class": "institution",
+   "ok": false,
+   "seconds": 30.03,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Error: Failed to navigate to https://www.sorbonne-universite.fr/: Network error: navigation exceeded 30000ms deadline\n"
+  },
+  {
+   "url": "https://www.univ-tlse2.fr/",
+   "class": "institution",
+   "ok": true,
+   "seconds": 5.67,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Accès direct au contenu](#contenu-encadres) |\n        [Navigation](#menu_principal) |\n        [Accès directs](#acces_directs) |\n        [Connexion](#connexion)"
+  },
+  {
+   "url": "https://www.service-public.fr/particuliers/vosdroits/F1342",
+   "class": "institution",
+   "ok": true,
+   "seconds": 9.94,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Ce site utilise des cookies permettant de visualiser des contenus et d'améliorer le fonctionnement grâce aux statistiques de navigation. Si vous cliquez sur « A"
+  },
+  {
+   "url": "https://www.europarl.europa.eu/portal/en",
+   "class": "institution",
+   "ok": true,
+   "seconds": 11.06,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Dear visitor,\n\nWe use analytics cookies to offer you a better browsing experience. You have the choice to refuse or accept them.\n\nI refuse analytics cookiesI ac"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/world",
+   "class": "institution",
+   "ok": true,
+   "seconds": 9.72,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "[Skip to content](#bbc-main)\n\nAdvertisement\n\n[Watch Live](/watch-live-news/)\n\n[British Broadcasting Corporation](/)\n\nSubscribe\n[Sign In](https://session.bbc.com"
+  },
+  {
+   "url": "https://www.ohchr.org/en/universal-declaration-of-human-rights",
+   "class": "institution",
+   "ok": false,
+   "seconds": 0.74,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Please enable cookies.\n    \n\n      \n\n        \n# Sorry, you have been blocked\n\n        \n## You are unable to access www.ohchr.org\n\n      \n\n      \n\n        \n\n    "
+  },
+  {
+   "url": "https://hal.science/hal-00000001",
+   "class": "institution",
+   "ok": true,
+   "seconds": 6.93,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Search](#searchHeaderNG)\n\n            - [Access content directly](#skip-link)\n\n            - [Footer](#footer)\n\n        \n\n    \n\n    \n\n    \n    [![Logo](/asse"
+  },
+  {
+   "url": "https://www.openculture.com/",
+   "class": "script",
+   "ok": true,
+   "seconds": 14.0,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "- [Online Courses](/freeonlinecourses)\n\n\t\t\t\t\t\t\t\t  \n\t\t\t\t             - [Audio Books](/freeaudiobooks)\n\n\t\t\t\t\t\t\t - [Movies](/freemoviesonline)\n\n\t\t\t\t\t            \n\t"
+  },
+  {
+   "url": "https://www.ubu.com/sound/",
+   "class": "culture",
+   "ok": false,
+   "seconds": 30.01,
+   "way": "",
+   "kind": "",
+   "closed": "",
+   "start": "Error: Failed to navigate to https://www.ubu.com/sound/: Network error: Network error: https://www.ubu.com/sound/: error sending request for url (https://www.ub"
+  }
+ ]
+}
