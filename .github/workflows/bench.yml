@@ -1,0 +1,93 @@
+# The bench of BrowRhogo: 200 pages (versus/bench200.tsv) and 30 jobs (versus/jobs30.tsv), run by hand.
+# Results in the branch "bench", one folder per pass.
+name: Bench
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: 'Name of the pass', required: true}
+      what: {description: 'all, pages or jobs', default: all}
+permissions: {contents: read}
+jobs:
+  pages:
+    if: github.actor == github.repository_owner && inputs.what != 'jobs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {k: [0, 1, 2, 3]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - uses: actions/cache@v4
+        with: {path: ~/bv, key: "brow-${{ runner.os }}-${{ hashFiles('browrhogo/requirements.txt') }}"}
+      - run: |
+          test -x ~/bv/bin/python || { python3 -m venv ~/bv && ~/bv/bin/pip install -q -r browrhogo/requirements.txt; }
+          O=~/bv/obscura-0.3.0
+          [ -x $O/obscura ] || { mkdir -p $O && curl -fsSL --retry 2 https://github.com/h4ckf0r0day/obscura/releases/download/v0.3.0/obscura-x86_64-linux.tar.gz | tar xz -C $O; }
+          echo "BROW_OBSCURA=$(find $O -name obscura -type f | head -1)" >> $GITHUB_ENV
+          git clone -q --depth 1 -b brow "https://github.com/$GITHUB_REPOSITORY.git" /tmp/brow
+      - name: Pages
+        run: |
+          mkdir -p /tmp/r; cd browrhogo
+          python3 versus/bench.py orders versus/bench200.tsv ${{ matrix.k }} 4 > /tmp/o.txt
+          ~/bv/bin/python -W ignore brow.py /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail -60
+          cp /tmp/out/results.json /tmp/r/brow-${{ matrix.k }}.json
+      - name: Obscura on the same pages
+        run: |
+          sed 's/^read //' /tmp/o.txt > /tmp/u.tsv
+          python3 browrhogo/versus/obscura.py "$BROW_OBSCURA" /tmp/u.tsv /tmp/r/obscura-${{ matrix.k }}.json 8
+      - name: Memory on a simple page
+        if: matrix.k == 0
+        run: |
+          cd browrhogo; echo "read https://example.com/" > /tmp/e.txt
+          for i in 1 2 3; do
+            /usr/bin/time -f "brow %M KB %e s" ~/bv/bin/python -W ignore brow.py /tmp/e.txt --out /tmp/e --memory /tmp/em/watch 2>&1 >/dev/null | tail -1
+            /usr/bin/time -f "obscura %M KB %e s" "$BROW_OBSCURA" fetch https://example.com/ --dump markdown --quiet 2>&1 >/dev/null | tail -1
+          done | tee /tmp/r/memory.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: 'p${{ matrix.k }}', path: /tmp/r}
+  work:
+    if: github.actor == github.repository_owner && inputs.what != 'pages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {k: [0, 1, 2, 3, 4, 5]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - uses: actions/cache@v4
+        with: {path: ~/bv, key: "brow-${{ runner.os }}-${{ hashFiles('browrhogo/requirements.txt') }}"}
+      - uses: actions/cache@v4
+        with: {path: ~/mind, key: mind-qwen3-4b-q4-1}
+      - run: |
+          test -x ~/bv/bin/python || { python3 -m venv ~/bv && ~/bv/bin/pip install -q -r browrhogo/requirements.txt; }
+          E=$(find ~/bv/obscura-0.3.0 -name obscura -type f 2>/dev/null | head -1); [ -n "$E" ] && echo "BROW_OBSCURA=$E" >> $GITHUB_ENV
+          git clone -q --depth 1 -b brow "https://github.com/$GITHUB_REPOSITORY.git" /tmp/brow
+          cd ~/mind && S=$(find bin -name llama-server | head -1)
+          LD_LIBRARY_PATH=$(dirname "$S") nohup "$S" -m model.gguf -c 8192 -t 4 --port 8080 --jinja -np 1 -fa on > /tmp/mind.log 2>&1 &
+          for i in $(seq 1 90); do curl -fs localhost:8080/health >/dev/null && break; sleep 1; done
+      - run: |
+          mkdir -p /tmp/r; cd browrhogo
+          python3 versus/bench.py orders versus/jobs30.tsv ${{ matrix.k }} 6 > /tmp/o.txt
+          ~/bv/bin/python -W ignore brow.py /tmp/o.txt --out /tmp/out --memory /tmp/brow/watch | tail
+          cp /tmp/out/results.json /tmp/r/jobs-${{ matrix.k }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'j${{ matrix.k }}', path: /tmp/r}
+  keep:
+    needs: [pages, work]
+    if: always() && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: browrhogo}
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/r, merge-multiple: true}
+      - env: {GH_TOKEN: '${{ github.token }}', NAME: '${{ inputs.name }}'}
+        run: |
+          cd browrhogo/versus; B="python3 bench.py"; R=/tmp/r
+          if ls $R/brow-* >/dev/null 2>&1; then $B score bench200.tsv $R/brow-*.json > $R/brow.json; $B score bench200.tsv $R/obscura-?.json > $R/obscura.json; fi
+          if ls $R/jobs-* >/dev/null 2>&1; then $B jobs jobs30.tsv $R/jobs-*.json > $R/jobs.json; fi
+          NAME=$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9_-')
+          SITE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git clone -q --depth 1 -b bench "$SITE" /tmp/b 2>/dev/null || git init -q -b bench /tmp/b
+          D="/tmp/b/$(date -u +%y%m%d-%H%M)-$NAME"; mkdir -p "$D" && cp $R/* "$D/"; gzip -9 "$D"/brow-*.json "$D"/obscura-*.json "$D"/jobs-*.json 2>/dev/null || true
+          cd /tmp/b; git config user.name "Mauk Tenieb"; git config user.email "MaukTenieb@users.noreply.github.com"
+          git add -A && git commit -qm "Bench $NAME" && git push -q "$SITE" HEAD:bench
