@@ -98,9 +98,15 @@ Search asks up to twenty-one public sources at once and merges their rankings. T
 {"mcpServers": {"browrhogo": {"command": "python", "args": ["/path/to/browrhogo/brow.py", "--mcp"]}}}
 ```
 
+## Ways learned in the forges
+
+When a site gives a copy or a record in place of its page, the answer leaves at once. BrowRhogo then asks the forges of [Reporhogo](https://mauktenieb.github.io/reporhogo/) how others read that site: GitHub, GitLab, Codeberg, Gitee, Framagit, Launchpad, Radicle, Software Heritage and ten more, with open engines for the forges that receive people only. It reads the manuals and the sources of the projects, draws the addresses they call, tries each one and checks that the answer speaks of the target. It runs none of these projects. Addresses that bear a key, sign in, write, or pass through a disguise stay out. A way that works enters `sites.json` on the branch `brow`, with its source and its date; the next reading takes it first. `learned.json` gives the log of the last search.
+
+On 1 January 2027, over sixteen shut sites, the search finds two ways by itself: the open data of the Metropolitan Museum, and a board game database that completes BoardGameGeek. The projects it reads for the others ask for a key, an account or a disguise.
+
 ## Engines
 
-Plain HTTP comes first, then [Obscura](https://github.com/h4ckf0r0day/obscura) 0.3.0 (Apache-2.0, standard build, disguise left aside) for pages that scripts draw, then Chrome. In front of a human check, Chrome waits eight seconds and touches nothing; public copies load meanwhile. Set `BROW_OBSCURA` to the path of the binary to use it on your own computer.
+One page drawn without script takes about 60 MB of memory; Chrome, close to 350 MB, starts for the pages that need it. Plain HTTP comes first, then [Obscura](https://github.com/h4ckf0r0day/obscura) 0.3.0 (Apache-2.0, standard build, disguise left aside) for pages that scripts draw, then Chrome. In front of a human check, Chrome waits eight seconds and touches nothing; public copies load meanwhile. Set `BROW_OBSCURA` to the path of the binary to use it on your own computer.
 
 ## Measure of 1 January 2027
 

@@ -655,9 +655,9 @@ class Brow:
         short = None
         for route in known.get("routes", []) if not d["ok"] and d["closed"] != "private address" else []:
             await self.follow(url, d, route)
-            if d["ok"] and len(d["text"]) < 1500:
-                # A few lines from the service itself complete a copy, and replace none.
-                short = short or (d["way"], d["text"])
+            if d["ok"] and (len(d["text"]) < 1500 or elsewhere.base(urlsplit(route["route"]).netloc) != elsewhere.base(host)):
+                # A few lines, or the data of another service, complete a copy and replace none.
+                short = short or (d["way"], d["text"][:20000])
                 d.update(ok=False, text="", way="")
                 d.pop("kind", None)
             if d["ok"]:
