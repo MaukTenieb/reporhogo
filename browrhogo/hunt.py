@@ -10,6 +10,8 @@ OUT = re.compile(r"jina\.ai|allorigins|corsproxy|cors-anywhere|codetabs|scrapera
 # A trial reads. An address that writes, sends or signs in stays out, and so do chat links stuffed with a prompt.
 ACTS = re.compile(r"/(bot[^/]*/)?(?:(?:send|delete|create|update|upload|submit|remove|edit)\w*|post|login|logout|signin|signup|register|vote|subscribe|unsubscribe|webhooks?)(?:[/?]|$)|"
                   r"telegram\.org|grok\.com|gemini\.google|claude\.ai|chatgpt\.com|perplexity\.ai|token=|api_?key=|/issues/|/pull/|readthedocs|/docs?/", re.I)
+# A key left in a source belongs to someone: the address that bears it stays out.
+KEYED = re.compile(r"(key|token|secret|auth|appid|app_id|client_id|sig|signature|session|password)=(?![{$<%])[\w%.-]{6,}|//[^/@\s]+:[^/@\s]+@", re.I)
 GOOD = re.compile(r"\bapi\b|/api|feed|rss|atom|\.json|json|dump|export|opendata|open-data|/data/|cdn\.|raw\.|\.csv|\.xml|graphql|oembed|sitemap", re.I)
 URL = re.compile(r"https?://[^\s\"'`<>|\\)\]]+(?:<\w+>[^\s\"'`<>|\\)\]]*)*")
 SHAPES = [re.compile(p) for p in (r"[A-Z]{4,}\d{6,}", r"[0-9a-f]{8}-[0-9a-f-]{27}", r"(?<![A-Za-z\d])\d{5,}")]
@@ -71,8 +73,6 @@ def sources(q):
     u, p = quote_plus(q), quote(q, safe="")
     yield "GitHub", f"https://api.github.com/search/repositories?q={u}&sort=stars&per_page=40", lambda d: [
         row(x["full_name"], x["html_url"], x["description"], x["stargazers_count"], f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md") for x in d["items"]]
-    yield "ecosyste.ms", f"https://repos.ecosyste.ms/api/v1/topics/{quote(q.split()[0].lower(), safe='')}?per_page=60", lambda d: [
-        row(x["full_name"], x["html_url"], x["description"], x.get("stargazers_count"), f"https://raw.githubusercontent.com/{x['full_name']}/HEAD/README.md" if "//github.com/" in x["html_url"] else x["html_url"]) for x in d.get("repositories", [])]
     yield "npm", f"https://registry.npmjs.org/-/v1/search?text={u}&size=8", lambda d: [
         row("npm " + x["package"]["name"], x["package"]["links"]["npm"], x["package"].get("description"), 0, "https://registry.npmjs.org/" + x["package"]["name"]) for x in d["objects"]]
     for h in GITLAB:
@@ -157,6 +157,14 @@ async def forums(b, queries):
     return list({x["url"]: x for x in out}.values())
 
 
+def paths(code):
+    """Whole addresses out of a source: a constant that holds the root, and the paths that the program joins to it."""
+    roots = list(dict.fromkeys(re.findall(r"[\"'`](https?://[\w.-]+(?:/[\w./-]*)?)[\"'`]", code)))[:6]
+    tails = list(dict.fromkeys(x for x in re.findall(r"[\"'`](/?[\w-]+(?:/[\w${}.:<>-]+)*(?:\?[^\"'`\s]{2,120})?)[\"'`]", code) if "/" in x or "?" in x))
+    tails = [t for t in tails if HOLE.search(t) or "?" in t][:40]
+    return code + "\n" + "\n".join(f'"{r.rstrip("/")}/{t.lstrip("/")}"' for r in roots for t in tails)
+
+
 async def solve(b, url, flat, closed):
     """A closed page -> addresses that give the same content, tested one by one."""
     t, name, (ids, names) = time.time(), brand(url), idents(url)
@@ -200,12 +208,35 @@ async def solve(b, url, flat, closed):
         base = r["readme"].rsplit("/", 1)[0] + "/"
         return "\n".join(await asyncio.gather(*(text(base + m.split("/blob/")[-1].split("/", 1)[-1] if "/blob/" in m else base + m.lstrip("./")) for m in more if not m.startswith("http") or "/blob/" in m)))
 
+    async def code(r):
+        """The addresses a program calls stand in its source, seldom in its manual."""
+        if "raw.githubusercontent" not in r["readme"]:
+            return ""
+        try:
+            base = f"https://cdn.jsdelivr.net/gh/{r['name']}"
+            v = (await b.get(f"https://data.jsdelivr.com/v1/packages/gh/{r['name']}/resolved", tries=1)).json().get("version")
+            tag = v or r["readme"].split("/")[5] if v else "HEAD"
+            if not v:
+                for tag in ("main", "master"):
+                    x = await b.get(f"https://data.jsdelivr.com/v1/packages/gh/{r['name']}@{tag}?structure=flat", tries=1)
+                    if x.status_code == 200:
+                        break
+            else:
+                x = await b.get(f"https://data.jsdelivr.com/v1/packages/gh/{r['name']}@{tag}?structure=flat", tries=1)
+            fs = [f["name"] for f in x.json().get("files", []) if re.search(r"\.(py|js|ts|mjs|go|rb|php|rs|kt|java|cs|dart)$", f["name"]) and 200 < f["size"] < 120000 and not re.search(r"test|spec|dist/|\.min\.|node_modules|vendor|example|migrations|locale", f["name"], re.I)]
+            fs.sort(key=lambda f: (-len(re.findall(r"api|client|endpoint|const|request|fetch|http|url|config|service|" + re.escape(low), f, re.I)), f.count("/"), len(f)))
+            return "\n".join(await asyncio.gather(*(text(f"{base}@{tag}{f}") for f in fs[:6])))
+        except Exception:
+            return ""
+
     async def page(x):
-        d = await b.read(x["url"], hunt=False)
+        d = await b.read(x["url"], hunt=False, last=False)
         return d["text"] + "\n" + "\n".join(h for _, h in d.get("links", []))
     readmes, pages = await asyncio.gather(asyncio.gather(*(text(r["readme"]) for r in repos[:16])),
                                           asyncio.gather(*(page(x) for x in about[:10]), return_exceptions=True))
-    extra, listed = await asyncio.gather(asyncio.gather(*(manual(r, c) for r, c in zip(repos, readmes))), asyncio.gather(*(files(r) for r in repos[:24])))
+    extra, listed, sources_ = await asyncio.gather(asyncio.gather(*(manual(r, c) for r, c in zip(repos, readmes))), asyncio.gather(*(files(r) for r in repos[:24])),
+                                                   asyncio.gather(*(code(r) for r in repos[:14])))
+    extra = [e + "\n" + paths(c) for e, c in zip(extra, list(sources_) + [""] * len(extra))]
     direct = dict(x for l in listed for x in l)
     stock = [(r["url"], (c + "\n" + m).replace('\\"', '"')) for r, c, m in zip(repos, readmes, extra)] + [(x["url"], x["text"] + "\n" + (p if isinstance(p, str) else "")) for x, p in zip(about, pages)] + [(x["url"], x["text"]) for x in about[10:]]
     cand = {}
@@ -215,7 +246,7 @@ async def solve(b, url, flat, closed):
             if pk.endswith(".json"):
                 cand.setdefault("https://cdn.jsdelivr.net/npm/" + pk, src)
         for u in URL.findall(body):
-            if len(u) < 220 and not OUT.search(u) and not ACTS.search(u) and (GOOD.search(u) or HOLE.search(u)):
+            if len(u) < 220 and not OUT.search(u) and not KEYED.search(u) and not ACTS.search(u) and (GOOD.search(u) or HOLE.search(u)):
                 # The site's name stands in the address, or in the lines around it.
                 i = body.find(u)
                 if low in u.lower() or low in body[max(0, i - 250):i + len(u) + 120].lower() or low in src.lower():

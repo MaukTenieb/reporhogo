@@ -717,7 +717,7 @@ class Brow:
             d["way"] = (d["way"] + " + " if d["ok"] else "") + short[0]
             d["ok"] = True
             d.setdefault("kind", "record")
-        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 2 or time.time() - known.get("learned", 0) > 7 * 86400):
+        if hunt and not self.mine and d["closed"] and d["closed"] != "private address" and d.get("kind") != "page" and (known.get("lv") != 3 or time.time() - known.get("learned", 0) > 7 * 86400):
             self.wanted.setdefault(host, url)       # the answer leaves now; the search for a better way follows it
         if not keep_html:
             d.pop("html", None)
@@ -762,8 +762,20 @@ class Brow:
                 return
 
     async def copies(self, url):
-        got = await asyncio.gather(self.index(url), elsewhere.copy(self, url, closed, extract), return_exceptions=True)
-        return [None if isinstance(x, BaseException) else x for x in got]
+        """Two copies race; a full one leaves three seconds to the other, no more."""
+        a, c = (asyncio.ensure_future(x) for x in (self.index(url), elsewhere.copy(self, url, closed, extract)))
+        ok = lambda f: f.done() and not f.cancelled() and not f.exception() and f.result()
+        full = lambda f: ok(f) and len(f.result()["text"]) > 1500 and "neighbouring" not in f.result()["way"]
+        try:
+            end = time.time() + 40
+            while not (a.done() and c.done()) and time.time() < end:
+                await asyncio.wait({f for f in (a, c) if not f.done()}, timeout=max(.05, end - time.time()), return_when=asyncio.FIRST_COMPLETED)
+                if full(a) or full(c):
+                    end = min(end, time.time() + 3)
+            return [f.result() if ok(f) else None for f in (a, c)]
+        finally:
+            for f in (a, c):
+                f.cancel()
 
     async def _shut(self, d, known):
         d["closed"] = known["closed"]
@@ -1540,7 +1552,7 @@ async def learn(memory, limit=8):
             except Exception as e:
                 h = {"wins": [], "seen": {}, "tried": [], "error": f"{type(e).__name__}"}
             routes = [{"route": w["route"], "source": w["source"], "at": time.strftime("%Y-%m-%d"), "proof": url} for w in h["wins"] if "{" in w["route"]][:3]
-            got[host] = {"lv": 2, "learned": int(time.time()), **({"routes": routes} if routes else {})}
+            got[host] = {"lv": 3, "learned": int(time.time()), **({"routes": routes} if routes else {})}
             notes.append({"site": host, "url": url, "routes": routes, "seen": h.get("seen"), "forges": h.get("forges"), "tried": [x for x in h["tried"] if x["state"] != "works"][:12], "seconds": h.get("seconds"), "error": h.get("error")})
         await asyncio.gather(*(one(*x) for x in list(want.items())[:limit]))
         b.wanted = {}

@@ -242,6 +242,15 @@ class Elsewhere(unittest.TestCase):
         x = f["notabug.org"]({"data": [{"full_name": "a/b", "description": None, "stars_count": 1}]})[0]
         self.assertEqual((x["url"], x["about"], x["readme"]), ("https://notabug.org/a/b", "", "https://notabug.org/a/b/raw/branch/master/README.md"))
 
+    def test_addresses_in_a_source(self):
+        import hunt
+        self.assertTrue(hunt.KEYED.search("https://a.org/x?api_key=8d7f6a5b4c"))
+        self.assertFalse(hunt.KEYED.search("https://a.org/x?id={key}&objecttype=thing"))
+        x = hunt.paths('BASE = "https://api.geekdo.com/api"\nget(f"/geekitems?objectid={id}&objecttype=thing")')
+        self.assertIn('"https://api.geekdo.com/api/geekitems?objectid={id}&objecttype=thing"', x)
+        u = [v for w in hunt.URL.findall(x) for v in hunt.variants(w, ["174430"], [])]
+        self.assertIn("https://api.geekdo.com/api/geekitems?objectid=174430&objecttype=thing", u)
+
     def test_study_orders(self):
         import study
         self.assertEqual(brow.parse("study dub | origin, studios\npresence Ann Lee | https://ann.org | music\nseo https://ann.org 9"),
