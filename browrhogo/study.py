@@ -282,9 +282,16 @@ async def presence(b, name, own, angles=(), count=60):
     try:
         s = (await b.get(elsewhere.WD + "action=wbsearchentities&language=en&limit=5&search=" + elsewhere.quote(name))).json()["search"]
         for x in s:
-            if exact_name(x.get("label", ""), name):
+            if exact_name(x.get("label", "") + " · " + " · ".join(x.get("aliases") or []), name):
                 md.append(f"- Wikidata {x['id']}: {x['label']}, {x.get('description', 'zero description')}")
-        wd = next((x["id"] for x in s if exact_name(x.get("label", ""), name)), None)
+        wd = next((x["id"] for x in s if exact_name(x.get("label", "") + " · " + " · ".join(x.get("aliases") or []), name)), None)
+        # A record under another label: the encyclopedia article of that name leads to it.
+        for lang in () if wd else ("en", "fr"):
+            q = (await b.get(f"https://{lang}.wikipedia.org/w/api.php?action=query&prop=pageprops&redirects=1&format=json&titles=" + elsewhere.quote(name))).json()["query"]["pages"]
+            wd = next((p["pageprops"]["wikibase_item"] for p in q.values() if "wikibase_item" in p.get("pageprops", {}) and "disambiguation" not in p["pageprops"]), None)
+            if wd:
+                md.append(f"- Wikidata {wd}: reached through the {lang} encyclopedia article {name}")
+                break
         md += [] if wd else ["- Wikidata: zero"]
     except Exception as e:
         md.append(f"- Wikidata: {type(e).__name__}")

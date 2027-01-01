@@ -34,6 +34,16 @@ One order per line. All the orders of a file run at the same time.
 | `look https://example.org` | the buttons, links and fields of a page |
 | `open https://example.org` | a recipe: the lines that follow, up to an empty line, operate the page |
 
+## For an AI
+
+[AGENTS.md](../AGENTS.md) tells an AI when to call BrowRhogo and how. One command sends the orders, waits and prints the result:
+
+```
+browrhogo/ask.sh "do Dresse la situation SEO/GEO de Mauk Tenieb"
+```
+
+`do` with a name and SEO, GEO, référencement, visibilité or présence Internet gives the whole situation: what to do by weight, sixteen platforms, ranks per engine, records in the bases, third parties, audit of the own sites.
+
 ## Recipes
 
 BrowRhogo finds an element by the words a person sees: name, label, placeholder, text. `#2` after the words takes the second match; `css=…` takes a CSS selector.
