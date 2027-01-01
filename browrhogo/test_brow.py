@@ -256,6 +256,12 @@ class Elsewhere(unittest.TestCase):
         for aim, kind in (("Fais l'audit SEO de https://a.org/", "audit"), ("Comment télécharger des sous-titres YouTube ?", "howto"), ("Liste les albums de Ann Lee avec date et pistes", "list"),
                           ("Trouve le PDF de The Long Work", "file"), ("En quelle année sort Ghosts ?", "fact"), ("Qui a écrit sur Esiön de Mauk Tenieb ?", "study"), ("Où parle-t-on de Ann Lee ?", "presence")):
             self.assertEqual(work.guess(aim)[0], kind, aim)
+        for aim, n in (("Qui a écrit sur l'album Esiön de Mauk Tenieb, et que disent-ils ?", ["Esiön", "Mauk Tenieb"]), ("Sur Letterboxd, liste les films réalisés par Andrei Tarkovsky avec titre et année", ["Andrei Tarkovsky"]),
+                       ("Trouve le PDF de l'article Attention Is All You Need", ["Attention Is All You Need"]), ("Compare Reaper, Bitwig Studio et Ableton Live : prix, systèmes, licence", ["Reaper", "Bitwig Studio", "Ableton Live"]),
+                       ("En quelle année sort l'album Ghosts de Techno Animal ?", ["Ghosts", "Techno Animal"]), ("Donne le catalogue complet du label WordSound avec artiste, titre et année", ["WordSound"])):
+            self.assertEqual(work.names(aim), n)
+        self.assertEqual(work.fields("Compare Reaper et Live : prix, systèmes, licence"), ["prix", "systèmes", "licence"])
+        self.assertEqual(work.fields("Liste les albums de Ann Lee avec la date de sortie et le nombre de pistes"), ["date de sortie", "nombre de pistes"])
         rows = work.fit([{"Title": "One", "Year": "1999", "c3": "x"}, {"Title": "Two", "Year": "2001"}], ["titre", "année"], "s")
         self.assertEqual([(r["titre"], r["année"]) for r in rows], [("One", "1999"), ("Two", "2001")])
         m = work.merge([[{"titre": "One (EP)", "année": "", "url": "", "source": "a"}], rows], ["titre", "année"])
